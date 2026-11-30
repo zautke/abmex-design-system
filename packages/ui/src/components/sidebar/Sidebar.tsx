@@ -222,19 +222,30 @@ function SidebarRoot<C extends ElementType = 'nav'>(input: SidebarProps<C>) {
     onChange: onWidthChange,
   });
   const currentWidth = clamp(controlledWidth, min, max);
+  const pendingCollapsedRef = useRef(controlledCollapsed);
+  const pendingWidthRef = useRef(currentWidth);
+  pendingCollapsedRef.current = controlledCollapsed;
+  pendingWidthRef.current = currentWidth;
   const setCollapsed = useCallback((next: boolean | ((current: boolean) => boolean)) => {
-    setControlledCollapsed(current => typeof next === 'function' ? next(current) : next);
-    if (collapsed === undefined) {
-      setStored(current => ({
-        ...current,
-        collapsed: typeof next === 'function' ? next(current.collapsed) : next,
-      }));
+    if (collapsed !== undefined) {
+      setControlledCollapsed(next);
+      return;
     }
+    const value = typeof next === 'function' ? next(pendingCollapsedRef.current) : next;
+    pendingCollapsedRef.current = value;
+    setControlledCollapsed(value);
+    setStored(current => ({ ...current, collapsed: value }));
   }, [collapsed, setControlledCollapsed, setStored]);
   const setWidth = useCallback((next: number | ((current: number) => number)) => {
     const resolve = (current: number) => clamp(typeof next === 'function' ? next(current) : next, min, max);
-    setControlledWidth(resolve);
-    if (width === undefined) setStored(current => ({ ...current, width: resolve(current.width) }));
+    if (width !== undefined) {
+      setControlledWidth(resolve);
+      return;
+    }
+    const value = resolve(pendingWidthRef.current);
+    pendingWidthRef.current = value;
+    setControlledWidth(value);
+    setStored(current => ({ ...current, width: value }));
   }, [max, min, setControlledWidth, setStored, width]);
   const toggleCollapsed = useCallback(() => setCollapsed(value => !value), [setCollapsed]);
   const context = useMemo<SidebarContextValue>(() => ({
