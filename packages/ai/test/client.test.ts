@@ -2,7 +2,7 @@
 import 'fake-indexeddb/auto';
 import { describe, expect, it } from 'vitest';
 import { ConversationCreated, MessageAppended, TurnStarted, aggregateFor, makeEvent } from '../src/index.js';
-import { createClient, foldConversation, foldConversationList, sweepInterrupted } from '../src/client/index.js';
+import { Broadcast, createClient, foldConversation, foldConversationList, Log, sweepInterrupted } from '../src/client/index.js';
 import { createApp, createSqliteStore } from '../src/gateway/index.js';
 
 const SECRET = 'test-secret-test-secret';
@@ -16,6 +16,18 @@ async function harness(name: string) {
 }
 
 describe('client ⇄ gateway', () => {
+  it('updates cached metadata when another log context advances the ack', async () => {
+    const first = await Log.open({ name: 'meta-cache', installId: 'install', broadcast: new Broadcast('meta-cache') });
+    const second = await Log.open({ name: 'meta-cache', installId: 'install', broadcast: new Broadcast('meta-cache') });
+    expect((await first.meta()).ackedSeq).toBe(0);
+    await second.setAckedSeq(7);
+    await new Promise((resolve) => setTimeout(resolve, 25));
+    expect((await first.meta()).ackedSeq).toBe(7);
+    first.close();
+    second.close();
+    await Log.destroy('meta-cache');
+  });
+
   it('append = strict IDB tx (pending), push = gateway ack (saved), verify digests match', async () => {
     const { client, store } = await harness('t1');
     const conv = aggregateFor.conversation('c1');

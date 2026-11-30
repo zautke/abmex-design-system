@@ -28,23 +28,26 @@ export async function sweepInterrupted(log: Log, conversationId: string, now = D
   const result: SweepResult = { closed: [], skippedHeld: [] };
   for (const turn of Object.values(view.turns)) {
     if (turn.status !== 'open') continue;
-    const events: EventEnvelope[] = [];
-    const aggregate = `${AGGREGATE_PREFIX.conversation}${conversationId}`;
-    const m = view.messages.find((x) => x.messageId === turn.assistantMessageId);
-    for (const part of m?.parts ?? []) {
-      if (part.kind !== 'tool' || part.state === 'output-available' || part.state === 'output-error' || part.state === 'interrupted') continue;
-      events.push(
-        makeEvent(PartState, aggregate, { conversationId, messageId: turn.assistantMessageId, partId: part.partId, state: 'interrupted', errorText: 'interrupted: the turn did not finish' }, now),
-      );
-    }
-    events.push(makeEvent(TurnInterrupted, aggregate, { conversationId, turnId: turn.turnId }, now));
+    const closeIfOpen = async () => {
+      const current = await foldConversation(log, conversationId);
+      const currentTurn = current.turns[turn.turnId];
+      if (!currentTurn || currentTurn.status !== 'open') return false;
+      const events: EventEnvelope[] = [];
+      const aggregate = `${AGGREGATE_PREFIX.conversation}${conversationId}`;
+      const m = current.messages.find((x) => x.messageId === currentTurn.assistantMessageId);
+      for (const part of m?.parts ?? []) {
+        if (part.kind !== 'tool' || part.state === 'output-available' || part.state === 'output-error' || part.state === 'interrupted') continue;
+        events.push(
+          makeEvent(PartState, aggregate, { conversationId, messageId: currentTurn.assistantMessageId, partId: part.partId, state: 'interrupted', errorText: 'interrupted: the turn did not finish' }, now),
+        );
+      }
+      events.push(makeEvent(TurnInterrupted, aggregate, { conversationId, turnId: currentTurn.turnId }, now));
+      await log.append(events);
+      return true;
+    };
     const closed = await (typeof navigator !== 'undefined' && navigator.locks
-      ? navigator.locks.request(turnLockName(turn.turnId), { ifAvailable: true }, async (lock) => {
-          if (!lock) return false;
-          await log.append(events);
-          return true;
-        })
-      : log.append(events).then(() => true));
+      ? navigator.locks.request(turnLockName(turn.turnId), { ifAvailable: true }, async (lock) => (lock ? closeIfOpen() : false))
+      : closeIfOpen());
     (closed ? result.closed : result.skippedHeld).push(turn.turnId);
   }
   return result;

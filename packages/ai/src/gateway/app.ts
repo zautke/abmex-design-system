@@ -7,6 +7,8 @@ export interface AppOptions {
   store: Store;
   secret: string;
   dataDir?: string | undefined;
+  /** Exact browser origin allowed to call the gateway; omitted means any origin. */
+  corsOrigin?: string | undefined;
   /** Upstream forwarder status for /v1/health (set by `startForwarder`). */
   forwarder?: (() => { upstream: string; cursors: Record<string, number>; lag: Record<string, number>; lastError?: string | undefined; lastOkAt?: number | undefined }) | undefined;
   log?: ((line: string, data?: Record<string, unknown>) => void) | undefined;
@@ -23,6 +25,17 @@ export function createApp(opts: AppOptions): Hono {
   const log = opts.log ?? ((line, data) => console.info(line, data ?? ''));
 
   app.use('/v1/*', async (c, next) => {
+    const origin = c.req.header('origin');
+    if (opts.corsOrigin && origin && origin !== opts.corsOrigin) return c.body(null, 403);
+    if (origin || opts.corsOrigin) {
+      c.header('access-control-allow-origin', origin ?? opts.corsOrigin ?? '*');
+      c.header('vary', 'Origin');
+    }
+    if (c.req.method === 'OPTIONS') {
+      c.header('access-control-allow-methods', 'GET, POST, OPTIONS');
+      c.header('access-control-allow-headers', c.req.header('access-control-request-headers') ?? 'authorization, content-type, x-abmex-ctx');
+      return c.body(null, 204);
+    }
     const auth = c.req.header('authorization') ?? '';
     if (auth !== `Bearer ${opts.secret}`) return c.json({ error: 'unauthorized' }, 401);
     await next();

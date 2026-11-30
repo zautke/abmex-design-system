@@ -25,11 +25,17 @@ export class Log {
   readonly broadcast: Broadcast;
   private db: LogDb;
   private metaCache: LogMeta | undefined;
+  private readonly offBroadcast: () => void;
 
   private constructor(name: string, db: LogDb, broadcast: Broadcast) {
     this.name = name;
     this.db = db;
     this.broadcast = broadcast;
+    this.offBroadcast = broadcast.on((change) => {
+      if (!this.metaCache) return;
+      if (change.kind === 'ack' && change.ackedSeq > this.metaCache.ackedSeq) this.metaCache.ackedSeq = change.ackedSeq;
+      if (change.kind === 'diverged' && !this.metaCache.diverged) this.metaCache.diverged = { seq: change.seq, at: Date.now() };
+    });
   }
 
   static async open(opts: OpenLogOptions & { broadcast?: Broadcast }): Promise<Log> {
@@ -180,6 +186,7 @@ export class Log {
   }
 
   close(): void {
+    this.offBroadcast();
     this.db.close();
     this.broadcast.close();
   }

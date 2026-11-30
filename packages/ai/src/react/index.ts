@@ -11,9 +11,26 @@ export function useConversation(client: Client | undefined, conversationId: stri
     if (!client || !conversationId) return setView(undefined);
     let cur = emptyConversation(conversationId);
     let alive = true;
+    let queued = true;
+    let refolding: Promise<void> | undefined;
     const refold = async () => {
-      cur = await foldConversationFrom(client.log, cur);
-      if (alive) setView({ ...cur });
+      if (refolding) {
+        queued = true;
+        return refolding;
+      }
+      const run = (async () => {
+        while (alive && queued) {
+          queued = false;
+          cur = await foldConversationFrom(client.log, cur);
+          if (alive) setView({ ...cur });
+        }
+      })();
+      refolding = run;
+      try {
+        await run;
+      } finally {
+        if (refolding === run) refolding = undefined;
+      }
     };
     void refold();
     const off = client.subscribe((c) => {
