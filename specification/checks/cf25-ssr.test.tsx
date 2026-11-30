@@ -27,12 +27,43 @@ afterEach(() => { for (const r of roots.splice(0)) act(() => r.unmount()); });
 
 const parse = (html: string) => new DOMParser().parseFromString(`<body>${html}</body>`, 'text/html').body;
 
-/** Serialise with declared mutation attributes removed (their values are asserted exactly, separately). */
-function withoutDeclared(root: HTMLElement) {
-  const clone = root.cloneNode(true) as HTMLElement;
-  for (const { selector, attr } of declared) for (const el of clone.querySelectorAll(selector)) el.removeAttribute(attr);
+/** Serialise hydrated DOM with declared attributes set to their static values. */
+function withStaticDeclaredValues(hydrated: HTMLElement, staticRoot: HTMLElement) {
+  const clone = hydrated.cloneNode(true) as HTMLElement;
+  for (const { selector, attr } of declared) {
+    const staticElements = staticRoot.querySelectorAll(selector);
+    const hydratedElements = clone.querySelectorAll(selector);
+    for (let i = 0; i < hydratedElements.length; i++) {
+      const value = staticElements[i]?.getAttribute(attr) ?? null;
+      if (value === null) hydratedElements[i].removeAttribute(attr);
+      else hydratedElements[i].setAttribute(attr, value);
+    }
+  }
   return clone.innerHTML;
 }
+
+function assertDeclaredMutations(staticRoot: HTMLElement, hydratedRoot: HTMLElement) {
+  for (const { selector, attr, static: expectedStatic, hydrated: expectedHydrated } of declared) {
+    const key = `${selector}@${attr}`;
+    const staticElements = staticRoot.querySelectorAll(selector);
+    const hydratedElements = hydratedRoot.querySelectorAll(selector);
+    expect(hydratedElements.length, `${key} match count`).toBe(staticElements.length);
+    for (let i = 0; i < staticElements.length; i++) {
+      const s = staticElements[i].getAttribute(attr);
+      const h = hydratedElements[i].getAttribute(attr);
+      if (s === null && h === null) continue; // attribute not applicable in this fixture
+      expect(s, `${key}[${i}] static value`).toBe(expectedStatic);
+      expect(h, `${key}[${i}] hydrated value`).toMatch(new RegExp(expectedHydrated));
+    }
+  }
+}
+
+it('does not mask a declared-attribute mutation on a second matching element', () => {
+  const staticRoot = parse('<div data-slot="disclosure-content" hidden=""></div><div data-slot="disclosure-content" hidden=""></div>');
+  const hydratedRoot = parse('<div data-slot="disclosure-content" hidden=""></div><div data-slot="disclosure-content" hidden="until-found"></div>');
+
+  expect(() => assertDeclaredMutations(staticRoot, hydratedRoot)).toThrow(/hydrated value/);
+});
 
 describe.each(Object.entries(fixtures))('CF-25 SSR (Disclosure fixture: %s)', (_name, Fixture) => {
   const html = renderToString(<Fixture />);
@@ -61,16 +92,15 @@ describe.each(Object.entries(fixtures))('CF-25 SSR (Disclosure fixture: %s)', (_
     // Declared mutations: static value must be exactly as declared, hydrated value
     // must match the declared regex in full. Anything else on that attribute fails.
     const staticRoot = parse(html);
-    for (const d of declared) {
-      const key = `${d.selector}@${d.attr}`;
-      const s = staticRoot.querySelector(d.selector)?.getAttribute(d.attr) ?? null;
-      const h = container.querySelector(d.selector)?.getAttribute(d.attr) ?? null;
-      if (s === null && h === null) continue; // attribute not applicable in this fixture
-      expect(s, `${key} static value`).toBe(d.static);
-      expect(h, `${key} hydrated value`).toMatch(new RegExp(d.hydrated));
-      occurred.set(key, (occurred.get(key) ?? 0) + 1);
+    assertDeclaredMutations(staticRoot, container);
+    for (const { selector, attr } of declared) {
+      const key = `${selector}@${attr}`;
+      const staticElements = staticRoot.querySelectorAll(selector);
+      const hydratedElements = container.querySelectorAll(selector);
+      const occurrences = Array.from(staticElements).filter((el, i) => el.getAttribute(attr) !== null || hydratedElements[i]?.getAttribute(attr) !== null).length;
+      occurred.set(key, (occurred.get(key) ?? 0) + occurrences);
     }
-    expect(withoutDeclared(container)).toBe(withoutDeclared(staticRoot));
+    expect(withStaticDeclaredValues(container, staticRoot)).toBe(staticRoot.innerHTML);
     container.remove();
   });
 });
