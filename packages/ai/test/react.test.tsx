@@ -38,5 +38,8 @@ describe('React projections', () => {
     await act(async () => releases.shift()?.());
     await waitFor(() => expect(result.current?.messages).toHaveLength(0));
     expect(result.current?.title).toBe('A');
+    act(() => notify?.({ kind: 'append', aggregate: 'conv:c1', seq: 2 }));
+    await waitFor(() => expect(readAggregate).toHaveBeenCalledTimes(3));
+    await act(async () => releases.shift()?.());
   });
 });

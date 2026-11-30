@@ -14,8 +14,8 @@ export function useConversation(client: Client | undefined, conversationId: stri
     let queued = true;
     let refolding: Promise<void> | undefined;
     const refold = async () => {
+      queued = true;
       if (refolding) {
-        queued = true;
         return refolding;
       }
       const run = (async () => {
