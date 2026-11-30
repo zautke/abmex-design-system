@@ -29,6 +29,24 @@ describe('sqlite store', () => {
 });
 
 describe('gateway app', () => {
+  it('answers a scoped CORS preflight without bearer auth', async () => {
+    const store = await createSqliteStore({ file: ':memory:' });
+    const app = createApp({ store, secret: 's3cret-s3cret-s3cret', corsOrigin: 'https://panel.example', log: () => undefined });
+    const response = await app.request('/v1/events', {
+      method: 'OPTIONS',
+      headers: {
+        origin: 'https://panel.example',
+        'access-control-request-method': 'POST',
+        'access-control-request-headers': 'authorization, x-abmex-ctx',
+      },
+    });
+    expect(response.status).toBe(204);
+    expect(response.headers.get('access-control-allow-origin')).toBe('https://panel.example');
+    expect(response.headers.get('access-control-allow-methods')).toContain('POST');
+    expect(response.headers.get('access-control-allow-headers')).toContain('authorization');
+    await store.close();
+  });
+
   it('authenticates, validates hashes, acks the batch max, 409s on divergence, serves digest + health', async () => {
     const store = await createSqliteStore({ file: ':memory:' });
     const app = createApp({ store, secret: 's3cret-s3cret-s3cret', log: () => undefined });

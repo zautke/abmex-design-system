@@ -48,11 +48,17 @@ export async function createPostgresStore(opts: PostgresStoreOptions): Promise<S
             if (existing.hash !== r.hash) throw new DivergedError(origin, r.seq);
             duplicates++;
           } else {
-            await c.query(
-              'INSERT INTO events (origin, seq, aggregate, type, v, ts, payload, hash, received_at, ctx) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) ON CONFLICT DO NOTHING',
+            const insertedRow = await c.query(
+              'INSERT INTO events (origin, seq, aggregate, type, v, ts, payload, hash, received_at, ctx) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) ON CONFLICT DO NOTHING RETURNING hash',
               [origin, r.seq, r.aggregate, r.type, r.v, r.ts, JSON.stringify(r.payload ?? null), r.hash, now, currentCtx],
             );
-            inserted++;
+            if (insertedRow.rows.length > 0) {
+              inserted++;
+            } else {
+              const conflict = await c.query('SELECT hash FROM events WHERE origin = $1 AND seq = $2', [origin, r.seq]);
+              if (conflict.rows[0]?.hash !== r.hash) throw new DivergedError(origin, r.seq);
+              duplicates++;
+            }
           }
           if (r.seq > max) max = r.seq;
         }
