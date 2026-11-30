@@ -145,6 +145,32 @@ describe('Sidebar', () => {
     expect(screen.getByLabelText('batched state').textContent).toBe('false|300|left');
   });
 
+  it('reports batched uncontrolled callbacks from pending state', () => {
+    const widths: number[] = [];
+    const collapsed: boolean[] = [];
+    render(<Sidebar onWidthChange={value => widths.push(value)} onCollapsedChange={value => collapsed.push(value)}>
+      <BatchedActions />
+    </Sidebar>);
+    fireEvent.click(screen.getByRole('button', { name: 'Width twice' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Collapse twice' }));
+    expect(widths).toEqual([290, 300]);
+    expect(collapsed).toEqual([true, false]);
+  });
+
+  it('applies functional width updates from the clamped visible value', async () => {
+    const storage = {
+      getItem: () => JSON.stringify({ version: 1, value: { collapsed: false, width: 400 } }),
+      setItem: () => undefined,
+    };
+    render(<Sidebar maxWidth={300} persistence={{ key: 'sidebar', storage }}>
+      <SidebarContent>Pane</SidebarContent>
+    </Sidebar>);
+    const rail = screen.getByRole('separator', { name: 'Sidebar width' });
+    await waitFor(() => expect(rail.getAttribute('aria-valuenow')).toBe('300'));
+    fireEvent.keyDown(rail, { key: 'ArrowLeft' });
+    expect(rail.getAttribute('aria-valuenow')).toBe('290');
+  });
+
   it('lets rail prop and slot handlers cancel keyboard and pointer resizing', () => {
     const keydown = vi.fn(event => event.preventDefault());
     const pointerdown = vi.fn(event => event.preventDefault());
