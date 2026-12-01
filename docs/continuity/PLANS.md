@@ -1,25 +1,21 @@
 # Plans
 
-## Latest sequencing — 2026-10-26
+## 1. ABMEX standalone design system (extraction + publish) — DONE through prerelease
 
-Scoped six-primitives implementation/verification and required learning review are complete; trial guidance is0.2.1. Integrate by reviewed development PR using THREE-number release versions (MINOR into development, MAJOR into main), then allocate shared-theme P1–P4 against the revised CEV map and pinned verified baseline. The claimed npm format conflict is withdrawn; the existing ecosystem exemption already covered npm. Both families require both modes. CEV rework owns rendered Chat removal/retained quick-switch tab; preserve chat code and avoid overlapping writes. Full Sidebar and persistence/inventory work remain queued.
+The reviewed plan is preserved verbatim in `docs/ABMEX_INTERNAL_PLAN_VERBATIM.md`. Extraction, publish workflow (OIDC trusted publishing), and registry publication are complete: `0.7.0-next.5` of both packages on npm; Merlyn consumes from the registry. Remaining items from that plan (neutral theme, headless styling completion, native acceptance, org-wide consumer cutover, rollback gates) are now subsumed by plan 2 — the spec decides what "done" means per component before any further migration.
 
-## Six-primitives executable contract exercise — 2026-10-26
+## 2. ABMEX SSoT Composable Compound Component specification — IN PROGRESS
 
-Status: implementation/evidence checkpoint, not accepted or release-ready. Primary owns `feat/six-primitives` in `/Volumes/FLOUNDER/dev/abmex-design-system-six-primitives`; latest local evidence reports `pnpm test` 192/192, declaration/source type checks, builds, metadata generation, and earlier browser exercise. Latest source edits have not had fresh packed-consumer or browser verification. Independent contract/acceptance review and learning remain open. See [evidence checkpoint](../superpowers/plans/2026-10-25-six-primitives-evidence.md) and KB run `projects/design-system/donor-component-extraction-parent/runs/extract-20261025-003-six-primitives-executable-contract-exercise`.
+Approved plan (plan mode, 2026-10-10): research → feature list → `specification/` prototype.
 
-Cross-team assignment: PRIMARY-MSG-006 authorized CEV theme planning only. CEV-002 r1 plan is submitted for primary review; its learn record has two reviews and proposed dispositions, but user/primary deliberation remains pending. No CEV product, token, skill, or implementation work is authorized. Working interpretation of the requested “two initial themes” is Merlyn and CEV families, each with light/dark modes; this remains an assumption pending confirmation. KB blackboard: `projects/design-system/donor-component-extraction-parent/blackboard-cev-abmex-donor-import-local-to-abmex-multi-agent-message-hub`.
+- **Phase 1 research** — done. Three lanes (spec methodology & governance / headless-behaviour / styled kits & AI kits) × three modalities (web, Context7, GitHub) + a HeroUI v3 emitted-DOM capture. All raw results and peer analyses verbatim in kb `…/ssot-component-spec/research/`.
+- **Phase 2 feature list** — done. 32 features CF-01..32 ruled `final` by the user after two peer rounds (0 rejects, 13 amendments). Mirror: `specification/features.json`.
+- **Phase 3 prototype** — in progress on branch `spec/ccc-foundation`. ONE component (`Disclosure`, HeroUI engine) grown one layer per commit (`spec(<lead CF>): …`), each commit = code + checks + rewritten SPEC sections, `pnpm spec:check` green. 7 layers; layers 1–2 landed; PR #7 open (pushed on user go 2026-10-12). Further pushes only on the user's say-so.
+- **After Phase 3:** component #2 (Tabs or Select) to exercise selection/positioning rows; then a writing-plans migration plan to rewrite the existing 53 `@abmex/ui` components into the spec and split `@abmex/ai` out. Nothing under `packages/*` changes until then.
 
-Release/skill distribution questions remain unresolved: npm SemVer versus the organization full `MAJOR.MINOR.PATCH.BUILD-<branch>` stamp; and whether Codex skill aliases should be repaired or the verified profile-only distribution retained. Canonical skill files currently resolve under `~/.agents/settings/global/claude-profiles/fe/skills/`; do not recreate copies or edit global configuration while the alias decision is pending.
+## 3. Hygiene queue (needs user go)
 
-## Donor extraction contract — 2026-10-21
-
-Maintain [BASE_COMPONENT_CONTRACT.md](BASE_COMPONENT_CONTRACT.md) and its linked kb child throughout this effort. Design a principle-driven extraction skill, require decomposition proposals and two-composition proof, then align existing inventory additively. Labsupapg sidebar is the initial worked example. Exact interfaces remain draft; publication is not part of this documentation step.
-
-## ABMEX standalone design system
-
-Status: implementation checkpoint, approximately 40% complete.
-
-The reviewed plan is copied verbatim to `docs/ABMEX_INTERNAL_PLAN_VERBATIM.md`. This repository currently contains the extracted package history, framework-neutral theme/controller work, token generation foundation, React package, and SwiftUI foundation. Consumer migration, full native verification, compiled/headless styling completion, release publication, and organization-wide cutover remain open.
-
-Current branch: `feat/standalone-design-system`. No registry publication or consumer cutover has occurred.
+- Move npm `latest` off `0.7.0-next.1` (or leave until first stable); deprecate `0.0.0-stage`.
+- Merge Merlyn PR #32 after a live extension run.
+- Decide the fate of `zautke/abmex-ai`.
+- Remove `packages/ui/src/primitives/` (struck vocabulary) under the migration plan.

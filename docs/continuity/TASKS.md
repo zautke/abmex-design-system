@@ -1,41 +1,6 @@
 # Tasks
 
-## Latest superseding checklist — 2026-10-26
-
-- [x] Implement and independently review six primitives; fix callback/provider and public props export gaps.
-- [x] Verify198tests, built declarations,3artifact checks, normal pack/fresh consumer and live Chrome; clean own processes/tabs/dependencies.
-- [x] Synchronize contract implementation appendix, record retrospective, run two-reviewer learning and bounded control/holdout; trial extraction0.2.1.
-- [x] Check both blackboards, answer G1–G8, acknowledge baseline PR#3 report and preserve ownership; restore Codex shared skill aliases.
-- [x] Corroborate npm exemption and correct project/global/KB release rule: development/main THREE numbers, MINOR→development and MAJOR→main; false format blocker withdrawn.
-- [ ] Commit/push/draft PR under corrected release policy and address bots before integration.
-- [ ] Execute shared theme-family implementation and Merlyn/CEV swaps after revised map and verified baseline; full Sidebar and persistent-state/inventory work remain.
-- [ ] Evaluate trial on next actual donor run and obtain user deliberation; current learning analysis is complete, empirical promotion is pending.
-
-## Six-primitives and cross-team closeout — 2026-10-26
-
-- [x] Record latest observed implementation checkpoint and preserve test counts accurately (192 tests / 22 files; no acceptance inferred).
-- [ ] Complete independent contract and acceptance review; reconcile runtime/type policy for disabled slot callbacks.
-- [ ] Re-run fresh packed public-consumer proof and live real-user browser acceptance against latest changes; update only from observed results.
-- [ ] Reconcile descriptor/schema gates and Base Component Contract in both worktree and canonical KB after contract-agent report.
-- [ ] Freeze complete 003 evidence packet and compare 001–004 history; then run mandatory learn companion with two independent fresh-context reviews and user/primary deliberation.
-- [ ] Resolve release-stamp mapping and skill-alias distribution decisions; do not fabricate deployed-version parity or restore moved skill copies.
-- [ ] Commit/push and open draft PR only under applicable branch/version policy after gates and authorization.
-
-- [x] CEV-002 theme-only planning assignment submitted; planning learning reviewers completed.
-- [ ] Primary review and user deliberation for CEV-002 proposed dispositions; explicit implementation assignments still required.
-
-## Donor extraction contract — 2026-10-21
-
-- [x] Create kb extraction parent under design-system.
-- [x] Create living [base component contract](BASE_COMPONENT_CONTRACT.md), matching kb child, and illustrative proto-component.
-- [x] Research conventional extension surfaces in major component systems; recommendations recorded in the contract.
-- [ ] Settle public-part naming, typing, merge precedence, replacement, and persistence contracts.
-- [ ] Validate the prototype and inventory compatibility matrix.
-- [x] Strict-typecheck the documentation prototype without emitting files; runtime validation remains open.
-- [ ] Create the extraction skill and composition subskill after design is settled.
-- [ ] Extract, demonstrate, and migrate the Labsupapg sidebar with regression evidence.
-
-## Historical migration tasks
+## Extraction + publish (plan 1)
 
 - [x] Extract reconciled ABMEX package history into standalone repository.
 - [x] Build themes and UI packages; preserve public exports.
@@ -43,9 +8,30 @@
 - [x] Add contrast audit and package build/typecheck/test gates.
 - [x] Add SwiftUI foundation and counterpart matrix.
 - [x] Add DTCG-shaped motion source and platform-generation foundation.
-- [ ] Complete authored token authority and neutral theme.
-- [ ] Complete headless/compiled styling and full component customization audit.
-- [ ] Complete native compilation and runtime acceptance.
-- [ ] Migrate Merlyn and remaining organization consumers.
-- [ ] Publish immutable npm and Swift artifacts; verify registry installs.
-- [ ] Execute rollback and release acceptance gates.
+- [x] Port npm OIDC trusted-publishing workflow; publish 0.7.0-next.2 → next.5 with provenance, tags, releases.
+- [x] Merlyn consumes `@abmex/*` from the registry (development pins next.4; PR #32 → next.5).
+- [ ] Merge Merlyn PR #32 after live extension run.
+- [ ] Promote `latest`; deprecate `0.0.0-stage`.
+
+## Specification (plan 2)
+
+- [x] Phase 0 kb scaffolding (hub, research index, 3 ledgers, feature list).
+- [x] Phase 1 research, 3 lanes × 3 modalities, verbatim.
+- [x] Phase 2 feature list: 32 rows `final`.
+- [x] Layer 1 — structure + `data-slot` (`4138946`).
+- [x] Layer 2 — context + orphan errors (CF-15) + CF-25 hydration/aria-pair gate (`4ec5790`).
+- [ ] Layer 3 — controlled state + `details` (CF-13), `states` block + closed-world reason enum (CF-24), `eventOrder` (CF-28).
+- [ ] Layer 4 — `render` prop + refs (CF-11, CF-12); regression 24/25/28.
+- [ ] Layer 5 — styling surface (CF-06, 07, 08, 09, 10, 30, 31); first CSS.
+- [ ] Layer 6 — motion (CF-22).
+- [ ] Layer 7 — final gates (CF-03, 14, 16, 17, 18, 19, 20, 23); CF-21/26/29 report `exempt`.
+- [x] Push `spec/ccc-foundation`, open PR #7 (2026-10-12).
+- [ ] Component #2 (Tabs or Select).
+- [ ] writing-plans: migration of existing components + `@abmex/ai` split.
+
+## Deferred from plan 1 (now governed by the spec)
+
+- [ ] Authored token authority and neutral theme (CF-10, CF-31).
+- [ ] Headless/compiled styling completion (CF-06/07).
+- [ ] Native compilation and runtime acceptance (CF-23 declares status, not promise).
+- [ ] Rollback and release acceptance gates (CF-17).
