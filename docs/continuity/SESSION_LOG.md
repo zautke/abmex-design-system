@@ -18,6 +18,10 @@ Read latest CEV board including report and baseline PR#3 decision; posted XT-MSG
 - Current theme direction proposed by CEV: `cev` as second family next to Phosphor; app-local MUI/chat adapters. Working interpretation is Merlyn and CEV families each in light/dark, pending confirmation. No proposal is adopted here. G1–G8 remain unanswered on the board.
 - Recorded unresolved release/version and skill distribution questions. Verified skill source moved to `~/.agents/settings/global/claude-profiles/fe/skills/`; do not recreate previous aliases or copies.
 
+## 2026-10-22
+
+- publish 0.7.0-next.8 failure https://github.com/zautke/abmex-design-system/actions/runs/39681613398 — registry ok (ui+themes@0.7.0-next.8 present, `next` dist-tag at 0.7.0-next.8, SLSA v1 provenance present); run conclusion is `failure` and its logs were not retrievable (403), so a failing step after publish is unverified.
+
 ## 2026-10-21 — donor extraction and base contract
 
 - Captured user-approved Maximum Flexibility Axiom, replaceable defaults, token authority, additive-only extensions, named public parts, independent instances, persistence capabilities, and two-composition verification.
