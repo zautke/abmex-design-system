@@ -9,7 +9,7 @@ Full per-item tables, with paths, dependencies and declined items, are in the kn
 | Project | Checkout audited | Import | Contribution | Declined | Notes |
 |---|---|---|---|---|---|
 | braisenly-design | `claude-design` @ `19933c9` | 11 | 16 | 38 | `braisenly-design-inventory`, `braisenly-design-candidates` |
-| zautke/design-system | `development` @ `a899e70` (dirty) | see note | see note | see note | `design-system-inventory`, `design-system-candidates` |
+| zautke/design-system | `development` @ `a899e70` (dirty) | 14 | 9 | 21 | `design-system-inventory`, `design-system-candidates` |
 | braisenly-ui | feature branch @ `35f603e` (62 uncommitted paths, untouched since 2025-10-08) | 6 | 3 | 27 | `braisenly-ui-inventory`, `braisenly-ui-candidates` |
 | blogg | `development` @ `75896ce` | 3 | 7 | 27 | `blogg-inventory`, `blogg-candidates` |
 | Merlyn (`wxt-prompt`) | `development` @ `7e7f439` | 11 | 7 | 28 | `merlyn-inventory`, `merlyn-candidates` |
