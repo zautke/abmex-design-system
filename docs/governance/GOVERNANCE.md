@@ -9,9 +9,8 @@ These rules cover the `abmex-design-system` repository and every organization ap
 | Repository | Status from now on |
 |---|---|
 | `abmex-design-system` | The design system. All new shared components, tokens and themes land here. |
-| `braisenly-design`, `zautke/design-system` (`@braisenly/ui`) | Donor project, frozen for new components. Fixes needed by a live consumer are allowed until that consumer has migrated. |
-| `braisenly-ui` (`@braisenly-ui/core`) | Donor project, dormant since 2025-10-08. Read-only source of ideas. Archiving it is decision D5. |
-| App-local components in Merlyn, mdeditor, blogg | Allowed only for things that are specific to that app (see "Rules for consuming apps"). |
+| `donor-design-system` (`@braisenly/ui`), `donor-braisenly-design`, `donor-braisenly-ui` | Donor design systems. Frozen. Their items of value are brought into the system, then the repositories are deleted (owner, 2026-12-03; plan in [INTAKE.md](INTAKE.md#execution-plan)). A fix needed by a live consumer is allowed until that consumer has migrated. |
+| Merlyn, mdeditor, blogg | Contributing apps. They stay. Their shared items move into the system; app-local components are allowed only for things specific to that app (see "Rules for consuming apps"). |
 
 ## Roles
 
@@ -141,7 +140,7 @@ Each has a recommendation so work can proceed in the recommended direction on a 
 **D4. Mode and family attributes.** `data-theme` currently means mode for Phosphor and family for CEV, and three defaults disagree.
 *Recommendation:* `data-theme` selects the family, `data-mode` selects light or dark, everywhere. The `.dark`/`.light` classes and `data-theme="dark|light"` keep working as deprecated aliases until the next promotion to `main`. Details in [TOKENS.md](TOKENS.md).
 
-**D5. Donor repositories.** *Recommendation:* archive `braisenly-ui` after its six import ideas are recorded in `INTAKE.md`; freeze `braisenly-design` and `zautke/design-system` for new components now.
+**D5. Donor repositories.** Ruled by the owner on 2026-12-03: the three donor design systems were renamed with a `donor-` prefix, are frozen, and are deleted once their items of value are in the system. The contributing apps stay. The plan is in [INTAKE.md](INTAKE.md#execution-plan).
 
 **D6. Token lint tool.** No token lint exists. *Recommendation:* trial `@evilmartians/design-lint` (Tailwind v4 token rules for Oxlint and ESLint) in warning mode on `packages/ui`, alongside the ratchet script, and promote its rules to errors one at a time. It is a new development dependency, hence a class 2 change.
 

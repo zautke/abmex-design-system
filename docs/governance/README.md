@@ -2,7 +2,7 @@
 
 **Status:** proposed, 2026-12-03. Written by the lead agent of the shared design-system consolidation from seven independent project audits. Nothing here is accepted policy until the owner ratifies it; section "Decisions waiting for the owner" in [GOVERNANCE.md](GOVERNANCE.md) lists what needs a ruling. Rules that an existing ruled document already states are binding now and are marked as such.
 
-This folder is the single place where the rules of the organization's one design system live. Every app in the organization builds its interface from `@abmex/themes` and `@abmex/ui` (and `@abmex/ai` once it exists). The other component libraries (`braisenly-design`, `zautke/design-system`, `braisenly-ui`, and the local component sets in blogg, Merlyn and mdeditor) are donor projects: what is worth keeping moves here, and nothing new is added there.
+This folder is the single place where the rules of the organization's one design system live. Every app in the organization builds its interface from `@abmex/themes` and `@abmex/ui` (and `@abmex/ai` once it exists). Everything else is a donor project. The three donor design systems (`donor-design-system`, `donor-braisenly-design`, `donor-braisenly-ui`) give up what is worth keeping and are then deleted. The contributing apps (blogg, Merlyn, mdeditor) stay, and their shared items move here. Names are fixed in [TERMS.md](TERMS.md#names).
 
 ## The documents
 

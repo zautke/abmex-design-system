@@ -6,8 +6,9 @@ Using a listed term in another sense, or needing a term that is ambiguous and no
 
 | Term | Means | Do not use it for; say instead |
 |---|---|---|
-| the system | `abmex-design-system` and its packages `@abmex/themes`, `@abmex/ui`, `@abmex/ai` | The mode preference: write the literal `system` |
-| donor | Adjective only. **Donor project**: a repository other than the system that holds reusable interface code. **Donor item**: one component, feature, token or theme in a donor project. | Never a bare noun |
+| the system, ABMEX | `abmex-design-system` and its packages `@abmex/themes`, `@abmex/ui`, `@abmex/ai`. "The design system" means this and nothing else | Any donor design system. The mode preference: write the literal `system` |
+| donor | Adjective only. **Donor project**: a repository other than the system that holds reusable interface code. It is either a **donor design system** (a component library; it is emptied of value and deleted) or a **contributing app** (it stays and becomes a consumer). **Donor item**: one component, feature, token or theme in a donor project. | Never a bare noun |
+| the Braisenly package | `@braisenly/ui` together with `@braisenly/design-tokens`, the only donor packages ever published to npm | Any other `@braisenly` workspace package: name it in full |
 | item | Anything the system governs: component, hook, token, theme, tooling | |
 | component | A React component | Tokens, themes, hooks: say "item" for the wide sense |
 | atom, compound | An atom renders no other system component; a compound renders at least one | "primitive", "base", "core", "foundation" as a rank. `primitives/foundation` is only the name of an existing folder |
@@ -31,3 +32,19 @@ Using a listed term in another sense, or needing a term that is ambiguous and no
 | engine | HeroUI v3 with React Aria | |
 | ruling | An owner decision recorded in the knowledge base | An open question: say "decision D*n*" |
 | onboarding | Following [ONBOARDING.md](ONBOARDING.md) at the start of a session | "sign-in", "check-in" |
+
+## Names
+
+One handle per project. Use the handle exactly; never shorten a donor design system to "design system" or "the UI library".
+
+| Handle | Repository | Packages | Kind | Fate |
+|---|---|---|---|---|
+| ABMEX | `zautke/abmex-design-system` | `@abmex/themes`, `@abmex/ui`, `@abmex/ai` (planned) | the system | stays |
+| donor-design-system | `zautke/donor-design-system` (was `design-system`) | `@braisenly/ui`, `@braisenly/design-tokens`: published | donor design system | delete after intake |
+| donor-braisenly-design | `zautke/donor-braisenly-design` (was `braisenly-design`) | `@braisenly/components`, `@braisenly/components-controls`, `@braisenly/tokens`: never published | donor design system | delete after intake |
+| donor-braisenly-ui | `zautke/donor-braisenly-ui` (was `braisenly-ui`) | `@braisenly-ui/core`: never published | donor design system | delete after intake |
+| blogg | `zautke/next15-blog-template` | none | contributing app | stays |
+| Merlyn | `zautke/wxt-prompt` | none | contributing app | stays |
+| mdeditor | `zautke/react-mdveditor` | none | contributing app | stays |
+
+On largo each donor design system's folder under `/Volumes/FLOUNDER/dev/` carries the new name, and the old folder name is a symbolic link to it so that existing file-path dependencies keep working until phase 1a migrates them.
