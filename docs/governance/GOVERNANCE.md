@@ -9,8 +9,8 @@ These rules cover the `abmex-design-system` repository and every organization ap
 | Repository | Status from now on |
 |---|---|
 | `abmex-design-system` | The design system. All new shared components, tokens and themes land here. |
-| `braisenly-design`, `zautke/design-system` (`@braisenly/ui`) | Donor, frozen for new components. Fixes needed by a live consumer are allowed until that consumer has migrated. |
-| `braisenly-ui` (`@braisenly-ui/core`) | Donor, dormant since 2025-10-08. Read-only source of ideas. Archiving it is decision D5. |
+| `braisenly-design`, `zautke/design-system` (`@braisenly/ui`) | Donor project, frozen for new components. Fixes needed by a live consumer are allowed until that consumer has migrated. |
+| `braisenly-ui` (`@braisenly-ui/core`) | Donor project, dormant since 2025-10-08. Read-only source of ideas. Archiving it is decision D5. |
 | App-local components in Merlyn, mdeditor, blogg | Allowed only for things that are specific to that app (see "Rules for consuming apps"). |
 
 ## Roles
@@ -19,21 +19,21 @@ The organization is one person working with many agents, so roles describe respo
 
 | Role | Who | Decides |
 |---|---|---|
-| Owner | Luke Zautke | Principles, the component contract, token architecture, new dependencies, anything breaking, every exception that outlives one release. Rulings are recorded verbatim in the knowledge base. |
+| Owner | Luke Zautke | Principles, `SPEC.md` and the Base Component Contract, token architecture, new dependencies, anything breaking, every exception that outlives one release. Rulings are recorded verbatim in the knowledge base. |
 | Lead | The agent session the owner assigned as lead (recorded on the shared blackboard) | Triage, intake classification, sequencing, keeping this folder and the gate register true. Proposes; does not ratify. |
 | Contributor | Any agent or person opening a pull request | Implementation inside the rules. Files a rules defect when the rules do not determine placement or shape. |
-| Consumer | The agent or person working in an app | Reports gaps upstream; does not fork or re-implement. |
+| Consumer's agent | The agent or person working in a consumer | Reports gaps upstream; does not fork or re-implement. |
 | Review bots | Copilot, Codex | Findings are checked against these rules before acting; a finding whose premise does not hold here is declined with a one-line reply naming the rule. |
 
 ## Classes of change
 
-Every pull request states its class. The class sets what is required before merge. All classes need green CI and review-bot findings addressed.
+Every pull request states its change class. The change class sets what is required before merge. All classes need green CI and review-bot findings addressed.
 
 | Class | Examples | Required before merge |
 |---|---|---|
 | 0. Repair | Bug fix, accessibility fix, test, doc correction, internal refactor with no public change | Tests that fail without the fix |
 | 1. Additive | New prop, part, variant, token in an existing category, new story | Manifest and docs updated; a named consumer that needs it |
-| 2. New surface | New component, new token category, new theme family, new subpath export, new runtime or peer dependency | A short proposal approved by the owner before implementation (template below); intake record if it comes from a donor |
+| 2. New surface | New component, new token category, new family, new subpath export, new runtime or peer dependency | A short proposal approved by the owner before implementation (template below); intake record if it comes from a donor project |
 | 3. Normative or breaking | Change to principles, `SPEC.md`, the Base Component Contract or this folder; removal or rename of anything published; change of default behaviour | Owner ruling recorded in the knowledge base; migration notes; list of affected consumers; deprecation step where the release protocol allows one |
 
 Roughly: class 0 and 1 are self-service, class 2 needs a yes, class 3 needs a ruling.
@@ -51,7 +51,7 @@ Put this in the pull request description or a knowledge-base note linked from it
 
 ## Donor intake
 
-A donor is any component, feature, token or theme that exists outside this repository. [INTAKE.md](INTAKE.md) holds the ranked backlog.
+A donor item is any component, feature, token or theme that lives in a donor project, outside this repository. [INTAKE.md](INTAKE.md) holds the ranked backlog.
 
 Every donor item gets exactly one disposition:
 
@@ -64,11 +64,11 @@ Steps for an import or a contribution:
 1. **Record.** Add or update the row in `INTAKE.md`: donor path and commit, disposition, counterpart in the system, features to bring, dependencies.
 2. **Parity list.** Write down the donor behaviours that must survive, including keyboard behaviour, edge cases and what its consumers rely on. This list becomes the test list.
 3. **Rebuild on system parts.** Use system components, tokens and the engine. Donor styling, wrappers and framework couplings (`next/*`, app stores, Radix where the engine already covers the pattern) do not come along. Donor tokens map to existing semantic tokens first; a missing meaning is added to `@abmex/themes` with a note of where it came from.
-4. **Two compositions.** Show the donor's original composition and one materially different composition from the same public parts.
-5. **Migrate the consumer.** The donor's consumer switches to the system version in a follow-up pull request in its own repository. The donor copy is then deleted or marked deprecated there.
+4. **Two compositions.** Show the donor item's original composition and one materially different composition from the same public parts.
+5. **Migrate the consumer.** The donor item's consumer switches to the system version in a follow-up pull request in its own repository. The donor copy is then deleted or marked deprecated there.
 6. **Close.** Update the `INTAKE.md` row with the release that shipped it.
 
-A donor file is never copied in unchanged, and a donor is never imported "for now" to be fixed later.
+A donor file is never copied in unchanged, and a donor item is never imported "for now" to be fixed later.
 
 ## Component lifecycle
 
@@ -129,10 +129,10 @@ A change to this folder is a class 3 change and is listed in the changelog entry
 
 Each has a recommendation so work can proceed in the recommended direction on a branch while the ruling is pending. Nothing below is merged as policy before the ruling.
 
-**D1. Which component contract wins where they disagree.** `SPEC.md` (ruled 2026-10-10) says polymorphism is `render` only (CF-11), there is no `unstyled` prop (CF-06), and the styling surface is `className`, `style` and `classNames` (CF-07). The Base Component Contract revisions 0.7 to 0.9 (approved 2026-10-21 to 2026-10-26) adopt `as`, `unstyled`, `slots` and `slotProps`, and the six shipped foundation components implement that. Neither document says it supersedes the other.
+**D1. Which contract document wins where they disagree.** `SPEC.md` (ruled 2026-10-10) says polymorphism is `render` only (CF-11), there is no `unstyled` prop (CF-06), and the styling surface is `className`, `style` and `classNames` (CF-07). The Base Component Contract revisions 0.7 to 0.9 (approved 2026-10-21 to 2026-10-26) adopt `as`, `unstyled`, `slots` and `slotProps`, and the six shipped foundation components implement that. Neither document says it supersedes the other.
 *Recommendation:* the later ruling stands. Amend CF-06, CF-07 and CF-11 to the Base Component Contract wording and keep every other spec row as is. Reason: it is the more recent approval, it is implemented and tested, and it is what consumers already import. The alternative is to rewrite the six foundation components to the spec and treat the contract's three points as withdrawn.
 
-**D2. When `@abmex/ai` is created.** The package model has been ruled, but the package does not exist on `development` (open pull request #8 adds it with a persistence layer), so AI-domain components (model picker, provider settings, MCP server list, token counter, context-window meter, approval request and others) and `MerlynUIProvider` sit in `@abmex/ui`.
+**D2. When `@abmex/ai` is created.** The package model has been ruled, but the package does not exist on `development` (open pull request #8 adds it together with persistence code), so AI-domain components (model picker, provider settings, MCP server list, LLM token counter, context-window meter, approval request and others) and `MerlynUIProvider` sit in `@abmex/ui`.
 *Recommendation:* create `@abmex/ai` in the next `development` release, move those components with re-exports left behind in `@abmex/ui` marked deprecated, and remove the re-exports at the following promotion to `main`.
 
 **D3. Token source format.** Only motion tokens are in the Design Tokens Community Group (DTCG) format. Colour comes from a Python generator that also enforces contrast.
@@ -143,7 +143,7 @@ Each has a recommendation so work can proceed in the recommended direction on a 
 
 **D5. Donor repositories.** *Recommendation:* archive `braisenly-ui` after its six import ideas are recorded in `INTAKE.md`; freeze `braisenly-design` and `zautke/design-system` for new components now.
 
-**D6. Token lint tool.** No lint layer exists. *Recommendation:* trial `@evilmartians/design-lint` (Tailwind v4 token rules for Oxlint and ESLint) in warning mode on `packages/ui`, alongside the ratchet script, and promote its rules to errors one at a time. It is a new development dependency, hence a class 2 change.
+**D6. Token lint tool.** No token lint exists. *Recommendation:* trial `@evilmartians/design-lint` (Tailwind v4 token rules for Oxlint and ESLint) in warning mode on `packages/ui`, alongside the ratchet script, and promote its rules to errors one at a time. It is a new development dependency, hence a class 2 change.
 
 **D7. Report schema for knowledge-base inventories** (asked on the blackboard, 2026-12-03). *Recommendation:* adopt the inventory profile as a template for future audits and add no validator. The inventories are finished; a schema check would have nothing to guard.
 

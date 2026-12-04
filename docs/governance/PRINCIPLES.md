@@ -22,7 +22,7 @@ Every rule in this folder names the check that enforces it, where that check run
 
 ## 4. Tokens are the only source of visual values
 
-Components never contain a colour, size, shadow, duration or stacking number. They use semantic tokens from `@abmex/themes`. If the value needed has no token, the token is added first. Token names say what a thing is (first layer) or what it does (second layer), never which mode it is for.
+Components never contain a colour, size, shadow, duration or stacking number. They use semantic tokens from `@abmex/themes`. If the value needed has no token, the token is added first. Token names say what a thing is (first token layer) or what it does (second token layer), never which mode it is for.
 
 *Test:* token lint and the ratchet's raw-colour rule. Source: CF-10, `concept/two-layer-design-token-architecture`.
 
@@ -34,7 +34,7 @@ Keyboard operation, focus management, names, roles and announcements are part of
 
 ## 6. One of each
 
-The system holds one implementation of each concept: one Button, one tab system, one code block, one way to switch modes. A second implementation is only ever a named variant of the first, or it is a defect. Before building, search the system; before importing a donor, name the existing component it overlaps.
+The system holds one implementation of each concept: one Button, one tab system, one code block, one way to switch modes. A second implementation is only ever a named variant of the first, or it is a defect. Before building, search the system; before importing a donor item, name the existing component it overlaps.
 
 *Test:* the intake record for every new component names what it was compared against. Evidence that this is needed: the destination audit found two Button systems, two tab systems and two palette generators (GAP-C1, C2, C3).
 

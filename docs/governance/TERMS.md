@@ -1,0 +1,33 @@
+# Terms
+
+The word stock for design-system work. One meaning per term. Only terms that have been used with two meanings are listed; everything else keeps its ordinary meaning. Proposed 2026-12-03.
+
+Using a listed term in another sense, or needing a term that is ambiguous and not listed, is a rules defect: fix the text or add the row in the same pull request.
+
+| Term | Means | Do not use it for; say instead |
+|---|---|---|
+| the system | `abmex-design-system` and its packages `@abmex/themes`, `@abmex/ui`, `@abmex/ai` | The mode preference: write the literal `system` |
+| donor | Adjective only. **Donor project**: a repository other than the system that holds reusable interface code. **Donor item**: one component, feature, token or theme in a donor project. | Never a bare noun |
+| item | Anything the system governs: component, hook, token, theme, tooling | |
+| component | A React component | Tokens, themes, hooks: say "item" for the wide sense |
+| atom, compound | An atom renders no other system component; a compound renders at least one | "primitive", "base", "core", "foundation" as a rank. `primitives/foundation` is only the name of an existing folder |
+| part | A named element of a compound, reached by dot notation (`Tabs.Panel`) | "slot" in prose. `data-slot` is the attribute that marks a part; `slots` and `slotProps` are prop names |
+| variant | A prop value that changes how a component looks | Tailwind's `dark:` and similar: say "Tailwind variant" |
+| contract | One component's public surface: props, parts, states, events, keyboard map | The documents: say "Base Component Contract" or "`SPEC.md`" in full |
+| token | A design token | Model usage: "LLM token" (large language model). Highlighter output: "syntax token" |
+| layer | Never bare. **Token layer** (identity, role, component). **Spec layer** (build stages 1 to 7 of `SPEC.md`). **Cascade layer** (CSS `@layer`). **Stacking layer** (the `layer-*` z-index tokens). | |
+| theme | The resolved combination of a family, a mode and a style | A family or a mode alone |
+| family | A named set of identities and role mappings: Phosphor, CEV | "theme" |
+| mode | `light` or `dark` | "theme" |
+| style | The reserved third theme axis (`data-style`) | CSS in general: say "styling" |
+| consumer | An app that depends on the system's packages | The agent working in it: say "the consumer's agent" |
+| import, contribution, declined | The three intake dispositions. Qualify as "import disposition" when code is nearby | A code import: say "import statement" or "deep import" |
+| rule | A statement in a governance document or the spec | |
+| check | A script or test that tests a rule | |
+| gate | A check that blocks a merge | A check that only reports |
+| ratchet | A gate with a baseline count that may only fall | |
+| class | Never bare for changes: "class 2 change". Bare "class" is a CSS class | |
+| release | A version on `development` (MINOR bump) | The move to `main`: say "promotion" (MAJOR bump) |
+| engine | HeroUI v3 with React Aria | |
+| ruling | An owner decision recorded in the knowledge base | An open question: say "decision D*n*" |
+| onboarding | Following [ONBOARDING.md](ONBOARDING.md) at the start of a session | "sign-in", "check-in" |

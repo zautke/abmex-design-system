@@ -37,7 +37,7 @@ packages/ui/src/components/CodeBlock/
 |---|---|---|
 | Component | PascalCase noun for what it is, never where it is used or who uses it | `SideSheet`, not `SettingsHost`; `AdapterProvider`, not `MerlynUIProvider` |
 | Part | `Root.Part`, PascalCase noun | `CodeBlock.Header`, `Tabs.Panel` |
-| Slot attribute | `data-slot="<component>"` on the root, `data-slot="<component>-<part>"` on parts, kebab-case | `data-slot="code-block-header"` |
+| Part attribute | `data-slot="<component>"` on the root, `data-slot="<component>-<part>"` on parts, kebab-case | `data-slot="code-block-header"` |
 | Variant prop values | lowercase words | `variant="outline"`, `size="sm"` |
 | Boolean props | plain adjective with no `is` or `has` prefix, matching the HTML attribute where one exists | `disabled`, `readOnly`, `loading` |
 | State props | the triple `value`, `defaultValue`, `onValueChange` with the state's own noun | `open`, `defaultOpen`, `onOpenChange` |
@@ -76,7 +76,7 @@ export const CodeBlock = Object.assign(Root, { Header, Title, Actions, Content }
 
 1. **Semantic tokens only.** No literal colour, size in pixels, shadow, duration, easing or z-index in a component. Allowed literals: `0`, `transparent`, `currentColor`, `inherit`, and percentages for layout. [CF-10]
 2. **Semantic utilities, not palette utilities.** `bg-surface`, `text-fg-muted`, `border-border`. Never `bg-slate-800`, `text-[#c1c497]` or `text-[11px]`. An arbitrary value in square brackets is a sign that a token is missing; add the token.
-3. **Which token layer.** Components use role tokens (second layer). A component token (third layer, such as `--color-code-block-bg`) is created only when a consumer needs to restyle that one surface independently, and it must alias a role token. See [TOKENS.md](TOKENS.md).
+3. **Which token layer.** Components use role tokens (second token layer). A component token (third token layer, such as `--color-code-block-bg`) is created only when a consumer needs to restyle that one surface independently, and it must alias a role token. See [TOKENS.md](TOKENS.md).
 4. **Style state through attributes.** `aria-*` is the truth about state; `data-*` mirrors it for CSS. Use the engine's vocabulary (`data-hovered`, `data-pressed`, `data-focus-visible`, `data-disabled`, `data-selected`, `data-invalid`, `data-expanded`). Do not invent a synonym. [CF-08]
 5. **Variants are defined once at the root** and reach parts through context. Parts do not take variant props. [CF-09]
 6. **Consumer classes win.** `className` merges last. No bespoke `headerClassName`-style props; parts are addressed through the parts API. [CF-07, D1]
@@ -85,10 +85,10 @@ export const CodeBlock = Object.assign(Root, { Header, Title, Actions, Content }
 9. **Text is never smaller than 11px.** If the text does not fit, change the layout.
 10. **Motion uses motion tokens and respects reduced motion.** Every animation is behind `motion-safe:` or uses a duration token that collapses under `prefers-reduced-motion`. Enter and exit are driven by `data-entering` and `data-exiting`. [CF-22]
 11. **Focus is always visible.** Never remove an outline without replacing it. Focus rings use the focus token.
-12. **Layering uses the layer tokens.** No bare `z-50`.
+12. **Stacking uses the stacking-layer tokens (`layer-*`).** No bare `z-50`.
 13. **Targets are at least 24 by 24 CSS pixels**, and controls that appear on hover are also reachable by focus and visible on touch devices.
 
-Visual rules that belong to one theme family (for Phosphor: one high-chroma signal colour, hairlines instead of shadows, no pill buttons) live in that family's design document, [`packages/ui/DESIGN.md`](../../packages/ui/DESIGN.md), and are enforced by the theme's tokens, not by component code. A component must look right in every family, so it never assumes a family.
+Visual rules that belong to one family (for Phosphor: one high-chroma signal colour, hairlines instead of shadows, no pill buttons) live in that family's design document, [`packages/ui/DESIGN.md`](../../packages/ui/DESIGN.md), and are enforced by the family's tokens, not by component code. A component must look right in every family, so it never assumes a family.
 
 ## 5. Accessibility floor
 

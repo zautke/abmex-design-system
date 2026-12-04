@@ -1,6 +1,6 @@
 # Tokens and themes
 
-The rules for design tokens: layers, names, categories, themes, and how a family and a mode are selected. Proposed 2026-12-03. It builds on the two-layer token architecture already in force (knowledge base, `concept/two-layer-design-token-architecture`) and on spec features CF-10, CF-30 and CF-31. Decisions D3 and D4 in [GOVERNANCE.md](GOVERNANCE.md) cover the two points that change existing behaviour.
+The rules for design tokens: token layers, names, categories, themes, and how a family and a mode are selected. Proposed 2026-12-03. It builds on the two-layer token architecture already in force (knowledge base, `concept/two-layer-design-token-architecture`) and on spec features CF-10, CF-30 and CF-31. Decisions D3 and D4 in [GOVERNANCE.md](GOVERNANCE.md) cover the two points that change existing behaviour.
 
 A token is governed like a component: it has one home, one name, a lifecycle, and it enters through the same change classes.
 
@@ -10,20 +10,20 @@ All tokens are authored in `@abmex/themes`. `@abmex/ui` and `@abmex/ai` contain 
 
 Generated files are never edited by hand. A file is either a source or an output, and its header says which. (Today `phosphor/tokens.json` is called generated in one document and hand-curated in another; it is to be made an output of the generator.)
 
-## 2. Three layers
+## 2. Three token layers
 
-| Layer | Names | What it says | Who may use it |
+| Token layer | Names | What it says | Who may use it |
 |---|---|---|---|
-| 1. Identity | a noun for what the value is: `--mint`, `--pitch`, `--bone` | "this colour exists" | Only layer 2. Never components, never apps. |
+| 1. Identity | a noun for what the value is: `--mint`, `--pitch`, `--bone` | "this colour exists" | Only token layer 2. Never components, never apps. |
 | 2. Role | what it does: `--surface`, `--fg-muted`, `--primary-hover`, `--border`, `--focus` | "this is the colour of a raised surface" | Components and apps. This is the public vocabulary. |
 | 3. Component | one surface of one component: `--code-block-bg`, `--chat-bubble-user-bg` | "this component's background can be changed alone" | The component that owns it, and consumers who restyle that component. |
 
 Rules:
 
-- Layer 2 aliases layer 1; layer 3 aliases layer 2. No layer skips downward, and no component token holds a raw value.
+- Token layer 2 aliases token layer 1; token layer 3 aliases token layer 2. No token layer skips downward, and no component token holds a raw value.
 - A component token is created only when a consumer needs to restyle that one surface without changing the role everywhere. Otherwise the component uses the role directly. A component token with no user is deleted.
-- The third layer exists in the code today (about 70 aliases) without having been named in the architecture. This document names it and puts it under the rules above. Aliases with no consumer, and the stray `--oocm-text`, are debt to remove.
-- An identity is named for what it is, in every family. A name such as `--cev-warning-hover-dark` is a role and a mode pretending to be an identity; such values belong in layer 2.
+- The third token layer exists in the code today (about 70 aliases) without having been named in the architecture. This document names it and puts it under the rules above. Aliases with no consumer, and the stray `--oocm-text`, are debt to remove.
+- An identity is named for what it is, in every family. A name such as `--cev-warning-hover-dark` is a role and a mode pretending to be an identity; such values belong in token layer 2.
 - No token name contains `light` or `dark`. A role has one name, and the mode decides its value.
 
 ## 3. Categories
@@ -43,7 +43,7 @@ A design system needs every row below. "Status" is the state of the web output t
 | Border and ring | `border-width`, `ring-width`, `ring-offset` | Present |
 | Typography | families; a type scale of `text-<step>` with size and line height; weights; tracking | Families only; no scale |
 | Shadow and elevation | `shadow-<level>`, `overlay-shadow` | Partial |
-| Layering | `layer-base`, `layer-sticky`, `layer-dropdown`, `layer-overlay`, `layer-modal`, `layer-toast`, `layer-tooltip` | Missing |
+| Stacking layers | `layer-base`, `layer-sticky`, `layer-dropdown`, `layer-overlay`, `layer-modal`, `layer-toast`, `layer-tooltip` | Missing |
 | Opacity | `opacity-disabled`, `opacity-muted`, `opacity-scrim` | Missing |
 | Motion | `duration-<name>`, `ease-<name>`, stagger steps | Present, but duplicated under two naming schemes |
 | Breakpoints and containers | `breakpoint-<name>`, container sizes | Missing |
@@ -52,7 +52,7 @@ A design system needs every row below. "Status" is the state of the web output t
 Rules for categories:
 
 - **One scale per category, one name per value.** The duplicated motion tokens (`--pop-duration` and `--duration-pop`) collapse to one name with the other kept as a deprecated alias for one release.
-- **System scales do not occupy Tailwind's stock names with different values.** A donor's `--text-xs: 14px` would silently resize every existing `text-xs`. System steps either keep Tailwind's meaning or use their own names.
+- **System scales do not occupy Tailwind's stock names with different values.** A donor project's `--text-xs: 14px` would silently resize every existing `text-xs`. System steps either keep Tailwind's meaning or use their own names.
 - **The smallest text step is 11px.** No `3xs` at 10px.
 - **Reduced motion is handled in the motion tokens.** Under `prefers-reduced-motion`, duration tokens collapse to near zero in one place, so no component needs its own guard for token-driven motion.
 - **Colour contrast is a build gate.** Every role pair that is meant to be used together is audited at generation time and the build fails under 4.5:1 for text and 3:1 for control boundaries. A new role declares its pairs.
@@ -85,7 +85,7 @@ Rules:
 - **Colour** is generated from OKLCH values by the Python generator in `packages/themes/src/phosphor/build/`, which also enforces identity uniqueness, cross-family stability and contrast. It stays the source of truth for colour (decision D3).
 - **Everything else** is authored in the Design Tokens Community Group (DTCG) format, version 2025.10, like the existing `motion.tokens.json`: `$type`, `$value`, `$description`, `$deprecated`. New categories from section 3 are added as DTCG files and compiled to CSS, TypeScript and Swift by the existing `generate-platforms.mjs`.
 - **A DTCG export of the full token set** is emitted for design tools and other consumers.
-- **A file that claims DTCG is validated as DTCG.** One donor declares the 2025.10 format and uses string colours that the format does not allow.
+- **A file that claims DTCG is validated as DTCG.** One donor project declares the 2025.10 format and uses string colours that the format does not allow.
 - **Outputs per platform:** CSS custom properties, the Tailwind v4 bridge (`@theme`), TypeScript constants, Swift. The web and Swift outputs come from the same sources and contain the same categories.
 - **Vendor adapters** (HeroUI, shadcn, MUI) map vendor variables onto roles. They add no values of their own.
 

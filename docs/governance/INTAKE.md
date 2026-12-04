@@ -2,7 +2,7 @@
 
 What is worth bringing into the system from the six donor projects, merged into one ranked list. This is a suggestion list for the owner, compiled on 2026-12-03 from one independent audit per project. It authorises nothing by itself: each item still goes through the intake steps in [GOVERNANCE.md](GOVERNANCE.md#donor-intake).
 
-**How to read it.** "Component" includes tokens, themes, hooks and tooling. Each item has one disposition: **import** (the system has no equivalent), **contribution** (features added to an existing system component) or **declined**. Ratings are 1 to 10 for worth, as judged by the auditing agent from source; where several donors offer the same thing, the highest rating is shown. Effort is S, M or L. Nothing in the audits was built or run in a browser, so behaviour claims are from reading source unless marked otherwise.
+**How to read it.** An item is a component, hook, token, theme or piece of tooling (see [TERMS.md](TERMS.md)). Each item has one disposition: **import** (the system has no equivalent), **contribution** (features added to an existing system component) or **declined**. Ratings are 1 to 10 for worth, as judged by the auditing agent from source; where several donor projects offer the same thing, the highest rating is shown. Effort is S, M or L. Nothing in the audits was built or run in a browser, so behaviour claims are from reading source unless marked otherwise.
 
 Full per-item tables, with paths, dependencies and declined items, are in the knowledge base under `projects/shared-design-system/opus-inventory/`:
 
@@ -34,15 +34,15 @@ The audits found defects in the system itself. Donor features should not be laye
 
 ## Wave 1: contributions to components the system already has
 
-Ordered by rating. Each row merges what several donors offer for the same component.
+Ordered by rating. Each row merges what several donor projects offer for the same component.
 
-| # | System component | Features to add | Donors | Rating | Effort |
+| # | System component | Features to add | Donor projects | Rating | Effort |
 |---|---|---|---|---|---|
 | 1 | `CodeBlock` | Line numbers with a toggle; highlighted line ranges; diff lines; file-title header; a path that accepts already-highlighted MDX `pre` output and copies the rendered text; a reset for highlighter token classes; syntax colours as tokens. Move it out of the `chat` folder and split the highlighter behind a lazy subpath. | blogg, braisenly-design, mdeditor, design-system | 9 | M |
 | 2 | `MarkdownRenderer` | Fix for code fences with no language being rendered inline; document prose with a reading measure; heading anchors; task lists; math loaded only when a document contains it; a per-language fence hook so diagrams and playgrounds plug in | braisenly-design, mdeditor, blogg | 8 | M |
 | 3 | Motion tokens | Reduced-motion collapse in the token layer; named easings, springs (`linear()`), delays and stagger steps | braisenly-design, design-system, braisenly-ui | 7 | S |
 | 4 | Theme controller and `ThemeToggle` | Family as a first-class axis with a family switcher; a visible `system` state; announcement of a mode change; opt-in animated reveal; colour roles registered with `@property` so changes interpolate | braisenly-design, design-system, braisenly-ui, mdeditor | 7 | M |
-| 5 | Syntax colour vocabulary | `code-token-*` roles mapped from the theme, replacing the script-held highlighter palette | braisenly-design, blogg | 7 | S |
+| 5 | Syntax colour vocabulary | `code-token-*` roles mapped from the family, replacing the script-held highlighter palette | braisenly-design, blogg | 7 | S |
 | 6 | `CopyButton` | Success and failure announcements; a failure state; custom icon | braisenly-ui, mdeditor | 6 | S |
 | 7 | `FileList` | Single-file chip with a download lifecycle (starting, scanning, saved, failed) | Merlyn | 6 | S |
 | 8 | `McpServerList` (moves to `ai`) | A slot for remediation text on a row; this was lost in Merlyn's migration | Merlyn | 6 | S |
@@ -52,14 +52,14 @@ Ordered by rating. Each row merges what several donors offer for the same compon
 | 12 | `SegmentedControl` | A spaced look and a way to show a stored value outside the presets, which removes Merlyn's last native `ButtonGroup` uses | Merlyn | 5 | S |
 | 13 | `Button` | `loading` state | braisenly-ui | 4 | S |
 | 14 | `useReadlineKeys` | Additional bindings | design-system | 5 | S |
-| 15 | Sidebar (open pull request #21) | Visual features and a keyboard-operable resize rail from the donors | design-system, braisenly-design | 5 | M |
+| 15 | Sidebar (open pull request #21) | Visual features and a keyboard-operable resize rail from the donor projects | design-system, braisenly-design | 5 | M |
 | 16 | Component demo | Merlyn's catalogue of 59 previews as the seed for stories | Merlyn | 5 | M |
 
 ## Wave 2: imports
 
 New components. Each is a class 2 change and needs a proposal.
 
-| # | New component | What it is | Donors | Rating | Effort | Fills |
+| # | New component | What it is | Donor projects | Rating | Effort | Fills |
 |---|---|---|---|---|---|---|
 | 1 | `Announcer` and `useAnnounce` | One shared live region. Replaces four hand-written `aria-live` spots and is what the styleguide's announcement rule relies on. Do this first. | braisenly-ui | 7 | S | F2, F6 |
 | 2 | `SideSheet` | Resizable side panel with a width hook; the system has only a centred modal and a fixed-width drawer | Merlyn | 8 | M | H2, H7 |
@@ -70,18 +70,18 @@ New components. Each is a class 2 change and needs a proposal.
 | 7 | `Tabs.New` over a generic `Menu` and split button | New-tab control with a menu of kinds | mdeditor | 7 | M | H2 |
 | 8 | Markdown math | Normalisation and lazy KaTeX | braisenly-design, mdeditor | 7 | S | — |
 | 9 | Layer tokens | The z-index role scale | mdeditor | 6 | S | T2 |
-| 10 | `InlineEdit` | Click-to-edit text; logic from the system's conversation rename, API shape from the donor | braisenly-ui | 6 | S | C4 |
+| 10 | `InlineEdit` | Click-to-edit text; logic from the system's conversation rename, API shape from the donor item | braisenly-ui | 6 | S | C4 |
 | 11 | `Combobox` | Inline-results combobox. Check first whether the engine's ComboBox already covers it. | braisenly-design | 6 | M | H1 |
-| 12 | `Dropzone`, `CircularProgress` | Tested in the donor | design-system | 6 | S | H5, H8 |
+| 12 | `Dropzone`, `CircularProgress` | Tested in the donor project | design-system | 6 | S | H5, H8 |
 | 13 | Stories with an accessibility addon | Storybook setup with automated accessibility checks and a theme workbench | design-system | 6 | M | A6, G2 |
 | 14 | `TurnStats`, tool-part renderer registry | For `@abmex/ai`; the first exists today only in dead code in Merlyn | Merlyn | 6 | S | D2 |
 | 15 | Glass surface tokens | Blur, tint and border with fallbacks for missing `backdrop-filter` and reduced transparency; a candidate for the reserved style axis | braisenly-ui | 5 | S | — |
-| 16 | `Stepper`, `SaveState`, `InlineCode`, `ReloadScope`, typed token-name union | Small pieces; `Stepper` is a rewrite, the donor has about ten defects | braisenly-ui, Merlyn, blogg, design-system | 5 | S each | H5, H9 |
+| 16 | `Stepper`, `SaveState`, `InlineCode`, `ReloadScope`, typed token-name union | Small pieces; `Stepper` is a rewrite, the donor item has about ten defects | braisenly-ui, Merlyn, blogg, design-system | 5 | S each | H5, H9 |
 | 17 | `ProgressiveBlur`, splitter handle | Low priority | blogg, braisenly-ui | 3–4 | S | — |
 
-## Gaps no donor fills
+## Gaps no donor project fills
 
-The gap assessment's two highest-rated missing categories have no good donor, because every donor's version is a thin wrapper over a library the system already depends on:
+The gap assessment's two highest-rated missing categories have no good donor item, because every donor project's version is a thin wrapper over a library the system already depends on:
 
 - **Form fields** (text field, text area, checkbox, radio group, switch, select, number field, field wiring for label, description and error). GAP-H1.
 - **Overlays** (dialog, popover, tooltip, menu, toast, confirm). GAP-H2.
@@ -98,7 +98,7 @@ Individual declined items and reasons are in each project's candidates note. The
 | A weaker second implementation | Donor Tabs, Button, ThemeToggle, theme transition | The system's version is better; "one of each" |
 | Unfinished or never committed | braisenly-ui's uncommitted components and decorators | Not viable as source; ideas recorded where useful |
 | Bound to one app | Renderers, workspace shells, extension plumbing, storage adapters | Stays in the app |
-| Dead code | Files with no importer in mdeditor and Merlyn | Delete in the donor |
+| Dead code | Files with no importer in mdeditor and Merlyn | Delete in the donor project |
 | Token schemes that break the rules | Palettes named `light-*` and `dark-*`; a type scale that redefines Tailwind's stock names; a "DTCG" file that is not valid DTCG | Would import the fault; the lesson is recorded as a rule in `TOKENS.md` |
 
 ## Suggested order

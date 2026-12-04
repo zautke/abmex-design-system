@@ -28,10 +28,10 @@ There is no pre-commit hook, and none is proposed: CI on every pull request is t
 | Spec checks `specification/checks/` | CF-01 manifest, CF-02 anatomy, CF-04 vocabulary, CF-05 dot-notation exports, CF-15 orphan-part error, CF-25 server render equals hydrated, CF-27 provider-free, CF-32 entry scaffold | **The `Disclosure` prototype only.** No shipped component is under these checks yet. |
 | Unit tests `tests/components/` | Component behaviour | 25 files, 215 tests passing on 2026-12-03; the destination audit counts about 29 exported components with no test that imports them |
 | `tests/package-css.test.mjs` | Family exports are built; metadata matches the package and contract revision | Packages |
-| Type tests (`tests/package-types.ts`, `packages/ui/type-tests/foundation.tsx` restored) | Public type surface compiles under strict; foundation contract types | Packages |
+| Type tests (`tests/package-types.ts`, `packages/ui/type-tests/foundation.tsx` restored) | Public type surface compiles under strict; Base Component Contract types | Packages |
 | `publish.yml` version checks | Both packages share a version; trunk versions are exactly three numbers | Publish only |
 
-Not in `pnpm check`, run by hand: `pnpm test:browser` (Playwright: tab focus and timing; dark and light variants across nested scopes, restored), and the Swift theme tests.
+Not in `pnpm check`, run by hand: `pnpm test:browser` (Playwright: tab focus and timing; Tailwind `dark:` and `light:` variants across nested scopes, restored), and the Swift theme tests.
 
 ### The ratchet baseline on 2026-12-03
 
@@ -58,7 +58,7 @@ Listed in the order they should gain one. "Ratchet" means the check starts by co
 | 5 | Parts by dot notation; no flat part exports | CF-05 | Extend `cf05-exports` to shipped entries; ratchet | Only `Tabs` complies today. |
 | 6 | No persistence, network or document writes in `ui` | principle 7 | Lint for `localStorage`, `fetch`, `document.documentElement` in `packages/ui/src`; ratchet | Known sites: prompt history hook, theme transition slider. |
 | 7 | Test and story floor per component | CF-18 | Meta-check: every manifest has tests and stories covering its options | No stories exist yet. |
-| 8 | Theme axes do not write each other's properties; theme CSS is prefixed and layered; switching does not re-render | CF-31, TOKENS section 4 | Selector lint plus a render-count probe | |
+| 8 | Theme axes do not write each other's properties; theme CSS is prefixed and inside a cascade layer; switching does not re-render | CF-31, TOKENS section 4 | Selector lint plus a render-count probe | |
 | 9 | Logical properties only | CF-30 | Stylelint logical-properties rule; exemptions counted | |
 | 10 | State vocabulary; styling surface; variants only at the root | CF-07, 08, 09 | Type-level lint on prop names; attribute-name lint | CF-07 wording depends on decision D1. |
 | 11 | Controlled state with details; declared state machine; event order | CF-13, 24, 28 | Shared model-based harness | Spec layer 3. |

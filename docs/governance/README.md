@@ -2,12 +2,14 @@
 
 **Status:** proposed, 2026-12-03. Written by the lead agent of the shared design-system consolidation from seven independent project audits. Nothing here is accepted policy until the owner ratifies it; section "Decisions waiting for the owner" in [GOVERNANCE.md](GOVERNANCE.md) lists what needs a ruling. Rules that an existing ruled document already states are binding now and are marked as such.
 
-This folder is the single place where the rules of the organization's one design system live. Every app in the organization builds its interface from `@abmex/themes` and `@abmex/ui` (and `@abmex/ai` once it exists). The other component libraries (`braisenly-design`, `zautke/design-system`, `braisenly-ui`, and the local component sets in blogg, Merlyn and mdeditor) are donors: what is worth keeping moves here, and nothing new is added there.
+This folder is the single place where the rules of the organization's one design system live. Every app in the organization builds its interface from `@abmex/themes` and `@abmex/ui` (and `@abmex/ai` once it exists). The other component libraries (`braisenly-design`, `zautke/design-system`, `braisenly-ui`, and the local component sets in blogg, Merlyn and mdeditor) are donor projects: what is worth keeping moves here, and nothing new is added there.
 
 ## The documents
 
 | Document | Answers | Binding today? |
 |---|---|---|
+| [ONBOARDING.md](ONBOARDING.md) | What an agent does at the start of every session, in order | Proposed. Start here. |
+| [TERMS.md](TERMS.md) | The word stock: one meaning per term | Proposed |
 | [PRINCIPLES.md](PRINCIPLES.md) | What we believe, in the order that settles conflicts | Principles 1–4 restate ruled documents; the rest are proposed |
 | [GOVERNANCE.md](GOVERNANCE.md) | Who decides, how a change or a donor component gets in, how things are retired | Proposed |
 | [STYLEGUIDE.md](STYLEGUIDE.md) | How a component is named, shaped, styled, made accessible, tested and documented | Proposed; cites the ruled spec rows it rests on |

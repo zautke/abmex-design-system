@@ -2,6 +2,8 @@
 
 ## Governance (read before touching a component, token or theme)
 
+**Onboard first.** Every session that touches the design system starts by following `docs/governance/ONBOARDING.md` (the `abmex-onboarding` skill triggers it). Its first step is `docs/governance/TERMS.md`, the word stock every agent uses.
+
 `docs/governance/` holds the rules of the organization's one design system: `PRINCIPLES.md`, `GOVERNANCE.md` (change classes, donor intake, consumer rules), `STYLEGUIDE.md` (placement, naming, shape, styling, accessibility, tests), `TOKENS.md`, `ENFORCEMENT.md` (which rules have a check that runs) and `INTAKE.md` (donor backlog). Status: proposed 2026-12-03; open owner decisions D1 to D8 are listed at the end of `GOVERNANCE.md`.
 
 - `pnpm check` starts with `node scripts/check-governance.mjs`, a ratchet: existing violations are counted in `scripts/governance-baseline.json` and may only decrease. Never edit the baseline to admit a new violation; after fixing one, run `node scripts/check-governance.mjs --update`.
