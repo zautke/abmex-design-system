@@ -86,7 +86,7 @@ Rules:
 - **Everything else** is authored in the Design Tokens Community Group (DTCG) format, version 2025.10, like the existing `motion.tokens.json`: `$type`, `$value`, `$description`, `$deprecated`. New categories from section 3 are added as DTCG files and compiled to CSS, TypeScript and Swift by the existing `generate-platforms.mjs`.
 - **A DTCG export of the full token set** is emitted for design tools and other consumers.
 - **A file that claims DTCG is validated as DTCG.** One donor project declares the 2025.10 format and uses string colours that the format does not allow.
-- **Outputs per platform:** CSS custom properties, the Tailwind v4 bridge (`@theme`), TypeScript constants, Swift. The web and Swift outputs come from the same sources and contain the same categories.
+- **Outputs per platform:** CSS custom properties, the Tailwind theme file (`@theme inline`, Tailwind v4), TypeScript constants, Swift. The web and Swift outputs come from the same sources and contain the same categories.
 - **Vendor adapters** (HeroUI, shadcn, MUI) map vendor variables onto roles. They add no values of their own.
 
 State of the ecosystem, checked 2026-12-03: DTCG 2025.10 (published 2025-10-28) is still the latest stable report. Style Dictionary's own documentation says 2025.10 "does not have full support yet". Terrazzo 2.x documents resolver and theming support. That is why no new build tool is adopted now.

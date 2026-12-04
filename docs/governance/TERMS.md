@@ -30,6 +30,8 @@ Using a listed term in another sense, or needing a term that is ambiguous and no
 | class | Never bare for changes: "class 2 change". Bare "class" is a CSS class | |
 | release | A version on `development` (MINOR bump) | The move to `main`: say "promotion" (MAJOR bump) |
 | engine | HeroUI v3 with React Aria | |
+| adapter | The HeroUI rename table (`adapters/heroui.css`): generated aliases from the system's role names to the variable names HeroUI's CSS reads | The type-only injection points in `ui/src/adapters/*.ts`: say "runtime interface" |
+| Tailwind theme file | The `@theme inline` file that maps tokens to Tailwind utilities (`phosphor.tailwind.css`) | "bridge" |
 | ruling | An owner decision recorded in the knowledge base | An open question: say "decision D*n*" |
 | onboarding | Following [ONBOARDING.md](ONBOARDING.md) at the start of a session | "sign-in", "check-in" |
 
