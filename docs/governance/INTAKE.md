@@ -1,0 +1,134 @@
+# Donor intake backlog
+
+What is worth bringing into the system from the six donor projects, merged into one ranked list. This is a suggestion list for the owner, compiled on 2026-12-03 from one independent audit per project. It authorises nothing by itself: each item still goes through the intake steps in [GOVERNANCE.md](GOVERNANCE.md#donor-intake).
+
+**How to read it.** An item is a component, hook, token, theme or piece of tooling (see [TERMS.md](TERMS.md)). Each item has one disposition: **import** (the system has no equivalent), **contribution** (features added to an existing system component) or **declined**. Ratings are 1 to 10 for worth, as judged by the auditing agent from source; where several donor projects offer the same thing, the highest rating is shown. Effort is S, M or L. Nothing in the audits was built or run in a browser, so behaviour claims are from reading source unless marked otherwise.
+
+Full per-item tables, with paths, dependencies and declined items, are in the knowledge base under `projects/shared-design-system/opus-inventory/`:
+
+| Project | Checkout audited | Import | Contribution | Declined | Notes |
+|---|---|---|---|---|---|
+| donor-braisenly-design | `claude-design` @ `19933c9` | 11 | 16 | 38 | `braisenly-design-inventory`, `braisenly-design-candidates` |
+| donor-design-system | `development` @ `a899e70` (dirty) | 14 | 9 | 21 | `design-system-inventory`, `design-system-candidates` |
+| donor-braisenly-ui | feature branch @ `35f603e` (62 uncommitted paths, untouched since 2025-10-08) | 6 | 3 | 27 | `braisenly-ui-inventory`, `braisenly-ui-candidates` |
+| blogg | `development` @ `75896ce` | 3 | 7 | 27 | `blogg-inventory`, `blogg-candidates` |
+| Merlyn (`wxt-prompt`) | `development` @ `7e7f439` | 11 | 7 | 28 | `merlyn-inventory`, `merlyn-candidates` |
+| mdeditor | `development` @ `63ab1cd` | 9 | 7 | 33 | `mdeditor-inventory`, `mdeditor-candidates` |
+
+The destination's own inventory and its gap list (`GAP-…` IDs used below) are in `abmex-design-system-inventory` and `abmex-design-system-gap-assessment`.
+
+## Step 0: fix the destination first
+
+The audits found defects in the system itself. Donor features should not be layered on top of them. All are class 0 repairs.
+
+| Defect | Where | Gap | Verified? |
+|---|---|---|---|
+| Tab and Shift+Tab are swallowed, so keyboard focus cannot leave the composer | `composer/InputBarKeyboardHandler.tsx` | F1 | Source read; `preventDefault` on Tab confirmed by the lead |
+| Reveal toggles are removed from the tab order | `settings/SecretKeyInput.tsx`, `settings/SecretsList.tsx` | F3 | Source read |
+| Drawer is a dialog with no focus move, no focus return, and a document-level Escape listener | `conversations/ConversationsDrawer.tsx` | F4 | Source read |
+| "Copied" is never announced: a fixed `aria-label` overrides the visible text | `primitives/CopyButton.tsx` | F6 | Source read; fixed label confirmed by the lead |
+| Engine CSS `.tag { display: inline-flex }` probably collides with the highlighter's `token tag` class and collapses whitespace in markup code | `chat/CodeBlock.tsx` with `dist/styles.css` | new | Inferred from source; needs a browser check |
+| `prose` classes appear inert: no typography plugin is installed | `chat/MarkdownRenderer.tsx` | new | Inferred; needs a browser check |
+| Runtime user themes may not apply in light mode under `data-mode` | `utils/themePalette.ts` | T5 | Inferred; needs a browser check |
+| `aria-label` on elements with no role; `div` inside `ul`; hover-only controls | status and chat families | F7, F8 | Source read |
+
+## Wave 1: contributions to components the system already has
+
+Ordered by rating. Each row merges what several donor projects offer for the same component.
+
+| # | System component | Features to add | Donor projects | Rating | Effort |
+|---|---|---|---|---|---|
+| 1 | `CodeBlock` | Line numbers with a toggle; highlighted line ranges; diff lines; file-title header; a path that accepts already-highlighted MDX `pre` output and copies the rendered text; a reset for highlighter token classes; syntax colours as tokens. Move it out of the `chat` folder and split the highlighter behind a lazy subpath. | blogg, donor-braisenly-design, mdeditor, donor-design-system | 9 | M |
+| 2 | `MarkdownRenderer` | Fix for code fences with no language being rendered inline; document prose with a reading measure; heading anchors; task lists; math loaded only when a document contains it; a per-language fence hook so diagrams and playgrounds plug in | donor-braisenly-design, mdeditor, blogg | 8 | M |
+| 3 | Motion tokens | Reduced-motion collapse in the token layer; named easings, springs (`linear()`), delays and stagger steps | donor-braisenly-design, donor-design-system, donor-braisenly-ui | 7 | S |
+| 4 | Theme controller and `ThemeToggle` | Family as a first-class axis with a family switcher; a visible `system` state; announcement of a mode change; opt-in animated reveal; colour roles registered with `@property` so changes interpolate | donor-braisenly-design, donor-design-system, donor-braisenly-ui, mdeditor | 7 | M |
+| 5 | Syntax colour vocabulary | `code-token-*` roles mapped from the family, replacing the script-held highlighter palette | donor-braisenly-design, blogg | 7 | S |
+| 6 | `CopyButton` | Success and failure announcements; a failure state; custom icon | donor-braisenly-ui, mdeditor | 6 | S |
+| 7 | `FileList` | Single-file chip with a download lifecycle (starting, scanning, saved, failed) | Merlyn | 6 | S |
+| 8 | `McpServerList` (moves to `ai`) | A slot for remediation text on a row; this was lost in Merlyn's migration | Merlyn | 6 | S |
+| 9 | `ThemeEditorPanel` | Undo and redo through a command reducer | donor-braisenly-design | 6 | M |
+| 10 | `IconButton` | Size tokens and an on-overlay variant | mdeditor | 6 | S |
+| 11 | Settings rows and fields | Grouped rows and locked-on toggles; a `tabpanel` part so settings tabs are wired correctly (or fold `ScrollableTabStrip` into `Tabs`) | Merlyn | 5 | S |
+| 12 | `SegmentedControl` | A spaced look and a way to show a stored value outside the presets, which removes Merlyn's last native `ButtonGroup` uses | Merlyn | 5 | S |
+| 13 | `Button` | `loading` state | donor-braisenly-ui | 4 | S |
+| 14 | `useReadlineKeys` | Additional bindings | donor-design-system | 5 | S |
+| 15 | Sidebar (open pull request #21) | Visual features and a keyboard-operable resize rail from the donor projects | donor-design-system, donor-braisenly-design | 5 | M |
+| 16 | Component demo | Merlyn's catalogue of 59 previews as the seed for stories | Merlyn | 5 | M |
+
+## Wave 2: imports
+
+New components. Each is a class 2 change and needs a proposal.
+
+| # | New component | What it is | Donor projects | Rating | Effort | Fills |
+|---|---|---|---|---|---|---|
+| 1 | `Announcer` and `useAnnounce` | One shared live region. Replaces four hand-written `aria-live` spots and is what the styleguide's announcement rule relies on. Do this first. | donor-braisenly-ui | 7 | S | F2, F6 |
+| 2 | `SideSheet` | Resizable side panel with a width hook; the system has only a centred modal and a fixed-width drawer | Merlyn | 8 | M | H2, H7 |
+| 3 | `CodePlayground` | Live editor and preview (Sandpack) with reload, copy and line-number actions, built from system parts; dependency guessing hardened, versions pinned, framework couplings removed. Its bundler loads from a third-party CDN, and the audit reports the Sandpack package was last published about two years ago (not re-checked by the lead); both need a decision before adoption. | blogg, donor-design-system | 8 | L | H10 |
+| 4 | `MermaidDiagram` | Lazy diagram renderer plugged into the Markdown fence hook; dark-mode detection fixed | donor-braisenly-design, mdeditor | 8 | M | H10 |
+| 5 | `MediaFrame` and `ZoomViewport` | Inline media that expands to a modal with copy actions; pan and zoom viewport | mdeditor | 8 | M | H4 |
+| 6 | `useCopyAction`, media clipboard hooks | Copy with state and error handling for text and media | mdeditor | 7 | S | — |
+| 7 | `Tabs.New` over a generic `Menu` and split button | New-tab control with a menu of kinds | mdeditor | 7 | M | H2 |
+| 8 | Markdown math | Normalisation and lazy KaTeX | donor-braisenly-design, mdeditor | 7 | S | — |
+| 9 | Layer tokens | The z-index role scale | mdeditor | 6 | S | T2 |
+| 10 | `InlineEdit` | Click-to-edit text; logic from the system's conversation rename, API shape from the donor item | donor-braisenly-ui | 6 | S | C4 |
+| 11 | `Combobox` | Inline-results combobox. Check first whether the engine's ComboBox already covers it. | donor-braisenly-design | 6 | M | H1 |
+| 12 | `Dropzone`, `CircularProgress` | Tested in the donor project | donor-design-system | 6 | S | H5, H8 |
+| 13 | Stories with an accessibility addon | Storybook setup with automated accessibility checks and a theme workbench | donor-design-system | 6 | M | A6, G2 |
+| 14 | `TurnStats`, tool-part renderer registry | For `@abmex/ai`; the first exists today only in dead code in Merlyn | Merlyn | 6 | S | D2 |
+| 15 | Glass surface tokens | Blur, tint and border with fallbacks for missing `backdrop-filter` and reduced transparency; a candidate for the reserved style axis | donor-braisenly-ui | 5 | S | — |
+| 16 | `Stepper`, `SaveState`, `InlineCode`, `ReloadScope`, typed token-name union | Small pieces; `Stepper` is a rewrite, the donor item has about ten defects | donor-braisenly-ui, Merlyn, blogg, donor-design-system | 5 | S each | H5, H9 |
+| 17 | `ProgressiveBlur`, splitter handle | Low priority | blogg, donor-braisenly-ui | 3–4 | S | — |
+
+## Gaps no donor project fills
+
+The gap assessment's two highest-rated missing categories have no good donor item, because every donor project's version is a thin wrapper over a library the system already depends on:
+
+- **Form fields** (text field, text area, checkbox, radio group, switch, select, number field, field wiring for label, description and error). GAP-H1.
+- **Overlays** (dialog, popover, tooltip, menu, toast, confirm). GAP-H2.
+
+These are built here on the engine under the system's own contract, as the spec's section 0.3 describes. mdeditor rebuilt several of them on a different library because the system's root entry pulls in the engine for everything; per-component entries (CF-32) are the fix, and they come before these components.
+
+## Declined, by pattern
+
+Individual declined items and reasons are in each project's candidates note. The recurring reasons:
+
+| Pattern | Examples | Why |
+|---|---|---|
+| Thin wrappers over the engine | 20 wrappers in donor-braisenly-design; Button, Card, Input, Modal, Tooltip in donor-braisenly-ui | The system already has the engine; the wrappers hide its parts |
+| A weaker second implementation | Donor Tabs, Button, ThemeToggle, theme transition | The system's version is better; "one of each" |
+| Unfinished or never committed | donor-braisenly-ui's uncommitted components and decorators | Not viable as source; ideas recorded where useful |
+| Bound to one app | Renderers, workspace shells, extension plumbing, storage adapters | Stays in the app |
+| Dead code | Files with no importer in mdeditor and Merlyn | Delete in the donor project |
+| Token schemes that break the rules | Palettes named `light-*` and `dark-*`; a type scale that redefines Tailwind's stock names; a "DTCG" file that is not valid DTCG | Would import the fault; the lesson is recorded as a rule in `TOKENS.md` |
+
+## Execution plan
+
+Set by the owner on 2026-12-03. The sprint goal is to extract and consolidate: every donor item of value ends up in the system, the donor design systems are deleted, and the contributing apps stay and consume the system.
+
+| Phase | Scope | Done when |
+|---|---|---|
+| 1a | The Braisenly package: `@braisenly/ui` with `@braisenly/design-tokens`, built from donor-design-system. Compare it with `@abmex/ui` and `@abmex/themes` export by export: what the two did in step, where they diverge, and which approach is better in each case. Carry over what the Braisenly package offers. | Every export has a disposition; imports and contributions have shipped in a release; every consumer of the Braisenly package is on `@abmex/*`; the package is deprecated on npm and removed from the registry where npm allows |
+| 1b | Everything else of value in the three donor design systems, outside the Braisenly package: components, hooks, design tokens, motion tokens, tooling | Every remaining row for the three donor design systems in this document is closed |
+| 1c | Delete the three donor design system repositories | Repositories deleted on GitHub and locally |
+| 2 | Donor items in the contributing apps (blogg, Merlyn, mdeditor) | Each app's rows are closed and its local copies are deleted; the app stays |
+
+Known consumers of the Braisenly package on largo, found 2026-12-03 by searching `package.json` files: `labsupapg` (three checkouts, by absolute file path into the donor-design-system folder), `shad-next` (relative file path), `tan` and `portfolio_proto` (npm, 0.3.1). blogg and mdeditor each carry a workspace package of the same name. This list is the migration list for phase 1a and is not yet verified as complete.
+
+The diagram below orders the work inside the phases.
+
+## Suggested order
+
+```mermaid
+flowchart TD
+  D[Owner rulings D1 to D4] --> S0[Step 0: fix destination defects]
+  S0 --> E[Per-component entries and manifests for shipped components]
+  E --> A[Announcer]
+  A --> W1[Wave 1: CodeBlock, MarkdownRenderer, CopyButton, tokens, theme controller]
+  W1 --> AI[Create the ai package and move AI-domain components]
+  W1 --> W2[Wave 2 imports: SideSheet, Mermaid, media, CodePlayground]
+  E --> F[Form fields and overlays on the engine]
+  W2 --> M[Consumers migrate and donor copies are deleted]
+  F --> M
+```
+
+Step 0 and the ratchet work need no ruling and can start now. Everything that changes a contract waits for D1.

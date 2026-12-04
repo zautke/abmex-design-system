@@ -1,0 +1,98 @@
+# Enforcement
+
+The register of every rule that has, or should have, a mechanical check: what enforces it, where it runs, and whether it runs today. This document states facts and is updated in the same pull request as any gate change. A rule that is not in this register with status "runs" is advice.
+
+State as of 2026-12-03, after the pull request that added this folder.
+
+## Where checks run
+
+| Place | Trigger | What runs |
+|---|---|---|
+| `.github/workflows/ci.yml` (new) | Pull request into `development` or `main`; push to `development` | `pnpm check` |
+| `.github/workflows/publish.yml` | Push to `main`; release published; manual | `pnpm check`, lockstep version check, trunk version shape, publish |
+| Local, before every commit | Release protocol step 4 | `pnpm check` |
+| Local, before a release that changes visuals | Release protocol | `pnpm test:browser`, live proof in the consumer app |
+
+`pnpm check` is, in order: governance ratchet, build (which runs the token generator and its contrast gate), typecheck, unit tests and spec checks (vitest), package CSS test, public type tests, token generator suite.
+
+There is no pre-commit hook, and none is proposed: CI on every pull request is the gate, and a hook that can be skipped adds a second place to maintain.
+
+## Gates that run
+
+| Gate | Enforces | Scope today |
+|---|---|---|
+| `scripts/check-governance.mjs` (ratchet, new) | No rank-vocabulary folder; no exported `Base*`; no raw colour literal in `packages/ui/src`; no text under 11px; no consumer name in source | All of `packages/*/src`. Existing violations are counted in `scripts/governance-baseline.json` and may only decrease. |
+| Token generator, `build.py` | One name per colour identity; every role has an identity; identities stable across families; contrast at least 4.5:1 for every audited pair | Phosphor and CEV |
+| Generator suite, `test_build.py` (restored) | Committed token CSS equals generator output; CEV defines every Phosphor role; nested-scope selectors are emitted | Phosphor and CEV |
+| `generate-platforms.mjs` | Motion tokens are valid; spacing and radius formats are valid | Themes |
+| Spec checks `specification/checks/` | CF-01 manifest, CF-02 anatomy, CF-04 vocabulary, CF-05 dot-notation exports, CF-15 orphan-part error, CF-25 server render equals hydrated, CF-27 provider-free, CF-32 entry scaffold | **The `Disclosure` prototype only.** No shipped component is under these checks yet. |
+| Unit tests `tests/components/` | Component behaviour | 25 files, 215 tests passing on 2026-12-03; the destination audit counts about 29 exported components with no test that imports them |
+| `tests/package-css.test.mjs` | Family exports are built; metadata matches the package and contract revision | Packages |
+| Type tests (`tests/package-types.ts`, `packages/ui/type-tests/foundation.tsx` restored) | Public type surface compiles under strict; Base Component Contract types | Packages |
+| `publish.yml` version checks | Both packages share a version; trunk versions are exactly three numbers | Publish only |
+
+Not in `pnpm check`, run by hand: `pnpm test:browser` (Playwright: tab focus and timing; Tailwind `dark:` and `light:` variants across nested scopes, restored), and the Swift theme tests.
+
+### The ratchet baseline on 2026-12-03
+
+| Rule | Violations counted | Where |
+|---|---|---|
+| `rank-directory` | 11 files | everything under `packages/ui/src/primitives/` |
+| `base-prefix-export` | 3 | `BaseLayoutContainer` and its types |
+| `raw-colour-literal` | 10 | `ColorSystem.tsx` (8), `ThemeEditorPanel.tsx`, `themePalette.ts` |
+| `text-below-11px` | 12 | theme editor (8), `ColorSystem` (2), `Tabs`, `Switcher` |
+| `consumer-name` | 25 | `provider.tsx` (17), the root barrel (3), and mentions in four component files |
+
+Run `node scripts/check-governance.mjs --list` for the current list. A fix lowers a count; the same pull request runs `--update` so the baseline never allows more than what exists. The baseline is never edited to admit a new violation.
+
+## Rules with no check yet
+
+Listed in the order they should gain one. "Ratchet" means the check starts by counting existing violations, as above.
+
+| Priority | Rule | Source | Planned check | Notes |
+|---|---|---|---|---|
+| 1 | Spec checks cover shipped components, not only the prototype | CF-01, 02, 05, 15, 25, 27 | Parameterise the existing check files over every component that has a manifest; ratchet on "components without a manifest" | The largest gap: 24 of 32 spec features have no check file, and the 8 that do test one unshipped component. |
+| 2 | Automated accessibility scan in every story or fixture, styled and unstyled; keyboard tests | CF-16 | axe in vitest over fixtures; keyboard test per pattern | No accessibility test exists anywhere today. |
+| 3 | Composition graph has no cycles; package edges point `ai` to `ui` to `themes`; only `ui` imports the engine | CF-03 | dependency-cruiser rules | One module-level back edge exists today between `primitives/foundation` and `components/layout`. |
+| 4 | Tokens only: no size, shadow, duration or z-index literals; no palette utilities; no arbitrary values | CF-10 | Token lint (decision D6), started in warning mode | The ratchet covers colour literals and small text only. |
+| 5 | Parts by dot notation; no flat part exports | CF-05 | Extend `cf05-exports` to shipped entries; ratchet | Only `Tabs` complies today. |
+| 6 | No persistence, network or document writes in `ui` | principle 7 | Lint for `localStorage`, `fetch`, `document.documentElement` in `packages/ui/src`; ratchet | Known sites: prompt history hook, theme transition slider. |
+| 7 | Test and story floor per component | CF-18 | Meta-check: every manifest has tests and stories covering its options | No stories exist yet. |
+| 8 | Theme axes do not write each other's properties; theme CSS is prefixed and inside a cascade layer; switching does not re-render | CF-31, TOKENS section 4 | Selector lint plus a render-count probe | |
+| 9 | Logical properties only | CF-30 | Stylelint logical-properties rule; exemptions counted | |
+| 10 | State vocabulary; styling surface; variants only at the root | CF-07, 08, 09 | Type-level lint on prop names; attribute-name lint | CF-07 wording depends on decision D1. |
+| 11 | Controlled state with details; declared state machine; event order | CF-13, 24, 28 | Shared model-based harness | Spec layer 3. |
+| 12 | Lifecycle status changes only through the transition script; nothing removed without deprecation | CF-17 | Transition script plus export-diff lint against the last release | |
+| 13 | Docs generated from manifests do not drift | CF-19 | Drift check | Known drift today: tabs README, DESIGN.md versus token sizes. |
+| 14 | Placement between `ui` and `ai` | CF-20 | Versioned lexicon grep over exported names | Needs `@abmex/ai` (decision D2). |
+| 15 | Per-component bundle budget | CF-32 | size-limit | |
+| 16 | Any file claiming DTCG validates as DTCG 2025.10 | TOKENS section 5 | JSON-schema validation in `generate-platforms.mjs` | |
+| 17 | Consumers: no vendored copies, version within the bound, tokens only | GOVERNANCE, consumer rules | A small check script run in each consumer's CI | Runs outside this repository. |
+
+Rules that cannot be mechanised (naming quality, "one of each", whether a proposal searched properly) are enforced by the pull-request checklist in the styleguide and by review.
+
+## How a new gate is introduced
+
+1. Write the check so that it reports violations with file and count.
+2. If existing code violates it, add the rule to the ratchet (or give the check its own baseline) so CI is green on day one and red on any increase.
+3. Add the row to "Gates that run" and remove it from the table above, in the same pull request.
+4. When the count reaches zero, delete the baseline entry; the rule is now absolute.
+
+A gate is never removed or weakened as a side effect. Removing one is a class 3 change with its own line in the changelog. The three gates restored here were lost when a merge took an older `package.json`, and nothing noticed. Until a check guards the script list itself, a pull request that edits `package.json` scripts or a workflow file says so in its description, and the reviewer compares the gate list against this register.
+
+## Agents
+
+Most changes are made by coding agents, so the rules have to be where agents read them and failures have to explain themselves.
+
+- `CLAUDE.md` points to this folder; an agent reads `STYLEGUIDE.md` before touching a component.
+- Every check prints the rule, the file, and what to do, not only a failure.
+- Each component's doc ends with instructions for agents (spec section 0.5).
+- Review-bot findings are checked against these rules before being applied.
+
+## Sources for tool choices, checked 2026-12-03
+
+- [`evilmartians/design-lint`](https://github.com/evilmartians/design-lint): Tailwind v4 token rules for Oxlint and ESLint; repository confirmed on GitHub, created 2026-09-16.
+- [`eslint-plugin-tailwind-design-tokens`](https://github.com/KMavr/eslint-plugin-tailwind-design-tokens) and [`zudo-design-token-lint`](https://github.com/Takazudo/zudo-design-token-lint): alternatives; the second also covers spacing.
+- [`@shadcn/lint` write-up](https://www.stork.ai/blog/the-ai-guardrail-for-tailwind-css): reported by a secondary source only; not verified against the package.
+- [Biome token lint plugin](https://www.benedikt-sperl.de/blog/enforcing-design-tokens-with-biome-lint-plugin) and [colour-token guardrails with a theme reset](https://www.raymonda.xyz/blog/design-system-guardrails-color-tokens): approaches.
+- Governance practice (change tiers, deprecation windows, status labels): [DesignOps governance](https://www.designsystems.one/designops/governance), [Pegasus](https://www.pegasusdesignsystem.com/blog/design-system-governance), [adoption foundations](https://sujeet.pro/articles/design-system-adoption-foundations). These are practitioner write-ups, not primary documentation of the systems they cite.
