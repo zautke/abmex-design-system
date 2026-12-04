@@ -1,5 +1,12 @@
 # abmex-design-system — agent instructions
 
+## Governance (read before touching a component, token or theme)
+
+`docs/governance/` holds the rules of the organization's one design system: `PRINCIPLES.md`, `GOVERNANCE.md` (change classes, donor intake, consumer rules), `STYLEGUIDE.md` (placement, naming, shape, styling, accessibility, tests), `TOKENS.md`, `ENFORCEMENT.md` (which rules have a check that runs) and `INTAKE.md` (donor backlog). Status: proposed 2026-12-03; open owner decisions D1 to D8 are listed at the end of `GOVERNANCE.md`.
+
+- `pnpm check` starts with `node scripts/check-governance.mjs`, a ratchet: existing violations are counted in `scripts/governance-baseline.json` and may only decrease. Never edit the baseline to admit a new violation; after fixing one, run `node scripts/check-governance.mjs --update`.
+- A pull request that edits `package.json` scripts or a workflow says so in its description and keeps `ENFORCEMENT.md` true. Gates are never dropped as a side effect of a merge.
+
 ## ⛔ Versions and dist-tags (user correction 2026-10-26, restated 2026-11-07)
 
 Protocol: `docs/protocols/RELEASE_PROTOCOL.md` (Merlyn-derived). Read it before every bump, commit, merge, tag or publish.

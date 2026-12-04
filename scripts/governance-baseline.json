@@ -1,0 +1,37 @@
+{
+  "rank-directory": {
+    "packages/ui/src/primitives/CopyButton.tsx": 1,
+    "packages/ui/src/primitives/StatusDot.tsx": 1,
+    "packages/ui/src/primitives/foundation/BaseLayoutContainer.tsx": 1,
+    "packages/ui/src/primitives/foundation/Button.tsx": 1,
+    "packages/ui/src/primitives/foundation/Icon.tsx": 1,
+    "packages/ui/src/primitives/foundation/IconButton.tsx": 1,
+    "packages/ui/src/primitives/foundation/Text.tsx": 1,
+    "packages/ui/src/primitives/foundation/contract.tsx": 1,
+    "packages/ui/src/primitives/foundation/descriptors.ts": 1,
+    "packages/ui/src/primitives/foundation/index.ts": 1,
+    "packages/ui/src/primitives/foundation/useButtonBehavior.ts": 1
+  },
+  "base-prefix-export": {
+    "packages/ui/src/primitives/foundation/BaseLayoutContainer.tsx": 3
+  },
+  "raw-colour-literal": {
+    "packages/ui/src/components/theme/ColorSystem.tsx": 8,
+    "packages/ui/src/components/theme/ThemeEditorPanel.tsx": 1,
+    "packages/ui/src/utils/themePalette.ts": 1
+  },
+  "text-below-11px": {
+    "packages/ui/src/components/tabs/Switcher.tsx": 1,
+    "packages/ui/src/components/tabs/Tabs.tsx": 1,
+    "packages/ui/src/components/theme/ColorSystem.tsx": 2,
+    "packages/ui/src/components/theme/ThemeEditorPanel.tsx": 8
+  },
+  "consumer-name": {
+    "packages/ui/src/components/chat/MessageList.tsx": 1,
+    "packages/ui/src/components/settings/ScrollableTabStrip.tsx": 1,
+    "packages/ui/src/components/settings/ToolsPanel.tsx": 2,
+    "packages/ui/src/components/theme/ColorSystem.tsx": 1,
+    "packages/ui/src/index.ts": 3,
+    "packages/ui/src/provider.tsx": 17
+  }
+}
