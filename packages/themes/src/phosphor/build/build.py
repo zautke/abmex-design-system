@@ -184,7 +184,8 @@ ROOT_BLOCK = fam('ROOT_BLOCK', '''/* Non-color tokens (theme-independent) */
   --display-tracking: -0.02em;
 }''')
 tokens_css = HEADER.format(title='tokens (Layer 1 identities → Layer 2 roles, the interface)') + fam('PREAMBLE', '''
-@import "./motion.css";''') + '''
+@import "./motion.css";
+@import "./scale.css";''') + '''
 /* Layer 1 — identities. One name per distinct color, named for what it IS.
  * Components never reference these; they consume the roles below, which
  * alias them with var(). Both themes are declared so a nested scope
@@ -265,8 +266,58 @@ tw = HEADER.format(title='Tailwind v4 layer') + '''
   --shadow-overlay: var(--shadow-overlay);
 
   --radius-base: var(--radius);
+  --radius-field: calc(var(--radius) * 1.5);
   --ease-base: var(--ease);
+  --ease-overshoot: var(--ease-overshoot);
+  --ease-anticipate: var(--ease-anticipate);
+  --ease-bounce: var(--ease-bounce);
+
+  /* The smallest text step is 11px. */
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
 }
+
+/* Named animations, usable as animate-<name>. Durations and easings are tokens,
+ * so reduced motion collapses them with everything else. */
+@theme {
+  --animate-fade-in: fade-in var(--duration-fast) var(--ease) both;
+  --animate-fade-out: fade-out var(--duration-fast) var(--ease) both;
+  --animate-slide-in-up: slide-in-up var(--duration-base) var(--ease) both;
+  --animate-slide-in-down: slide-in-down var(--duration-base) var(--ease) both;
+  --animate-slide-in-left: slide-in-left var(--duration-base) var(--ease) both;
+  --animate-slide-in-right: slide-in-right var(--duration-base) var(--ease) both;
+  --animate-scale-in: scale-in var(--duration-fast) var(--ease) both;
+  --animate-scale-out: scale-out var(--duration-fast) var(--ease) both;
+  --animate-shimmer: shimmer calc(var(--duration-slower) * 3) linear infinite;
+  --animate-pulse-subtle: pulse-subtle calc(var(--duration-slower) * 3) var(--ease) infinite;
+  --animate-progress-indeterminate: progress-indeterminate calc(var(--duration-slower) * 2) var(--ease) infinite;
+  --animate-shake: shake var(--duration-slow) var(--ease) both;
+
+  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
+  @keyframes slide-in-up { from { transform: translateY(100%); } to { transform: translateY(0); } }
+  @keyframes slide-in-down { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+  @keyframes slide-in-left { from { transform: translateX(100%); } to { transform: translateX(0); } }
+  @keyframes slide-in-right { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+  @keyframes scale-in { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+  @keyframes scale-out { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(0.9); } }
+  @keyframes shimmer { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
+  @keyframes pulse-subtle { 0%, 100% { opacity: 1; } 50% { opacity: 0.8; } }
+  @keyframes progress-indeterminate { 0% { transform: translateX(-100%); } 100% { transform: translateX(300%); } }
+  @keyframes shake { 0%, 100% { transform: translateX(0); } 10%, 30%, 50%, 70%, 90% { transform: translateX(-4px); } 20%, 40%, 60%, 80% { transform: translateX(4px); } }
+}
+
+/* A looping animation with a 1ms duration would flicker, so the loops stop
+ * outright under reduced motion instead of collapsing. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-shimmer, .animate-pulse-subtle, .animate-progress-indeterminate { animation: none; }
+}
+
+/* Categories Tailwind has no theme namespace for: one utility per token. */
+''' + '\n'.join(
+    [f'@utility duration-{n} {{ transition-duration: var(--duration-{n}); animation-duration: var(--duration-{n}); }}' for n in ('instant', 'fast', 'base', 'slow', 'slower')]
+    + [f'@utility z-layer-{n} {{ z-index: var(--layer-{n}); }}' for n in ('base', 'sticky', 'dropdown', 'overlay', 'modal', 'toast', 'tooltip')]
+    + [f'@utility opacity-{n} {{ opacity: var(--opacity-{n}); }}' for n in ('disabled', 'muted', 'scrim')]) + '''
 
 @layer base {
   /* Tailwind v4 defaults borders to currentColor; Phosphor's hairline instead. */
