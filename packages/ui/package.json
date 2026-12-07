@@ -1,6 +1,6 @@
 {
   "name": "@abmex/ui",
-  "version": "0.14.0",
+  "version": "0.14.0-sidebar.6",
   "description": "Reusable React AI-chat UI components on HeroUI v3 \u2014 presentation only, extracted from Merlyn (WXT MV3 extension).",
   "type": "module",
   "private": false,
@@ -15,6 +15,7 @@
   "files": [
     "dist",
     "README.md",
+    "Sidebar.md",
     "CHANGELOG.md",
     "package.json"
   ],
@@ -26,6 +27,18 @@
     "./tabs": {
       "types": "./dist/components/tabs/index.d.ts",
       "import": "./dist/components/tabs/index.js"
+    },
+    "./sidebar": {
+      "types": "./dist/components/sidebar/index.d.ts",
+      "import": "./dist/components/sidebar/index.js"
+    },
+    "./state": {
+      "types": "./dist/hooks/usePersistentState.d.ts",
+      "import": "./dist/hooks/usePersistentState.js"
+    },
+    "./primitives": {
+      "types": "./dist/primitives/foundation/index.d.ts",
+      "import": "./dist/primitives/foundation/index.js"
     },
     "./tabs/sortable": {
       "types": "./dist/components/tabs/Sortable.d.ts",
