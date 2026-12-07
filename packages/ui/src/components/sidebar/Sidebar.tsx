@@ -125,7 +125,7 @@ const sidebarClasses: Record<SidebarPart, string> = {
   itemAction: 'flex min-w-0 flex-1 items-center gap-2 rounded-md px-2 py-1.5 text-start text-sm hover:bg-surface-2 focus-visible:outline-focus',
   interactiveContent: 'ms-auto shrink-0',
   trigger: 'inline-flex size-8 shrink-0 items-center justify-center rounded-md text-fg-muted hover:bg-surface-2 hover:text-fg focus-visible:outline-focus',
-  rail: 'absolute inset-y-0 z-10 w-1 cursor-col-resize touch-none bg-transparent hover:bg-primary/40 focus-visible:bg-primary/40 focus-visible:outline-focus',
+  rail: 'absolute inset-y-0 z-layer-sticky w-1 cursor-col-resize touch-none bg-transparent hover:bg-primary/40 focus-visible:bg-primary/40 focus-visible:outline-focus',
 };
 const sidebarStructure: Record<SidebarPart, string> = {
   root: 'relative flex h-full min-h-0 flex-col', header: 'flex shrink-0 items-center',
@@ -133,7 +133,7 @@ const sidebarStructure: Record<SidebarPart, string> = {
   item: 'flex w-full items-center', itemBody: 'flex min-w-0 flex-1 items-center',
   itemAction: 'flex min-w-0 flex-1 items-center', interactiveContent: 'ms-auto shrink-0',
   trigger: 'inline-flex size-8 shrink-0 items-center justify-center',
-  rail: 'absolute inset-y-0 z-10 w-1 cursor-col-resize touch-none',
+  rail: 'absolute inset-y-0 z-layer-sticky w-1 cursor-col-resize touch-none',
 };
 const defaultValidate = (value: unknown): value is SidebarStoredState => !!value && typeof value === 'object' &&
   typeof (value as SidebarStoredState).collapsed === 'boolean' &&
