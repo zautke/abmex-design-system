@@ -27,6 +27,7 @@ packages/ui/src/components/CodeBlock/
 
 - No grouping folders. Not by rank (`primitives`, `core`), and not by the screen of one app (`chat`, `settings`, `status`). A reader finds a component by its name. [CF-04]
 - Hooks that are public on their own go in `src/hooks/`, one file per hook. Pure helpers go in `src/utils/`.
+- Code that several components share but that is not public (shared parts, render plumbing) goes in `src/internal/`, one file per concern. Nothing outside `src/` imports it, and it has no subpath export.
 - Each component is importable as `@abmex/ui/<Name>`. [CF-32]
 
 **Atom or compound?** If it renders any other component of the system, it is a compound. Otherwise it is an atom. A wrapper around one engine (HeroUI) component with no system component inside is an atom. Nothing else is recorded about its "level". [CCC-1, CCC-2]

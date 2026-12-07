@@ -86,7 +86,7 @@ The gap assessment's two highest-rated missing categories have no good donor ite
 - **Form fields** (text field, text area, checkbox, radio group, switch, select, number field, field wiring for label, description and error). GAP-H1.
 - **Overlays** (dialog, popover, tooltip, menu, toast, confirm). GAP-H2.
 
-These are built here on the engine under the system's own contract, as the spec's section 0.3 describes. mdeditor rebuilt several of them on a different library because the system's root entry pulls in the engine for everything; per-component entries (CF-32) are the fix, and they come before these components.
+These are built here on the engine under the system's own contract, as the spec's section 0.3 describes. Built so far (branch `feat/intake-form-components`, 2026-12-07): `Input` (with the donor `IconInput` and `LabeledInput` behaviour as parts), `Textarea`, `Label`, `Select`, `Checkbox`, `Switch`, `RadioGroup`, `Slider` and `FormSection`, compared against the Braisenly package's versions of each. Number field is still missing. mdeditor rebuilt several of them on a different library because the system's root entry pulls in the engine for everything; per-component entries (CF-32) are the fix, and they come before these components.
 
 ## Declined, by pattern
 
