@@ -96,3 +96,31 @@ test('Tailwind compiles the phosphor bridge with the cev overlay; dark:/light: f
     for (const legacy of ['.dark', '.light', '[data-theme="dark"]', '[data-theme="light"]']) assert.ok(!rule.includes(legacy), `${variant}: legacy ${legacy}`);
   }
 });
+
+test('non-colour token categories compile to utilities and collapse under reduced motion', async () => {
+  const { compile } = await import('tailwindcss');
+  const themes = resolve('packages/themes/dist');
+  const loadStylesheet = async (id, base) => {
+    const path = id === 'tailwindcss' ? resolve('node_modules/tailwindcss/index.css') : resolve(base, id);
+    return { path, base: dirname(path), content: await readFile(path, 'utf8') };
+  };
+  const { build } = await compile('@import "tailwindcss";\n@import "./phosphor/phosphor.tailwind.css";', { base: themes, loadStylesheet });
+  const css = build(['z-layer-modal', 'opacity-disabled', 'duration-fast', 'ease-overshoot', 'animate-fade-in', 'animate-shimmer', 'rounded-field', 'text-2xs']);
+  assert.match(css, /\.z-layer-modal\s*\{[^}]*z-index: var\(--layer-modal\)/);
+  assert.match(css, /\.opacity-disabled\s*\{[^}]*opacity: var\(--opacity-disabled\)/);
+  assert.match(css, /\.duration-fast\s*\{[^}]*transition-duration: var\(--duration-fast\)/);
+  assert.match(css, /\.ease-overshoot\s*\{/);
+  assert.match(css, /\.animate-fade-in\s*\{/);
+  assert.match(css, /@keyframes fade-in\b/);
+  assert.match(css, /@keyframes shimmer\b/);
+  assert.match(css, /\.rounded-field\s*\{/);
+  assert.match(css, /\.text-2xs\s*\{/);
+  assert.match(css, /--layer-modal: 40/);
+  // Looping animations stop under reduced motion; a 1ms loop would flicker.
+  assert.match(css, /prefers-reduced-motion: reduce\)\s*\{\s*\.animate-shimmer, \.animate-pulse-subtle, \.animate-progress-indeterminate\s*\{\s*animation: none/);
+  // Every duration token collapses in one place; the old spelling aliases the new one.
+  const motion = await readFile(resolve(themes, 'phosphor/motion.css'), 'utf8');
+  const reduced = motion.split('prefers-reduced-motion: reduce')[1];
+  for (const name of ['duration', 'duration-fast', 'duration-pop', 'duration-tab-enter']) assert.match(reduced, new RegExp(`--${name}: 1ms`));
+  assert.match(motion, /--pop-duration: var\(--duration-pop\)/);
+});

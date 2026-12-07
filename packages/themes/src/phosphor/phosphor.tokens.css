@@ -6,6 +6,7 @@
  * ========================================================================== */
 
 @import "./motion.css";
+@import "./scale.css";
 /* Layer 1 — identities. One name per distinct color, named for what it IS.
  * Components never reference these; they consume the roles below, which
  * alias them with var(). Both themes are declared so a nested scope
