@@ -1,5 +1,21 @@
 # @abmex/ui
 
+## 0.13.0
+
+### Changed (breaking)
+
+- `@abmex/themes`: `data-mode="dark|light"` is the only mode selector. The `.dark`/`.light` classes and `data-theme="dark|light"` no longer select a mode; `data-theme` selects the family only. An app that sets either legacy spelling must set `data-mode` instead before upgrading. `dark:` and `light:` utility usage needs no change.
+- `@abmex/ui`: `createThemeController` and `themePrePaintScript` default to the `data-mode` attribute (was `class`). Passing `attribute: 'class'` still works for an app with its own CSS.
+- `@abmex/ui`: `themeStylesheet` emits `:root, [data-mode="dark"]` and `[data-mode="light"]` blocks.
+
+### Fixed
+
+- `@abmex/themes`: the HeroUI and shadcn adapters re-declare their aliases on `:root, [data-theme], [data-mode]`, so a family scope nested inside another family's page (for example cev inside phosphor) re-resolves instead of keeping the outer family's colours.
+
+### Internal
+
+- The `dark:`/`light:` variant definition keeps nearest-scope behaviour and shrinks from 6,480 to 2,552 bytes.
+
 ## 0.12.0
 
 No package code changes. This release adds the unified governance set.
