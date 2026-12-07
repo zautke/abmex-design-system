@@ -4,9 +4,9 @@
 // all compute the same CSS.
 //
 // Why a stylesheet and not `documentElement.style`: Phosphor scopes its values
-// per twin (`:root, .dark, [data-theme=dark]` / `.light, [data-theme=light]`)
+// per twin (`:root, [data-mode=dark]` / `[data-mode=light]`)
 // and nests. An inline style on <html> beats every scope, so a dark-twin pick
-// would leak into a nested `.light` region verbatim. Re-declaring on the same
+// would leak into a nested light region verbatim. Re-declaring on the same
 // selectors keeps the twin cascade intact.
 
 import * as culori from 'culori';
@@ -214,8 +214,8 @@ export function familyRoleVars(colors: Record<ColorFamily, ColorLCH>): Record<Tw
   return out;
 }
 
-const DARK_SCOPE = ':root, .dark, [data-theme="dark"]';
-const LIGHT_SCOPE = '.light, [data-theme="light"]';
+const DARK_SCOPE = ':root, [data-mode="dark"]';
+const LIGHT_SCOPE = '[data-mode="light"]';
 const ANY_SCOPE = `${DARK_SCOPE}, ${LIGHT_SCOPE}`;
 
 const block = (selector: string, vars: Record<string, string>) => {
