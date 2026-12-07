@@ -116,6 +116,8 @@ test('non-colour token categories compile to utilities and collapse under reduce
   assert.match(css, /\.rounded-field\s*\{/);
   assert.match(css, /\.text-2xs\s*\{/);
   assert.match(css, /--layer-modal: 40/);
+  // Looping animations stop under reduced motion; a 1ms loop would flicker.
+  assert.match(css, /prefers-reduced-motion: reduce\)\s*\{\s*\.animate-shimmer, \.animate-pulse-subtle, \.animate-progress-indeterminate\s*\{\s*animation: none/);
   // Every duration token collapses in one place; the old spelling aliases the new one.
   const motion = await readFile(resolve(themes, 'phosphor/motion.css'), 'utf8');
   const reduced = motion.split('prefers-reduced-motion: reduce')[1];

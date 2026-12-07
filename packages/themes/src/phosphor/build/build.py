@@ -307,6 +307,12 @@ tw = HEADER.format(title='Tailwind v4 layer') + '''
   @keyframes shake { 0%, 100% { transform: translateX(0); } 10%, 30%, 50%, 70%, 90% { transform: translateX(-4px); } 20%, 40%, 60%, 80% { transform: translateX(4px); } }
 }
 
+/* A looping animation with a 1ms duration would flicker, so the loops stop
+ * outright under reduced motion instead of collapsing. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-shimmer, .animate-pulse-subtle, .animate-progress-indeterminate { animation: none; }
+}
+
 /* Categories Tailwind has no theme namespace for: one utility per token. */
 ''' + '\n'.join(
     [f'@utility duration-{n} {{ transition-duration: var(--duration-{n}); animation-duration: var(--duration-{n}); }}' for n in ('instant', 'fast', 'base', 'slow', 'slower')]
