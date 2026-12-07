@@ -37,16 +37,16 @@ A design system needs every row below. "Status" is the state of the web output t
 | Colour: intents | `primary`, `danger`, `success`, `warning`, `info`, `emphasis`, each with `-fg`, `-hover`, `-soft`, `-soft-fg` | Present |
 | Colour: utility | `border`, `focus`, `link`, `selection`, `scrollbar`, `code-bg`, `chart-1` to `chart-5` | Present |
 | Colour: syntax | `code-token-<kind>` (comment, keyword, string, number, function, tag, attribute, punctuation, inserted, deleted) | Missing as tokens; held in a script object today |
-| Spacing | `space-<n>` on one scale | Missing on the web (emitted for Swift only) |
+| Spacing | `space-<n>` on one scale of 4px steps | Present: on the web the scale is Tailwind's `--spacing` unit (4px), so `p-4` is `space-4`; the generator emits the named steps for Swift |
 | Size | control heights, icon sizes, icon-button sizes, measure (reading width) | Missing |
-| Radius | `radius-sm`, `radius-md`, `radius-lg`, `radius-full` | Partial: one `--radius` |
+| Radius | `radius` (utility `rounded-base`), `radius-field` (`rounded-field`), `rounded-full` | Present. The names `radius-sm`, `-md`, `-lg` are not used: they are Tailwind's stock names with other values (see the rule below) |
 | Border and ring | `border-width`, `ring-width`, `ring-offset` | Present |
-| Typography | families; a type scale of `text-<step>` with size and line height; weights; tracking | Families only; no scale |
+| Typography | families; a type scale of `text-<step>` with size and line height; weights; tracking | Families, and `text-2xs` (11px) below Tailwind's stock scale, which is used unchanged above it |
 | Shadow and elevation | `shadow-<level>`, `overlay-shadow` | Partial |
-| Stacking layers | `layer-base`, `layer-sticky`, `layer-dropdown`, `layer-overlay`, `layer-modal`, `layer-toast`, `layer-tooltip` | Missing |
-| Opacity | `opacity-disabled`, `opacity-muted`, `opacity-scrim` | Missing |
-| Motion | `duration-<name>`, `ease-<name>`, stagger steps | Present, but duplicated under two naming schemes |
-| Breakpoints and containers | `breakpoint-<name>`, container sizes | Missing |
+| Stacking layers | `layer-base`, `layer-sticky`, `layer-dropdown`, `layer-overlay`, `layer-modal`, `layer-toast`, `layer-tooltip` | Present (`scale.tokens.json`); utilities `z-layer-<name>` |
+| Opacity | `opacity-disabled`, `opacity-muted`, `opacity-scrim` | Present (`scale.tokens.json`); utilities of the same names |
+| Motion | `duration-<name>` (scale: `instant`, `fast`, `base`, `slow`, `slower`), `ease-<name>`, named animations `animate-<name>` | Present. `--duration-<name>` is the one name; `--<name>-duration` is a deprecated alias until the next promotion to `main`. Stagger steps missing |
+| Breakpoints and containers | Tailwind's stock breakpoints and container sizes, unchanged | Present as stock; no system token |
 | Effects | glass surface (blur, tint, border) with fallbacks | Missing |
 
 Rules for categories:

@@ -12,12 +12,16 @@ const motion = await read('src/motion.tokens.json');
 const durations = {};
 const easings = {};
 const declarations = [];
+const reduced = [];
 for (const [name, token] of Object.entries(motion)) {
   if (token.$type === 'duration') {
     const { value, unit } = token.$value;
     if (!Number.isFinite(value) || value < 0 || !['ms', 's'].includes(unit)) throw new Error(`Invalid duration: ${name}`);
     durations[name] = unit === 'ms' ? value / 1000 : value;
-    declarations.push(`  --${name === 'duration' ? name : `${name}-duration`}: ${value}${unit};`);
+    // One name per value: --duration-<name>. The older --<name>-duration spelling stays as an alias for one release.
+    if (name === 'duration') declarations.push(`  --duration: ${value}${unit};`);
+    else declarations.push(`  --duration-${name}: ${value}${unit};`, `  --${name}-duration: var(--duration-${name});`);
+    reduced.push(`    --${name === 'duration' ? name : `duration-${name}`}: 1ms;`);
   } else if (token.$type === 'cubicBezier') {
     const values = token.$value;
     if (values.length !== 4 || !values.every(Number.isFinite) || [values[0], values[2]].some(v => v < 0 || v > 1)) throw new Error(`Invalid easing: ${name}`);
@@ -25,7 +29,10 @@ for (const [name, token] of Object.entries(motion)) {
     declarations.push(`  --${name}: cubic-bezier(${values.join(', ')});`);
   } else throw new Error(`Unsupported motion token: ${name}`);
 }
-await writeFile(new URL('src/phosphor/motion.css', base), `/* Generated from motion.tokens.json. */\n:root {\n${declarations.join('\n')}\n}\n`);
+await writeFile(new URL('src/phosphor/motion.css', base), `/* Generated from motion.tokens.json. */\n:root {\n${declarations.join('\n')}\n}\n/* Reduced motion is handled here, once: token-driven motion needs no per-component guard. */\n@media (prefers-reduced-motion: reduce) {\n  :root {\n${reduced.join('\n')}\n  }\n}\n`);
+const scale = await read('src/scale.tokens.json');
+for (const [name, token] of Object.entries(scale)) if (token.$type !== 'number' || !Number.isFinite(token.$value)) throw new Error(`Invalid scale token: ${name}`);
+await writeFile(new URL('src/phosphor/scale.css', base), `/* Generated from scale.tokens.json. */\n:root {\n${Object.entries(scale).map(([name, token]) => `  --${name}: ${token.$value};`).join('\n')}\n}\n`);
 await writeFile(new URL('src/motion.ts', base), `// Generated from motion.tokens.json.\nexport const durations = ${JSON.stringify(durations, null, 2)} as const;\nexport const easings = ${JSON.stringify(easings, null, 2)} as const;\n`);
 
 function rgba(value) {
