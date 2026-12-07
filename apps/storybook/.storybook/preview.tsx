@@ -4,7 +4,7 @@ import addonDocs from '@storybook/addon-docs';
 import addonThemes, { withThemeByDataAttribute } from '@storybook/addon-themes';
 
 import './preview.css';
-import '../../../packages/ui/src/styles/compiled.css';
+import '../src/storybook.css';
 import '@abmex/themes/cev/cev.tokens.css';
 import '../src/abmex-skin.css';
 

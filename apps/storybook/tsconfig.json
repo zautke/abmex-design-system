@@ -1,7 +1,11 @@
 {
   "compilerOptions": {
     "target": "ES2022",
-    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
     "module": "ESNext",
     "moduleResolution": "bundler",
     "jsx": "react-jsx",
@@ -12,18 +16,33 @@
     "noEmit": true,
     "resolveJsonModule": true,
     "allowImportingTsExtensions": true,
-    "types": ["vite/client", "node"],
+    "types": [
+      "vite/client",
+      "node"
+    ],
     "paths": {
-      "@abmex/storybook/preview": ["./.storybook/preview.tsx"],
-      "@abmex/themes": ["../../packages/themes/src/index.ts"],
-      "@abmex/themes/motion": ["../../packages/themes/src/motion.ts"],
-      "@abmex/ui": ["../../packages/ui/src/index.ts"]
+      "@abmex/storybook/preview": [
+        "./.storybook/preview.tsx"
+      ],
+      "@abmex/themes": [
+        "../../packages/themes/src/index.ts"
+      ],
+      "@abmex/themes/motion": [
+        "../../packages/themes/src/motion.ts"
+      ],
+      "@abmex/ui": [
+        "../../packages/ui/src/index.ts"
+      ],
+      "storybook/test": [
+        "./node_modules/storybook/dist/test/index.d.ts"
+      ]
     }
   },
   "include": [
     ".storybook/**/*",
     "src/tokens/**/*",
     "src/theme/**/*",
-    "../../packages/ui/src/**/*.stories.tsx"
+    "../../packages/ui/src/**/*.stories.tsx",
+    "../../packages/ui/src/types/*.d.ts"
   ]
 }

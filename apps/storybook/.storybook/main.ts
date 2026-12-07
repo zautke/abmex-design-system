@@ -13,14 +13,19 @@ if (!env.ABMEX_STORYBOOK_HOST || !env.ABMEX_STORYBOOK_PORT) {
 // `--spacing` on :root and switches colours on prefers-color-scheme. This
 // transform puts every kit stylesheet in the `react-aria-kit` cascade layer
 // (ordered in preview.css above Tailwind's base), so ABMEX's unlayered tokens
-// and src/abmex-skin.css win, and turns the kit's dark-scheme media queries into
-// queries that never match, so `data-mode` alone decides the mode.
+// and src/abmex-skin.css win, and rewrites the kit's dark-scheme media queries
+// as `data-mode="dark"` selectors, so the toolbar mode alone decides the mode:
+// the :root block in theme.css becomes a [data-mode="dark"] rule, and every
+// nested dark or light query becomes `&` under a scope of that mode.
 const kitCss = /[\\/]src[\\/]react-aria[\\/].+\.css(\?.*)?$/;
 const kitLayer: Plugin = {
   name: 'abmex-react-aria-kit-layer',
   transform(code, id) {
     if (!kitCss.test(id)) return null;
-    const css = code.replaceAll('prefers-color-scheme: dark', 'prefers-color-scheme: abmex-data-mode');
+    const css = code
+      .replace(/@media \(prefers-color-scheme: dark\) \{(\s*):root \{/g, '[data-mode="dark"] {$1& {')
+      .replace(/@media \(prefers-color-scheme: (dark|light)\) \{/g, '&:where([data-mode="$1"], [data-mode="$1"] *) {');
+    if (css.includes('prefers-color-scheme')) this.error(`Unhandled prefers-color-scheme query in ${id}`);
     return { code: `@layer react-aria-kit {\n${css}\n}`, map: null };
   },
 };

@@ -1,0 +1,6 @@
+/* The Storybook's one Tailwind entry: the system's compiled stylesheet, plus
+ * every named animation, so the Motion token page can play each one. Tailwind
+ * only emits animations a source uses, and no published source uses them all.
+ * This file is not part of any package. */
+@import '../../../packages/ui/src/styles/compiled.css';
+@source inline("animate-{fade-in,fade-out,slide-in-up,slide-in-down,slide-in-left,slide-in-right,scale-in,scale-out,shimmer,pulse-subtle,progress-indeterminate,shake}");
