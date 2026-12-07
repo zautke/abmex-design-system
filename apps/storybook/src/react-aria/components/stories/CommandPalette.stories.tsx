@@ -1,6 +1,6 @@
+import {useState} from 'react';
 import {Button} from '../src/Button';
 import {CommandPalette} from '../src/CommandPalette';
-import {DialogTrigger} from '../src/Dialog';
 import {MenuItem} from '../src/Menu';
 import type {Meta, StoryFn} from '@storybook/react';
 
@@ -15,12 +15,14 @@ const meta: Meta<typeof CommandPalette> = {
 export default meta;
 type Story = StoryFn<typeof CommandPalette>;
 
-export const Example: Story = args => (
-  <DialogTrigger>
-    <Button>
+export const Example: Story = args => {
+  let [isOpen, setOpen] = useState(false);
+  return (
+  <>
+    <Button onPress={() => setOpen(true)}>
       Open Command Palette <kbd>⌘ J</kbd>
     </Button>
-    <CommandPalette {...args}>
+    <CommandPalette {...args} isOpen={isOpen} onOpenChange={open => setOpen(Boolean(open))}>
       <MenuItem>Create new file...</MenuItem>
       <MenuItem>Create new folder...</MenuItem>
       <MenuItem>Assign to...</MenuItem>
@@ -30,5 +32,6 @@ export const Example: Story = args => (
       <MenuItem>Add label...</MenuItem>
       <MenuItem>Remove label...</MenuItem>
     </CommandPalette>
-  </DialogTrigger>
-);
+  </>
+  );
+};
