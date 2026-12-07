@@ -18,14 +18,23 @@ function Sheets({ orientation = 'horizontal', density, motion, onValueChange }: 
   const [open, setOpen] = useState(docs);
   const [value, setValue] = useState('readme');
   const List = orientation === 'vertical' ? Tabs.Rail : Tabs.SheetList;
+  const select = (v: string) => { setValue(v); onValueChange?.(v); };
+  // Closing the selected document selects its right neighbour, or the left one at the end.
+  const close = (closed: string) => {
+    const index = open.findIndex(d => d.value === closed);
+    const rest = open.filter(d => d.value !== closed);
+    setOpen(rest);
+    const next = rest[Math.min(index, rest.length - 1)];
+    if (closed === value && next) select(next.value);
+  };
   return (
-    <Tabs value={value} onValueChange={v => { setValue(v); onValueChange?.(v); }} orientation={orientation} density={density} motion={motion} style={{ height: '20rem' }}>
+    <Tabs value={value} onValueChange={select} orientation={orientation} density={density} motion={motion} style={{ height: '20rem' }}>
       <List aria-label="Open documents">
         {open.map(doc => (
           <Tabs.Tab key={doc.value} value={doc.value} color={doc.color} dirty={doc.dirty}>
             <Tabs.Tab.Label>{doc.label}</Tabs.Tab.Label>
             <Tabs.Tab.Meta>{doc.meta}</Tabs.Tab.Meta>
-            <Tabs.Tab.Close label={doc.label} onClose={() => setOpen(list => list.filter(d => d.value !== doc.value))} />
+            <Tabs.Tab.Close label={doc.label} onClose={() => close(doc.value)} />
           </Tabs.Tab>
         ))}
       </List>
