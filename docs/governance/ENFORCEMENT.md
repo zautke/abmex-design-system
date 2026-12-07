@@ -55,7 +55,7 @@ The owner's four organising principles of 2026-09-20 (knowledge base note `docum
 | P1. One repository, one package per concern; evolve, never restart | Fail if `packages/` gains a directory other than `themes`, `ui`, `ai`, or if two packages export the same name | planned |
 | P2. The base library is decided once, in writing | [`docs/decisions/base-library.md`](../decisions/base-library.md) exists; `heroui-import` ratchet | exists |
 | P3. The component set is the gate; report n of N | A `COMPONENTS.md` manifest listing every component the system intends to ship, each marked shipped or not; a script prints "n of N" and fails if an exported component is missing from the manifest | planned |
-| P4. Boring token categories first | A census script that prints, per token category (colour, spacing, type scale, radius, shadow, stacking, opacity, motion, breakpoints), how many tokens exist and how many are in the Tailwind theme file; categories at zero are listed in the pull request description | planned |
+| P4. Boring token categories first | `node scripts/token-census.mjs` prints, per token category, how many tokens exist and how many reach the Tailwind theme file, and lists categories at zero. Reports only | exists |
 
 [TOKENS.md](TOKENS.md) is subordinate to P3: token work that no listed component needs waits.
 
