@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import preview from '@abmex/storybook/preview';
+import { Button } from '../primitives/foundation/Button';
 import { MerlynUIProvider } from '../provider';
 import type { TransportDebugAdapter, TransportDebugEntry } from '../adapters/transportDebug';
 import type { DbConversationItem } from '../types/conversation';
@@ -31,8 +32,8 @@ function Harness({ scopeId }: { scopeId?: string | null }) {
       <div>isJsonFormat: {String(pane.isJsonFormat)}</div>
       <div>transportEntries: {pane.transportEntries.length}</div>
       <div style={{ display: 'flex', gap: 'calc(var(--spacing) * 2)' }}>
-        <button type="button" onClick={pane.toggleJsonFormat}>Toggle JSON view</button>
-        <button type="button" onClick={pane.clearTransport} disabled={!pane.clearTransport}>Clear transport log</button>
+        <Button options={{ size: 'sm', variant: 'outline' }} onAction={pane.toggleJsonFormat}>Toggle JSON view</Button>
+        <Button options={{ size: 'sm', variant: 'outline' }} onAction={() => pane.clearTransport?.()} disabled={!pane.clearTransport}>Clear transport log</Button>
       </div>
     </div>
   );
@@ -44,9 +45,9 @@ function WithAdapter({ scopeId }: { scopeId?: string | null }) {
   return (
     <MerlynUIProvider value={{ transportDebug: buffer }}>
       <div style={{ display: 'grid', gap: 'calc(var(--spacing) * 3)' }}>
-        <button type="button" onClick={() => { setN(n + 1); buffer.push({ id: `e${n}`, ts: n, payload: { n }, direction: 'request', scopeId: n % 2 ? 'c2' : 'c1' }); }}>
+        <Button options={{ size: 'sm' }} style={{ justifySelf: 'start' }} onAction={() => { setN(n + 1); buffer.push({ id: `e${n}`, ts: n, payload: { n }, direction: 'request', scopeId: n % 2 ? 'c2' : 'c1' }); }}>
           Record a request (alternates scope c1 and c2)
-        </button>
+        </Button>
         <Harness scopeId={scopeId} />
       </div>
     </MerlynUIProvider>

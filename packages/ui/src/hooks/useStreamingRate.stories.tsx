@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import preview from '@abmex/storybook/preview';
+import { Button } from '../primitives/foundation/Button';
 import { useStreamingRate } from './useStreamingRate';
 import type { StreamingRateUsage } from './useStreamingRate';
 
@@ -18,7 +19,7 @@ function Harness({ usage }: { usage?: StreamingRateUsage }) {
   const rate = useStreamingRate({ content, streaming, usage: streaming ? undefined : usage });
   return (
     <div style={{ display: 'grid', gap: 'calc(var(--spacing) * 2)', width: '28rem', color: 'var(--fg)' }}>
-      <button type="button" onClick={() => { setCount(0); setStreaming(true); }}>Stream a reply</button>
+      <Button options={{ size: 'sm' }} style={{ justifySelf: 'start' }} onAction={() => { setCount(0); setStreaming(true); }}>Stream a reply</Button>
       <p style={{ margin: 0, minHeight: '3rem' }}>{content}</p>
       <output style={{ fontFamily: 'var(--font-mono)' }}>
         {rate ? `${rate.value.toFixed(1)} ${rate.unit}${rate.live ? ' (live)' : ''}` : 'No reading yet'}
