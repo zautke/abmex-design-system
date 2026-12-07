@@ -45,6 +45,12 @@ const RULES = {
     only: (file) => file.startsWith('packages/ui/src/') && file.endsWith('.tsx'),
     count: (text) => (text.match(/\btext-3xs\b|\btext-\[(?:[0-9]|10)(?:\.\d+)?px\]/g) ?? []).length,
   },
+  // Base-library ruling (2026-12-06): HeroUI is a replaceable styled layer.
+  // Its imports are counted so the coupling can only shrink.
+  'heroui-import': {
+    only: (file) => file.startsWith('packages/ui/src/') && /\.(ts|tsx)$/.test(file),
+    count: (text) => (text.match(/from\s+['"]@heroui\/[^'"]+['"]/g) ?? []).length,
+  },
   // Governance: the system never names a consumer.
   'consumer-name': {
     count: (text) => (text.match(/\bMerlyn\w*/g) ?? []).length,

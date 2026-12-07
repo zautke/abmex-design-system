@@ -132,3 +132,8 @@ flowchart TD
 ```
 
 Step 0 and the ratchet work need no ruling and can start now. Everything that changes a contract waits for D1.
+
+## Owner rulings on donor items
+
+- 2026-12-06: the `forest` and `ocean` families of `@braisenly/design-tokens` are declined. They are not carried into the system.
+- 2026-12-06: general-purpose components the Braisenly package has and the system lacks are rebuilt as compounds over the styled layer under [`docs/decisions/base-library.md`](../decisions/base-library.md); the donor source supplies the contract and the look, not the code. The export-by-export comparison is in the knowledge base note `projects/shared-design-system/phase-1a-braisenly-package-vs-abmex-export-comparison-2026-12-06`.

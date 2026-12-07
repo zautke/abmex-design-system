@@ -129,7 +129,7 @@ A change to this folder is a class 3 change and is listed in the changelog entry
 Each has a recommendation so work can proceed in the recommended direction on a branch while the ruling is pending. Nothing below is merged as policy before the ruling.
 
 **D1. Which contract document wins where they disagree.** `SPEC.md` (ruled 2026-10-10) says polymorphism is `render` only (CF-11), there is no `unstyled` prop (CF-06), and the styling surface is `className`, `style` and `classNames` (CF-07). The Base Component Contract revisions 0.7 to 0.9 (approved 2026-10-21 to 2026-10-26) adopt `as`, `unstyled`, `slots` and `slotProps`, and the six shipped foundation components implement that. Neither document says it supersedes the other.
-*Recommendation:* the later ruling stands. Amend CF-06, CF-07 and CF-11 to the Base Component Contract wording and keep every other spec row as is. Reason: it is the more recent approval, it is implemented and tested, and it is what consumers already import. The alternative is to rewrite the six foundation components to the spec and treat the contract's three points as withdrawn.
+*Ruled by the owner on 2026-12-06:* the later ruling stands. CF-06, CF-07 and CF-11 are amended to the Base Component Contract wording and every other spec row is kept as is. See [`docs/decisions/base-library.md`](../decisions/base-library.md). Reason: it is the more recent approval, it is implemented and tested, and it is what consumers already import. The alternative is to rewrite the six foundation components to the spec and treat the contract's three points as withdrawn.
 
 **D2. When `@abmex/ai` is created.** The package model has been ruled, but the package does not exist on `development` (open pull request #8 adds it together with persistence code), so AI-domain components (model picker, provider settings, MCP server list, LLM token counter, context-window meter, approval request and others) and `MerlynUIProvider` sit in `@abmex/ui`.
 *Recommendation:* create `@abmex/ai` in the next `development` release, move those components with re-exports left behind in `@abmex/ui` marked deprecated, and remove the re-exports at the following promotion to `main`.
@@ -138,12 +138,14 @@ Each has a recommendation so work can proceed in the recommended direction on a 
 *Recommendation:* keep the generator as the source of truth for colour, because its contrast and identity gates work and have no equivalent elsewhere. Emit a DTCG 2025.10 file as an additional output for tools. Author new non-colour categories (spacing, type scale, layering, opacity) directly in DTCG next to the motion file. Do not adopt a new token build tool now; revisit when Style Dictionary documents full 2025.10 support.
 
 **D4. Mode and family attributes.** `data-theme` currently means mode for Phosphor and family for CEV, and three defaults disagree.
-*Recommendation:* `data-theme` selects the family, `data-mode` selects light or dark, everywhere. The `.dark`/`.light` classes and `data-theme="dark|light"` keep working as deprecated aliases until the next promotion to `main`. Details in [TOKENS.md](TOKENS.md).
+*Ruled by the owner on 2026-12-06:* `data-theme` selects the family, `data-mode` selects light or dark, everywhere. The Tailwind `dark:` and `light:` variants are defined in the one-line form on `data-mode` only. The `.dark`/`.light` classes and `data-theme="dark|light"` stop selecting a mode in the release that ships this; that release is a breaking change for any consumer that still sets them, and its CHANGELOG entry says so. Details in [TOKENS.md](TOKENS.md).
 
 **D5. Donor repositories.** Ruled by the owner on 2026-12-03: the three donor design systems were renamed with a `donor-` prefix, are frozen, and are deleted once their items of value are in the system. The contributing apps stay. The plan is in [INTAKE.md](INTAKE.md#execution-plan).
 
 **D6. Token lint tool.** No token lint exists. *Recommendation:* trial `@evilmartians/design-lint` (Tailwind v4 token rules for Oxlint and ESLint) in warning mode on `packages/ui`, alongside the ratchet script, and promote its rules to errors one at a time. It is a new development dependency, hence a class 2 change.
 
 **D7. Report schema for knowledge-base inventories** (asked on the blackboard, 2026-12-03). *Recommendation:* adopt the inventory profile as a template for future audits and add no validator. The inventories are finished; a schema check would have nothing to guard.
+
+**D9. Base library.** Ruled by the owner on 2026-12-06: React Aria Components is the base library and HeroUI v3 is a replaceable styled layer. The decision and its ratchet are in [`docs/decisions/base-library.md`](../decisions/base-library.md).
 
 **D8. Consumer upgrade bound.** *Recommendation:* at most two `development` releases behind, as written in the consumer rules above.

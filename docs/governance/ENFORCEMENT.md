@@ -21,7 +21,7 @@ There is no pre-commit hook, and none is proposed: CI on every pull request is t
 
 | Gate | Enforces | Scope today |
 |---|---|---|
-| `scripts/check-governance.mjs` (ratchet, new) | No rank-vocabulary folder; no exported `Base*`; no raw colour literal in `packages/ui/src`; no text under 11px; no consumer name in source | All of `packages/*/src`. Existing violations are counted in `scripts/governance-baseline.json` and may only decrease. |
+| `scripts/check-governance.mjs` (ratchet, new) | No rank-vocabulary folder; no exported `Base*`; no raw colour literal in `packages/ui/src`; no text under 11px; no consumer name in source; HeroUI import count | All of `packages/*/src`. Existing violations are counted in `scripts/governance-baseline.json` and may only decrease. |
 | Token generator, `build.py` | One name per colour identity; every role has an identity; identities stable across families; contrast at least 4.5:1 for every audited pair | Phosphor and CEV |
 | Generator suite, `test_build.py` (restored) | Committed token CSS equals generator output; CEV defines every Phosphor role; nested-scope selectors are emitted | Phosphor and CEV |
 | `generate-platforms.mjs` | Motion tokens are valid; spacing and radius formats are valid | Themes |
@@ -33,7 +33,7 @@ There is no pre-commit hook, and none is proposed: CI on every pull request is t
 
 Not in `pnpm check`, run by hand: `pnpm test:browser` (Playwright: tab focus and timing; Tailwind `dark:` and `light:` variants across nested scopes, restored), and the Swift theme tests.
 
-### The ratchet baseline on 2026-12-03
+### The ratchet baseline on 2026-12-06
 
 | Rule | Violations counted | Where |
 |---|---|---|
@@ -41,9 +41,23 @@ Not in `pnpm check`, run by hand: `pnpm test:browser` (Playwright: tab focus and
 | `base-prefix-export` | 3 | `BaseLayoutContainer` and its types |
 | `raw-colour-literal` | 10 | `ColorSystem.tsx` (8), `ThemeEditorPanel.tsx`, `themePalette.ts` |
 | `text-below-11px` | 12 | theme editor (8), `ColorSystem` (2), `Tabs`, `Switcher` |
+| `heroui-import` | 21 | 21 component files in `packages/ui/src`; see [`docs/decisions/base-library.md`](../decisions/base-library.md) |
 | `consumer-name` | 25 | `provider.tsx` (17), the root barrel (3), and mentions in four component files |
 
 Run `node scripts/check-governance.mjs --list` for the current list. A fix lowers a count; the same pull request runs `--update` so the baseline never allows more than what exists. The baseline is never edited to admit a new violation.
+
+## Checks from the organising principles
+
+The owner's four organising principles of 2026-09-20 (knowledge base note `document/design-system-maturation-organizing-principles`) each need a check. One exists; three are planned.
+
+| Principle | Check | State |
+|---|---|---|
+| P1. One repository, one package per concern; evolve, never restart | Fail if `packages/` gains a directory other than `themes`, `ui`, `ai`, or if two packages export the same name | planned |
+| P2. The base library is decided once, in writing | [`docs/decisions/base-library.md`](../decisions/base-library.md) exists; `heroui-import` ratchet | exists |
+| P3. The component set is the gate; report n of N | A `COMPONENTS.md` manifest listing every component the system intends to ship, each marked shipped or not; a script prints "n of N" and fails if an exported component is missing from the manifest | planned |
+| P4. Boring token categories first | A census script that prints, per token category (colour, spacing, type scale, radius, shadow, stacking, opacity, motion, breakpoints), how many tokens exist and how many are in the Tailwind theme file; categories at zero are listed in the pull request description | planned |
+
+[TOKENS.md](TOKENS.md) is subordinate to P3: token work that no listed component needs waits.
 
 ## Rules with no check yet
 

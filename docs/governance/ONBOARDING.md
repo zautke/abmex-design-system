@@ -20,7 +20,7 @@ Do the steps in order, before the first edit.
    | Version, merge, publish | [`RELEASE_PROTOCOL.md`](../protocols/RELEASE_PROTOCOL.md) |
 
 5. **State the class of your change** (0 to 3, "Classes of change" in [GOVERNANCE.md](GOVERNANCE.md)) in the pull request description. For a class 2 or class 3 change, stop before implementing until the owner has approved the proposal or made the ruling.
-6. **Check the open decisions** at the end of [GOVERNANCE.md](GOVERNANCE.md). Do not merge anything that assumes an answer. Work that changes a component's contract waits for decision D1.
+6. **Check the open decisions** at the end of [GOVERNANCE.md](GOVERNANCE.md). Do not merge anything that assumes an answer. Component contracts follow [`docs/decisions/base-library.md`](../decisions/base-library.md).
 7. **Work in a worktree** branched from `development`, with a draft pull request, and run `pnpm check` before every commit.
 8. **When the rules do not determine the answer**, or a word you need is ambiguous, do not invent one. File a rules defect: fix the document in your pull request, or record the question on the blackboard for the lead.
 9. **Before you finish**, make the documents true again ([ENFORCEMENT.md](ENFORCEMENT.md) for a check, [INTAKE.md](INTAKE.md) for a donor item) and append a closing line to the blackboard: what shipped, what is still open, what is still running.
