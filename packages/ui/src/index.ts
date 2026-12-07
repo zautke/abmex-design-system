@@ -19,6 +19,10 @@ export * from './components/theme';
 export * from './components/tabs';
 export * from './components/button-group';
 export * from './components/theme-toggle';
+export * from './components/Dialog';
+export * from './components/Popover';
+export * from './components/Tooltip';
+export * from './components/DropdownMenu';
 
 // ── Primitives ─────────────────────────────────────────────────────────────
 export { Text, Icon, Button, IconButton, BaseLayoutContainer, ComponentDefaultsProvider } from './primitives/foundation';
