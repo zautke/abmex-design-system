@@ -1,17 +1,8 @@
 import { useId, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarFooter,
-  SidebarGroup,
-  SidebarGroupLabel,
-  SidebarHeader,
-  SidebarItem,
-  SidebarTrigger,
-} from '../sidebar';
-import { usePersistentState } from '../../hooks/usePersistentState';
-import type { PersistentStateError } from '../../hooks/usePersistentState';
+import { Sidebar } from '../../../src/components/sidebar';
+import { usePersistentState } from '../../../src/hooks/usePersistentState';
+import type { PersistentStateError } from '../../../src/hooks/usePersistentState';
 import { ContentPane } from './ContentPane';
 
 export interface SidebarDemoItem {
@@ -143,16 +134,16 @@ export function SidebarDemo({
         slotProps={{ rail: { 'aria-label': 'Resize workspace navigation' } }}
         persistence={persistPreferences ? { key: `${storageKey}:sidebar`, onError: onPreferenceError } : undefined}
       >
-        <SidebarHeader className="flex items-center justify-between gap-2">
+        <Sidebar.Header className="flex items-center justify-between gap-2">
           {header ?? (
             <div className="flex min-w-0 items-center gap-3">
               {brand ?? <BrandMark />}
               <span className="truncate text-sm font-semibold text-fg-strong">Northstar Studio</span>
             </div>
           )}
-          <SidebarTrigger aria-label="Toggle navigation width" />
-        </SidebarHeader>
-        <SidebarContent>
+          <Sidebar.Trigger aria-label="Toggle navigation width" />
+        </Sidebar.Header>
+        <Sidebar.Content>
           <label className="mx-3 my-3 flex h-9 items-center gap-2 rounded-md border border-border bg-field px-3 text-xs text-fg-muted">
             <span aria-hidden="true">⌕</span>
             <input
@@ -166,10 +157,10 @@ export function SidebarDemo({
           {groups.size === 0 ? (
             <p className="px-4 py-5 text-sm text-fg-muted">No navigation matches “{query}”.</p>
           ) : [...groups].map(([group, groupItems]) => (
-            <SidebarGroup key={group}>
-              <SidebarGroupLabel>{group}</SidebarGroupLabel>
+            <Sidebar.Group key={group}>
+              <Sidebar.GroupLabel>{group}</Sidebar.GroupLabel>
               {groupItems.map(item => (
-                <SidebarItem
+                <Sidebar.Item
                   key={item.id}
                   label={item.label}
                   icon={item.icon}
@@ -178,10 +169,10 @@ export function SidebarDemo({
                   children={renderItemBody?.(item) ?? item.children}
                 />
               ))}
-            </SidebarGroup>
+            </Sidebar.Group>
           ))}
-        </SidebarContent>
-        <SidebarFooter>
+        </Sidebar.Content>
+        <Sidebar.Footer>
           {footer ?? (
             <div className="flex items-center justify-between gap-3 px-3 py-2">
               <div className="flex min-w-0 items-center gap-2">
@@ -198,7 +189,7 @@ export function SidebarDemo({
               </button>
             </div>
           )}
-        </SidebarFooter>
+        </Sidebar.Footer>
       </Sidebar>
       {activeItem ? (
         <ContentPane

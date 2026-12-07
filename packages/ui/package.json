@@ -32,14 +32,6 @@
       "types": "./dist/components/sidebar/index.d.ts",
       "import": "./dist/components/sidebar/index.js"
     },
-    "./sidebar-demo": {
-      "types": "./dist/components/sidebar-demo/index.d.ts",
-      "import": "./dist/components/sidebar-demo/index.js"
-    },
-    "./sidebar-search": {
-      "types": "./dist/components/sidebar-search/index.d.ts",
-      "import": "./dist/components/sidebar-search/index.js"
-    },
     "./state": {
       "types": "./dist/hooks/usePersistentState.d.ts",
       "import": "./dist/hooks/usePersistentState.js"

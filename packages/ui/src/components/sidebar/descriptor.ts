@@ -5,7 +5,7 @@ export const sidebarDescriptor = {
   name: 'Sidebar', exportPath: '@abmex/ui/sidebar', contractRevision: '0.9',
   parts: ['root', 'header', 'content', 'footer', 'group', 'groupLabel', 'item', 'itemBody', 'itemAction', 'interactiveContent', 'trigger', 'rail'] satisfies SidebarPart[],
   state: ['collapsed', 'width'],
-  compositions: ['@abmex/ui/sidebar-search', '@abmex/ui/sidebar-demo'],
+  compositions: ['packages/ui/demo-sidebar/src/compositions'],
   styleChannels: ['className', 'style', 'classNames', 'styles', 'unstyled'],
 } as const;
 

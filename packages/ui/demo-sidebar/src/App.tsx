@@ -1,17 +1,10 @@
 import { useState } from 'react';
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarFooter,
-  SidebarGroup,
-  SidebarGroupLabel,
-  SidebarHeader,
-  SidebarItem,
-  SidebarTrigger,
-} from '@abmex/ui/sidebar';
-import { ContentPane, InspectorSidebarDemo, SidebarDemo } from '@abmex/ui/sidebar-demo';
-import { RecipeSearchSidebarDemo } from '@abmex/ui/sidebar-search';
-import type { SidebarDemoItem } from '@abmex/ui/sidebar-demo';
+import { Sidebar } from '../../src/components/sidebar';
+import { ContentPane } from './compositions/ContentPane';
+import { InspectorSidebarDemo } from './compositions/InspectorSidebarDemo';
+import { SidebarDemo } from './compositions/SidebarDemo';
+import { RecipeSearchSidebarDemo } from './compositions/RecipeSearchSidebarDemo';
+import type { SidebarDemoItem } from './compositions/SidebarDemo';
 
 const workspaceItems: SidebarDemoItem[] = [
   {
@@ -71,16 +64,16 @@ function DirectPartsView() {
   return (
     <div className="direct-parts-view">
       <Sidebar aria-label="Public sidebar parts" showToggle={false} slotProps={{ rail: { 'aria-label': 'Resize public parts sidebar' } }}>
-        <SidebarHeader className="direct-parts-view__header">
+        <Sidebar.Header className="direct-parts-view__header">
           <span className="brand-mark" aria-hidden="true">A</span>
           <span>Public parts</span>
-          <SidebarTrigger aria-label="Toggle public parts sidebar" />
-        </SidebarHeader>
-        <SidebarContent>
-          <SidebarGroup>
-            <SidebarGroupLabel>API surface</SidebarGroupLabel>
+          <Sidebar.Trigger aria-label="Toggle public parts sidebar" />
+        </Sidebar.Header>
+        <Sidebar.Content>
+          <Sidebar.Group>
+            <Sidebar.GroupLabel>API surface</Sidebar.GroupLabel>
             {entries.map(entry => (
-              <SidebarItem
+              <Sidebar.Item
                 key={entry.id}
                 label={entry.label}
                 icon={<span aria-hidden="true">{entry.icon}</span>}
@@ -88,9 +81,9 @@ function DirectPartsView() {
                 onClick={() => setActive(entry.id)}
               />
             ))}
-          </SidebarGroup>
-        </SidebarContent>
-        <SidebarFooter><p className="direct-parts-view__footer">Built from public parts</p></SidebarFooter>
+          </Sidebar.Group>
+        </Sidebar.Content>
+        <Sidebar.Footer><p className="direct-parts-view__footer">Built from public parts</p></Sidebar.Footer>
       </Sidebar>
       <ContentPane title={selected.label} description="This small host composition imports Sidebar parts directly from the built public subpath.">
         <FixturePanel title={selected.label} text="Select a row to change this page body. No app route or service is required." />

@@ -1,10 +1,10 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import type { ComponentPropsWithRef, ElementType, FormEvent, ReactNode } from 'react';
-import { Button, Text, useRoot, useComponentProps, resolveState, mergePartProps } from '../../primitives/foundation';
-import type { PartAppearance, PrimitiveComponent, PrimitiveProps, PrimitiveState, RenderProps } from '../../primitives/foundation';
-import { useControllableState, usePersistentState } from '../../hooks/usePersistentState';
-import { Sidebar, SidebarHeader, SidebarContent, SidebarFooter, SidebarGroup, SidebarItem, useSidebar } from '../sidebar';
-import { ContentPane } from '../sidebar-demo/ContentPane';
+import { Button, Text, useRoot, resolveState, mergePartProps } from '../../../src/primitives/foundation';
+import type { PartAppearance, PrimitiveComponent, PrimitiveProps, PrimitiveState, RenderProps } from '../../../src/primitives/foundation';
+import { useControllableState, usePersistentState } from '../../../src/hooks/usePersistentState';
+import { Sidebar, useSidebar } from '../../../src/components/sidebar';
+import { ContentPane } from './ContentPane';
 
 export type RecipeSearchMode = 'semantic' | 'ingredients' | 'hybrid';
 export interface RecipeSearchResult { id: string; title: string; description: string; ingredients: string[] }
@@ -26,7 +26,7 @@ export type SidebarSearchFormProps<C extends ElementType = 'form'> = PrimitivePr
 /** Independent search form; host owns retrieval. Enter and button share one submit path. */
 export const SidebarSearchForm: PrimitiveComponent<'form', SidebarSearchFormOwnProps, SidebarSearchFormState> = (input: SidebarSearchFormProps) => {
   const { query, defaultQuery = '', onQueryChange, onSearch, busy = false,
-    label = 'Search recipes', inputProps, submitLabel = 'Search', ...props } = useComponentProps('SidebarSearchForm', input);
+    label = 'Search recipes', inputProps, submitLabel = 'Search', ...props } = input;
   const [value, setValue] = useControllableState({ value: query, defaultValue: defaultQuery, onChange: onQueryChange });
   const id = useId();
   const state = { busy, query: value, unstyled: props.unstyled ?? false };
@@ -106,14 +106,14 @@ export function RecipeSearchSidebarDemo({ search = searchRecipeFixtures, initial
   return <div data-theme={theme} className={`flex min-h-[34rem] overflow-hidden bg-bg text-fg ${className}`}>
     <Sidebar aria-label="Recipe search sidebar" collapseToIcons defaultWidth={320} minWidth={240} maxWidth={480}
       persistence={persistenceKey ? { key: `${persistenceKey}:sidebar` } : undefined}>
-      <SidebarHeader><Text as="h2" className="font-semibold">Search</Text></SidebarHeader>
+      <Sidebar.Header><Text as="h2" className="font-semibold">Search</Text></Sidebar.Header>
       <CollapsibleSearch><SidebarSearchForm query={query} onQueryChange={setQuery} onSearch={execute} busy={busy} inputProps={{ placeholder: 'Search recipes…' }} /></CollapsibleSearch>
-      <SidebarContent><SidebarGroup>{modes.map(([value, label, icon]) => <SidebarItem key={value} label={label} icon={icon}
-        active={page === 'search' && mode === value} onClick={() => { setMode(value); setPage('search'); }} />)}</SidebarGroup></SidebarContent>
-      <SidebarFooter>
-        <SidebarItem label={theme === 'dark' ? 'Dark Mode' : 'Light Mode'} icon={theme === 'dark' ? '☾' : '☼'} onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} />
-        {['Analytics', 'Documentation', 'Settings'].map(label => <SidebarItem key={label} label={label} icon={label === 'Analytics' ? '▥' : label === 'Settings' ? '⚙' : '▤'} active={page === label.toLowerCase()} onClick={() => setPage(label.toLowerCase())} />)}
-      </SidebarFooter>
+      <Sidebar.Content><Sidebar.Group>{modes.map(([value, label, icon]) => <Sidebar.Item key={value} label={label} icon={icon}
+        active={page === 'search' && mode === value} onClick={() => { setMode(value); setPage('search'); }} />)}</Sidebar.Group></Sidebar.Content>
+      <Sidebar.Footer>
+        <Sidebar.Item label={theme === 'dark' ? 'Dark Mode' : 'Light Mode'} icon={theme === 'dark' ? '☾' : '☼'} onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} />
+        {['Analytics', 'Documentation', 'Settings'].map(label => <Sidebar.Item key={label} label={label} icon={label === 'Analytics' ? '▥' : label === 'Settings' ? '⚙' : '▤'} active={page === label.toLowerCase()} onClick={() => setPage(label.toLowerCase())} />)}
+      </Sidebar.Footer>
     </Sidebar>
     <ContentPane title={page === 'search' ? modes.find(([value]) => value === mode)![1] : page[0]!.toUpperCase() + page.slice(1)}
       eyebrow="Labsupapg → ABMEX" description="Local recipe fixtures. Replace the search adapter for your application’s retrieval service.">

@@ -24,7 +24,7 @@ import { useControllableState, usePersistentState } from '../../hooks/usePersist
 import type { UsePersistentStateOptions } from '../../hooks/usePersistentState';
 import { cn } from '../../utils/cn';
 import { composeRefs, mergePartProps, useComponentProps } from '../../primitives/foundation/contract';
-import { Icon as FoundationIcon } from '../../primitives/foundation/Icon';
+import { Icon as FoundationIcon, iconPaths } from '../../primitives/foundation/Icon';
 import { Text as FoundationText } from '../../primitives/foundation/Text';
 
 export type SidebarSide = 'left' | 'right';
@@ -113,7 +113,7 @@ const DEFAULT_MAX_WIDTH = 480;
 const DEFAULT_WIDTH = 280;
 const DEFAULT_COLLAPSED_WIDTH = 64;
 const sidebarClasses: Record<SidebarPart, string> = {
-  root: 'relative flex h-full min-h-0 flex-col border-border bg-surface text-fg',
+  root: 'relative flex h-full min-h-0 flex-col border-border bg-surface text-fg data-[sidebar-side=left]:border-e data-[sidebar-side=right]:border-s',
   header: 'flex shrink-0 items-center gap-2 border-b border-border p-2',
   content: 'min-h-0 flex-1 overflow-y-auto p-2',
   footer: 'shrink-0 border-t border-border p-2',
@@ -121,8 +121,8 @@ const sidebarClasses: Record<SidebarPart, string> = {
   groupLabel: 'px-2 py-1 text-xs font-medium text-fg-muted',
   item: 'flex w-full items-center rounded-md text-sm text-fg',
   itemBody: 'flex min-w-0 flex-1 items-center gap-2',
-  itemAction: 'flex min-w-0 flex-1 items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm hover:bg-surface-2 focus-visible:outline-focus',
-  interactiveContent: 'ml-auto shrink-0',
+  itemAction: 'flex min-w-0 flex-1 items-center gap-2 rounded-md px-2 py-1.5 text-start text-sm hover:bg-surface-2 focus-visible:outline-focus',
+  interactiveContent: 'ms-auto shrink-0',
   trigger: 'inline-flex size-8 shrink-0 items-center justify-center rounded-md text-fg-muted hover:bg-surface-2 hover:text-fg focus-visible:outline-focus',
   rail: 'absolute inset-y-0 z-10 w-1 cursor-col-resize touch-none bg-transparent hover:bg-primary/40 focus-visible:bg-primary/40 focus-visible:outline-focus',
 };
@@ -130,13 +130,17 @@ const sidebarStructure: Record<SidebarPart, string> = {
   root: 'relative flex h-full min-h-0 flex-col', header: 'flex shrink-0 items-center',
   content: 'min-h-0 flex-1 overflow-y-auto', footer: 'shrink-0', group: '', groupLabel: '',
   item: 'flex w-full items-center', itemBody: 'flex min-w-0 flex-1 items-center',
-  itemAction: 'flex min-w-0 flex-1 items-center', interactiveContent: 'ml-auto shrink-0',
+  itemAction: 'flex min-w-0 flex-1 items-center', interactiveContent: 'ms-auto shrink-0',
   trigger: 'inline-flex size-8 shrink-0 items-center justify-center',
   rail: 'absolute inset-y-0 z-10 w-1 cursor-col-resize touch-none',
 };
 const defaultValidate = (value: unknown): value is SidebarStoredState => !!value && typeof value === 'object' &&
   typeof (value as SidebarStoredState).collapsed === 'boolean' &&
   Number.isFinite((value as SidebarStoredState).width);
+
+const kebab = (value: string) => value.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`);
+/** `data-slot` value of a part: `sidebar` on the root, `sidebar-<part>` on parts. */
+const slotName = (part: SidebarPart) => (part === 'root' ? 'sidebar' : `sidebar-${kebab(part)}`);
 
 function clamp(value: number, min: number, max: number) {
   return Math.min(max, Math.max(min, value));
@@ -157,7 +161,7 @@ export function useSidebar(): SidebarContextValue {
 function partProps(part: Exclude<SidebarPart, 'root'>, context: SidebarContextValue, extraClass?: string, defaultProps?: Record<string, unknown>) {
   const state: SidebarState = { collapsed: context.collapsed, width: context.width, side: context.side, unstyled: context.unstyled };
   return mergePartProps(
-    { 'data-slot': part, className: cn(sidebarStructure[part], context.unstyled ? undefined : sidebarClasses[part], stateValue(context.classNames?.[part], state), extraClass), style: stateValue(context.styles?.[part], state) },
+    { 'data-slot': slotName(part), className: cn(sidebarStructure[part], context.unstyled ? undefined : sidebarClasses[part], stateValue(context.classNames?.[part], state), extraClass), style: stateValue(context.styles?.[part], state) },
     stateValue(context.slotProps?.[part] as SidebarSlotValue<Record<string, unknown>> | undefined, state),
     defaultProps,
   );
@@ -271,7 +275,7 @@ function SidebarRoot<C extends ElementType = 'nav'>(input: SidebarProps<C>) {
   const Root = slots?.root ?? as ?? 'nav';
   const rootSlot = stateValue(slotProps?.root as SidebarSlotValue<Record<string, unknown>> | undefined, state);
   const mergedRoot = mergePartProps(
-    { 'data-slot': 'root', id, 'data-sidebar-side': side, 'data-sidebar-collapsed': controlledCollapsed, 'aria-label': 'Sidebar', className: cn(sidebarStructure.root, unstyled ? undefined : sidebarClasses.root, stateValue(classNames?.root, state), className), style: { width: controlledCollapsed ? collapsedSize : currentWidth, flex: '0 0 auto', ...stateValue(styles?.root, state), ...style } },
+    { 'data-slot': slotName('root'), id, 'data-sidebar-side': side, 'data-sidebar-collapsed': controlledCollapsed, 'aria-label': 'Sidebar', className: cn(sidebarStructure.root, unstyled ? undefined : sidebarClasses.root, stateValue(classNames?.root, state), className), style: { width: controlledCollapsed ? collapsedSize : currentWidth, flex: '0 0 auto', ...stateValue(styles?.root, state), ...style } },
     native as Record<string, unknown>,
     rootSlot,
   );
@@ -288,7 +292,6 @@ function SidebarRoot<C extends ElementType = 'nav'>(input: SidebarProps<C>) {
   );
 }
 
-export const Sidebar = SidebarRoot;
 
 export type SidebarElementProps<C extends ElementType = 'div'> = Omit<ComponentPropsWithRef<C>, 'part' | 'as' | 'ref'> & {
   as?: C;
@@ -338,12 +341,12 @@ export function IconLabel<C extends ElementType = 'span'>({ icon, label, collaps
   const Root = slots?.root ?? as ?? 'span';
   const Icon = slots?.icon ?? FoundationIcon;
   const Label = slots?.label ?? FoundationText;
-  const rootProps = mergePartProps({ 'data-slot': 'root', className: cn('inline-flex min-w-0 items-center', !unstyled && 'gap-2', classNames?.root, className), style: styles?.root }, slotProps?.root as Record<string, unknown> | undefined, props as Record<string, unknown>, { ref });
+  const rootProps = mergePartProps({ 'data-slot': 'icon-label', className: cn('inline-flex min-w-0 items-center', !unstyled && 'gap-2', classNames?.root, className), style: styles?.root }, slotProps?.root as Record<string, unknown> | undefined, props as Record<string, unknown>, { ref });
   if (slots?.root) rootProps.as = as ?? 'span';
   rootProps.ref = composeRefs(ref, slotProps?.root?.ref as Ref<unknown> | undefined);
   return createElement(Root as ElementType, rootProps as any,
-    icon == null ? null : createElement(Icon, mergePartProps({ ...(!slots?.icon && { unstyled }), 'data-slot': 'icon', 'aria-hidden': true, className: cn('inline-flex shrink-0 items-center justify-center', classNames?.icon), style: styles?.icon }, slotProps?.icon as Record<string, unknown> | undefined), icon),
-    label == null ? null : createElement(Label, mergePartProps({ ...(!slots?.label && { unstyled }), 'data-slot': 'label', className: cn('min-w-0 truncate', classNames?.label), style: styles?.label }, slotProps?.label as Record<string, unknown> | undefined, { hidden: collapsed, inert: collapsed }), label),
+    icon == null ? null : createElement(Icon, mergePartProps({ ...(!slots?.icon && { unstyled }), 'data-slot': 'icon-label-icon', 'aria-hidden': true, className: cn('inline-flex shrink-0 items-center justify-center', classNames?.icon), style: styles?.icon }, slotProps?.icon as Record<string, unknown> | undefined), icon),
+    label == null ? null : createElement(Label, mergePartProps({ ...(!slots?.label && { unstyled }), 'data-slot': 'icon-label-label', className: cn('min-w-0 truncate', classNames?.label), style: styles?.label }, slotProps?.label as Record<string, unknown> | undefined, { hidden: collapsed, inert: collapsed }), label),
   );
 }
 
@@ -378,7 +381,7 @@ export function SidebarItem({ label, icon, active = false, disabled = false, hre
     : { type: 'button', 'aria-current': active ? 'page' : undefined, disabled };
   if (isCollapsed && typeof label === 'string') itemDefaults['aria-label'] = label;
   const item = mergePartProps(itemDefaults, props as Record<string, unknown>, stateValue(context.slotProps?.itemAction as SidebarSlotValue<Record<string, unknown>> | undefined, state), slotProps?.action as Record<string, unknown> | undefined, {
-    'data-slot': 'itemAction', className: cn(sidebarStructure.itemAction, context.unstyled ? undefined : sidebarClasses.itemAction, stateValue(context.classNames?.itemAction, state)),
+    'data-slot': slotName('itemAction'), className: cn(sidebarStructure.itemAction, context.unstyled ? undefined : sidebarClasses.itemAction, stateValue(context.classNames?.itemAction, state)),
     style: stateValue(context.styles?.itemAction, state), onClick: disabled ? (event: React.MouseEvent<HTMLElement>) => event.preventDefault() : onClick, ref,
   });
   if (disabled) {
@@ -389,10 +392,10 @@ export function SidebarItem({ label, icon, active = false, disabled = false, hre
   const Body = slots?.body ?? context.slots?.itemBody ?? 'span';
   const Primary = slots?.action ?? context.slots?.itemAction ?? Component;
   const body = children ?? <IconLabel icon={icon} label={label} collapsed={isCollapsed} unstyled={context.unstyled} />;
-  const bodyProps = mergePartProps({ 'data-slot': 'itemBody', className: cn(context.unstyled ? undefined : sidebarClasses.itemBody, stateValue(context.classNames?.itemBody, state)), style: stateValue(context.styles?.itemBody, state), title: isCollapsed && typeof label === 'string' ? label : undefined }, stateValue(context.slotProps?.itemBody as SidebarSlotValue<Record<string, unknown>> | undefined, state), slotProps?.body as Record<string, unknown> | undefined);
-  const row = mergePartProps({ 'data-slot': 'item', className: itemClass, style: stateValue(context.styles?.item, state) }, stateValue(context.slotProps?.item as SidebarSlotValue<Record<string, unknown>> | undefined, state));
+  const bodyProps = mergePartProps({ 'data-slot': slotName('itemBody'), className: cn(context.unstyled ? undefined : sidebarClasses.itemBody, stateValue(context.classNames?.itemBody, state)), style: stateValue(context.styles?.itemBody, state), title: isCollapsed && typeof label === 'string' ? label : undefined }, stateValue(context.slotProps?.itemBody as SidebarSlotValue<Record<string, unknown>> | undefined, state), slotProps?.body as Record<string, unknown> | undefined);
+  const row = mergePartProps({ 'data-slot': slotName('item'), className: itemClass, style: stateValue(context.styles?.item, state) }, stateValue(context.slotProps?.item as SidebarSlotValue<Record<string, unknown>> | undefined, state));
   const Interactive = slots?.interactiveContent ?? context.slots?.interactiveContent ?? 'span';
-  const interactiveProps = mergePartProps({ 'data-slot': 'interactiveContent', className: cn(context.unstyled ? undefined : sidebarClasses.interactiveContent, stateValue(context.classNames?.interactiveContent, state)), style: stateValue(context.styles?.interactiveContent, state) }, stateValue(context.slotProps?.interactiveContent as SidebarSlotValue<Record<string, unknown>> | undefined, state), slotProps?.interactiveContent as Record<string, unknown> | undefined);
+  const interactiveProps = mergePartProps({ 'data-slot': slotName('interactiveContent'), className: cn(context.unstyled ? undefined : sidebarClasses.interactiveContent, stateValue(context.classNames?.interactiveContent, state)), style: stateValue(context.styles?.interactiveContent, state) }, stateValue(context.slotProps?.interactiveContent as SidebarSlotValue<Record<string, unknown>> | undefined, state), slotProps?.interactiveContent as Record<string, unknown> | undefined);
   return createElement('div', row,
     createElement(Primary, item, createElement(Body, bodyProps, body)),
     interactiveContent == null ? null : createElement(Interactive, interactiveProps, interactiveContent),
@@ -412,6 +415,9 @@ export function SidebarTrigger<C extends ElementType = 'button'>({ children, as,
   const slot = stateValue(context.slotProps?.trigger as SidebarSlotValue<Record<string, unknown>> | undefined, state);
   const slotOnClick = slot?.onClick as ((event: React.MouseEvent<HTMLElement>) => void) | undefined;
   const defaultName = context.collapsed ? 'Expand sidebar' : 'Collapse sidebar';
+  // A chevron pointing the way the sidebar will move: toward its own edge to collapse, away from it to expand.
+  const towardEdge = context.collapsed === (context.side === 'right');
+  const chevron = towardEdge ? iconPaths.chevron.open : iconPaths.chevron.closed;
   const triggerProps = partProps('trigger', context, className, {
     type: 'button', 'aria-label': props['aria-label'] ?? (children == null ? defaultName : undefined), 'aria-expanded': !context.collapsed,
     'aria-controls': context.contentId,
@@ -422,7 +428,8 @@ export function SidebarTrigger<C extends ElementType = 'button'>({ children, as,
     if (!event.defaultPrevented) slotOnClick?.(event);
     if (!event.defaultPrevented && !triggerProps.disabled && context.collapsible) context.toggleCollapsed();
   };
-  return createElement(Component, triggerProps, children ?? (context.collapsed ? '›' : '‹'));
+  if (!context.collapsible) return null;
+  return createElement(Component, triggerProps, children ?? <FoundationIcon path={chevron} unstyled={context.unstyled} />);
 }
 
 export type SidebarRailProps<C extends ElementType = 'div'> = Omit<ComponentPropsWithRef<C>, 'as' | 'ref' | 'onPointerDown' | 'onKeyDown'> & {
@@ -499,5 +506,18 @@ export function SidebarRail<C extends ElementType = 'div'>({ as, ref, label = 'S
     if (!event.defaultPrevented) slotKeyDown?.(event);
     if (!event.defaultPrevented) changeByKey(event);
   };
+  if (context.collapsed) return null;
   return createElement(Component, railProps);
 }
+
+/** The Sidebar root; its parts are reached by dot notation (`Sidebar.Item`). */
+export const Sidebar = Object.assign(SidebarRoot, {
+  Header: SidebarHeader,
+  Content: SidebarContent,
+  Footer: SidebarFooter,
+  Group: SidebarGroup,
+  GroupLabel: SidebarGroupLabel,
+  Item: SidebarItem,
+  Trigger: SidebarTrigger,
+  Rail: SidebarRail,
+});

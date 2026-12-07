@@ -1,14 +1,6 @@
 export {
   IconLabel,
   Sidebar,
-  SidebarContent,
-  SidebarFooter,
-  SidebarGroup,
-  SidebarGroupLabel,
-  SidebarHeader,
-  SidebarItem,
-  SidebarRail,
-  SidebarTrigger,
   useSidebar,
 } from './Sidebar';
 export { sidebarDescriptor, sidebarOptionsSchema } from './descriptor';

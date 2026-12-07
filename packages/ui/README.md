@@ -2,7 +2,7 @@
 
 Reusable React UI components, including AI-chat families built on [HeroUI v3](https://heroui.com) and independent ABMEX primitives and Sidebar parts. Chat families originate in [Merlyn](../../README.md); the [Sidebar guide](./Sidebar.md) covers public parts, working compositions, styling and state ownership.
 
-Chat components render and emit intent rather than owning provider plumbing. Their `// WIRING:` comments identify host integrations. Sidebar state adds optional durable preferences and replaceable storage; its demos provide explicit local fixtures and accept host search/navigation adapters. No application-specific provider is required by the reusable Sidebar library.
+Chat components render and emit intent rather than owning provider plumbing. Their `// WIRING:` comments identify host integrations. Sidebar state adds optional durable preferences and replaceable storage; its example compositions live outside the package in `demo-sidebar`. No application-specific provider is required by the reusable Sidebar library.
 
 ## Install
 

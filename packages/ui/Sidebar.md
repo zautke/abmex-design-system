@@ -1,40 +1,61 @@
-# Sidebar capability
+# Sidebar
 
-Import working compositions or build your own from the public parts. React19 and Tailwind4 are supported. Import `@abmex/ui/styles.css` for complete compiled styling; Tailwind consumers can instead import `@abmex/ui/tailwind.css` and register their own source paths. ABMEX theme roles remain the color authority.
-
-```tsx
-import '@abmex/ui/styles.css';
-import { RecipeSearchSidebarDemo } from '@abmex/ui/sidebar-search';
-import { SidebarDemo, InspectorSidebarDemo } from '@abmex/ui/sidebar-demo';
-
-export function Examples() {
-  return <><RecipeSearchSidebarDemo /><SidebarDemo /><InspectorSidebarDemo /></>;
-}
-```
-
-Recipe search uses explicit local fixtures. Pass `search({query, mode, limit, signal})` to connect a real service; it returns recipe results. Modes and Analytics/Documentation/Settings have actual content destinations. No backend or application router is imported into the library.
+A collapsible, resizable side panel for navigation or tools. A compound: the root `Sidebar` is the one runtime export and its parts are reached by dot notation. Import `@abmex/ui/styles.css` for compiled styling, or `@abmex/ui/tailwind.css` if you run Tailwind yourself. Theme role tokens are the colour authority.
 
 ```tsx
-import { Sidebar, SidebarHeader, SidebarContent, SidebarItem } from '@abmex/ui/sidebar';
+import { Sidebar } from '@abmex/ui/sidebar';
 
 <Sidebar side="left" defaultWidth={320} collapseToIcons
-  persistence={{key: 'workspace.navigation', syncAcrossTabs: true}}
-  classNames={{root: 'border-r', itemAction: 'rounded-none'}}>
-  <SidebarHeader>Workspace</SidebarHeader>
-  <SidebarContent>
-    <SidebarItem href="/projects" label="Projects" icon={<ProjectIcon />} />
-    <SidebarItem label="Details" onClick={showDetails}
-      interactiveContent={<button aria-label="More details" onClick={showMore}>…</button>} />
-  </SidebarContent>
+  persistence={{ key: 'workspace.navigation', storage: window.localStorage }}>
+  <Sidebar.Header>Workspace</Sidebar.Header>
+  <Sidebar.Content>
+    <Sidebar.Group>
+      <Sidebar.GroupLabel>Projects</Sidebar.GroupLabel>
+      <Sidebar.Item href="/projects" label="Projects" icon={<ProjectIcon />} active />
+      <Sidebar.Item label="Details" onClick={showDetails}
+        interactiveContent={<button aria-label="More details" onClick={showMore}>…</button>} />
+    </Sidebar.Group>
+  </Sidebar.Content>
+  <Sidebar.Footer>…</Sidebar.Footer>
 </Sidebar>
 ```
 
-Root supports native attributes and target-aware `as`/ref. `slots` replace named parts; `slotProps` configure them. `classNames` and `styles` accept static values or Sidebar-state callbacks. Classes resolve Tailwind conflicts, inline styles merge by property, consumer event handlers run before cancelable built-in behavior. Required hidden/inert/disabled semantics remain protected. Custom replacement components own forwarding props/ref and preserving their behavior.
+## Anatomy
 
-Default root includes a toggle and resize rail. Use `showToggle={false}` or `showRail={false}` to place your own public `SidebarTrigger`/`SidebarRail`. Left/right width, min/max, collapsed width, collapse-to-icons and collapse capability are configurable. Rail supports pointer drag, arrows, Shift acceleration and Home/End, with unmount cleanup. Ordinary navigation uses links/buttons, not menu roles. Trailing controls are siblings, never nested actions.
+| Part | `data-slot` | Element |
+|---|---|---|
+| `Sidebar` | `sidebar` | `nav` (`as` changes it) |
+| `Sidebar.Header`, `.Content`, `.Footer` | `sidebar-header`, `sidebar-content`, `sidebar-footer` | `div` |
+| `Sidebar.Group`, `.GroupLabel` | `sidebar-group`, `sidebar-group-label` | `div role="group"`, `div` |
+| `Sidebar.Item` | `sidebar-item` row, `sidebar-item-action`, `sidebar-item-body`, `sidebar-interactive-content` | `a` with `href`, otherwise `button` |
+| `Sidebar.Trigger` | `sidebar-trigger` | `button`; renders nothing when `collapsible` is false |
+| `Sidebar.Rail` | `sidebar-rail` | `div role="separator"`; renders nothing while collapsed |
 
-Controlled `collapsed`/`width` and callbacks override memory/stored state. Without persistence, instances are independent in memory. Supply a stable key to enable versioned localStorage, or replace storage/migration/validation/error handling. `syncAcrossTabs` is opt-in; malformed data is preserved and errors are typed. External controlled state stays authoritative. `useControllableState` and `usePersistentState` are available through the lean `@abmex/ui/state` entry and root exports. Collapsed content stays mounted; hidden controls are inert. No undo/redo behavior is implied.
+`useSidebar()` reads the state (`collapsed`, `setCollapsed`, `toggleCollapsed`, `width`, `setWidth`, `side`, limits) from any descendant. Parts outside a `Sidebar` throw.
 
-`IconLabel`, `Text`, `Icon`, `Button`, `IconButton`, `BaseLayoutContainer` and `LayoutContainer` are public reusable layers. `sidebarDescriptor` and `sidebarOptionsSchema` expose serializable discovery metadata; full TypeScript declarations define callbacks, refs and replacements. `ComponentDefaultsProvider` supplies scoped defaults, with instance overrides.
+## Behaviour
 
-Run local examples with `pnpm build && pnpm build:sidebar-demo && pnpm demo:sidebar`. Set APP_HOST and APP_PORT in `demo-sidebar/.env`; host must bind0.0.0.0. Production validation uses Vite preview of the built app. Tests and build results are recorded under `docs/skill-iterations/005`; live release acceptance remains a separate gate.
+- The root renders a trigger and a rail by default. `showToggle={false}` or `showRail={false}` lets you place your own `Sidebar.Trigger` or `Sidebar.Rail`.
+- The trigger's chevron points the way the sidebar will move and morphs where the browser animates the CSS `d` property, using `--toggle-duration`; reduced motion switches instantly.
+- Keyboard: the trigger is a button (`aria-expanded`, `aria-controls`). The rail takes focus; Left and Right arrows resize by `step` (Shift for five steps), Home and End go to the minimum and maximum.
+- `collapsed`/`defaultCollapsed`/`onCollapsedChange` and `width`/`defaultWidth`/`onWidthChange` follow the controlled and uncontrolled pattern. Widths are CSS pixels.
+- Without `persistence` each instance keeps its state in memory. With a `persistence.key` the state is stored, versioned and validated; pass `storage` to choose where, otherwise the browser's `localStorage` is used.
+- Collapsed content stays mounted and is inert; with `collapseToIcons` the items keep their icons and take their label as accessible name.
+
+Styling channels follow the Base Component Contract: `as`, `unstyled`, `slots`, `slotProps`, `classNames`, `styles`, and `Sidebar` defaults through `ComponentDefaultsProvider`.
+
+## Moving from `@braisenly/ui`
+
+| `@braisenly/ui` | `@abmex/ui` |
+|---|---|
+| `SidebarTrigger`, `SidebarRail`, `SidebarItem` | `Sidebar.Trigger`, `Sidebar.Rail`, `Sidebar.Item` |
+| `SidebarSection` | `Sidebar.Group` (with `Sidebar.GroupLabel`); `position="bottom"` is `Sidebar.Footer` |
+| `extendable` | `showRail` (default `true`) |
+| widths in `rem` | widths in pixels |
+| `isActive` on items | `active` |
+| `useSidebar().isCollapsed`, `setIsCollapsed`, `sidebarWidth`, `setSidebarWidth` | `collapsed`, `setCollapsed`, `width`, `setWidth` |
+| `ToggleIcon` with `IconPaths` | `<Icon path={open ? iconPaths.menu.open : iconPaths.menu.closed} />` from `@abmex/ui/primitives` |
+
+## Examples
+
+Working compositions (a navigation sidebar, an inspector, a search sidebar) live in `demo-sidebar/src/compositions/` and are not part of the published package. Run them with `pnpm build && pnpm demo:sidebar` (the demo reads the compiled `styles.css`); `demo-sidebar/.env` sets `APP_HOST` and `APP_PORT`.

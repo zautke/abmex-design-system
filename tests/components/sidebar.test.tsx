@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { createRef, useState } from 'react';
 import type { ComponentProps } from 'react';
-import { IconLabel, Sidebar, SidebarContent, SidebarHeader, SidebarItem, SidebarTrigger, SidebarRail, useSidebar } from '../../packages/ui/src/components/sidebar';
+import { IconLabel, Sidebar, useSidebar } from '../../packages/ui/src/components/sidebar';
 
 afterEach(cleanup);
 
@@ -34,7 +34,7 @@ describe('Sidebar', () => {
     expect((screen.getByRole('textbox', { name: 'Label draft' }) as HTMLInputElement).value).toBe('edited');
   });
   it('retains essential layout and resize structure when unstyled', () => {
-    render(<Sidebar unstyled><SidebarContent>Body</SidebarContent></Sidebar>);
+    render(<Sidebar unstyled><Sidebar.Content>Body</Sidebar.Content></Sidebar>);
     const root = screen.getByRole('navigation');
     expect(root.className).toContain('flex');
     expect(root.className).not.toContain('bg-surface');
@@ -43,7 +43,7 @@ describe('Sidebar', () => {
   it('merges rail callback, slot and instance styles property by property', () => {
     render(<Sidebar showRail={false} styles={{ rail: state => ({ opacity: state.collapsed ? 0.5 : 1, color: 'red' }) }}
       slotProps={{ rail: { style: { backgroundColor: 'blue' } } }}>
-      <SidebarRail style={{ width: 8 }} />
+      <Sidebar.Rail style={{ width: 8 }} />
     </Sidebar>);
     const rails = screen.getAllByRole('separator');
     const rail = rails.find(element => element.style.width === '8px')!;
@@ -53,7 +53,7 @@ describe('Sidebar', () => {
     expect(rail.style.right).toBe('0px');
   });
   it('toggles by default while preserving mounted hidden content and removing it from interaction', () => {
-    render(<Sidebar><SidebarHeader>Workspace</SidebarHeader><SidebarContent><button>Focusable item</button></SidebarContent></Sidebar>);
+    render(<Sidebar><Sidebar.Header>Workspace</Sidebar.Header><Sidebar.Content><button>Focusable item</button></Sidebar.Content></Sidebar>);
     const content = screen.getByText('Focusable item').parentElement;
     fireEvent.click(screen.getByRole('button', { name: 'Collapse sidebar' }));
     expect(content?.hasAttribute('inert')).toBe(true);
@@ -64,7 +64,7 @@ describe('Sidebar', () => {
 
   it('keeps hidden content inert when consumer slot props attempt to expose it', () => {
     render(<Sidebar defaultCollapsed slotProps={{ content: { hidden: false, inert: false, 'aria-hidden': false } }}>
-      <SidebarContent><button>Still hidden</button></SidebarContent>
+      <Sidebar.Content><button>Still hidden</button></Sidebar.Content>
     </Sidebar>);
     const content = screen.getByText('Still hidden').parentElement;
     expect(content?.hasAttribute('hidden')).toBe(true);
@@ -86,7 +86,7 @@ describe('Sidebar', () => {
   });
 
   it('resizes with keyboard and clamps to configured bounds', () => {
-    render(<Sidebar minWidth={220} maxWidth={340} defaultWidth={280}><SidebarContent>Pane</SidebarContent></Sidebar>);
+    render(<Sidebar minWidth={220} maxWidth={340} defaultWidth={280}><Sidebar.Content>Pane</Sidebar.Content></Sidebar>);
     const rail = screen.getByRole('separator', { name: 'Sidebar width' });
     fireEvent.keyDown(rail, { key: 'End' });
     expect(rail.getAttribute('aria-valuenow')).toBe('340');
@@ -98,7 +98,7 @@ describe('Sidebar', () => {
 
   it('resizes by pointer and removes active drag listeners when unmounted', () => {
     const remove = vi.spyOn(window, 'removeEventListener');
-    const view = render(<Sidebar defaultWidth={280}><SidebarContent>Pane</SidebarContent></Sidebar>);
+    const view = render(<Sidebar defaultWidth={280}><Sidebar.Content>Pane</Sidebar.Content></Sidebar>);
     const rail = screen.getByRole('separator');
     fireEvent.pointerDown(rail, { pointerId: 4, button: 0, clientX: 100 });
     fireEvent.pointerMove(window, { pointerId: 4, clientX: 125 });
@@ -123,7 +123,7 @@ describe('Sidebar', () => {
   });
 
   it('forwards the sidebar id to its root and derives content id from it', () => {
-    render(<Sidebar id="workspace"><SidebarContent>Pane</SidebarContent></Sidebar>);
+    render(<Sidebar id="workspace"><Sidebar.Content>Pane</Sidebar.Content></Sidebar>);
     expect(screen.getByRole('navigation').getAttribute('id')).toBe('workspace');
     expect(document.getElementById('workspace-content')).toBeTruthy();
   });
@@ -133,7 +133,7 @@ describe('Sidebar', () => {
       return <a data-custom-action="true" {...props} />;
     }
 
-    render(<Sidebar slots={{ itemAction: CustomAction }}><SidebarItem href="/home" label="Home" /></Sidebar>);
+    render(<Sidebar slots={{ itemAction: CustomAction }}><Sidebar.Item href="/home" label="Home" /></Sidebar>);
     expect(screen.getByRole('link', { name: 'Home' }).getAttribute('data-custom-action')).toBe('true');
   });
 
@@ -163,7 +163,7 @@ describe('Sidebar', () => {
       setItem: () => undefined,
     };
     render(<Sidebar maxWidth={300} persistence={{ key: 'sidebar', storage }}>
-      <SidebarContent>Pane</SidebarContent>
+      <Sidebar.Content>Pane</Sidebar.Content>
     </Sidebar>);
     const rail = screen.getByRole('separator', { name: 'Sidebar width' });
     await waitFor(() => expect(rail.getAttribute('aria-valuenow')).toBe('300'));
@@ -175,7 +175,7 @@ describe('Sidebar', () => {
     const keydown = vi.fn(event => event.preventDefault());
     const pointerdown = vi.fn(event => event.preventDefault());
     render(<Sidebar slotProps={{ rail: { onKeyDown: keydown, onPointerDown: pointerdown } }}>
-      <SidebarContent>Pane</SidebarContent>
+      <Sidebar.Content>Pane</Sidebar.Content>
     </Sidebar>);
     const rail = screen.getByRole('separator');
     fireEvent.keyDown(rail, { key: 'End' });
@@ -190,9 +190,10 @@ describe('Sidebar', () => {
     const values = new Map<string, string>();
     const storage = { getItem: (key: string) => values.get(key) ?? null, setItem: (key: string, value: string) => values.set(key, value) };
     const view = render(<Sidebar persistence={{ key: 'left-sidebar', storage }} defaultWidth={250}>
-      <SidebarContent>Saved content</SidebarContent></Sidebar>);
-    fireEvent.click(screen.getByRole('button', { name: 'Collapse sidebar' }));
+      <Sidebar.Content>Saved content</Sidebar.Content></Sidebar>);
     fireEvent.keyDown(screen.getByRole('separator'), { key: 'End' });
+    fireEvent.click(screen.getByRole('button', { name: 'Collapse sidebar' }));
+    expect(screen.queryByRole('separator')).toBeNull();
     await waitFor(() => expect(values.has('left-sidebar')).toBe(true));
     view.unmount();
     render(<Sidebar persistence={{ key: 'left-sidebar', storage }}><Probe name="restored" /></Sidebar>);
@@ -203,7 +204,7 @@ describe('Sidebar', () => {
     const ref = createRef<HTMLElement>();
     const itemRef = createRef<HTMLAnchorElement>();
     render(<Sidebar as="aside" ref={ref} classNames={{ root: 'custom-root', itemAction: 'primary-item' }} styles={{ itemAction: { color: 'red' } }} slotProps={{ itemAction: { title: 'Shared action' } }}>
-      <SidebarItem href="/home" ref={itemRef} label="Home" icon={<span>H</span>} slotProps={{ action: { title: 'Primary action' } }} interactiveContent={<button aria-label="Item options">…</button>} />
+      <Sidebar.Item href="/home" ref={itemRef} label="Home" icon={<span>H</span>} slotProps={{ action: { title: 'Primary action' } }} interactiveContent={<button aria-label="Item options">…</button>} />
     </Sidebar>);
     expect(ref.current?.tagName).toBe('ASIDE');
     expect(ref.current?.className).toContain('custom-root');
@@ -218,14 +219,14 @@ describe('Sidebar', () => {
 
   it('prevents disabled navigation links from activating', () => {
     const action = vi.fn();
-    render(<Sidebar><SidebarItem href="/disabled" label="Disabled" disabled onClick={action} /></Sidebar>);
+    render(<Sidebar><Sidebar.Item href="/disabled" label="Disabled" disabled onClick={action} /></Sidebar>);
     const link = screen.getByRole('link', { name: 'Disabled' });
     expect(fireEvent.click(link)).toBe(false);
     expect(action).not.toHaveBeenCalled();
   });
   it('protects disabled navigation semantics from consumer overrides', () => {
     render(<Sidebar slotProps={{ itemAction: { tabIndex: 0, 'aria-disabled': false } }}>
-      <SidebarItem href="/disabled" label="Protected" disabled tabIndex={0} aria-disabled={false} />
+      <Sidebar.Item href="/disabled" label="Protected" disabled tabIndex={0} aria-disabled={false} />
     </Sidebar>);
     const link = screen.getByRole('link', { name: 'Protected' });
     expect(link.tabIndex).toBe(-1);
@@ -233,7 +234,7 @@ describe('Sidebar', () => {
   });
 
   it('allows a consumer trigger callback to cancel the default toggle', () => {
-    render(<Sidebar showToggle={false}><SidebarTrigger onClick={event => event.preventDefault()}>Hold</SidebarTrigger><Probe name="state" /></Sidebar>);
+    render(<Sidebar showToggle={false}><Sidebar.Trigger onClick={event => event.preventDefault()}>Hold</Sidebar.Trigger><Probe name="state" /></Sidebar>);
     fireEvent.click(screen.getByRole('button', { name: 'Hold' }));
     expect(screen.getByLabelText('state state').textContent).toBe('false|280|left');
   });
@@ -241,10 +242,38 @@ describe('Sidebar', () => {
   it('runs trigger slot callbacks before its default toggle', () => {
     const slotClick = vi.fn(event => event.preventDefault());
     render(<Sidebar showToggle={false} slotProps={{ trigger: { onClick: slotClick } }}>
-      <SidebarTrigger>Hold</SidebarTrigger><Probe name="slot" />
+      <Sidebar.Trigger>Hold</Sidebar.Trigger><Probe name="slot" />
     </Sidebar>);
     fireEvent.click(screen.getByRole('button', { name: 'Hold' }));
     expect(slotClick).toHaveBeenCalledOnce();
     expect(screen.getByLabelText('slot state').textContent).toBe('false|280|left');
+  });
+
+  it('exposes parts by dot notation and marks every part with a sidebar data-slot', () => {
+    const { container } = render(<Sidebar>
+      <Sidebar.Header>Head</Sidebar.Header>
+      <Sidebar.Content><Sidebar.Group><Sidebar.GroupLabel>Group</Sidebar.GroupLabel><Sidebar.Item label="Home" /></Sidebar.Group></Sidebar.Content>
+      <Sidebar.Footer>Foot</Sidebar.Footer>
+    </Sidebar>);
+    const slots = [...container.querySelectorAll('[data-slot^="sidebar"]')].map(node => node.getAttribute('data-slot'));
+    for (const slot of ['sidebar', 'sidebar-header', 'sidebar-content', 'sidebar-group', 'sidebar-group-label', 'sidebar-item', 'sidebar-item-action', 'sidebar-item-body', 'sidebar-footer', 'sidebar-trigger', 'sidebar-rail']) {
+      expect(slots).toContain(slot);
+    }
+  });
+
+  it('draws a chevron that points the way the sidebar will move, on either side', () => {
+    const d = () => document.querySelector('[data-slot="sidebar-trigger"] path')?.getAttribute('d');
+    const { unmount } = render(<Sidebar />);
+    expect(d()).toBe('M15 6 L9 12 L15 18');
+    fireEvent.click(screen.getByRole('button', { name: 'Collapse sidebar' }));
+    expect(d()).toBe('M9 6 L15 12 L9 18');
+    unmount();
+    render(<Sidebar side="right" />);
+    expect(d()).toBe('M9 6 L15 12 L9 18');
+  });
+
+  it('renders no trigger when the sidebar is not collapsible, even one placed by hand', () => {
+    render(<Sidebar collapsible={false}><Sidebar.Trigger /></Sidebar>);
+    expect(screen.queryByRole('button')).toBeNull();
   });
 });

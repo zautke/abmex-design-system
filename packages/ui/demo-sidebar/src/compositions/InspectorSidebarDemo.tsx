@@ -1,15 +1,6 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarFooter,
-  SidebarGroup,
-  SidebarGroupLabel,
-  SidebarHeader,
-  SidebarItem,
-  SidebarTrigger,
-} from '../sidebar';
+import { Sidebar } from '../../../src/components/sidebar';
 
 export interface InspectorSidebarDemoProps {
   title?: string;
@@ -62,15 +53,15 @@ export function InspectorSidebarDemo({
         onCollapsedChange={onCollapsedChange}
         slotProps={{ rail: { 'aria-label': 'Resize inspector' } }}
       >
-        <SidebarHeader className="flex items-center justify-between gap-2">
+        <Sidebar.Header className="flex items-center justify-between gap-2">
           {header ?? <span className="text-sm font-semibold text-fg-strong">Inspector</span>}
-          <SidebarTrigger aria-label="Toggle inspector width" />
-        </SidebarHeader>
-        <SidebarContent>
-          <SidebarGroup>
-            <SidebarGroupLabel>Selection</SidebarGroupLabel>
+          <Sidebar.Trigger aria-label="Toggle inspector width" />
+        </Sidebar.Header>
+        <Sidebar.Content>
+          <Sidebar.Group>
+            <Sidebar.GroupLabel>Selection</Sidebar.GroupLabel>
             {panels.map(panel => (
-              <SidebarItem
+              <Sidebar.Item
                 key={panel.id}
                 label={panel.label}
                 icon={<span aria-hidden="true">{panel.icon}</span>}
@@ -84,7 +75,7 @@ export function InspectorSidebarDemo({
                 ) : undefined}
               />
             ))}
-          </SidebarGroup>
+          </Sidebar.Group>
           <div className="mx-3 my-3 border-t border-border pt-4">
             {content ?? (
               <div className="space-y-4 px-1">
@@ -103,10 +94,10 @@ export function InspectorSidebarDemo({
               </div>
             )}
           </div>
-        </SidebarContent>
-        <SidebarFooter>
+        </Sidebar.Content>
+        <Sidebar.Footer>
           {footer ?? <p className="px-3 py-2 text-xs text-fg-muted">Contextual controls · local fixture</p>}
-        </SidebarFooter>
+        </Sidebar.Footer>
       </Sidebar>
     </section>
   );

@@ -1,8 +1,9 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import { InspectorSidebarDemo, SidebarDemo } from '../../packages/ui/src/components/sidebar-demo';
-import type { SidebarDemoItem } from '../../packages/ui/src/components/sidebar-demo';
+import { InspectorSidebarDemo } from '../../packages/ui/demo-sidebar/src/compositions/InspectorSidebarDemo';
+import { SidebarDemo } from '../../packages/ui/demo-sidebar/src/compositions/SidebarDemo';
+import type { SidebarDemoItem } from '../../packages/ui/demo-sidebar/src/compositions/SidebarDemo';
 
 afterEach(cleanup);
 

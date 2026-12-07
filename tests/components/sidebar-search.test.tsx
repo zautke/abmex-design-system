@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { RecipeSearchSidebarDemo } from '../../packages/ui/src/components/sidebar-search';
+import { RecipeSearchSidebarDemo } from '../../packages/ui/demo-sidebar/src/compositions/RecipeSearchSidebarDemo';
 afterEach(cleanup);
 describe('donor search composition', () => {
   it('submits local recipes and navigates to useful utility content', async () => {

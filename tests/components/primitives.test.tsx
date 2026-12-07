@@ -295,4 +295,21 @@ describe('foundation public contract', () => {
     expect(screen.getByText('Inner').dataset.size).toBe('lg');
     expect(screen.getByText('Inner').dataset.variant).toBe('outline');
   });
+
+  it('draws a path icon, keeps children first, and exposes the toggle path pairs', () => {
+    const { container, rerender } = render(<primitives.Icon path={primitives.iconPaths.menu.closed} />);
+    const path = () => container.querySelector('[data-slot="root"] svg path');
+    expect(path()?.getAttribute('d')).toBe(primitives.iconPaths.menu.closed);
+    expect(container.querySelector('svg')?.getAttribute('viewBox')).toBe('0 0 24 24');
+    rerender(<primitives.Icon path={primitives.iconPaths.menu.open} />);
+    expect(path()?.getAttribute('d')).toBe(primitives.iconPaths.menu.open);
+    rerender(<primitives.Icon path={primitives.iconPaths.menu.open}><b>own</b></primitives.Icon>);
+    expect(path()).toBeNull();
+    expect(container.textContent).toBe('own');
+    for (const pair of Object.values(primitives.iconPaths)) expect(pair.open).not.toBe(pair.closed);
+    const commands = (d: string) => d.replace(/[^A-Z]/g, '');
+    for (const name of ['menu', 'chevron', 'arrow'] as const) {
+      expect(commands(primitives.iconPaths[name].open).length).toBe(commands(primitives.iconPaths[name].closed).length);
+    }
+  });
 });
