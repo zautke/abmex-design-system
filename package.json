@@ -7,6 +7,8 @@
     "build": "pnpm -r --if-present build",
     "typecheck": "pnpm -r --if-present typecheck",
     "test": "vitest run",
+    "demo:sidebar": "pnpm --filter @abmex/ui exec vite --config demo-sidebar/vite.config.ts",
+    "build:sidebar-demo": "pnpm --filter @abmex/ui exec vite build --config demo-sidebar/vite.config.ts",
     "check": "pnpm check:governance && pnpm build && pnpm typecheck && pnpm test && node --test tests/package-css.test.mjs && pnpm test:types && python3 -B packages/themes/src/phosphor/build/test_build.py",
     "check:governance": "node scripts/check-governance.mjs",
     "ci:postpublish:github": "node scripts/create-tags-and-releases.mjs",
