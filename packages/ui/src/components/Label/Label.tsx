@@ -8,8 +8,8 @@ import { Label as EngineLabel } from '@heroui/react';
 import { cn } from '../../utils/cn';
 import { mergePartProps, resolveState } from '../../primitives/foundation/contract';
 import type { PropBag, StateValue } from '../../primitives/foundation/contract';
-import { FieldContext, renderElement, stateAttributes } from './part';
-import type { RootContractProps } from './part';
+import { FieldContext, renderElement, stateAttributes } from '../../internal/field';
+import type { RootContractProps } from '../../internal/field';
 
 export interface LabelState {
   unstyled: boolean;

@@ -27,6 +27,15 @@
     "packages/ui/src/components/theme/ThemeEditorPanel.tsx": 8
   },
   "heroui-import": {
+    "packages/ui/src/components/Checkbox/Checkbox.tsx": 1,
+    "packages/ui/src/components/FormSection/FormSection.tsx": 1,
+    "packages/ui/src/components/Input/Input.tsx": 1,
+    "packages/ui/src/components/Label/Label.tsx": 1,
+    "packages/ui/src/components/RadioGroup/RadioGroup.tsx": 1,
+    "packages/ui/src/components/Select/Select.tsx": 1,
+    "packages/ui/src/components/Slider/Slider.tsx": 1,
+    "packages/ui/src/components/Switch/Switch.tsx": 1,
+    "packages/ui/src/components/Textarea/Textarea.tsx": 1,
     "packages/ui/src/components/chat/MessageViewToggle.tsx": 1,
     "packages/ui/src/components/chat/ModelBadgeRow.tsx": 1,
     "packages/ui/src/components/chat/ScrollResumeButton.tsx": 1,
@@ -47,6 +56,7 @@
     "packages/ui/src/components/status/ModelPicker.tsx": 1,
     "packages/ui/src/components/status/SegmentedControl.tsx": 1,
     "packages/ui/src/components/theme/ThemeEditorPanel.tsx": 1,
+    "packages/ui/src/internal/field.tsx": 1,
     "packages/ui/src/primitives/CopyButton.tsx": 1
   },
   "consumer-name": {

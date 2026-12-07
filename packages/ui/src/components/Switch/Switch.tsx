@@ -10,9 +10,8 @@
 import type { ReactNode, Ref } from 'react';
 import { Switch as EngineSwitch } from '@heroui/react';
 import { cn } from '../../utils/cn';
-import { FieldContext, renderElement, renderRoot, splitChildren } from './part';
-import type { FieldState, RootContractProps } from './part';
-import { FieldDescription, FieldError } from './Field';
+import { FieldContext, FieldDescription, FieldError, renderElement, renderRoot, splitChildren } from '../../internal/field';
+import type { FieldState, RootContractProps } from '../../internal/field';
 
 export interface SwitchProps extends RootContractProps<FieldState> {
   checked?: boolean;
@@ -61,7 +60,7 @@ function Root({
       isInvalid={invalid}
       isRequired={required}
       inputRef={ref}
-      render={renderRoot({ as, slots, slotProps, className, style }, state, 'div', 'switch', 'flex flex-col gap-1 data-disabled:opacity-50')}
+      render={renderRoot({ as, slots, slotProps, className, style }, state, 'div', 'switch', 'flex flex-col gap-1 data-disabled:opacity-disabled')}
     >
       <FieldContext value={{ slot: 'switch', name: 'Switch', state }}>
         <EngineSwitch.Content
@@ -73,7 +72,7 @@ function Root({
           <EngineSwitch.Control
             render={renderElement({
               tag: 'span', slot: 'switch-control', unstyled,
-              classes: cn('inline-flex shrink-0 items-center rounded-full border-2 border-transparent bg-border-strong motion-safe:transition-colors',
+              classes: cn('inline-flex shrink-0 items-center rounded-full border-2 border-transparent bg-border-strong motion-safe:transition-colors duration-fast',
                 'group-data-selected:bg-primary group-data-invalid:border-danger',
                 'group-data-focus-visible:outline-2 group-data-focus-visible:outline-offset-2 group-data-focus-visible:outline-focus',
                 TRACK[size]),
@@ -83,7 +82,7 @@ function Root({
             <EngineSwitch.Thumb
               render={renderElement({
                 tag: 'span', slot: 'switch-thumb', unstyled,
-                classes: cn('block rounded-full bg-field shadow-field motion-safe:transition-transform', THUMB[size]),
+                classes: cn('block rounded-full bg-field shadow-field motion-safe:transition-transform duration-fast', THUMB[size]),
               })}
             />
           </EngineSwitch.Control>

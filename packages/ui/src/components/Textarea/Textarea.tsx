@@ -6,12 +6,11 @@ import type { ComponentPropsWithRef, Ref } from 'react';
 import { TextArea as EngineTextArea } from '@heroui/react';
 import { cn } from '../../utils/cn';
 import { composeRefs } from '../../primitives/foundation/contract';
-import { renderElement, useField, useUnstyled } from './part';
-import type { PartProps } from './part';
-import { FieldDescription, FieldError } from './Field';
-import { FIELD_BOX, TextControlContext, TextFieldRoot } from './Input';
-import type { TextFieldOwnProps } from './Input';
-import { Label } from './Label';
+import {
+  FIELD_BOX, FOCUS_RING, FieldDescription, FieldError, TextControlContext, TextFieldRoot, renderElement, useField, useUnstyled,
+} from '../../internal/field';
+import type { PartProps, TextFieldOwnProps } from '../../internal/field';
+import { Label } from '../Label';
 
 export interface TextareaProps extends TextFieldOwnProps {
   /** Visible lines. Default 3. */
@@ -28,7 +27,7 @@ export interface TextareaControlProps extends PartProps, Omit<ComponentPropsWith
 
 /** The native <textarea>. */
 function Control({ as, unstyled, className, style, ref, ...rest }: TextareaControlProps) {
-  const field = useField('Textarea.Control');
+  const field = useField('Textarea.Control', '<Textarea>');
   const text = useContext(TextControlContext);
   return (
     <EngineTextArea
@@ -37,8 +36,7 @@ function Control({ as, unstyled, className, style, ref, ...rest }: TextareaContr
       {...rest}
       render={renderElement({
         tag: 'textarea', slot: `${field.slot}-control`, unstyled: useUnstyled(unstyled), as,
-        classes: cn('min-h-20 w-full px-3 py-2 text-sm placeholder:text-fg-muted', FIELD_BOX,
-          'outline-none data-focus-visible:outline-2 data-focus-visible:outline-offset-2 data-focus-visible:outline-focus'),
+        classes: cn('min-h-20 w-full px-3 py-2 text-sm placeholder:text-fg-muted', FIELD_BOX, FOCUS_RING),
         props: { className, style, ref: composeRefs(text.controlRef as Ref<HTMLTextAreaElement>, ref) },
       })}
     />

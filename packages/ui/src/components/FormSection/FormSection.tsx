@@ -18,8 +18,8 @@ import { Fieldset as EngineFieldset } from '@heroui/react';
 import { cn } from '../../utils/cn';
 import { mergePartProps, resolveState } from '../../primitives/foundation/contract';
 import type { PropBag, StateValue } from '../../primitives/foundation/contract';
-import { renderElement, splitChildren } from './part';
-import type { PartProps, RootContractProps } from './part';
+import { renderElement, splitChildren } from '../../internal/field';
+import type { PartProps, RootContractProps } from '../../internal/field';
 
 export interface FormSectionState {
   unstyled: boolean;
@@ -52,7 +52,7 @@ function Root({ as, unstyled = false, slots, slotProps, className, style, disabl
       disabled={disabled}
       render={renderElement({
         tag: 'fieldset', slot: 'form-section', unstyled, as, replace: slots?.root,
-        classes: 'min-w-0 rounded-base border border-border bg-surface p-6 text-fg shadow-surface data-disabled:opacity-50',
+        classes: 'min-w-0 rounded-field border border-border bg-surface p-6 text-fg shadow-surface data-disabled:opacity-disabled',
         props: mergePartProps(
           { 'data-disabled': disabled || undefined, 'aria-describedby': description.length ? descriptionId : undefined },
           rest as PropBag,

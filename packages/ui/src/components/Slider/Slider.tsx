@@ -14,9 +14,9 @@ import { useImperativeHandle, useRef } from 'react';
 import type { ComponentPropsWithRef, ReactNode, Ref } from 'react';
 import { Slider as EngineSlider } from '@heroui/react';
 import { cn } from '../../utils/cn';
-import { FieldContext, renderElement, renderRoot, useField, useUnstyled } from './part';
-import type { FieldState, PartProps, RootContractProps } from './part';
-import { Label } from './Label';
+import { FieldContext, renderElement, renderRoot, useField, useUnstyled } from '../../internal/field';
+import type { FieldState, PartProps, RootContractProps } from '../../internal/field';
+import { Label } from '../Label';
 
 export interface SliderProps<T extends number | number[] = number> extends RootContractProps<FieldState> {
   /** One number, or one per thumb. */
@@ -71,7 +71,7 @@ function Root<T extends number | number[] = number>({
       orientation={orientation}
       isDisabled={disabled}
       render={renderRoot({ as, slots, slotProps, className, style }, state, 'div', 'slider',
-        cn('flex w-full flex-col gap-2 data-disabled:opacity-50', vertical && 'h-full w-auto'))}
+        cn('flex w-full flex-col gap-2 data-disabled:opacity-disabled', vertical && 'h-full w-auto'))}
     >
       <FieldContext value={{ slot: 'slider', name: 'Slider', state }}>
         {children ? <div data-slot="slider-header" className={unstyled ? undefined : 'flex items-center justify-between gap-3'}>{children}</div> : null}

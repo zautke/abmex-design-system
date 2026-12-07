@@ -20,6 +20,17 @@ export * from './components/tabs';
 export * from './components/button-group';
 export * from './components/theme-toggle';
 
+// ── Form controls (one folder per component) ────────────────────────────
+export * from './components/Input';
+export * from './components/Textarea';
+export * from './components/Label';
+export * from './components/Select';
+export * from './components/Checkbox';
+export * from './components/Switch';
+export * from './components/RadioGroup';
+export * from './components/Slider';
+export * from './components/FormSection';
+
 // ── Primitives ─────────────────────────────────────────────────────────────
 export { Text, Icon, Button, IconButton, BaseLayoutContainer, ComponentDefaultsProvider } from './primitives/foundation';
 export type { TextProps, IconProps, ButtonProps, IconButtonProps, BaseLayoutContainerProps, ComponentDefaults, PrimitiveProps, PrimitiveComponent } from './primitives/foundation';

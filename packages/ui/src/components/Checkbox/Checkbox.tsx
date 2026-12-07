@@ -10,9 +10,8 @@
 import type { ReactNode, Ref } from 'react';
 import { Checkbox as EngineCheckbox } from '@heroui/react';
 import { cn } from '../../utils/cn';
-import { FieldContext, renderElement, renderRoot, splitChildren } from './part';
-import type { FieldState, RootContractProps } from './part';
-import { FieldDescription, FieldError } from './Field';
+import { FieldContext, FieldDescription, FieldError, renderElement, renderRoot, splitChildren } from '../../internal/field';
+import type { FieldState, RootContractProps } from '../../internal/field';
 
 export interface CheckboxProps extends RootContractProps<FieldState> {
   checked?: boolean;
@@ -60,7 +59,7 @@ function Root({
       isInvalid={invalid}
       isRequired={required}
       inputRef={ref}
-      render={renderRoot({ as, slots, slotProps, className, style }, state, 'div', 'checkbox', 'flex flex-col gap-1 data-disabled:opacity-50')}
+      render={renderRoot({ as, slots, slotProps, className, style }, state, 'div', 'checkbox', 'flex flex-col gap-1 data-disabled:opacity-disabled')}
     >
       <FieldContext value={{ slot: 'checkbox', name: 'Checkbox', state }}>
         <EngineCheckbox.Content
@@ -72,7 +71,7 @@ function Root({
           <EngineCheckbox.Control
             render={renderElement({
               tag: 'span', slot: 'checkbox-control', unstyled: plain,
-              classes: cn('inline-flex shrink-0 items-center justify-center rounded-sm border border-border-strong bg-field text-primary-fg motion-safe:transition-colors',
+              classes: cn('inline-flex shrink-0 items-center justify-center rounded-sm border border-border-strong bg-field text-primary-fg motion-safe:transition-colors duration-fast',
                 'group-data-selected:border-primary group-data-selected:bg-primary group-data-indeterminate:border-primary group-data-indeterminate:bg-primary',
                 'group-data-invalid:border-danger group-data-focus-visible:outline-2 group-data-focus-visible:outline-offset-2 group-data-focus-visible:outline-focus',
                 BOX[size]),

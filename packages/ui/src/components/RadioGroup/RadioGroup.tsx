@@ -13,10 +13,9 @@
 import type { ComponentPropsWithRef, ReactNode, Ref } from 'react';
 import { Radio as EngineRadio, RadioGroup as EngineRadioGroup } from '@heroui/react';
 import { cn } from '../../utils/cn';
-import { FieldContext, renderElement, renderRoot, splitChildren, useField, useUnstyled } from './part';
-import type { FieldState, PartProps, RootContractProps } from './part';
-import { FieldDescription, FieldError } from './Field';
-import { Label } from './Label';
+import { FieldContext, FieldDescription, FieldError, renderElement, renderRoot, splitChildren, useField, useUnstyled } from '../../internal/field';
+import type { FieldState, PartProps, RootContractProps } from '../../internal/field';
+import { Label } from '../Label';
 
 export interface RadioGroupProps extends RootContractProps<FieldState> {
   value?: string | null;
@@ -57,7 +56,7 @@ function Root({
       ref={ref}
       render={renderRoot(
         { as, slots, slotProps, className, style }, state, 'div', 'radio-group',
-        cn('flex gap-2 data-disabled:opacity-50', orientation === 'vertical' ? 'flex-col' : 'flex-row flex-wrap items-center'),
+        cn('flex gap-2 data-disabled:opacity-disabled', orientation === 'vertical' ? 'flex-col' : 'flex-row flex-wrap items-center'),
       )}
     >
       <FieldContext value={{ slot: 'radio-group', name: 'RadioGroup', state }}>{children}</FieldContext>
@@ -89,7 +88,7 @@ function Item({ as, unstyled, className, style, value, disabled, ref, children, 
       <EngineRadio.Content
         render={renderElement({
           tag: 'label', slot: 'radio-group-item-label', unstyled: plain,
-          classes: 'group inline-flex cursor-pointer items-center gap-2 text-sm text-fg data-disabled:cursor-not-allowed data-disabled:opacity-50',
+          classes: 'group inline-flex cursor-pointer items-center gap-2 text-sm text-fg data-disabled:cursor-not-allowed data-disabled:opacity-disabled',
         })}
       >
         <EngineRadio.Control
@@ -103,7 +102,7 @@ function Item({ as, unstyled, className, style, value, disabled, ref, children, 
           <EngineRadio.Indicator
             render={renderElement({
               tag: 'span', slot: 'radio-group-item-indicator', unstyled: plain,
-              classes: 'size-2 scale-0 rounded-full bg-primary motion-safe:transition-transform group-data-selected:scale-100',
+              classes: 'size-2 scale-0 rounded-full bg-primary motion-safe:transition-transform duration-fast group-data-selected:scale-100',
             })}
           />
         </EngineRadio.Control>

@@ -16,11 +16,9 @@ import type { ComponentPropsWithRef, ReactNode, Ref } from 'react';
 import { ListBox as EngineListBox, Select as EngineSelect } from '@heroui/react';
 import { ChevronDown } from 'lucide-react';
 import { cn } from '../../utils/cn';
-import { FieldContext, renderElement, renderRoot, splitChildren, useField, useUnstyled } from './part';
-import type { FieldState, PartProps, RootContractProps } from './part';
-import { FieldDescription, FieldError } from './Field';
-import { FIELD_BOX } from './Input';
-import { Label } from './Label';
+import { FIELD_BOX, FIELD_ROOT, FOCUS_RING, FieldContext, FieldDescription, FieldError, renderElement, renderRoot, splitChildren, useField, useUnstyled } from '../../internal/field';
+import type { FieldState, PartProps, RootContractProps } from '../../internal/field';
+import { Label } from '../Label';
 
 export interface SelectProps extends RootContractProps<FieldState> {
   value?: string | null;
@@ -56,8 +54,8 @@ function Root({
   const [inner, setInner] = useState<string | null>(defaultValue);
   const selected = value === undefined ? inner : value;
   const [items, fieldChildren] = splitChildren(children, [Item]);
-  const [trigger] = splitChildren(fieldChildren, [Trigger]);
-  const [labels, others] = splitChildren(fieldChildren.filter(child => !trigger.includes(child)), [Label]);
+  const [trigger, withoutTrigger] = splitChildren(fieldChildren, [Trigger]);
+  const [labels, others] = splitChildren(withoutTrigger, [Label]);
   return (
     <EngineSelect
       {...rest}
@@ -75,7 +73,7 @@ function Root({
       isDisabled={disabled}
       isInvalid={invalid}
       isRequired={required}
-      render={renderRoot({ as, slots, slotProps, className, style }, state, 'div', 'select', 'flex w-full flex-col gap-1.5 data-disabled:opacity-50')}
+      render={renderRoot({ as, slots, slotProps, className, style }, state, 'div', 'select', FIELD_ROOT)}
     >
       <FieldContext value={{ slot: 'select', name: 'Select', state }}>
         {labels}
@@ -85,7 +83,7 @@ function Root({
           render={renderElement({
             tag: 'div', slot: 'select-popover', unstyled,
             props: { style: { minWidth: 'var(--trigger-width)' } },
-            classes: 'overflow-auto rounded-base border border-border bg-overlay p-1 text-fg shadow-overlay',
+            classes: 'z-layer-dropdown overflow-auto rounded-field border border-border bg-overlay p-1 text-fg shadow-overlay',
           })}
         >
           <EngineListBox render={renderElement({ tag: 'div', slot: 'select-list', unstyled, classes: 'outline-none' })}>
@@ -110,8 +108,7 @@ function Trigger({ as, unstyled, className, style, ref, children, ...rest }: Sel
     <EngineSelect.Trigger
       render={renderElement({
         tag: 'button', slot: 'select-trigger', unstyled: plain, as,
-        classes: cn('flex h-10 w-full items-center justify-between gap-2 px-3 text-start text-sm', FIELD_BOX,
-          'outline-none data-focus-visible:outline-2 data-focus-visible:outline-offset-2 data-focus-visible:outline-focus'),
+        classes: cn('flex h-10 w-full items-center justify-between gap-2 px-3 text-start text-sm', FIELD_BOX, FOCUS_RING),
         props: { ...rest, className, style, ref },
       })}
     >
