@@ -1,5 +1,20 @@
 # @abmex/ui
 
+## 0.14.0
+
+### Added
+
+- `@abmex/themes`: motion scale carried over from `@braisenly/design-tokens`: durations `instant` (75ms), `fast` (150ms), `base` (250ms), `slow` (400ms), `slower` (600ms) and easings `overshoot`, `anticipate`, `bounce`, with utilities `duration-<name>` and `ease-<name>`.
+- `@abmex/themes`: twelve named animations: `animate-fade-in`, `-fade-out`, `-slide-in-up`, `-slide-in-down`, `-slide-in-left`, `-slide-in-right`, `-scale-in`, `-scale-out`, `-shimmer`, `-pulse-subtle`, `-progress-indeterminate`, `-shake`.
+- `@abmex/themes`: stacking-layer tokens `layer-base` to `layer-tooltip` (utilities `z-layer-<name>`) and opacity tokens `opacity-disabled`, `-muted`, `-scrim`, authored in DTCG (`scale.tokens.json`).
+- `@abmex/themes`: utilities `rounded-field` and `text-2xs` in the Tailwind theme file.
+- `scripts/token-census.mjs`: tokens per category and how many reach the Tailwind theme file.
+
+### Changed
+
+- `@abmex/themes`: `--duration-<name>` is the one name for every duration token; the older `--<name>-duration` spelling remains as an alias until the next promotion to `main`.
+- `@abmex/themes`: under `prefers-reduced-motion: reduce`, every duration token becomes 1ms and the three looping animations stop. Token-driven motion that had no reduced-motion guard now stops for those users.
+
 ## 0.13.0
 
 ### Changed (breaking)
