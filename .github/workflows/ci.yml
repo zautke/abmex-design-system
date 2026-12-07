@@ -1,0 +1,38 @@
+name: ci
+
+# Runs every gate on pull requests into the release trunks and on pushes to
+# development. publish.yml used to be the only workflow, so a broken check was
+# found only at promotion time. Gate register: docs/governance/ENFORCEMENT.md.
+
+on:
+  pull_request:
+    branches: [development, main]
+  push:
+    branches: [development]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Version comes from package.json "packageManager".
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: 'pnpm'
+          cache-dependency-path: pnpm-lock.yaml
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Governance ratchet, build, typecheck, unit tests, spec checks, package tests, generator gates
+        run: pnpm check
