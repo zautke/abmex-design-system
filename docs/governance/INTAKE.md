@@ -53,7 +53,7 @@ Ordered by rating. Each row merges what several donor projects offer for the sam
 | 13 | `Button` | `loading` state | donor-braisenly-ui | 4 | S |
 | 14 | `useReadlineKeys` | Additional bindings | donor-design-system | 5 | S |
 | 15 | Sidebar (open pull request #21) | Visual features and a keyboard-operable resize rail from the donor projects | donor-design-system, donor-braisenly-design | 5 | M |
-| 16 | Component demo | Merlyn's catalogue of 59 previews as the seed for stories | Merlyn | 5 | M |
+| 16 | Component demo | Merlyn's catalogue of 59 previews as the seed for stories. **Covered 2026-12-07** by the Storybook in `apps/storybook` (pull request #33): every export has stories written from the system's own tests and props; the previews were evidence for realistic props only and none was copied | Merlyn | 5 | M |
 
 ## Wave 2: imports
 
@@ -73,7 +73,7 @@ New components. Each is a class 2 change and needs a proposal.
 | 10 | `InlineEdit` | Click-to-edit text; logic from the system's conversation rename, API shape from the donor item | donor-braisenly-ui | 6 | S | C4 |
 | 11 | `Combobox` | Inline-results combobox. Check first whether the engine's ComboBox already covers it. | donor-braisenly-design | 6 | M | H1 |
 | 12 | `Dropzone`, `CircularProgress` | Tested in the donor project | donor-design-system | 6 | S | H5, H8 |
-| 13 | Stories with an accessibility addon | Storybook setup with automated accessibility checks and a theme workbench | donor-design-system | 6 | M | A6, G2 |
+| 13 | Stories with an accessibility addon | Storybook setup with automated accessibility checks and a theme workbench. **Shipped 2026-12-07** as `apps/storybook` (pull request #33): Storybook 11 with `@storybook/addon-a11y` on every story, mode and family toolbars, token pages and a theme workbench. The automated scan as a gate (CF-16) is still open | donor-design-system | 6 | M | A6, G2 |
 | 14 | `TurnStats`, tool-part renderer registry | For `@abmex/ai`; the first exists today only in dead code in Merlyn | Merlyn | 6 | S | D2 |
 | 15 | Glass surface tokens | Blur, tint and border with fallbacks for missing `backdrop-filter` and reduced transparency; a candidate for the reserved style axis | donor-braisenly-ui | 5 | S | — |
 | 16 | `Stepper`, `SaveState`, `InlineCode`, `ReloadScope`, typed token-name union | Small pieces; `Stepper` is a rewrite, the donor item has about ten defects | donor-braisenly-ui, Merlyn, blogg, donor-design-system | 5 | S each | H5, H9 |
