@@ -1,0 +1,60 @@
+{
+  "rank-directory": {
+    "packages/ui/src/primitives/CopyButton.tsx": 1,
+    "packages/ui/src/primitives/StatusDot.tsx": 1,
+    "packages/ui/src/primitives/foundation/BaseLayoutContainer.tsx": 1,
+    "packages/ui/src/primitives/foundation/Button.tsx": 1,
+    "packages/ui/src/primitives/foundation/Icon.tsx": 1,
+    "packages/ui/src/primitives/foundation/IconButton.tsx": 1,
+    "packages/ui/src/primitives/foundation/Text.tsx": 1,
+    "packages/ui/src/primitives/foundation/contract.tsx": 1,
+    "packages/ui/src/primitives/foundation/descriptors.ts": 1,
+    "packages/ui/src/primitives/foundation/index.ts": 1,
+    "packages/ui/src/primitives/foundation/useButtonBehavior.ts": 1
+  },
+  "base-prefix-export": {
+    "packages/ui/src/primitives/foundation/BaseLayoutContainer.tsx": 3
+  },
+  "raw-colour-literal": {
+    "packages/ui/src/components/theme/ColorSystem.tsx": 8,
+    "packages/ui/src/components/theme/ThemeEditorPanel.tsx": 1,
+    "packages/ui/src/utils/themePalette.ts": 1
+  },
+  "text-below-11px": {
+    "packages/ui/src/components/tabs/Switcher.tsx": 1,
+    "packages/ui/src/components/tabs/Tabs.tsx": 1,
+    "packages/ui/src/components/theme/ColorSystem.tsx": 2,
+    "packages/ui/src/components/theme/ThemeEditorPanel.tsx": 8
+  },
+  "heroui-import": {
+    "packages/ui/src/components/chat/MessageViewToggle.tsx": 1,
+    "packages/ui/src/components/chat/ModelBadgeRow.tsx": 1,
+    "packages/ui/src/components/chat/ScrollResumeButton.tsx": 1,
+    "packages/ui/src/components/chat/TransportLogPanel.tsx": 1,
+    "packages/ui/src/components/composer/SendButton.tsx": 1,
+    "packages/ui/src/components/composer/StopButton.tsx": 1,
+    "packages/ui/src/components/conversations/ConversationListItem.tsx": 1,
+    "packages/ui/src/components/conversations/ConversationSearchField.tsx": 1,
+    "packages/ui/src/components/conversations/ConversationsDrawer.tsx": 1,
+    "packages/ui/src/components/settings/CopyCommandCallout.tsx": 1,
+    "packages/ui/src/components/settings/JsonConfigEditor.tsx": 1,
+    "packages/ui/src/components/settings/ProviderSettingsPanel.tsx": 1,
+    "packages/ui/src/components/settings/SecretKeyInput.tsx": 1,
+    "packages/ui/src/components/settings/SecretsList.tsx": 1,
+    "packages/ui/src/components/settings/SettingsFields.tsx": 1,
+    "packages/ui/src/components/settings/SettingsModal.tsx": 1,
+    "packages/ui/src/components/settings/ToolsPanel.tsx": 1,
+    "packages/ui/src/components/status/ModelPicker.tsx": 1,
+    "packages/ui/src/components/status/SegmentedControl.tsx": 1,
+    "packages/ui/src/components/theme/ThemeEditorPanel.tsx": 1,
+    "packages/ui/src/primitives/CopyButton.tsx": 1
+  },
+  "consumer-name": {
+    "packages/ui/src/components/chat/MessageList.tsx": 1,
+    "packages/ui/src/components/settings/ScrollableTabStrip.tsx": 1,
+    "packages/ui/src/components/settings/ToolsPanel.tsx": 2,
+    "packages/ui/src/components/theme/ColorSystem.tsx": 1,
+    "packages/ui/src/index.ts": 3,
+    "packages/ui/src/provider.tsx": 17
+  }
+}
