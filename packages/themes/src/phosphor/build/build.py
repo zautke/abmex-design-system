@@ -157,19 +157,21 @@ _HEADER = '''/* ================================================================
 class _Header(str):
     def format(self, **kw): return str.format(self, name=NAME, palette=P.__name__, **kw)
 HEADER = _Header(_HEADER)
-PHOS_DARK = ':root,\n.dark:not([data-mode]),\n[data-theme="dark"]:not([data-mode]),\n[data-mode="dark"]'
-PHOS_LIGHT = '.light:not([data-mode]),\n[data-theme="light"]:not([data-mode]),\n[data-mode="light"]'
+PHOS_DARK = ':root,\n[data-mode="dark"]'
+PHOS_LIGHT = '[data-mode="light"]'
 DARK_SEL, LIGHT_SEL = fam('DARK_SEL', PHOS_DARK), fam('LIGHT_SEL', PHOS_LIGHT)
 SCOPE_NOTE = fam('SCOPE_NOTE', '''/* Theme scoping
- *   default (no class)            → dark
- *   .dark  | [data-theme="dark"]  → dark   (works on any element, nests)
- *   .light | [data-theme="light"] → light  (works on any element, nests)
+ *   default (no attribute)  → dark
+ *   [data-mode="dark"]      → dark   (works on any element, nests)
+ *   [data-mode="light"]     → light  (works on any element, nests)
+ * data-mode is the only mode selector (owner ruling 2026-12-06); data-theme
+ * selects the family.
  * Every adapter re-declares its variables on these same selectors, so a
  * nested scope re-resolves var() chains instead of inheriting stale values.
  */''')
 ROOT_BLOCK = fam('ROOT_BLOCK', '''/* Non-color tokens (theme-independent) */
 :root {
-  --theme-attribute: class;      /* how this theme is scoped; read by createThemeController */
+  --theme-attribute: data-mode;     /* how this theme is scoped; read by createThemeController */
   --radius: 0.25rem;          /* crisp instrument corners; every radius derives from this */
   --tab-flare: 6px;           /* folder tab: top radius and the outward flare at its foot */
   --border-width: 1px;
@@ -217,7 +219,7 @@ tokens_css = tokens_css.replace(_scope, ROLES_MARKER + '\n' + _scope, 1) + '/* t
 open(f'{OUT}/{FAMILY}.tokens.css','w',encoding='utf-8',newline=chr(10)).write(tokens_css)
 
 # ---------------------------------------------------------------- tailwind layer
-SEL = ':root,\n.dark,\n[data-theme="dark"],\n.light,\n[data-theme="light"],\n[data-mode]'
+SEL = ':root,\n[data-theme],\n[data-mode]'
 colors = ORDER + ['backdrop']
 _D, _L = ', '.join(PHOS_DARK.split(',\n')[1:]), ', '.join(PHOS_LIGHT.split(',\n'))  # :root is the default, not a scope
 # An overlay family's bare attribute is its default-dark scope (see its DARK_SEL), so the variants must count it.
@@ -238,12 +240,11 @@ tw = HEADER.format(title='Tailwind v4 layer') + '''
 /* Dark is the default, so `dark:` fires with no scope at all. Nearest-scope
  * rule (Codex PR#15 P2, both directions): an explicit inner scope wins over an
  * outer one in either nesting order —
- *   .light .dark x  → dark utilities fire, light silenced
- *   .dark  .light y → light utilities fire, dark silenced
+ *   light > dark > x  → dark utilities fire, light silenced
+ *   dark > light > y  → light utilities fire, dark silenced
  * so `dark:`/`light:` never disagree with the `--*` token cascade, which
  * resolves by the same nearest-scope CSS inheritance. The scopes are the token
- * selectors themselves, so data-mode outranks .dark/.light and legacy data-theme
- * on the same element, and every family keyed on data-mode gets both variants.
+ * selectors themselves, and every family keyed on data-mode gets both variants.
  * Exact for up to four alternating scopes (root mode plus three nested flips);
  * a fifth alternation fires neither variant.
  * Redefines any earlier
@@ -413,8 +414,8 @@ emit(f'{OUT}/adapters/heroui.css', hero_css)
 tmpl = HEADER.format(title='adapter template (the interface contract)') + '''
 /* Any component system can consume Phosphor by mapping ITS variable names to the
  * --* interface below. Rules:
- *  1. Declare the mapping on exactly these selectors (so nested .light/.dark
- *     scopes re-resolve):  :root, .dark, [data-theme="dark"], .light, [data-theme="light"]
+ *  1. Declare the mapping on exactly these selectors (so nested family and mode
+ *     scopes re-resolve):  :root, [data-theme], [data-mode]
  *  2. Map by ROLE, never by name: libraries reuse names (accent, muted) for
  *     different roles. Read the library's docs for what each variable paints.
  *  3. Text-on-fill pairs: always <intent> + <intent>-fg. Tinted pairs: <intent>-soft

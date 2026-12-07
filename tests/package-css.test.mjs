@@ -88,10 +88,11 @@ test('Tailwind compiles the phosphor bridge with the cev overlay; dark:/light: f
   assert.match(css, /\.bg-primary\s*\{[^}]*var\(--primary\)/);
   assert.match(css, /\.rounded-base\s*\{[^}]*var\(--radius\)/);
   assert.match(css, /\[data-theme="cev"\] \[data-mode="light"\]/); // nested scope re-resolves
-  // Mode scopes are the token selectors: data-mode outranks .dark/.light and legacy data-theme.
+  // data-mode is the only mode selector: no legacy .dark/.light or data-theme="dark" spellings.
   for (const variant of ['dark', 'light']) {
     const rule = css.split(`.${variant}\\:hidden`)[1]?.split('display: none')[0];
     assert.ok(rule, `missing ${variant}:hidden`);
-    for (const scope of ['[data-mode="dark"]', '[data-mode="light"]', '.dark:not([data-mode])']) assert.ok(rule.includes(scope), `${variant}: ${scope}`);
+    for (const scope of ['[data-mode="dark"]', '[data-mode="light"]']) assert.ok(rule.includes(scope), `${variant}: ${scope}`);
+    for (const legacy of ['.dark', '.light', '[data-theme="dark"]', '[data-theme="light"]']) assert.ok(!rule.includes(legacy), `${variant}: legacy ${legacy}`);
   }
 });

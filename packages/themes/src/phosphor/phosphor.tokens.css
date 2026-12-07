@@ -12,8 +12,6 @@
  * re-resolves. */
 /* theme-editor: identities */
 :root,
-.dark:not([data-mode]),
-[data-theme="dark"]:not([data-mode]),
 [data-mode="dark"] {
   --cream: oklch(0.8957 0.0528 108.60); /* #dfe0b8 */
   --spearmint: oklch(0.8298 0.1374 176.69); /* #45e4c5 */
@@ -53,8 +51,6 @@
   --tar: oklch(0.1847 0.0160 173.80); /* #0b1512 */
 }
 
-.light:not([data-mode]),
-[data-theme="light"]:not([data-mode]),
 [data-mode="light"] {
   --loden: oklch(0.2249 0.0355 108.95); /* #1d1d08 */
   --olive: oklch(0.3292 0.0444 108.61); /* #37371b */
@@ -105,15 +101,15 @@
  * this marker and the end marker as the theme's role group. */
 
 /* Theme scoping
- *   default (no class)            → dark
- *   .dark  | [data-theme="dark"]  → dark   (works on any element, nests)
- *   .light | [data-theme="light"] → light  (works on any element, nests)
+ *   default (no attribute)  → dark
+ *   [data-mode="dark"]      → dark   (works on any element, nests)
+ *   [data-mode="light"]     → light  (works on any element, nests)
+ * data-mode is the only mode selector (owner ruling 2026-12-06); data-theme
+ * selects the family.
  * Every adapter re-declares its variables on these same selectors, so a
  * nested scope re-resolves var() chains instead of inheriting stale values.
  */
 :root,
-.dark:not([data-mode]),
-[data-theme="dark"]:not([data-mode]),
 [data-mode="dark"] {
   color-scheme: dark;
   /* Neutrals */
@@ -191,8 +187,6 @@
   --shadow-overlay: 0 0 0 1px rgba(168, 191, 174, 0.06), 0 16px 40px -12px rgba(0, 0, 0, 0.7);
 }
 
-.light:not([data-mode]),
-[data-theme="light"]:not([data-mode]),
 [data-mode="light"] {
   color-scheme: light;
   /* Neutrals */
@@ -272,7 +266,7 @@
 
 /* Non-color tokens (theme-independent) */
 :root {
-  --theme-attribute: class;      /* how this theme is scoped; read by createThemeController */
+  --theme-attribute: data-mode;     /* how this theme is scoped; read by createThemeController */
   --radius: 0.25rem;          /* crisp instrument corners; every radius derives from this */
   --tab-flare: 6px;           /* folder tab: top radius and the outward flare at its foot */
   --border-width: 1px;
