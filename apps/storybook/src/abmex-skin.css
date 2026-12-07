@@ -1,0 +1,107 @@
+/* ABMEX skin for Adobe's React Aria starter kits.
+ *
+ * Every custom property the vendored kit CSS reads for colour, radius, font and
+ * focus is pointed at an ABMEX role token. No colour values live here: change a
+ * family or a mode and the kit follows. The declarations repeat on every
+ * family and mode scope so a nested scope re-resolves the var() chain, the same
+ * rule the role tokens follow (packages/themes/src/phosphor/phosphor.tokens.css).
+ *
+ * The kit's own declarations sit in the `react-aria-kit` cascade layer (see
+ * .storybook/main.ts); this file is unlayered, so it wins. */
+
+:root,
+[data-mode],
+[data-theme] {
+  /* Hue anchors. The kit derives shades from these with relative colour syntax. */
+  --tint: var(--primary);
+  --gray: var(--fg-muted);
+  --red: var(--danger);
+  --orange: var(--warning);
+  --yellow: var(--warning);
+  --green: var(--success);
+  --turquoise: var(--info);
+  --cyan: var(--info);
+  --blue: var(--info);
+  --indigo: var(--emphasis);
+  --purple: var(--emphasis);
+  --pink: var(--emphasis);
+
+  /* Tint scale: soft fills, then the signal colour, then its hover. */
+  --tint-100: var(--primary-soft);
+  --tint-200: var(--primary-soft);
+  --tint-300: var(--primary-soft);
+  --tint-400: var(--primary-soft);
+  --tint-500: var(--primary-soft-fg);
+  --tint-600: var(--primary-soft-fg);
+  --tint-700: var(--primary-soft-fg);
+  --tint-800: var(--primary);
+  --tint-900: var(--primary);
+  --tint-1000: var(--primary);
+  --tint-1100: var(--primary-hover);
+  --tint-1200: var(--primary-hover);
+  --tint-1300: var(--primary-hover);
+  --tint-1400: var(--primary-hover);
+  --tint-1500: var(--primary-hover);
+  --tint-1600: var(--primary-hover);
+
+  /* Gray scale: surfaces, borders, then text from muted to strong. */
+  --gray-50: var(--field);
+  --gray-100: var(--surface);
+  --gray-200: var(--surface-2);
+  --gray-300: var(--surface-3);
+  --gray-400: var(--border);
+  --gray-500: var(--border-strong);
+  --gray-600: var(--fg-disabled);
+  --gray-700: var(--fg-disabled);
+  --gray-800: var(--fg-muted);
+  --gray-900: var(--fg-muted);
+  --gray-1000: var(--fg-muted);
+  --gray-1100: var(--fg-sage);
+  --gray-1200: var(--fg);
+  --gray-1300: var(--fg-strong);
+  --gray-1400: var(--fg-strong);
+  --gray-1500: var(--fg-strong);
+  --gray-1600: var(--fg-strong);
+
+  /* Surfaces and effects */
+  --background-color: var(--bg);
+  --overlay-background: var(--overlay);
+  --overlay-border: var(--border);
+  --popover-shadow: var(--shadow-overlay);
+  --highlight-hover: color-mix(in oklab, var(--fg) 8%, transparent);
+  --highlight-pressed: color-mix(in oklab, var(--fg) 16%, transparent);
+
+  /* Semantic colours */
+  --focus-ring-color: var(--focus);
+  --text-color: var(--fg);
+  --text-color-hover: var(--fg-strong);
+  --text-color-disabled: var(--fg-disabled);
+  --text-color-placeholder: var(--fg-muted);
+  --link-color: var(--link);
+  --link-color-secondary: var(--fg);
+  --link-color-pressed: var(--primary-hover);
+  --border-color: var(--border);
+  --border-color-hover: var(--border-strong);
+  --border-color-disabled: var(--border);
+  --field-text-color: var(--fg-strong);
+  --field-background: var(--field);
+  --button-background: var(--surface-2);
+  --button-background-pressed: var(--surface-3);
+  --highlight-background: var(--primary);
+  --highlight-background-pressed: var(--primary-hover);
+  --highlight-background-invalid: var(--danger);
+  --highlight-foreground: var(--primary-fg);
+  --highlight-overlay: var(--primary-soft);
+  --invalid-color: var(--danger);
+
+  /* Radius: the kit's scale derives from the family's base radius. `--radius`
+   * itself is the ABMEX token, which the layer order lets through. */
+  --radius-sm: calc(var(--radius) * 0.75);
+  --radius-lg: calc(var(--radius) * 1.25);
+  --radius-xl: calc(var(--radius) * 2);
+}
+
+/* The kit sets fonts on :root and with `font: … system-ui` shorthands. */
+[class*='react-aria-'] {
+  font-family: var(--font-sans);
+}

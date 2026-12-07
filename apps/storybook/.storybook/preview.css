@@ -1,0 +1,12 @@
+/* Cascade-layer order. Declared before any other stylesheet, so the vendored
+ * React Aria kit (layer react-aria-kit, see main.ts) sits above Tailwind's
+ * preflight and below components and utilities. ABMEX tokens and the skin are
+ * unlayered and win over all of it. */
+@layer theme, base, react-aria-kit, components, utilities;
+
+html,
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+}

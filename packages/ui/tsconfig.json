@@ -16,5 +16,6 @@
     "allowSyntheticDefaultImports": true,
     "useDefineForClassFields": true
   },
-  "include": ["src/**/*"]
+  "include": ["src/**/*"],
+  "exclude": ["src/**/*.stories.tsx"]
 }
