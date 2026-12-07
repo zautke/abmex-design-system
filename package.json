@@ -12,7 +12,9 @@
     "ci:postpublish:github": "node scripts/create-tags-and-releases.mjs",
     "test:browser": "node tests/browser/tabs.test.mjs && node tests/browser/variants.test.mjs",
     "spec:check": "vitest run specification/checks",
-    "test:types": "tsc --noEmit --strict --skipLibCheck false --moduleResolution Bundler --module ESNext --target ES2022 --jsx react-jsx tests/package-types.ts packages/ui/type-tests/foundation.tsx"
+    "test:types": "tsc --noEmit --strict --skipLibCheck false --moduleResolution Bundler --module ESNext --target ES2022 --jsx react-jsx tests/package-types.ts packages/ui/type-tests/foundation.tsx",
+    "storybook": "pnpm --filter @abmex/storybook storybook",
+    "build-storybook": "pnpm --filter @abmex/storybook build-storybook"
   },
   "devDependencies": {
     "@heroui/react": "3.2.2",

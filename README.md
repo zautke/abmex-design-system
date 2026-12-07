@@ -22,6 +22,21 @@ gate; failures must prevent release.
 No app data store, extension runtime or networking belongs in reusable UI.
 Consumer entrypoints own those connections.
 
+## Storybook
+
+`apps/storybook` (private, never published) shows Adobe's React Aria starter
+kits under the system's tokens next to every `@abmex/ui` component and hook.
+Addresses live in `apps/storybook/.env`.
+
+- `pnpm storybook`: dev server on `0.0.0.0:43188`.
+- `pnpm build-storybook`: static site in `apps/storybook/storybook-static`.
+- LAN copy on adagio, `http://adagio.local:43189`: build the static site, then
+  `docker --context adagio-ssh compose up -d --build` in `apps/storybook`.
+
+Component stories sit beside their component as `<Name>.stories.tsx` and are
+excluded from the package build; they use token styles only, never Tailwind
+classes, so the published stylesheet does not change.
+
 ## Provenance
 
 `docs/provenance/source-artifacts.json` identifies original source commits and
