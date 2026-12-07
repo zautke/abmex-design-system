@@ -134,9 +134,9 @@ describe('themePalette', () => {
 
   it('stylesheet re-declares on Phosphor twin selectors, overrides last in every twin', () => {
     const css = themeStylesheet({ colors: { ...DEFAULT_LCH, amber: { l: 0.7, c: 0.1, h: 40 } }, overrides: { '--bg': '#000' } });
-    const dark = css.indexOf(':root, .dark, [data-theme="dark"] {');
-    const light = css.indexOf('.light, [data-theme="light"] {');
-    const any = css.indexOf(':root, .dark, [data-theme="dark"], .light, [data-theme="light"] {');
+    const dark = css.indexOf(':root, [data-mode="dark"] {');
+    const light = css.indexOf('[data-mode="light"] {');
+    const any = css.indexOf(':root, [data-mode="dark"], [data-mode="light"] {');
     expect(dark).toBeGreaterThanOrEqual(0);
     expect(light).toBeGreaterThan(dark);
     expect(any).toBeGreaterThan(light);
