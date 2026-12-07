@@ -10,3 +10,11 @@ body {
   color: var(--fg);
   font-family: var(--font-sans);
 }
+
+/* Docs pages: the story preview block takes the story's mode and family from
+ * <html>, where the toolbars write them. The prose around it keeps Storybook's
+ * docs chrome. Doubled class beats Storybook's runtime-injected single class. */
+.sbdocs.sbdocs-preview {
+  background: var(--bg);
+  color: var(--fg);
+}
