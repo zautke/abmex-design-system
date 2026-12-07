@@ -141,7 +141,12 @@ public enum AbmexTokens {
         "theme-transition": 0.55,
         "mask-fade": 0.2,
         "pop": 0.36,
-        "toggle": 0.3
+        "toggle": 0.3,
+        "instant": 0.075,
+        "fast": 0.15,
+        "base": 0.25,
+        "slow": 0.4,
+        "slower": 0.6
     ]
     public static let dimensions: [String: Double] = [
         "space-1": 4,

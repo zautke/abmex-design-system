@@ -1,15 +1,51 @@
 /* Generated from motion.tokens.json. */
 :root {
   --duration: 140ms;
-  --tab-enter-duration: 180ms;
-  --tab-exit-duration: 135ms;
-  --theme-transition-duration: 550ms;
-  --mask-fade-duration: 200ms;
-  --pop-duration: 360ms;
-  --toggle-duration: 300ms;
+  --duration-tab-enter: 180ms;
+  --tab-enter-duration: var(--duration-tab-enter);
+  --duration-tab-exit: 135ms;
+  --tab-exit-duration: var(--duration-tab-exit);
+  --duration-theme-transition: 550ms;
+  --theme-transition-duration: var(--duration-theme-transition);
+  --duration-mask-fade: 200ms;
+  --mask-fade-duration: var(--duration-mask-fade);
+  --duration-pop: 360ms;
+  --pop-duration: var(--duration-pop);
+  --duration-toggle: 300ms;
+  --toggle-duration: var(--duration-toggle);
+  --duration-instant: 75ms;
+  --instant-duration: var(--duration-instant);
+  --duration-fast: 150ms;
+  --fast-duration: var(--duration-fast);
+  --duration-base: 250ms;
+  --base-duration: var(--duration-base);
+  --duration-slow: 400ms;
+  --slow-duration: var(--duration-slow);
+  --duration-slower: 600ms;
+  --slower-duration: var(--duration-slower);
   --ease: cubic-bezier(0.2, 0, 0, 1);
   --tab-enter-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --tab-exit-ease: cubic-bezier(0.4, 0, 1, 1);
   --pop-in-ease: cubic-bezier(0.42, 0, 1, 1);
   --pop-out-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-overshoot: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-anticipate: cubic-bezier(0.36, 0.66, 0.04, 1);
+  --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+/* Reduced motion is handled here, once: token-driven motion needs no per-component guard. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration: 1ms;
+    --duration-tab-enter: 1ms;
+    --duration-tab-exit: 1ms;
+    --duration-theme-transition: 1ms;
+    --duration-mask-fade: 1ms;
+    --duration-pop: 1ms;
+    --duration-toggle: 1ms;
+    --duration-instant: 1ms;
+    --duration-fast: 1ms;
+    --duration-base: 1ms;
+    --duration-slow: 1ms;
+    --duration-slower: 1ms;
+  }
 }
