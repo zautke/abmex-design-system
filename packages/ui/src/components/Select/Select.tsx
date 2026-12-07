@@ -102,7 +102,7 @@ export interface SelectTriggerProps extends PartProps, Omit<ComponentPropsWithRe
 
 /** The button that shows the value and opens the list. */
 function Trigger({ as, unstyled, className, style, ref, children, ...rest }: SelectTriggerProps) {
-  useField('Select.Trigger');
+  useField('Select.Trigger', '<Select>');
   const plain = useUnstyled(unstyled);
   return (
     <EngineSelect.Trigger

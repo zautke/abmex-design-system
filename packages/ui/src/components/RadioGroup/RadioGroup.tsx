@@ -75,7 +75,7 @@ export interface RadioGroupItemProps extends PartProps, Omit<ComponentPropsWithR
 
 /** One option. */
 function Item({ as, unstyled, className, style, value, disabled, ref, children, ...rest }: RadioGroupItemProps) {
-  useField('RadioGroup.Item');
+  useField('RadioGroup.Item', '<RadioGroup>');
   const plain = useUnstyled(unstyled);
   const [beside, label] = splitChildren(children, [FieldDescription]);
   return (

@@ -18,7 +18,7 @@ import { Fieldset as EngineFieldset } from '@heroui/react';
 import { cn } from '../../utils/cn';
 import { mergePartProps, resolveState } from '../../primitives/foundation/contract';
 import type { PropBag, StateValue } from '../../primitives/foundation/contract';
-import { renderElement, splitChildren } from '../../internal/field';
+import { OrphanPartError, renderElement, splitChildren } from '../../internal/field';
 import type { PartProps, RootContractProps } from '../../internal/field';
 
 export interface FormSectionState {
@@ -39,7 +39,7 @@ const SectionContext = createContext<SectionContextValue | null>(null);
 
 function useSection(part: string): SectionContextValue {
   const section = useContext(SectionContext);
-  if (!section) throw new Error(`<FormSection.${part}> must be rendered inside <FormSection>`);
+  if (!section) throw new OrphanPartError(`FormSection.${part}`, '<FormSection>');
   return section;
 }
 

@@ -109,7 +109,7 @@ export interface SliderOutputProps extends PartProps, Omit<ComponentPropsWithRef
 
 /** The current value as text, kept in sync with the thumbs. */
 function Output({ as, unstyled, className, style, children, ...rest }: SliderOutputProps) {
-  useField('Slider.Output');
+  useField('Slider.Output', '<Slider>');
   return (
     <EngineSlider.Output
       render={renderElement({
