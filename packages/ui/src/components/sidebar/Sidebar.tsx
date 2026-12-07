@@ -23,6 +23,7 @@ import type {
 import { useControllableState, usePersistentState } from '../../hooks/usePersistentState';
 import type { UsePersistentStateOptions } from '../../hooks/usePersistentState';
 import { cn } from '../../utils/cn';
+import { OrphanPartError } from '../../utils/errors';
 import { composeRefs, mergePartProps, useComponentProps } from '../../primitives/foundation/contract';
 import { Icon as FoundationIcon, iconPaths } from '../../primitives/foundation/Icon';
 import { Text as FoundationText } from '../../primitives/foundation/Text';
@@ -140,6 +141,11 @@ const defaultValidate = (value: unknown): value is SidebarStoredState => !!value
 
 const kebab = (value: string) => value.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`);
 /** `data-slot` value of a part: `sidebar` on the root, `sidebar-<part>` on parts. */
+/** Dot-notation name of a part, for error messages. */
+const partName: Record<Exclude<SidebarPart, 'root'>, string> = {
+  header: 'Header', content: 'Content', footer: 'Footer', group: 'Group', groupLabel: 'GroupLabel', item: 'Item',
+  itemBody: 'Item', itemAction: 'Item', interactiveContent: 'Item', trigger: 'Trigger', rail: 'Rail',
+};
 const slotName = (part: SidebarPart) => (part === 'root' ? 'sidebar' : `sidebar-${kebab(part)}`);
 
 function clamp(value: number, min: number, max: number) {
@@ -148,14 +154,14 @@ function clamp(value: number, min: number, max: number) {
 function stateValue<T>(value: T | ((state: SidebarState) => T | undefined) | undefined, state: SidebarState): T | undefined {
   return typeof value === 'function' ? (value as (state: SidebarState) => T | undefined)(state) : value;
 }
-function useSidebarContext() {
+function useSidebarContext(part: string) {
   const context = useContext(SidebarContext);
-  if (!context) throw new Error('Sidebar parts must be rendered inside <Sidebar>.');
+  if (!context) throw new OrphanPartError('Sidebar', part);
   return context;
 }
 
 export function useSidebar(): SidebarContextValue {
-  return useSidebarContext();
+  return useSidebarContext('useSidebar');
 }
 
 function partProps(part: Exclude<SidebarPart, 'root'>, context: SidebarContextValue, extraClass?: string, defaultProps?: Record<string, unknown>) {
@@ -299,7 +305,7 @@ export type SidebarElementProps<C extends ElementType = 'div'> = Omit<ComponentP
   children?: ReactNode;
 };
 function SidebarPartComponent<C extends ElementType = 'div'>({ part, as, children, className, style, ref, ...props }: SidebarElementProps<C> & { part: Exclude<SidebarPart, 'root'> }) {
-  const context = useSidebarContext();
+  const context = useSidebarContext(partName[part]);
   const Component = as ?? context.slots?.[part] ?? 'div';
   const merged = partProps(part, context, className, { ...props, style: { ...partProps(part, context).style as CSSProperties, ...style }, ref });
   return createElement(Component, merged, children);
@@ -309,7 +315,7 @@ export function SidebarHeader<C extends ElementType = 'div'>(props: SidebarEleme
   return <SidebarPartComponent part="header" {...props} />;
 }
 export function SidebarContent<C extends ElementType = 'div'>({ children, hidden: _hidden, inert: _inert, 'aria-hidden': _ariaHidden, ...props }: SidebarElementProps<C>) {
-  const context = useSidebarContext();
+  const context = useSidebarContext('Content');
   const hidden = context.collapsed && !context.collapseToIcons;
   return createElement(SidebarPartComponent as ComponentType<any>, {
     part: 'content', ...props, id: context.contentId, 'aria-hidden': hidden || undefined, hidden, inert: hidden,
@@ -371,7 +377,7 @@ export function SidebarItem(props: SidebarItemProps<'a'> & { href: string; as?: 
 export function SidebarItem(props: SidebarItemProps<'button'> & { href?: undefined; as?: 'button' }): ReactElement;
 export function SidebarItem<C extends ElementType>(props: SidebarItemProps<C> & { as: C }): ReactElement;
 export function SidebarItem({ label, icon, active = false, disabled = false, href, onClick, children, interactiveContent, as, ref, slots, slotProps, className, ...props }: SidebarItemProps<any>) {
-  const context = useSidebarContext();
+  const context = useSidebarContext('Item');
   const isCollapsed = context.collapsed && context.collapseToIcons;
   const Component = as ?? context.slots?.item ?? (href ? 'a' : 'button');
   const state: SidebarState = { collapsed: context.collapsed, width: context.width, side: context.side, unstyled: context.unstyled };
@@ -409,7 +415,7 @@ export type SidebarTriggerProps<C extends ElementType = 'button'> = Omit<Compone
   onClick?: MouseEventHandler<HTMLElement>;
 };
 export function SidebarTrigger<C extends ElementType = 'button'>({ children, as, ref, onClick, className, ...props }: SidebarTriggerProps<C>) {
-  const context = useSidebarContext();
+  const context = useSidebarContext('Trigger');
   const Component = as ?? context.slots?.trigger ?? 'button';
   const state: SidebarState = { collapsed: context.collapsed, width: context.width, side: context.side, unstyled: context.unstyled };
   const slot = stateValue(context.slotProps?.trigger as SidebarSlotValue<Record<string, unknown>> | undefined, state);
@@ -441,7 +447,7 @@ export type SidebarRailProps<C extends ElementType = 'div'> = Omit<ComponentProp
   onKeyDown?: React.KeyboardEventHandler<HTMLElement>;
 };
 export function SidebarRail<C extends ElementType = 'div'>({ as, ref, label = 'Sidebar width', step = 10, onPointerDown, onKeyDown, className, ...props }: SidebarRailProps<C>) {
-  const context = useSidebarContext();
+  const context = useSidebarContext('Rail');
   const dragging = useRef<{ pointerId: number; originX: number; originWidth: number } | null>(null);
   const cleanup = useRef<(() => void) | null>(null);
   const setWidthRef = useRef(context.setWidth);
@@ -457,7 +463,7 @@ export function SidebarRail<C extends ElementType = 'div'>({ as, ref, label = 'S
     const unit = event.shiftKey ? step * 5 : step;
     if (event.key === 'Home') context.setWidth(context.minWidth);
     else if (event.key === 'End') context.setWidth(context.maxWidth);
-    else if (event.key === 'ArrowLeft') context.setWidth(width => width + (context.side === 'left' ? (event.shiftKey ? -unit : -unit) : unit));
+    else if (event.key === 'ArrowLeft') context.setWidth(width => width + (context.side === 'left' ? -unit : unit));
     else if (event.key === 'ArrowRight') context.setWidth(width => width + (context.side === 'left' ? unit : -unit));
     else return;
     event.preventDefault();

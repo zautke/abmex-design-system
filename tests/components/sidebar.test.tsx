@@ -276,4 +276,13 @@ describe('Sidebar', () => {
     render(<Sidebar collapsible={false}><Sidebar.Trigger /></Sidebar>);
     expect(screen.queryByRole('button')).toBeNull();
   });
+
+  it('throws a named orphan error with a code for a part or hook outside its root', () => {
+    const silence = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const Probe = () => { useSidebar(); return null; };
+    for (const [node, part] of [[<Sidebar.Item label="x" />, 'Item'], [<Sidebar.Header />, 'Header'], [<Sidebar.Content />, 'Content'], [<Probe />, 'useSidebar']] as const) {
+      expect(() => render(node)).toThrow(expect.objectContaining({ name: 'OrphanPartError', code: 'ABMEX_ORPHAN_PART', message: expect.stringContaining(`Sidebar.${part} must be rendered inside <Sidebar>`) }));
+    }
+    silence.mockRestore();
+  });
 });
