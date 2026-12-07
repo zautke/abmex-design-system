@@ -1,5 +1,21 @@
 # @abmex/ui
 
+## 0.12.0
+
+No package code changes. This release adds the unified governance set.
+
+### Added
+
+- `docs/governance/`: `README`, `GOVERNANCE`, `PRINCIPLES`, `STYLEGUIDE`, `TOKENS`, `ENFORCEMENT`, `INTAKE`, `TERMS` and `ONBOARDING`. One rule set for the system, its consumers and donor intake, with change classes 0 to 3.
+- `docs/decisions/base-library.md`: React Aria Components is the base library; HeroUI v3 is a replaceable styled layer; the Base Component Contract wording wins over `SPEC.md` for CF-06, CF-07 and CF-11 (owner rulings, 2026-12-06).
+- `scripts/check-governance.mjs` and `scripts/governance-baseline.json`: a ratchet in `pnpm check` that counts known rule violations (rank-vocabulary folders, exported `Base*`, raw colour literals, text under 11px, consumer names, HeroUI imports). A count may only fall.
+- `.claude/skills/abmex-onboarding`: the in-harness trigger for the onboarding protocol.
+
+### Changed
+
+- `CLAUDE.md`: agents onboard first.
+- Recorded as ruled, not yet implemented: `data-mode` becomes the only mode selector (decision D4).
+
 ## 0.11.0
 
 ### Fixed
