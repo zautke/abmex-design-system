@@ -98,4 +98,41 @@ describe('client ⇄ gateway', () => {
     expect(await sweepInterrupted(client.log, 'c1', 11)).toEqual({ closed: [], skippedHeld: [] });
     client.close();
   });
+
+  it('a 200 without an integer ackedSeq is a decode error and never advances the cursor', async () => {
+    const fetchImpl = (() => Promise.resolve(new Response('{}', { status: 200 }))) as typeof fetch;
+    const client = await createClient({ name: 't4', gatewayUrl: 'http://gw', secret: SECRET, ctx: 'test', fetch: fetchImpl });
+    await client.append([makeEvent(ConversationCreated, aggregateFor.conversation('c1'), { conversationId: 'c1', title: 'A' }, 1)], { push: false });
+    const p = await client.push();
+    expect(p.error).toMatchObject({ kind: 'decode' });
+    expect(p.ackedSeq).toBe(0);
+    expect(await client.pendingCount()).toBe(1);
+    client.close();
+  });
+
+  it('append refuses a supplied hash that does not match the event', async () => {
+    const { client } = await harness('t5');
+    const e = makeEvent(ConversationCreated, aggregateFor.conversation('c1'), { conversationId: 'c1', title: 'A' }, 1);
+    await expect(client.append([{ ...e, hash: '0'.repeat(64) }], { push: false })).rejects.toThrow(/hash mismatch/);
+    expect(await client.log.maxSeq()).toBe(0);
+    client.close();
+  });
+
+  it('folds skip a type@v outside the catalogue instead of reading it as v1', async () => {
+    const { client } = await harness('t6');
+    const conv = aggregateFor.conversation('c1');
+    await client.append(
+      [
+        makeEvent(ConversationCreated, conv, { conversationId: 'c1', title: 'A' }, 1),
+        makeEvent(MessageAppended, conv, { conversationId: 'c1', messageId: 'm1', role: 'user', text: 'kept' }, 2),
+        { aggregate: conv, type: 'conversation.cleared', v: 2, ts: 3, payload: { conversationId: 'c1' } },
+      ],
+      { push: false },
+    );
+    const view = await foldConversation(client.log, 'c1');
+    expect(view.messages.map((m) => m.text)).toEqual(['kept']);
+    expect(view.anomalies).toEqual([{ seq: 3, reason: 'unknown conversation.cleared@2' }]);
+    expect(view.throughSeq).toBe(3);
+    client.close();
+  });
 });

@@ -93,9 +93,13 @@ async function drain(source: PushSource, opts: PushOptions): Promise<PushResult>
       opts.log?.('[abmex-ai] push failed', { origin, after: acked, rows: rows.length, error: res.error });
       return { pushed, batches, ackedSeq: acked, error: res.error };
     }
-    const body = res.value as { ackedSeq?: number };
-    // Never trust an ack larger than what was sent (C12).
-    const next = Math.min(Number(body.ackedSeq ?? sentMax), sentMax);
+    // Only an explicit integer ack advances the cursor: a 200 from a proxy or a wrong endpoint
+    // (`{}`, HTML) is not an acknowledgement. Never trust an ack larger than what was sent (C12).
+    const ack = (res.value as { ackedSeq?: unknown } | undefined)?.ackedSeq;
+    if (typeof ack !== 'number' || !Number.isInteger(ack)) {
+      return { pushed, batches, ackedSeq: acked, error: { kind: 'decode', message: 'response carries no integer ackedSeq' } };
+    }
+    const next = Math.min(ack, sentMax);
     if (next > acked) await source.setAckedSeq(next);
     opts.log?.('[abmex-ai] push ok', { origin, rows: rows.length, ackedSeq: next, ms: Date.now() - started, ctx: opts.ctx });
     pushed += rows.length;

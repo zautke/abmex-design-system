@@ -1,6 +1,7 @@
 // The shebang is added by vite.config.ts (output.banner) so it lands exactly once on line 1.
-import { readFileSync } from 'node:fs';
+import { readFileSync, realpathSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { parse as parseDotenv } from 'dotenv';
 import { expand } from 'dotenv-expand';
 import { ConfigError, gatewayConfigSchema, parseConfig } from '../config.js';
@@ -66,5 +67,15 @@ export async function main(argv = process.argv.slice(2)): Promise<void> {
   process.on('SIGTERM', () => void stop());
 }
 
-const isEntry = typeof process !== 'undefined' && process.argv[1] && /cli\.(js|ts|mjs)$/.test(process.argv[1]);
-if (isEntry) void main().catch((e) => { console.error('[abmex-ai gateway] FATAL', e); process.exit(1); });
+// The installed bin is a symlink (`node_modules/.bin/abmex-ai-gateway`) whose path Node keeps in
+// argv[1], so compare real paths, not the file name.
+function isEntry(): boolean {
+  const arg = process.argv[1];
+  if (!arg) return false;
+  try {
+    return realpathSync(arg) === realpathSync(fileURLToPath(import.meta.url));
+  } catch {
+    return false;
+  }
+}
+if (isEntry()) void main().catch((e) => { console.error('[abmex-ai gateway] FATAL', e); process.exit(1); });

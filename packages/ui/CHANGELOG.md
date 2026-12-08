@@ -15,6 +15,8 @@
 - `@abmex/ai/gateway`: CORS preflight on `/v1` is answered before bearer auth. A Postgres insert that loses a concurrent conflict re-reads the stored hash and raises `DivergedError` on mismatch instead of acknowledging a lost event.
 - `@abmex/ai/client`: the log's ack and divergence cache follows broadcasts from other contexts; `sweepInterrupted` re-folds after taking each turn lock.
 - `@abmex/ai/react`: `useConversation` serializes refolds and still refolds on appends that arrive after the first fold.
+- `@abmex/ai/client`: `push()` advances the cursor only on an explicit integer `ackedSeq`; a 200 without one (`{}`, an HTML page) is a `decode` error. `Log.append` recomputes every hash and refuses a supplied hash that does not match. Folds skip a `type@v` outside the catalogue (a conversation records it as an anomaly) instead of reading it as v1.
+- `@abmex/ai/gateway`: the `abmex-ai-gateway` bin starts when invoked through the `node_modules/.bin` symlink. The Postgres store binds `x-abmex-ctx` per request, so overlapping requests no longer mislabel each other's rows.
 
 ### Internal
 

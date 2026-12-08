@@ -26,51 +26,50 @@ export async function createPostgresStore(opts: PostgresStoreOptions): Promise<S
   }
   client.release();
 
-  let currentCtx: string | null = null;
+  // ctx is bound per request: a shared variable would be overwritten by an overlapping request
+  // while this one awaits pool.connect(), mislabelling its rows.
+  const appendWith = async (origin: string, rows: WireEvent[], ctx: string | null): Promise<AppendOutcome> => {
+    const c = await pool.connect();
+    try {
+      await c.query('BEGIN');
+      let inserted = 0;
+      let duplicates = 0;
+      let max = 0;
+      const now = Date.now();
+      for (const r of rows) {
+        const ex = await c.query('SELECT hash FROM events WHERE origin = $1 AND seq = $2', [origin, r.seq]);
+        const existing = ex.rows[0] as { hash: string } | undefined;
+        if (existing) {
+          if (existing.hash !== r.hash) throw new DivergedError(origin, r.seq);
+          duplicates++;
+        } else {
+          const insertedRow = await c.query(
+            'INSERT INTO events (origin, seq, aggregate, type, v, ts, payload, hash, received_at, ctx) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) ON CONFLICT DO NOTHING RETURNING hash',
+            [origin, r.seq, r.aggregate, r.type, r.v, r.ts, JSON.stringify(r.payload ?? null), r.hash, now, ctx],
+          );
+          if (insertedRow.rows.length > 0) {
+            inserted++;
+          } else {
+            const conflict = await c.query('SELECT hash FROM events WHERE origin = $1 AND seq = $2', [origin, r.seq]);
+            if (conflict.rows[0]?.hash !== r.hash) throw new DivergedError(origin, r.seq);
+            duplicates++;
+          }
+        }
+        if (r.seq > max) max = r.seq;
+      }
+      await c.query('COMMIT');
+      return { ackedSeq: max, inserted, duplicates };
+    } catch (e) {
+      await c.query('ROLLBACK').catch(() => undefined);
+      throw e;
+    } finally {
+      c.release();
+    }
+  };
   const store: Store & { withCtx(ctx: string | null): Store } = {
     kind: 'postgres',
-    withCtx(ctx) {
-      currentCtx = ctx;
-      return store;
-    },
-    async append(origin, rows): Promise<AppendOutcome> {
-      const c = await pool.connect();
-      try {
-        await c.query('BEGIN');
-        let inserted = 0;
-        let duplicates = 0;
-        let max = 0;
-        const now = Date.now();
-        for (const r of rows) {
-          const ex = await c.query('SELECT hash FROM events WHERE origin = $1 AND seq = $2', [origin, r.seq]);
-          const existing = ex.rows[0] as { hash: string } | undefined;
-          if (existing) {
-            if (existing.hash !== r.hash) throw new DivergedError(origin, r.seq);
-            duplicates++;
-          } else {
-            const insertedRow = await c.query(
-              'INSERT INTO events (origin, seq, aggregate, type, v, ts, payload, hash, received_at, ctx) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) ON CONFLICT DO NOTHING RETURNING hash',
-              [origin, r.seq, r.aggregate, r.type, r.v, r.ts, JSON.stringify(r.payload ?? null), r.hash, now, currentCtx],
-            );
-            if (insertedRow.rows.length > 0) {
-              inserted++;
-            } else {
-              const conflict = await c.query('SELECT hash FROM events WHERE origin = $1 AND seq = $2', [origin, r.seq]);
-              if (conflict.rows[0]?.hash !== r.hash) throw new DivergedError(origin, r.seq);
-              duplicates++;
-            }
-          }
-          if (r.seq > max) max = r.seq;
-        }
-        await c.query('COMMIT');
-        return { ackedSeq: max, inserted, duplicates };
-      } catch (e) {
-        await c.query('ROLLBACK').catch(() => undefined);
-        throw e;
-      } finally {
-        c.release();
-      }
-    },
+    withCtx: (ctx) => ({ ...store, append: (origin, rows) => appendWith(origin, rows, ctx) }),
+    append: (origin, rows) => appendWith(origin, rows, null),
     async readAfter(origin, after, limit) {
       const r = await pool.query('SELECT seq, aggregate, type, v, ts, payload, hash FROM events WHERE origin = $1 AND seq > $2 ORDER BY seq LIMIT $3', [origin, after, limit]);
       return r.rows.map((row: Record<string, unknown>) => ({ ...(row as unknown as WireEvent), seq: Number(row.seq), ts: Number(row.ts) }));

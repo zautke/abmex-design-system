@@ -64,7 +64,11 @@ export class Log {
     const rows: Array<Omit<LogEventRow, 'seq'>> = [];
     for (const e of events) {
       const parsed = v.parse(EventEnvelopeSchema, e);
-      rows.push({ ...parsed, hash: parsed.hash ?? (await hashEvent(parsed)) });
+      // A supplied hash is checked, not trusted: a wrong one would be stored, then refused by the
+      // gateway on every push, blocking replication behind it.
+      const hash = await hashEvent(parsed);
+      if (parsed.hash !== undefined && parsed.hash !== hash) throw new Error(`append: hash mismatch for ${parsed.type}@${parsed.v} on ${parsed.aggregate}`);
+      rows.push({ ...parsed, hash });
     }
     const tx = this.db.transaction('events', 'readwrite', { durability: 'strict' });
     const seqs: number[] = [];

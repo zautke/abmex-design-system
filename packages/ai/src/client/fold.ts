@@ -1,4 +1,4 @@
-import { AGGREGATE_PREFIX, type ToolState, type Usage } from '../events.js';
+import { AGGREGATE_PREFIX, lookupEvent, type ToolState, type Usage } from '../events.js';
 import type { LogEventRow } from './db.js';
 import type { Log } from './log.js';
 
@@ -57,6 +57,9 @@ export interface ConversationView {
   throughSeq: number;
 }
 
+/** True when the row's `type@v` is in the catalogue; every fold skips the rest (events.ts). */
+const known = (row: LogEventRow): boolean => lookupEvent(row.type, row.v) !== undefined;
+
 export function emptyConversation(conversationId: string): ConversationView {
   return { conversationId, title: 'New Chat', titleSource: 'default', createdAt: 0, updatedAt: 0, deleted: false, messages: [], turns: {}, anomalies: [], throughSeq: 0 };
 }
@@ -66,7 +69,9 @@ export function reduceConversation(state: ConversationView, row: LogEventRow): C
   const p = row.payload as Record<string, unknown>;
   const msg = (id: unknown) => s.messages.find((m) => m.messageId === id);
   const turnOf = (id: unknown) => s.turns[String(id)];
-  switch (row.type) {
+  // A `type@v` outside the catalogue (e.g. a newer client's v2) is never read with v1 semantics:
+  // it falls to `default` and stays visible as an anomaly.
+  switch (known(row) ? row.type : undefined) {
     case 'conversation.created':
       s.title = String(p.title ?? s.title);
       s.createdAt ||= row.ts;
@@ -202,6 +207,7 @@ export async function foldConversationList(log: Log): Promise<ConversationSummar
     let updatedAt = 0;
     let deleted = false;
     for (const r of rows) {
+      if (!known(r)) continue;
       const p = r.payload as Record<string, unknown>;
       if (r.type === 'conversation.created' || r.type === 'conversation.renamed') title = String(p.title ?? title);
       if (r.type === 'conversation.deleted') deleted = true;
@@ -219,7 +225,9 @@ export interface KvView {
 
 export function reduceKv(state: KvView, row: LogEventRow): KvView {
   const p = row.payload as Record<string, unknown>;
-  if (row.type === 'kv.set') state.values[String(p.key)] = p.value;
+  if (!known(row)) {
+    // skipped, cursor still advances
+  } else if (row.type === 'kv.set') state.values[String(p.key)] = p.value;
   else if (row.type === 'kv.deleted') delete state.values[String(p.key)];
   else if (row.type === 'kv.snapshot') state.values = { ...(p.state as Record<string, unknown>) };
   state.throughSeq = row.seq;
@@ -235,6 +243,7 @@ export async function foldThemes(log: Log): Promise<Record<string, unknown>> {
   const out: Record<string, unknown> = {};
   for (const aggregate of await log.aggregates(AGGREGATE_PREFIX.theme)) {
     for (const r of await log.readAggregate(aggregate)) {
+      if (!known(r)) continue;
       const p = r.payload as Record<string, unknown>;
       if (r.type === 'theme.put') out[String(p.themeId)] = p.theme;
       if (r.type === 'theme.deleted') delete out[String(p.themeId)];
@@ -256,6 +265,7 @@ export async function foldVfs(log: Log): Promise<VfsEntry[]> {
   const out = new Map<string, VfsEntry>();
   for (const aggregate of await log.aggregates(AGGREGATE_PREFIX.vfs)) {
     for (const r of await log.readAggregate(aggregate)) {
+      if (!known(r)) continue;
       const p = r.payload as Record<string, unknown>;
       if (r.type === 'vfs.put') out.set(String(p.path), { path: String(p.path), mime: String(p.mime), size: Number(p.size), mtime: Number(p.mtime), content: p.content as string | undefined, sha256: p.sha256 as string | undefined });
       if (r.type === 'vfs.deleted') out.delete(String(p.path));
@@ -270,7 +280,7 @@ export async function foldBlob(log: Log, sha256: string): Promise<Uint8Array | u
   const chunks = new Map<number, Uint8Array>();
   let n = 0;
   for (const r of rows) {
-    if (r.type !== 'blob.chunk') continue;
+    if (r.type !== 'blob.chunk' || !known(r)) continue;
     const p = r.payload as { i: number; n: number; bytes: Uint8Array };
     n = p.n;
     chunks.set(p.i, p.bytes);
