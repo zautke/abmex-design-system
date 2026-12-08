@@ -4,6 +4,30 @@ import type { Client } from '../client/client.js';
 import { emptyConversation, foldConversationFrom, foldConversationList, foldKv, type ConversationSummary, type ConversationView, type KvView } from '../client/fold.js';
 import { AGGREGATE_PREFIX } from '../events.js';
 
+/**
+ * Run `step` one at a time: a call while it runs queues exactly one more run. Every hook refolds
+ * through this, so an older IndexedDB read never lands after a newer one (no stale or backwards view).
+ */
+function serial(step: () => Promise<void>, alive: () => boolean): () => void {
+  let queued = false;
+  let running = false;
+  return () => {
+    queued = true;
+    if (running) return;
+    running = true;
+    void (async () => {
+      try {
+        while (alive() && queued) {
+          queued = false;
+          await step();
+        }
+      } finally {
+        running = false;
+      }
+    })();
+  };
+}
+
 /** One conversation, folded incrementally on every broadcast for its aggregate (plan C14). */
 export function useConversation(client: Client | undefined, conversationId: string | undefined): ConversationView | undefined {
   const [view, setView] = useState<ConversationView>();
@@ -11,30 +35,13 @@ export function useConversation(client: Client | undefined, conversationId: stri
     if (!client || !conversationId) return setView(undefined);
     let cur = emptyConversation(conversationId);
     let alive = true;
-    let queued = true;
-    let refolding: Promise<void> | undefined;
-    const refold = async () => {
-      queued = true;
-      if (refolding) {
-        return refolding;
-      }
-      const run = (async () => {
-        while (alive && queued) {
-          queued = false;
-          cur = await foldConversationFrom(client.log, cur);
-          if (alive) setView({ ...cur });
-        }
-      })();
-      refolding = run;
-      try {
-        await run;
-      } finally {
-        if (refolding === run) refolding = undefined;
-      }
-    };
-    void refold();
+    const refold = serial(async () => {
+      cur = await foldConversationFrom(client.log, cur);
+      if (alive) setView({ ...cur });
+    }, () => alive);
+    refold();
     const off = client.subscribe((c) => {
-      if (c.kind === 'append' && c.aggregate === `${AGGREGATE_PREFIX.conversation}${conversationId}`) void refold();
+      if (c.kind === 'append' && c.aggregate === `${AGGREGATE_PREFIX.conversation}${conversationId}`) refold();
     });
     return () => {
       alive = false;
@@ -49,13 +56,13 @@ export function useConversationList(client: Client | undefined): ConversationSum
   useEffect(() => {
     if (!client) return;
     let alive = true;
-    const refold = async () => {
+    const refold = serial(async () => {
       const l = await foldConversationList(client.log);
       if (alive) setList(l);
-    };
-    void refold();
+    }, () => alive);
+    refold();
     const off = client.subscribe((c) => {
-      if (c.kind === 'append' && c.aggregate.startsWith(AGGREGATE_PREFIX.conversation)) void refold();
+      if (c.kind === 'append' && c.aggregate.startsWith(AGGREGATE_PREFIX.conversation)) refold();
     });
     return () => {
       alive = false;
@@ -72,13 +79,13 @@ export function useKv(client: Client | undefined): KvView {
     if (!client) return;
     let cur: KvView = { values: {}, throughSeq: 0 };
     let alive = true;
-    const refold = async () => {
+    const refold = serial(async () => {
       cur = await foldKv(client.log, cur);
       if (alive) setKv({ values: { ...cur.values }, throughSeq: cur.throughSeq });
-    };
-    void refold();
+    }, () => alive);
+    refold();
     const off = client.subscribe((c) => {
-      if (c.kind === 'append' && c.aggregate === AGGREGATE_PREFIX.app) void refold();
+      if (c.kind === 'append' && c.aggregate === AGGREGATE_PREFIX.app) refold();
     });
     return () => {
       alive = false;
@@ -94,12 +101,12 @@ export function usePending(client: Client | undefined, aggregate?: string): { pe
   useEffect(() => {
     if (!client) return;
     let alive = true;
-    const refresh = async () => {
+    const refresh = serial(async () => {
       const [pending, meta] = await Promise.all([client.pendingCount(aggregate), client.log.meta()]);
       if (alive) setState({ pending, diverged: Boolean(meta.diverged) });
-    };
-    void refresh();
-    const off = client.subscribe(() => void refresh());
+    }, () => alive);
+    refresh();
+    const off = client.subscribe(() => refresh());
     return () => {
       alive = false;
       off();

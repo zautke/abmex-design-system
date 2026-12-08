@@ -72,8 +72,20 @@ export class Log {
     }
     const tx = this.db.transaction('events', 'readwrite', { durability: 'strict' });
     const seqs: number[] = [];
-    for (const row of rows) seqs.push((await tx.store.add(row as LogEventRow)) as number);
-    await tx.done;
+    try {
+      for (const row of rows) seqs.push((await tx.store.add(row as LogEventRow)) as number);
+      await tx.done;
+    } catch (e) {
+      // add() can throw synchronously (DataCloneError) without aborting: abort so earlier rows of
+      // this batch never commit (all-or-nothing).
+      tx.done.catch(() => undefined);
+      try {
+        tx.abort();
+      } catch {
+        // already finished or aborted
+      }
+      throw e;
+    }
     const firstSeq = seqs[0]!;
     const lastSeq = seqs[seqs.length - 1]!;
     const touched = new Map<string, number>();

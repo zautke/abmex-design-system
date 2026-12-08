@@ -1,7 +1,7 @@
 // @vitest-environment node
 import 'fake-indexeddb/auto';
 import { describe, expect, it } from 'vitest';
-import { ConversationCreated, MessageAppended, TurnStarted, aggregateFor, makeEvent } from '../src/index.js';
+import { ConversationCreated, KvSet, MessageAppended, TurnStarted, aggregateFor, makeEvent } from '../src/index.js';
 import { Broadcast, createClient, foldConversation, foldConversationList, Log, sweepInterrupted } from '../src/client/index.js';
 import { createApp, createSqliteStore } from '../src/gateway/index.js';
 
@@ -114,6 +114,15 @@ describe('client ⇄ gateway', () => {
     const { client } = await harness('t5');
     const e = makeEvent(ConversationCreated, aggregateFor.conversation('c1'), { conversationId: 'c1', title: 'A' }, 1);
     await expect(client.append([{ ...e, hash: '0'.repeat(64) }], { push: false })).rejects.toThrow(/hash mismatch/);
+    expect(await client.log.maxSeq()).toBe(0);
+    client.close();
+  });
+
+  it('append is all-or-nothing when a later row cannot be stored', async () => {
+    const { client } = await harness('t7');
+    const ok = makeEvent(KvSet, aggregateFor.app(), { key: 'a', value: 1 }, 1);
+    const bad = makeEvent(KvSet, aggregateFor.app(), { key: 'b', value: () => 1 }, 2);
+    await expect(client.append([ok, bad], { push: false })).rejects.toThrow();
     expect(await client.log.maxSeq()).toBe(0);
     client.close();
   });
