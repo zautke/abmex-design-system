@@ -19,7 +19,8 @@
       "scope": "common",
       "status": "final",
       "check": "checks/cf02-anatomy.test.tsx",
-      "landedLayer": 1
+      "landedLayer": 1,
+      "amended": "2026-12-08 owner ruling, Base Component Contract 1.0 (OD-6); see SPEC.md"
     },
     {
       "id": "CF-03",
@@ -43,7 +44,8 @@
       "scope": "common",
       "status": "final",
       "check": "checks/cf05-exports.test.ts",
-      "landedLayer": 1
+      "landedLayer": 1,
+      "amended": "2026-12-08 owner ruling, Base Component Contract 1.0 (OD-1); see SPEC.md"
     },
     {
       "id": "CF-06",
@@ -51,7 +53,8 @@
       "scope": "common",
       "status": "final",
       "check": "checks/cf06-unstyled.test.tsx",
-      "landedLayer": null
+      "landedLayer": null,
+      "amended": "2026-12-08 owner ruling, Base Component Contract 1.0 (D1, contract 1.0); see SPEC.md"
     },
     {
       "id": "CF-07",
@@ -59,7 +62,8 @@
       "scope": "common",
       "status": "final",
       "check": "checks/cf07-styling-surface.test.tsx",
-      "landedLayer": null
+      "landedLayer": null,
+      "amended": "2026-12-08 owner ruling, Base Component Contract 1.0 (OD-2); see SPEC.md"
     },
     {
       "id": "CF-08",
@@ -75,7 +79,8 @@
       "scope": "common",
       "status": "final",
       "check": "checks/cf09-variants.test.tsx",
-      "landedLayer": null
+      "landedLayer": null,
+      "amended": "2026-12-08 owner ruling, Base Component Contract 1.0 (OD-1); see SPEC.md"
     },
     {
       "id": "CF-10",
@@ -91,7 +96,8 @@
       "scope": "common",
       "status": "final",
       "check": "checks/cf11-render.test.tsx",
-      "landedLayer": null
+      "landedLayer": null,
+      "amended": "2026-12-08 owner ruling, Base Component Contract 1.0 (OD-1); see SPEC.md"
     },
     {
       "id": "CF-12",
@@ -107,7 +113,8 @@
       "scope": "common",
       "status": "final",
       "check": "checks/cf13-controllable.test.tsx",
-      "landedLayer": null
+      "landedLayer": null,
+      "amended": "2026-12-08 owner ruling, Base Component Contract 1.0 (OD-4); see SPEC.md"
     },
     {
       "id": "CF-14",
@@ -115,7 +122,8 @@
       "scope": "common",
       "status": "final",
       "check": "checks/cf14-root-provider.test.tsx",
-      "landedLayer": null
+      "landedLayer": null,
+      "amended": "2026-12-08 owner ruling, Base Component Contract 1.0 (OD-4); see SPEC.md"
     },
     {
       "id": "CF-15",
@@ -196,7 +204,8 @@
       "flag": "states",
       "status": "final",
       "check": "checks/cf24-state-machine.test.tsx",
-      "landedLayer": null
+      "landedLayer": null,
+      "amended": "2026-12-08 owner ruling, Base Component Contract 1.0 (OD-4); see SPEC.md"
     },
     {
       "id": "CF-25",
@@ -230,7 +239,8 @@
       "flag": "events",
       "status": "final",
       "check": "checks/cf28-event-order.test.tsx",
-      "landedLayer": null
+      "landedLayer": null,
+      "amended": "2026-12-08 owner ruling, Base Component Contract 1.0 (OD-4); see SPEC.md"
     },
     {
       "id": "CF-29",

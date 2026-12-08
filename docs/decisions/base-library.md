@@ -7,6 +7,7 @@ Ruled by the owner on 2026-12-06. This is the one written decision on the base l
 1. **Behaviour and accessibility come from React Aria Components.** This is the base library. It is not swapped for Radix, Base UI or hand-written behaviour.
 2. **HeroUI v3 is a replaceable styled layer on top of it**, not the base. A component may use a HeroUI component; nothing in the system's public contract may depend on HeroUI's names, classes or props.
 3. **The system's own base layer is the Base Component Contract** (`as`, `unstyled`, `slots`, `slotProps`, `ComponentDefaultsProvider`; `packages/ui/src/primitives/foundation/contract.tsx`). Compounds are built from base-layer components. Where the Base Component Contract and `SPEC.md` disagree (CF-06, CF-07, CF-11), the Base Component Contract wording wins; every other spec row stands.
+   *2026-12-08 (owner):* for `@abmex/ui-v2` the base layer is [Base Component Contract 1.0](base-component-contract-1.0.md), written on React Aria Components; it replaces `as` on RAC-wrapped components with RAC `render` and exported recipes, and narrows `slots` / `slotProps`. Revision 0.9 above stays in force for `@abmex/ui` v1 until cutover.
 4. **A component leaves HeroUI one at a time**, and only when HeroUI blocks the Base Component Contract for that component. There is no bulk migration.
 
 ## Enforcement
