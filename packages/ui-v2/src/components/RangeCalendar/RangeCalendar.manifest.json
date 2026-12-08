@@ -1,0 +1,135 @@
+{
+  "$schema": "../../../../../specification/checks/manifest.schema.json",
+  "name": "RangeCalendar",
+  "package": "@abmex/ui-v2",
+  "entry": "@abmex/ui-v2/RangeCalendar",
+  "kind": "compound",
+  "composes": [
+    "Button"
+  ],
+  "engine": {
+    "library": "react-aria-components@1.23.0",
+    "export": "RangeCalendar",
+    "underlying": "react-aria-components/RangeCalendar"
+  },
+  "parts": [
+    "range-calendar",
+    "range-calendar-heading",
+    "range-calendar-previous",
+    "range-calendar-next",
+    "range-calendar-grid",
+    "range-calendar-grid-header",
+    "range-calendar-header-cell",
+    "range-calendar-grid-body",
+    "range-calendar-cell"
+  ],
+  "partMap": {
+    "Root": "range-calendar",
+    "Heading": "range-calendar-heading",
+    "Previous": "range-calendar-previous",
+    "Next": "range-calendar-next",
+    "Grid": "range-calendar-grid",
+    "GridHeader": "range-calendar-grid-header",
+    "HeaderCell": "range-calendar-header-cell",
+    "GridBody": "range-calendar-grid-body",
+    "Cell": "range-calendar-cell"
+  },
+  "focusable": "Cell",
+  "options": [
+    {
+      "prop": "unstyled",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "ABMEX-owned; reaches every part"
+    },
+    {
+      "prop": "value / defaultValue / onChange",
+      "values": "DateValue",
+      "default": "null",
+      "part": "Root",
+      "note": "RAC prop"
+    },
+    {
+      "prop": "minValue / maxValue",
+      "values": "DateValue",
+      "default": "undefined",
+      "part": "Root",
+      "note": "RAC prop"
+    },
+    {
+      "prop": "isDateUnavailable",
+      "values": "(date) => boolean",
+      "default": "undefined",
+      "part": "Root",
+      "note": "RAC prop"
+    },
+    {
+      "prop": "visibleDuration",
+      "values": "{ months: number }",
+      "default": "{ months: 1 }",
+      "part": "Root",
+      "note": "RAC prop"
+    }
+  ],
+  "states": {
+    "declared": false,
+    "note": "RAC useRangeCalendarState"
+  },
+  "formParticipation": false,
+  "field": false,
+  "events": {
+    "declared": false,
+    "note": "RAC events, RAC order (context handler, then local)"
+  },
+  "lifecycle": {
+    "status": "draft",
+    "a11yReviewed": null
+  },
+  "budget": {
+    "gzipBytes": 8192
+  },
+  "tokens": [
+    "--fg",
+    "--fg-muted",
+    "--surface-2",
+    "--primary",
+    "--primary-fg",
+    "--danger",
+    "--danger-fg",
+    "--radius",
+    "--opacity-disabled",
+    "--primary-soft",
+    "--primary-soft-fg"
+  ],
+  "stories": [
+    "ABMEX/UI-v2/RangeCalendar"
+  ],
+  "native": {
+    "swiftui": "pending"
+  },
+  "coverage": {
+    "exercises": [
+      "CF-01",
+      "CF-02",
+      "CF-05",
+      "CF-07",
+      "CF-08",
+      "CF-12",
+      "CF-15",
+      "CF-27"
+    ],
+    "exempt": {
+      "CF-21": "ui package",
+      "CF-26": "formParticipation=false",
+      "CF-29": "field=false"
+    }
+  },
+  "errors": [
+    {
+      "code": "ABMEX_ORPHAN_PART",
+      "name": "OrphanPartError",
+      "when": "any part rendered outside Root"
+    }
+  ]
+}

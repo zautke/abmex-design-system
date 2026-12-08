@@ -39,7 +39,14 @@ describe('ui-v2 manifests', () => {
           }
         }
       }
-      for (const used of manifest.composes) expect(source).toMatch(new RegExp(`from '\\.\\./${used}/`));
+      // A compound may render a component through a sibling's part helper (dateFieldParts, calendarParts):
+      // look one module deep.
+      const imported = (text: string) => [...text.matchAll(/from '\.\.\/([A-Z]\w*)\//g)].map((m) => m[1]!);
+      const reachable = new Set(imported(source));
+      for (const sibling of [...reachable]) {
+        for (const name of imported(readFileSync(resolve(COMPONENTS, sibling, `${sibling}.tsx`), 'utf8'))) reachable.add(name);
+      }
+      for (const used of manifest.composes) expect(reachable, `${name} composes ${used}`).toContain(used);
     });
   }
 });
