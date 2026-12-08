@@ -1,0 +1,96 @@
+// Table: an atom with dot parts on RAC Table. RAC owns the collection, rows
+// and columns, keyboard grid navigation, selection, sorting, column resizing
+// and drag and drop. Every piece is pattern-only, so each is a dot part
+// (CCC-6): Header (TableHeader), Column, ColumnResizer, Body (TableBody), Row,
+// Cell, Footer (TableFooter). Selection checkboxes are the ABMEX Checkbox in
+// slot "selection"; resizable columns go in an ABMEX ResizableTableContainer.
+import type { ReactElement, Ref } from 'react';
+import {
+  Cell as RACCell,
+  Column as RACColumn,
+  ColumnResizer as RACColumnResizer,
+  Row as RACRow,
+  Table as RACTable,
+  TableBody as RACTableBody,
+  TableFooter as RACTableFooter,
+  TableHeader as RACTableHeader,
+  type CellProps as RACCellProps,
+  type ColumnProps as RACColumnProps,
+  type ColumnResizerProps as RACColumnResizerProps,
+  type RowProps as RACRowProps,
+  type TableBodyProps as RACTableBodyProps,
+  type TableFooterProps as RACTableFooterProps,
+  type TableHeaderProps as RACTableHeaderProps,
+  type TableProps as RACTableProps,
+  type TableRenderProps,
+} from 'react-aria-components/Table';
+import { tv } from 'tailwind-variants';
+import { composeClassName, createCompoundContext, partOf, useDefaults, type StyleContract } from '../../contract/contract';
+
+/** Table's look as a recipe, one function per part (OD-1). */
+export const tableVariants = tv({
+  slots: {
+    root: 'w-full border-collapse text-sm text-fg outline-none',
+    header: 'border-b border-border',
+    column: 'relative h-8 px-2 text-start font-medium text-fg-muted outline-none data-allows-sorting:cursor-default',
+    columnResizer: 'absolute inset-y-1 end-0 w-1 cursor-col-resize rounded-base bg-border data-hovered:bg-border-strong data-resizing:bg-primary',
+    body: '',
+    row: 'outline-none transition-colors duration-fast data-hovered:bg-surface-2 data-selected:bg-primary-soft data-selected:text-primary-soft-fg data-disabled:opacity-disabled',
+    cell: 'px-2 py-1.5 border-b border-border outline-none',
+    footer: 'border-t border-border font-medium',
+  },
+});
+const styles = tableVariants();
+
+export type TableOwnProps = StyleContract;
+
+declare module '../../contract/contract' {
+  interface ComponentDefaults { Table?: TableOwnProps }
+}
+
+export interface TableProps extends RACTableProps, TableOwnProps {
+  ref?: Ref<HTMLTableElement>;
+}
+export interface TableHeaderProps<T extends object = object> extends RACTableHeaderProps<T> {
+  ref?: Ref<HTMLTableSectionElement>;
+}
+export interface TableColumnProps extends RACColumnProps {
+  ref?: Ref<HTMLTableCellElement>;
+}
+export interface TableColumnResizerProps extends RACColumnResizerProps {
+  ref?: Ref<HTMLDivElement>;
+}
+export interface TableBodyProps<T extends object = object> extends RACTableBodyProps<T> {
+  ref?: Ref<HTMLTableSectionElement>;
+}
+export interface TableRowProps<T extends object = object> extends RACRowProps<T> {
+  ref?: Ref<HTMLTableRowElement>;
+}
+export interface TableCellProps extends RACCellProps {
+  ref?: Ref<HTMLTableCellElement>;
+}
+export interface TableFooterProps<T extends object = object> extends RACTableFooterProps<T> {
+  ref?: Ref<HTMLTableSectionElement>;
+}
+
+const [Scope, usePart] = createCompoundContext<StyleContract>('Table');
+
+function Root(input: TableProps) {
+  const { unstyled, className, ...props } = useDefaults('Table', input);
+  return (
+    <Scope value={{ unstyled }}>
+      <RACTable data-slot="table" {...props} className={composeClassName<TableRenderProps>(className, unstyled, 'abmex-Table', () => styles.root())} />
+    </Scope>
+  );
+}
+
+/** `Table` (root) with `.Header`, `.Column`, `.ColumnResizer`, `.Body`, `.Row`, `.Cell`, `.Footer`. Collection parts keep RAC's item type parameter. */
+export const Table = Object.assign(Root, {
+  Header: partOf<TableHeaderProps>(usePart, 'Table', 'Header', RACTableHeader, { rac: true, defaults: styles.header() }) as <T extends object>(props: TableHeaderProps<T>) => ReactElement,
+  Column: partOf<TableColumnProps>(usePart, 'Table', 'Column', RACColumn, { rac: true, defaults: styles.column() }),
+  ColumnResizer: partOf<TableColumnResizerProps>(usePart, 'Table', 'ColumnResizer', RACColumnResizer, { rac: true, defaults: styles.columnResizer() }),
+  Body: partOf<TableBodyProps>(usePart, 'Table', 'Body', RACTableBody, { rac: true, defaults: styles.body() }) as <T extends object>(props: TableBodyProps<T>) => ReactElement,
+  Row: partOf<TableRowProps>(usePart, 'Table', 'Row', RACRow, { rac: true, defaults: styles.row() }) as <T extends object>(props: TableRowProps<T>) => ReactElement,
+  Cell: partOf<TableCellProps>(usePart, 'Table', 'Cell', RACCell, { rac: true, defaults: styles.cell() }),
+  Footer: partOf<TableFooterProps>(usePart, 'Table', 'Footer', RACTableFooter, { rac: true, defaults: styles.footer() }) as <T extends object>(props: TableFooterProps<T>) => ReactElement,
+});

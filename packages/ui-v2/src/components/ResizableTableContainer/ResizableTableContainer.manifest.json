@@ -1,0 +1,76 @@
+{
+  "$schema": "../../../../../specification/checks/manifest.schema.json",
+  "name": "ResizableTableContainer",
+  "package": "@abmex/ui-v2",
+  "entry": "@abmex/ui-v2/ResizableTableContainer",
+  "kind": "atom",
+  "composes": [],
+  "engine": {
+    "library": "react-aria-components@1.23.0",
+    "export": "ResizableTableContainer",
+    "underlying": "react-aria-components/Table"
+  },
+  "parts": [
+    "resizable-table-container"
+  ],
+  "partMap": {
+    "Root": "resizable-table-container"
+  },
+  "options": [
+    {
+      "prop": "unstyled",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "ABMEX-owned; reaches every part"
+    },
+    {
+      "prop": "onResize / onResizeStart / onResizeEnd",
+      "values": "(widths) => void",
+      "default": "undefined",
+      "part": "Root",
+      "note": "RAC prop"
+    }
+  ],
+  "states": {
+    "declared": false,
+    "note": "RAC column resize state"
+  },
+  "formParticipation": false,
+  "field": false,
+  "events": {
+    "declared": false,
+    "note": "RAC events, RAC order (context handler, then local)"
+  },
+  "lifecycle": {
+    "status": "draft",
+    "a11yReviewed": null
+  },
+  "budget": {
+    "gzipBytes": 8192
+  },
+  "tokens": [],
+  "stories": [
+    "ABMEX/UI-v2/ResizableTableContainer"
+  ],
+  "native": {
+    "swiftui": "pending"
+  },
+  "coverage": {
+    "exercises": [
+      "CF-01",
+      "CF-02",
+      "CF-05",
+      "CF-07",
+      "CF-08",
+      "CF-12",
+      "CF-27"
+    ],
+    "exempt": {
+      "CF-21": "ui package",
+      "CF-26": "formParticipation=false",
+      "CF-29": "field=false",
+      "CF-15": "atom: no parts"
+    }
+  }
+}

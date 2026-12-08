@@ -1,0 +1,144 @@
+{
+  "$schema": "../../../../../specification/checks/manifest.schema.json",
+  "name": "Table",
+  "package": "@abmex/ui-v2",
+  "entry": "@abmex/ui-v2/Table",
+  "kind": "atom",
+  "composes": [],
+  "engine": {
+    "library": "react-aria-components@1.23.0",
+    "export": "Table",
+    "underlying": "react-aria-components/Table"
+  },
+  "parts": [
+    "table",
+    "table-header",
+    "table-column",
+    "table-column-resizer",
+    "table-body",
+    "table-row",
+    "table-cell",
+    "table-footer"
+  ],
+  "partMap": {
+    "Root": "table",
+    "Header": "table-header",
+    "Column": "table-column",
+    "ColumnResizer": "table-column-resizer",
+    "Body": "table-body",
+    "Row": "table-row",
+    "Cell": "table-cell",
+    "Footer": "table-footer"
+  },
+  "focusable": "Row",
+  "options": [
+    {
+      "prop": "unstyled",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "ABMEX-owned; reaches every part"
+    },
+    {
+      "prop": "selectionMode",
+      "values": "'none' | 'single' | 'multiple'",
+      "default": "'none'",
+      "part": "Root",
+      "note": "RAC prop"
+    },
+    {
+      "prop": "selectedKeys / defaultSelectedKeys / onSelectionChange",
+      "values": "Selection",
+      "default": "empty",
+      "part": "Root",
+      "note": "RAC prop"
+    },
+    {
+      "prop": "sortDescriptor / onSortChange",
+      "values": "SortDescriptor",
+      "default": "undefined",
+      "part": "Root",
+      "note": "RAC prop"
+    },
+    {
+      "prop": "allowsSorting",
+      "values": "boolean",
+      "default": "false",
+      "part": "Column",
+      "note": "RAC prop"
+    },
+    {
+      "prop": "isRowHeader",
+      "values": "boolean",
+      "default": "false",
+      "part": "Column",
+      "note": "RAC prop"
+    },
+    {
+      "prop": "onRowAction",
+      "values": "(key) => void",
+      "default": "undefined",
+      "part": "Root",
+      "note": "RAC prop"
+    }
+  ],
+  "states": {
+    "declared": false,
+    "note": "RAC useTableState"
+  },
+  "formParticipation": false,
+  "field": false,
+  "events": {
+    "declared": false,
+    "note": "RAC events, RAC order (context handler, then local)"
+  },
+  "lifecycle": {
+    "status": "draft",
+    "a11yReviewed": null
+  },
+  "budget": {
+    "gzipBytes": 8192
+  },
+  "tokens": [
+    "--fg",
+    "--fg-muted",
+    "--border",
+    "--border-strong",
+    "--surface-2",
+    "--primary",
+    "--primary-soft",
+    "--primary-soft-fg",
+    "--radius",
+    "--opacity-disabled"
+  ],
+  "stories": [
+    "ABMEX/UI-v2/Table"
+  ],
+  "native": {
+    "swiftui": "pending"
+  },
+  "coverage": {
+    "exercises": [
+      "CF-01",
+      "CF-02",
+      "CF-05",
+      "CF-07",
+      "CF-08",
+      "CF-12",
+      "CF-27",
+      "CF-15"
+    ],
+    "exempt": {
+      "CF-21": "ui package",
+      "CF-26": "formParticipation=false",
+      "CF-29": "field=false"
+    }
+  },
+  "errors": [
+    {
+      "code": "ABMEX_ORPHAN_PART",
+      "name": "OrphanPartError",
+      "when": "any part rendered outside Root"
+    }
+  ]
+}
