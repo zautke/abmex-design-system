@@ -1,0 +1,132 @@
+{
+  "$schema": "../../../../../specification/checks/manifest.schema.json",
+  "name": "Slider",
+  "package": "@abmex/ui-v2",
+  "entry": "@abmex/ui-v2/Slider",
+  "kind": "compound",
+  "composes": [
+    "Label"
+  ],
+  "engine": {
+    "library": "react-aria-components@1.23.0",
+    "export": "Slider",
+    "underlying": "react-aria-components/Slider"
+  },
+  "parts": [
+    "slider",
+    "slider-label",
+    "slider-output",
+    "slider-track",
+    "slider-fill",
+    "slider-thumb"
+  ],
+  "partMap": {
+    "Root": "slider",
+    "Label": "slider-label",
+    "Output": "slider-output",
+    "Track": "slider-track",
+    "Fill": "slider-fill",
+    "Thumb": "slider-thumb"
+  },
+  "focusable": "Thumb",
+  "options": [
+    {
+      "prop": "unstyled",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "ABMEX-owned; reaches every part"
+    },
+    {
+      "prop": "value / defaultValue / onChange / onChangeEnd",
+      "values": "number | number[]",
+      "default": "0",
+      "part": "Root",
+      "note": "RAC prop"
+    },
+    {
+      "prop": "minValue / maxValue / step",
+      "values": "number",
+      "default": "0 / 100 / 1",
+      "part": "Root",
+      "note": "RAC prop"
+    },
+    {
+      "prop": "orientation",
+      "values": "'horizontal' | 'vertical'",
+      "default": "'horizontal'",
+      "part": "Root",
+      "note": "RAC prop"
+    },
+    {
+      "prop": "formatOptions",
+      "values": "Intl.NumberFormatOptions",
+      "default": "undefined",
+      "part": "Root",
+      "note": "RAC prop"
+    },
+    {
+      "prop": "name",
+      "values": "string",
+      "default": "undefined",
+      "part": "Thumb",
+      "note": "RAC prop; form participation"
+    }
+  ],
+  "states": {
+    "declared": false,
+    "note": "RAC useSliderState"
+  },
+  "formParticipation": true,
+  "field": false,
+  "events": {
+    "declared": false,
+    "note": "RAC events, RAC order (context handler, then local)"
+  },
+  "lifecycle": {
+    "status": "draft",
+    "a11yReviewed": null
+  },
+  "budget": {
+    "gzipBytes": 6144
+  },
+  "tokens": [
+    "--surface-3",
+    "--primary",
+    "--surface",
+    "--fg-muted",
+    "--focus",
+    "--radius",
+    "--shadow-overlay"
+  ],
+  "stories": [
+    "ABMEX/UI-v2/Slider"
+  ],
+  "native": {
+    "swiftui": "pending"
+  },
+  "coverage": {
+    "exercises": [
+      "CF-01",
+      "CF-02",
+      "CF-05",
+      "CF-07",
+      "CF-08",
+      "CF-12",
+      "CF-15",
+      "CF-27",
+      "CF-26"
+    ],
+    "exempt": {
+      "CF-21": "ui package",
+      "CF-29": "field=false"
+    }
+  },
+  "errors": [
+    {
+      "code": "ABMEX_ORPHAN_PART",
+      "name": "OrphanPartError",
+      "when": "any part rendered outside Root"
+    }
+  ]
+}
