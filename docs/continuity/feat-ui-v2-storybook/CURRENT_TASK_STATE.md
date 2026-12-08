@@ -1,18 +1,22 @@
 # Current task state — feat/ui-v2-storybook
 
-Updated: 2026-12-08 (largo, lead Claude Fable 5.2; implementation agents Claude Opus)
+Updated: 2026-12-08 (largo; lead Claude Fable 5.2; implementation agent Claude Opus 5.5 "contract-v1")
 
 ## Resume here
 
-**Next task (owner, 2026-12-08):** refine the Composable Compound Components (CCC) model and the Base Component Contract so they layer on top of React Aria Components (RAC), then rewrite the base `@abmex/ui-v2` components to conform. This is phase C then D of the design. The contract text is a class 3 change: owner approves it before components are built on it.
+- **Base Component Contract 1.0 approved** by the owner 2026-12-08 with rulings OD-1 to OD-7 (`docs/decisions/base-component-contract-1.0.md`, section 16). Lead calls since: part naming rule (RAC slot name when RAC routes the part through a slot, else the component's name) and element-less RAC triggers re-exported unchanged; both recorded in contract section 5 / CCC-6.
+- **Phase D in progress** in `packages/ui-v2` (`@abmex/ui-v2` 0.15.0, RAC 1.23.0 exact). 81 component folders; every RAC 1.23.0 export has a counterpart except Toast (being wrapped now). Commits, oldest first: d212c5e, 3145789, 156c213, fe7396b, 94f557e, 61e3d31, 724f4a3, 59a4d11, 8d1d20c, 27ca107, e3f4002, f2ba83e, 1caa3d7, 43f2d4f, cc8b3ee, a6cd7aa, ec6ed5a (contract docs: b25e5de, 4edaf69, 058ab69).
+- **Lead orders (2026-12-08), in this sequence:** (4) close gaps: LoadMoreItem parts (ListBox, GridList, Menu, Table, Tree), CalendarMonthPicker/YearPicker parts, bottom Sheet full width, axe scan over every ui-v2 story in both modes (CF-16), server-render-equals-hydrated per component (CF-25), story-index count check, all wired into `pnpm check`; (3) Toast as ABMEX Toast (stable names, manifest lifecycle "experimental", upstream UNSTABLE_ status recorded); (1) CodeBlock, MarkdownRenderer (react-syntax-highlighter 16.1.1, react-markdown 10.1.0, remark-gfm 4.0.1), ThemeEditor, ColorSystem (culori 4.0.2, react-colorful 5.7.0), each heavy dependency behind its own subpath; PR description records that the owner's placement ruling covers this class 2 addition; (2) note in the contract that v1 ButtonGroup/SegmentedControl map to ToggleButtonGroup/Toolbar.
+- Report to the lead every four components.
 
-- Design (approved with changes): `docs/superpowers/specs/2026-12-08-ui-v2-and-storybook-design.md`.
-- Worktree `/Volumes/FLOUNDER/dev/abmex-ui-v2`, branch `feat/ui-v2-storybook` @ `fe58f08`, pushed. No draft PR opened yet: open one into `development` with the first code commit.
-- Start by reading: kb `concept/Composable Compound Components` (CCC-1..6), kb `projects/design-system/donor-component-extraction-parent/Base Component Contract` (incl. its 2026-12-07 "wholesale rewrite pending" section), `specification/SPEC.md` + `features.json` (CF-01..32), `docs/decisions/base-library.md` (D9: RAC is the base, HeroUI replaceable), `packages/ui/src/primitives/foundation/contract.tsx` (contract 0.9, v1), `specification/prototype/Disclosure/`.
-- Then: implementation plan via superpowers:writing-plans, hand to an Opus agent, monitor it with a deadline.
+## Pending owner questions (may change the foundation later; keep that code isolated in `src/contract/contract.tsx`)
+
+1. Defaults: per-component contexts (as S2 does) vs the one `ComponentDefaultsProvider`.
+2. `abmex-*` classes: identity-only hooks (current) vs carrying the look through a shipped stylesheet (HeroUI v3 model).
+3. Styling surface: RAC `className`/`style`/`render` pass-through (current) vs a restricted styles API.
 
 ## Running / environment
 
-- Storybook dev server on largo, port 43188, started from the main checkout (`/Volumes/FLOUNDER/dev/abmex-design-system`, `development` @ `2c83443`). Owner uses it. Stop only when the owner says so.
-- adagio container `abmex-storybook` serves the 0.15.0 static build at `http://adagio.local:43189`.
-- **adagio sshd unreachable** since ~2026-12-08T03:00Z (port 22 closed, ping and HTTP fine). `docker --context adagio-ssh` deploys blocked until it returns.
+- Storybook dev server on largo :43188 serves this worktree (`/Volumes/FLOUNDER/dev/abmex-ui-v2`); the owner watches it. Not started by the implementation agent; do not stop it.
+- Browser checks so far: headless isolated Chrome profile (chrome-devtools-isolated), not the owner's Chrome.
+- adagio sshd was unreachable earlier on 2026-12-08; container deploys wait for it.
