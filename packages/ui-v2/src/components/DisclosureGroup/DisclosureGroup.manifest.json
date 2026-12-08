@@ -1,0 +1,92 @@
+{
+  "$schema": "../../../../../specification/checks/manifest.schema.json",
+  "name": "DisclosureGroup",
+  "package": "@abmex/ui-v2",
+  "entry": "@abmex/ui-v2/DisclosureGroup",
+  "kind": "atom",
+  "composes": [],
+  "engine": {
+    "library": "react-aria-components@1.23.0",
+    "export": "DisclosureGroup",
+    "underlying": "react-aria-components/DisclosureGroup"
+  },
+  "parts": [
+    "disclosure-group"
+  ],
+  "partMap": {
+    "Root": "disclosure-group"
+  },
+  "options": [
+    {
+      "prop": "unstyled",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "ABMEX-owned; reaches every part"
+    },
+    {
+      "prop": "allowsMultipleExpanded",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "RAC prop"
+    },
+    {
+      "prop": "expandedKeys / defaultExpandedKeys / onExpandedChange",
+      "values": "Iterable<Key>",
+      "default": "empty",
+      "part": "Root",
+      "note": "RAC prop"
+    },
+    {
+      "prop": "isDisabled",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "RAC prop"
+    }
+  ],
+  "states": {
+    "declared": false,
+    "note": "RAC useDisclosureGroupState"
+  },
+  "formParticipation": false,
+  "field": false,
+  "events": {
+    "declared": false,
+    "note": "RAC events, RAC order (context handler, then local)"
+  },
+  "lifecycle": {
+    "status": "draft",
+    "a11yReviewed": null
+  },
+  "budget": {
+    "gzipBytes": 6144
+  },
+  "tokens": [
+    "--border"
+  ],
+  "stories": [
+    "ABMEX/UI-v2/DisclosureGroup"
+  ],
+  "native": {
+    "swiftui": "pending"
+  },
+  "coverage": {
+    "exercises": [
+      "CF-01",
+      "CF-02",
+      "CF-05",
+      "CF-07",
+      "CF-08",
+      "CF-12",
+      "CF-27"
+    ],
+    "exempt": {
+      "CF-21": "ui package",
+      "CF-26": "formParticipation=false",
+      "CF-29": "field=false",
+      "CF-15": "atom: no parts"
+    }
+  }
+}

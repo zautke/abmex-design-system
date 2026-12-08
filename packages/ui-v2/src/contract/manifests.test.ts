@@ -13,6 +13,15 @@ const validate = new Ajv({ strict: false }).compile(schema);
 
 describe('ui-v2 manifests', () => {
   for (const name of readdirSync(COMPONENTS)) {
+    const files = readdirSync(resolve(COMPONENTS, name));
+    if (files.length === 1 && files[0] === 'index.ts') {
+      // Element-less RAC component (contract section 5): re-exported unchanged, no manifest.
+      it(`${name} is an unchanged RAC re-export`, () => {
+        const source = readFileSync(resolve(COMPONENTS, name, 'index.ts'), 'utf8');
+        expect(source.match(/^export .* from '([^']+)';$/gm)?.every((line) => line.includes("from 'react-aria-components/"))).toBe(true);
+      });
+      continue;
+    }
     it(`${name}.manifest.json is valid and true to its folder`, () => {
       const manifest = JSON.parse(readFileSync(resolve(COMPONENTS, name, `${name}.manifest.json`), 'utf8'));
       expect(validate(manifest), JSON.stringify(validate.errors)).toBe(true);

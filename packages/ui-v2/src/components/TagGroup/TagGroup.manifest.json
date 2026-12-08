@@ -1,0 +1,123 @@
+{
+  "$schema": "../../../../../specification/checks/manifest.schema.json",
+  "name": "TagGroup",
+  "package": "@abmex/ui-v2",
+  "entry": "@abmex/ui-v2/TagGroup",
+  "kind": "compound",
+  "composes": [
+    "Label",
+    "Button",
+    "Text"
+  ],
+  "engine": {
+    "library": "react-aria-components@1.23.0",
+    "export": "TagGroup",
+    "underlying": "react-aria-components/TagGroup"
+  },
+  "parts": [
+    "tag-group",
+    "tag-group-label",
+    "tag-group-list",
+    "tag-group-tag",
+    "tag-group-remove",
+    "tag-group-description",
+    "tag-group-error-message"
+  ],
+  "partMap": {
+    "Root": "tag-group",
+    "Label": "tag-group-label",
+    "List": "tag-group-list",
+    "Tag": "tag-group-tag",
+    "Remove": "tag-group-remove",
+    "Description": "tag-group-description",
+    "ErrorMessage": "tag-group-error-message"
+  },
+  "focusable": "Tag",
+  "options": [
+    {
+      "prop": "unstyled",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "ABMEX-owned; reaches every part"
+    },
+    {
+      "prop": "selectionMode",
+      "values": "'none' | 'single' | 'multiple'",
+      "default": "'none'",
+      "part": "Root",
+      "note": "RAC prop"
+    },
+    {
+      "prop": "onRemove",
+      "values": "(keys) => void",
+      "default": "undefined",
+      "part": "Root",
+      "note": "RAC prop"
+    },
+    {
+      "prop": "items",
+      "values": "Iterable<T>",
+      "default": "undefined",
+      "part": "List",
+      "note": "RAC dynamic collection"
+    }
+  ],
+  "states": {
+    "declared": false,
+    "note": "RAC useListState"
+  },
+  "formParticipation": false,
+  "field": false,
+  "events": {
+    "declared": false,
+    "note": "RAC events, RAC order (context handler, then local)"
+  },
+  "lifecycle": {
+    "status": "draft",
+    "a11yReviewed": null
+  },
+  "budget": {
+    "gzipBytes": 6144
+  },
+  "tokens": [
+    "--border",
+    "--border-strong",
+    "--surface-2",
+    "--fg",
+    "--primary-soft",
+    "--primary-soft-fg",
+    "--radius",
+    "--danger"
+  ],
+  "stories": [
+    "ABMEX/UI-v2/TagGroup"
+  ],
+  "native": {
+    "swiftui": "pending"
+  },
+  "coverage": {
+    "exercises": [
+      "CF-01",
+      "CF-02",
+      "CF-05",
+      "CF-07",
+      "CF-08",
+      "CF-12",
+      "CF-27",
+      "CF-15"
+    ],
+    "exempt": {
+      "CF-21": "ui package",
+      "CF-26": "formParticipation=false",
+      "CF-29": "field=false"
+    }
+  },
+  "errors": [
+    {
+      "code": "ABMEX_ORPHAN_PART",
+      "name": "OrphanPartError",
+      "when": "any part rendered outside Root"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "$schema": "../../../../../specification/checks/manifest.schema.json",
+  "name": "Breadcrumbs",
+  "package": "@abmex/ui-v2",
+  "entry": "@abmex/ui-v2/Breadcrumbs",
+  "kind": "atom",
+  "composes": [],
+  "engine": {
+    "library": "react-aria-components@1.23.0",
+    "export": "Breadcrumbs",
+    "underlying": "react-aria-components/Breadcrumbs"
+  },
+  "parts": [
+    "breadcrumbs",
+    "breadcrumbs-item"
+  ],
+  "partMap": {
+    "Root": "breadcrumbs",
+    "Item": "breadcrumbs-item"
+  },
+  "options": [
+    {
+      "prop": "unstyled",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "ABMEX-owned; reaches every part"
+    },
+    {
+      "prop": "onAction",
+      "values": "(key) => void",
+      "default": "undefined",
+      "part": "Root",
+      "note": "RAC prop"
+    },
+    {
+      "prop": "isDisabled",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "RAC prop"
+    },
+    {
+      "prop": "items",
+      "values": "Iterable<T>",
+      "default": "undefined",
+      "part": "Root",
+      "note": "RAC dynamic collection"
+    }
+  ],
+  "states": {
+    "declared": false,
+    "note": "RAC marks the last item current"
+  },
+  "formParticipation": false,
+  "field": false,
+  "events": {
+    "declared": false,
+    "note": "RAC events, RAC order (context handler, then local)"
+  },
+  "lifecycle": {
+    "status": "draft",
+    "a11yReviewed": null
+  },
+  "budget": {
+    "gzipBytes": 6144
+  },
+  "tokens": [
+    "--fg-muted"
+  ],
+  "stories": [
+    "ABMEX/UI-v2/Breadcrumbs"
+  ],
+  "native": {
+    "swiftui": "pending"
+  },
+  "coverage": {
+    "exercises": [
+      "CF-01",
+      "CF-02",
+      "CF-05",
+      "CF-07",
+      "CF-08",
+      "CF-12",
+      "CF-27",
+      "CF-15"
+    ],
+    "exempt": {
+      "CF-21": "ui package",
+      "CF-26": "formParticipation=false",
+      "CF-29": "field=false"
+    }
+  },
+  "errors": [
+    {
+      "code": "ABMEX_ORPHAN_PART",
+      "name": "OrphanPartError",
+      "when": "any part rendered outside Root"
+    }
+  ]
+}

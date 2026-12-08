@@ -3,11 +3,15 @@
 // entries (`@abmex/ui-v2/Button`) when bundle size matters (CF-32).
 export { ComponentDefaultsProvider, OrphanPartError, ORPHAN_PART } from './contract/contract';
 export type { ComponentDefaults, StyleContract, SlotPropsValue } from './contract/contract';
+export * from './components/Autocomplete';
+export * from './components/Breadcrumbs';
 export * from './components/Button';
 export * from './components/Checkbox';
 export * from './components/CheckboxGroup';
+export * from './components/ComboBox';
 export * from './components/Dialog';
 export * from './components/Disclosure';
+export * from './components/DisclosureGroup';
 export * from './components/FieldError';
 export * from './components/Form';
 export * from './components/GridList';
@@ -32,6 +36,7 @@ export * from './components/Separator';
 export * from './components/Slider';
 export * from './components/Switch';
 export * from './components/Tabs';
+export * from './components/TagGroup';
 export * from './components/Text';
 export * from './components/TextArea';
 export * from './components/TextField';
