@@ -28,8 +28,9 @@ const trigger = () => screen.getByRole('button', { name: 'Details' });
 const panel = (container: HTMLElement) => container.querySelector<HTMLElement>('[data-slot="disclosure-panel"]')!;
 
 describe('Disclosure (compound on RAC Disclosure)', () => {
-  it('has one runtime export with every manifest part on it (CF-05)', () => {
-    expect(Object.keys(entry)).toEqual(['Disclosure']);
+  it('exports the compound and its recipe, with every manifest part on the compound (CF-05 as amended)', () => {
+    expect(Object.keys(entry).sort()).toEqual(['Disclosure', 'disclosureVariants']);
+    expect(typeof entry.disclosureVariants().panel()).toBe('string');
     for (const part of Object.keys(manifest.partMap).filter((p) => p !== 'Root')) {
       expect(typeof (Disclosure as unknown as Record<string, unknown>)[part]).toBe('function');
     }
@@ -90,9 +91,26 @@ describe('Disclosure (compound on RAC Disclosure)', () => {
     expect(trigger()).toHaveProperty('disabled', true);
   });
 
-  it('unstyled on the root reaches every part', () => {
+  it('every part carries its abmex-* class beside data-slot; the trigger carries Button\'s too; never react-aria-* (OD-6)', () => {
+    const { container } = render(<Fixture defaultExpanded />);
+    const expected: Record<string, string[]> = {
+      disclosure: ['abmex-Disclosure'],
+      'disclosure-heading': ['abmex-Disclosure-Heading'],
+      'disclosure-trigger': ['abmex-Button', 'abmex-Disclosure-Trigger'],
+      'disclosure-panel': ['abmex-Disclosure-Panel'],
+      'disclosure-indicator': ['abmex-Disclosure-Indicator'],
+    };
+    for (const el of container.querySelectorAll('[data-slot]')) {
+      for (const cls of expected[el.getAttribute('data-slot')!]!) expect(el.classList).toContain(cls);
+      expect(el.className).not.toMatch(/react-aria-/);
+    }
+  });
+
+  it('unstyled on the root reaches every part: only identity classes remain', () => {
     const { container } = render(<Fixture unstyled />);
-    for (const el of container.querySelectorAll('[data-slot]')) expect(el.getAttribute('class') ?? '').toBe('');
+    for (const el of container.querySelectorAll('[data-slot]')) {
+      expect([...el.classList].every((cls) => cls.startsWith('abmex-'))).toBe(true);
+    }
   });
 
   it('forwards refs: root and panel to their <div>, trigger to its <button> (CF-12)', () => {

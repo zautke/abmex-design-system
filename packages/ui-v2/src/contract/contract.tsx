@@ -6,7 +6,7 @@
 // part identity (`data-slot`), defaults for ABMEX-owned props, and a named
 // error for a part rendered outside its root.
 import clsx, { type ClassValue } from 'clsx';
-import { createContext, useContext, useMemo, type ReactNode } from 'react';
+import { createContext, useContext, useMemo, type CSSProperties, type ReactNode } from 'react';
 import { composeRenderProps } from 'react-aria-components/composeRenderProps';
 import type { ClassNameOrFunction } from 'react-aria-components';
 import { twMerge } from 'tailwind-merge';
@@ -29,25 +29,47 @@ export interface StyleContract {
 }
 
 /**
- * Put ABMEX's default classes under the consumer's `className`, which may be a
- * string or RAC's state function. The consumer wins any Tailwind conflict.
- * With `unstyled`, only the consumer's classes remain. RAC's own default class
- * (`react-aria-*`) is never emitted: ABMEX parts are styled and selected by
- * `data-slot`, one hook per part.
+ * The class list of one part: its `abmex-*` identity class (always, OD-6), then
+ * ABMEX's default token classes (dropped by `unstyled`), then the consumer's
+ * `className`, which may be a string or RAC's state function and wins any
+ * Tailwind conflict. RAC's default `react-aria-*` class is never emitted.
  */
 export function composeClassName<S>(
   className: ClassNameOrFunction<S> | undefined,
   unstyled: boolean | undefined,
+  identity: string,
   defaults: (state: S) => string,
 ): (state: S & { defaultClassName: string | undefined }) => string {
   return composeRenderProps(className, (consumer: string | undefined, state: S & { defaultClassName: string | undefined }) =>
-    unstyled ? consumer ?? '' : cn(defaults(state), consumer),
+    cn(identity, !unstyled && defaults(state), consumer),
   );
 }
 
 /** For RAC parts whose `className` is a plain string (Heading, for example). */
-export function mergeClassName(className: string | undefined, unstyled: boolean | undefined, defaults: string): string {
-  return unstyled ? className ?? '' : cn(defaults, className);
+export function mergeClassName(className: string | undefined, unstyled: boolean | undefined, identity: string, defaults: string): string {
+  return cn(identity, !unstyled && defaults, className);
+}
+
+/** A `slotProps` entry: an object, or a function of the component's render state (OD-2). */
+export type SlotPropsValue<P, S> = P | ((state: S) => P);
+
+/**
+ * Props for a part the component renders by itself (OD-2, MUI model): the
+ * consumer's `slotProps` entry wins over the component's own props, except
+ * `className` (merged, consumer wins Tailwind conflicts) and `style` (merged
+ * property by property, consumer wins).
+ */
+export function mergeSlotProps<P extends { className?: string; style?: CSSProperties }, S>(
+  own: P,
+  slot: SlotPropsValue<Partial<P>, S> | undefined,
+  state: S,
+): P {
+  const consumer: Partial<P> = (typeof slot === 'function' ? slot(state) : slot) ?? {};
+  const merged = { ...own, ...consumer };
+  const className = cn(own.className, consumer.className);
+  if (className) merged.className = className;
+  if (own.style || consumer.style) merged.style = { ...own.style, ...consumer.style };
+  return merged;
 }
 
 /**

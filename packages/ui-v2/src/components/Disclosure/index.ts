@@ -1,6 +1,6 @@
 // CF-32: one entry per component (`@abmex/ui-v2/Disclosure`). CF-05: the compound
-// is the only runtime export; its parts are reached as `Disclosure.Part`.
-export { Disclosure } from './Disclosure';
+// and its recipe are the runtime exports; parts are reached as `Disclosure.Part`.
+export { Disclosure, disclosureVariants } from './Disclosure';
 export type {
   DisclosureProps,
   DisclosureOwnProps,

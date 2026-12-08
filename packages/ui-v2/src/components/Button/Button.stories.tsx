@@ -1,6 +1,6 @@
 import preview from '@abmex/storybook/preview';
 import { fn } from 'storybook/test';
-import { Button } from './Button';
+import { Button, buttonVariants } from './Button';
 
 const meta = preview.meta({
   title: 'ABMEX/UI-v2/Button',
@@ -42,4 +42,13 @@ export const Unstyled = meta.story({ args: { unstyled: true, children: 'No ABMEX
 export const RenderProp = meta.story({
   args: { children: 'Rendered by the consumer' },
   render: (args) => <Button {...args} render={(domProps, { isPressed }) => <button {...domProps} data-pressed-by-render={isPressed || undefined} />} />,
+});
+
+/** The recipe puts Button's look on a real link: link semantics, Button appearance (OD-1). */
+export const RecipeOnLink = meta.story({
+  render: (args) => (
+    <a href="#recipe" className={buttonVariants({ variant: args.variant, size: args.size })}>
+      A link styled by buttonVariants()
+    </a>
+  ),
 });

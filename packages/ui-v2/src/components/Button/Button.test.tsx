@@ -5,7 +5,7 @@ import userEvent from '@testing-library/user-event';
 import { createRef } from 'react';
 import { ButtonContext } from 'react-aria-components/Button';
 import { ComponentDefaultsProvider } from '../../contract/contract';
-import { Button } from './index';
+import { Button, buttonVariants } from './index';
 import manifest from './Button.manifest.json';
 
 afterEach(cleanup);
@@ -35,13 +35,31 @@ describe('Button (atom on RAC Button)', () => {
     expect(button.style.opacity).toBe('0');
   });
 
-  it('unstyled drops ABMEX classes and RAC default class, keeps data-slot, state and consumer classes', () => {
+  it('unstyled drops ABMEX token classes, keeps identity, data-slot, state and consumer classes', () => {
     render(<><Button unstyled isDisabled>A</Button><Button unstyled className="mine">B</Button></>);
     const a = screen.getByRole('button', { name: 'A' });
-    expect(a.getAttribute('class')).toBe('');
+    expect(a.getAttribute('class')).toBe('abmex-Button');
     expect(a.getAttribute('data-slot')).toBe('button');
     expect(a.hasAttribute('data-disabled')).toBe(true);
-    expect(screen.getByRole('button', { name: 'B' }).getAttribute('class')).toBe('mine');
+    expect(screen.getByRole('button', { name: 'B' }).getAttribute('class')).toBe('abmex-Button mine');
+  });
+
+  it('always carries abmex-Button and never react-aria-Button, even when a className function ignores defaultClassName (OD-6)', () => {
+    render(<><Button>A</Button><Button className={() => 'only-mine'}>B</Button></>);
+    for (const name of ['A', 'B']) {
+      const button = screen.getByRole('button', { name });
+      expect(button.classList).toContain('abmex-Button');
+      expect(button.className).not.toMatch(/react-aria-/);
+    }
+    expect(screen.getByRole('button', { name: 'B' }).classList).toContain('only-mine');
+  });
+
+  it('buttonVariants puts the Button look on another element, without behaviour or identity (OD-1)', () => {
+    render(<a href="/docs" className={buttonVariants({ variant: 'outline', size: 'sm' })}>Docs</a>);
+    const link = screen.getByRole('link', { name: 'Docs' });
+    expect(link.classList).toContain('border-border');
+    expect(link.classList).toContain('h-7');
+    expect(link.classList).not.toContain('abmex-Button');
   });
 
   it('passes RAC props through: onPress fires, isDisabled blocks it and sets disabled + data-disabled (CF-08)', async () => {

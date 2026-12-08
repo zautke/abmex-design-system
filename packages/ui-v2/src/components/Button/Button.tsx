@@ -8,7 +8,8 @@ import { Button as RACButton, type ButtonProps as RACButtonProps, type ButtonRen
 import { tv } from 'tailwind-variants';
 import { composeClassName, useDefaults, type StyleContract } from '../../contract/contract';
 
-const buttonStyles = tv({
+/** Button's look as a recipe: put it on any element (OD-1). Carries no behaviour and no identity class. */
+export const buttonVariants = tv({
   base: [
     'inline-flex items-center justify-center gap-2 rounded-base font-medium select-none cursor-default',
     'transition-colors duration-fast',
@@ -48,7 +49,7 @@ export function Button(input: ButtonProps) {
     <RACButton
       data-slot="button"
       {...props}
-      className={composeClassName<ButtonRenderProps>(className, unstyled, () => buttonStyles({ variant, size }))}
+      className={composeClassName<ButtonRenderProps>(className, unstyled, 'abmex-Button', () => buttonVariants({ variant, size }))}
     />
   );
 }

@@ -25,7 +25,8 @@ import { tv } from 'tailwind-variants';
 import { composeClassName, createCompoundContext, mergeClassName, useDefaults, type StyleContract } from '../../contract/contract';
 import { Button, type ButtonProps } from '../Button/Button';
 
-const styles = tv({
+/** Disclosure's look as a recipe, one function per part (OD-1). */
+export const disclosureVariants = tv({
   slots: {
     root: 'flex flex-col',
     heading: 'm-0 text-base',
@@ -33,7 +34,8 @@ const styles = tv({
     panel: 'px-3 pb-3 text-fg',
     indicator: 'inline-flex size-4 shrink-0 transition-transform duration-fast data-expanded:rotate-90',
   },
-})();
+});
+const styles = disclosureVariants();
 
 /** The props ABMEX adds to RAC Disclosure. `unstyled` on the root reaches every part. */
 export type DisclosureOwnProps = StyleContract;
@@ -63,7 +65,7 @@ function Root(input: DisclosureProps) {
       <RACDisclosure
         data-slot="disclosure"
         {...props}
-        className={composeClassName<DisclosureRenderProps>(className, unstyled, () => styles.root())}
+        className={composeClassName<DisclosureRenderProps>(className, unstyled, 'abmex-Disclosure', () => styles.root())}
       />
     </Scope>
   );
@@ -71,7 +73,7 @@ function Root(input: DisclosureProps) {
 
 function Heading({ className, ...props }: DisclosureHeadingProps) {
   const { unstyled } = usePart('Heading');
-  return <RACHeading data-slot="disclosure-heading" {...props} className={mergeClassName(className, unstyled, styles.heading())} />;
+  return <RACHeading data-slot="disclosure-heading" {...props} className={mergeClassName(className, unstyled, 'abmex-Disclosure-Heading', styles.heading())} />;
 }
 
 function Trigger({ className, ...props }: DisclosureTriggerProps) {
@@ -84,7 +86,7 @@ function Trigger({ className, ...props }: DisclosureTriggerProps) {
       unstyled={unstyled}
       slot="trigger"
       data-slot="disclosure-trigger"
-      className={composeClassName<ButtonRenderProps>(className, unstyled, () => styles.trigger())}
+      className={composeClassName<ButtonRenderProps>(className, unstyled, 'abmex-Disclosure-Trigger', () => styles.trigger())}
     />
   );
 }
@@ -95,7 +97,7 @@ function Panel({ className, ...props }: DisclosurePanelProps) {
     <RACDisclosurePanel
       data-slot="disclosure-panel"
       {...props}
-      className={composeClassName<DisclosurePanelRenderProps>(className, unstyled, () => styles.panel())}
+      className={composeClassName<DisclosurePanelRenderProps>(className, unstyled, 'abmex-Disclosure-Panel', () => styles.panel())}
     />
   );
 }
@@ -109,7 +111,7 @@ function Indicator({ className, children, ...props }: DisclosureIndicatorProps) 
       data-slot="disclosure-indicator"
       data-expanded={state?.isExpanded || undefined}
       {...props}
-      className={mergeClassName(className, unstyled, styles.indicator())}
+      className={mergeClassName(className, unstyled, 'abmex-Disclosure-Indicator', styles.indicator())}
     >
       {children ?? (
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" width="100%" height="100%">
@@ -120,5 +122,5 @@ function Indicator({ className, children, ...props }: DisclosureIndicatorProps) 
   );
 }
 
-/** `Disclosure` (root) with `.Heading`, `.Trigger`, `.Panel`, `.Indicator`; the only runtime export (CF-05). */
+/** `Disclosure` (root) with `.Heading`, `.Trigger`, `.Panel`, `.Indicator`; parts are never exported flat (CF-05). */
 export const Disclosure = Object.assign(Root, { Heading, Trigger, Panel, Indicator });
