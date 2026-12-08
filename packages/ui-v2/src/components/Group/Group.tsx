@@ -1,0 +1,20 @@
+// Group: an atom on RAC Group. RAC Group is role=group with hover, focus-within, invalid and disabled state; field patterns (NumberField, DatePicker) put their input and buttons in one.
+import type { Ref } from 'react';
+import { Group as RACGroup, type GroupProps as RACGroupProps } from 'react-aria-components/Group';
+import { tv } from 'tailwind-variants';
+import { atomOf, type StyleContract } from '../../contract/contract';
+
+/** Group's look as a recipe (OD-1). */
+export const groupVariants = tv({ base: "inline-flex items-center rounded-field border border-border bg-surface transition-colors duration-fast data-hovered:border-border-strong data-focus-within:border-focus data-invalid:border-danger data-disabled:opacity-disabled" });
+
+export type GroupOwnProps = StyleContract;
+
+declare module '../../contract/contract' {
+  interface ComponentDefaults { Group?: GroupOwnProps }
+}
+
+export interface GroupProps extends RACGroupProps, GroupOwnProps {
+  ref?: Ref<HTMLDivElement>;
+}
+
+export const Group = atomOf<GroupProps, object>('Group', RACGroup, (own) => groupVariants(own), []);

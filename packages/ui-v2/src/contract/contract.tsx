@@ -205,3 +205,32 @@ export function mirrorState(state: object, names: readonly string[]): Record<`da
   }
   return out;
 }
+
+/**
+ * An ABMEX atom on one RAC component (or a RAC-less element), built the one way
+ * the contract allows: scoped defaults for ABMEX-owned props, `data-slot` and
+ * the `abmex-<Name>` class, the recipe's token classes under the consumer's
+ * `className` (string or RAC state function), every other prop passed to RAC
+ * untouched (N2). `ownKeys` are the ABMEX-owned props the recipe reads.
+ */
+export function atomOf<P extends { className?: unknown }, O extends object = object>(
+  name: keyof ComponentDefaults & string,
+  Component: ComponentType<P>,
+  recipe: (own: O) => string,
+  ownKeys: readonly (keyof O & string)[] = [],
+): (props: P & O & StyleContract) => ReactElement {
+  const Inner = Component as unknown as ComponentType<Record<string, unknown>>;
+  const identity = `abmex-${name}`;
+  const dataSlot = kebab(name);
+  function Atom(input: P & O & StyleContract) {
+    const { unstyled, className, ...rest } = useDefaults(name, input) as Record<string, unknown> & StyleContract & { className?: ClassNameOrFunction<unknown> };
+    const own: Record<string, unknown> = {};
+    for (const key of ownKeys) {
+      own[key] = rest[key];
+      delete rest[key];
+    }
+    return <Inner data-slot={dataSlot} {...rest} className={partClassName(className, unstyled, identity, recipe(own as O))} />;
+  }
+  Atom.displayName = name;
+  return Atom;
+}

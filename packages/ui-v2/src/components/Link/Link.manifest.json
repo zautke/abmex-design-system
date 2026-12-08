@@ -1,0 +1,102 @@
+{
+  "$schema": "../../../../../specification/checks/manifest.schema.json",
+  "name": "Link",
+  "package": "@abmex/ui-v2",
+  "entry": "@abmex/ui-v2/Link",
+  "kind": "atom",
+  "composes": [],
+  "engine": {
+    "library": "react-aria-components@1.23.0",
+    "export": "Link",
+    "underlying": "react-aria-components/Link"
+  },
+  "parts": [
+    "link"
+  ],
+  "partMap": {
+    "Root": "link"
+  },
+  "focusable": "Root",
+  "options": [
+    {
+      "prop": "unstyled",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "ABMEX-owned; drops token classes only"
+    },
+    {
+      "prop": "href",
+      "values": "string",
+      "default": "undefined",
+      "part": "Root",
+      "note": "RAC prop"
+    },
+    {
+      "prop": "onPress",
+      "values": "(event: PressEvent) => void",
+      "default": "undefined",
+      "part": "Root",
+      "note": "RAC prop"
+    },
+    {
+      "prop": "isDisabled",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "RAC prop"
+    },
+    {
+      "prop": "render",
+      "values": "(domProps, renderProps) => ReactElement",
+      "default": "undefined",
+      "part": "Root",
+      "note": "RAC prop"
+    }
+  ],
+  "states": {
+    "declared": false,
+    "note": "RAC owns the state"
+  },
+  "formParticipation": false,
+  "field": false,
+  "events": {
+    "declared": false,
+    "note": "RAC events, RAC order (context handler, then local)"
+  },
+  "lifecycle": {
+    "status": "draft",
+    "a11yReviewed": null
+  },
+  "budget": {
+    "gzipBytes": 2048
+  },
+  "tokens": [
+    "--link",
+    "--fg",
+    "--opacity-disabled"
+  ],
+  "stories": [
+    "ABMEX/UI-v2/Link"
+  ],
+  "native": {
+    "swiftui": "pending"
+  },
+  "coverage": {
+    "exercises": [
+      "CF-01",
+      "CF-02",
+      "CF-05",
+      "CF-07",
+      "CF-08",
+      "CF-12",
+      "CF-27"
+    ],
+    "exempt": {
+      "CF-15": "atom: no parts",
+      "CF-21": "ui package",
+      "CF-29": "field=false",
+      "CF-26": "formParticipation=false"
+    }
+  }
+}
