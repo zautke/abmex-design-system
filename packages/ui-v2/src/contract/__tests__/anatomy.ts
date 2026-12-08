@@ -5,6 +5,8 @@ import { expect } from 'vitest';
 
 // jsdom lacks CSS.escape, which RAC's focus management calls; browsers have it.
 if (!globalThis.CSS?.escape) Object.assign(globalThis, { CSS: { escape: (value: string) => value.replace(/([^\w-])/g, '\\$1') } });
+// jsdom lacks the Web Animations API, which RAC's shared element transitions call.
+if (typeof Element !== 'undefined' && !Element.prototype.getAnimations) Element.prototype.getAnimations = () => [];
 
 interface Manifest { name: string; parts: string[]; partMap: Record<string, string> }
 
