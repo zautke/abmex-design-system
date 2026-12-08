@@ -4,12 +4,16 @@
 export { ComponentDefaultsProvider, OrphanPartError, ORPHAN_PART } from './contract/contract';
 export type { ComponentDefaults, StyleContract, SlotPropsValue } from './contract/contract';
 export * from './components/Button';
+export * from './components/Dialog';
 export * from './components/Disclosure';
 export * from './components/FieldError';
 export * from './components/Heading';
 export * from './components/Input';
 export * from './components/Label';
+export * from './components/Modal';
+export * from './components/Popover';
 export * from './components/Tabs';
 export * from './components/Text';
 export * from './components/TextArea';
 export * from './components/TextField';
+export * from './components/Tooltip';

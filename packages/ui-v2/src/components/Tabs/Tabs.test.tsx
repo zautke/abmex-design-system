@@ -11,9 +11,6 @@ import manifest from './Tabs.manifest.json';
 
 afterEach(cleanup);
 
-// jsdom lacks CSS.escape, which RAC's tab focus management calls; browsers have it.
-if (!globalThis.CSS?.escape) Object.assign(globalThis, { CSS: { escape: (value: string) => value.replace(/([^\w-])/g, '\\$1') } });
-
 const Fixture = (props: TabsProps) => (
   <Tabs {...props}>
     <Tabs.List aria-label="Sections">

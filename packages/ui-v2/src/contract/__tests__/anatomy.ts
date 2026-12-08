@@ -3,6 +3,9 @@
 // and no react-aria-* class anywhere.
 import { expect } from 'vitest';
 
+// jsdom lacks CSS.escape, which RAC's focus management calls; browsers have it.
+if (!globalThis.CSS?.escape) Object.assign(globalThis, { CSS: { escape: (value: string) => value.replace(/([^\w-])/g, '\\$1') } });
+
 interface Manifest { name: string; parts: string[]; partMap: Record<string, string> }
 
 /** `abmex-<Name>` for Root, `abmex-<Name>-<Part>` for parts. */
