@@ -7,6 +7,13 @@ import { expect } from 'vitest';
 if (!globalThis.CSS?.escape) Object.assign(globalThis, { CSS: { escape: (value: string) => value.replace(/([^\w-])/g, '\\$1') } });
 // jsdom lacks the Web Animations API, which RAC's shared element transitions call.
 if (typeof Element !== 'undefined' && !Element.prototype.getAnimations) Element.prototype.getAnimations = () => [];
+// jsdom lacks matchMedia and IntersectionObserver, which RAC's Sheet uses for motion and snap points.
+if (typeof window !== 'undefined' && !window.matchMedia) {
+  window.matchMedia = (query: string) => ({ matches: false, media: query, onchange: null, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, dispatchEvent: () => false }) as MediaQueryList;
+}
+if (typeof globalThis.IntersectionObserver === 'undefined') {
+  Object.assign(globalThis, { IntersectionObserver: class { observe() {} unobserve() {} disconnect() {} takeRecords() { return []; } } });
+}
 
 interface Manifest { name: string; parts: string[]; partMap: Record<string, string> }
 

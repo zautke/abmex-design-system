@@ -1,0 +1,97 @@
+{
+  "$schema": "../../../../../specification/checks/manifest.schema.json",
+  "name": "ProgressList",
+  "package": "@abmex/ui-v2",
+  "entry": "@abmex/ui-v2/ProgressList",
+  "kind": "atom",
+  "composes": [],
+  "engine": {
+    "library": "react-aria-components@1.23.0",
+    "export": "ProgressList",
+    "underlying": "react-aria-components/ProgressList"
+  },
+  "parts": [
+    "progress-list",
+    "progress-list-item",
+    "progress-list-item-content"
+  ],
+  "partMap": {
+    "Root": "progress-list",
+    "Item": "progress-list-item",
+    "ItemContent": "progress-list-item-content"
+  },
+  "options": [
+    {
+      "prop": "unstyled",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "ABMEX-owned; reaches every part"
+    },
+    {
+      "prop": "items",
+      "values": "Iterable<T>",
+      "default": "undefined",
+      "part": "Root",
+      "note": "RAC dynamic collection"
+    },
+    {
+      "prop": "selectedKey",
+      "values": "Key",
+      "default": "required",
+      "part": "Root",
+      "note": "RAC prop: the current step"
+    }
+  ],
+  "states": {
+    "declared": false,
+    "note": "stateless; items declare their status"
+  },
+  "formParticipation": false,
+  "field": false,
+  "events": {
+    "declared": false,
+    "note": "RAC events, RAC order (context handler, then local)"
+  },
+  "lifecycle": {
+    "status": "draft",
+    "a11yReviewed": null
+  },
+  "budget": {
+    "gzipBytes": 6144
+  },
+  "tokens": [
+    "--fg",
+    "--fg-muted"
+  ],
+  "stories": [
+    "ABMEX/UI-v2/ProgressList"
+  ],
+  "native": {
+    "swiftui": "pending"
+  },
+  "coverage": {
+    "exercises": [
+      "CF-01",
+      "CF-02",
+      "CF-05",
+      "CF-07",
+      "CF-08",
+      "CF-12",
+      "CF-15",
+      "CF-27"
+    ],
+    "exempt": {
+      "CF-21": "ui package",
+      "CF-26": "formParticipation=false",
+      "CF-29": "field=false"
+    }
+  },
+  "errors": [
+    {
+      "code": "ABMEX_ORPHAN_PART",
+      "name": "OrphanPartError",
+      "when": "any part rendered outside Root"
+    }
+  ]
+}
