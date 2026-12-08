@@ -1,0 +1,100 @@
+{
+  "$schema": "../../../../../specification/checks/manifest.schema.json",
+  "name": "LayoutContainer",
+  "package": "@abmex/ui-v2",
+  "entry": "@abmex/ui-v2/LayoutContainer",
+  "kind": "atom",
+  "composes": [],
+  "parts": [
+    "layout-container"
+  ],
+  "partMap": {
+    "Root": "layout-container"
+  },
+  "options": [
+    {
+      "prop": "unstyled",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "ABMEX-owned"
+    },
+    {
+      "prop": "as",
+      "values": "'div' | 'section' | \u2026 | 'fieldset'",
+      "default": "'div'",
+      "part": "Root",
+      "note": "structural element choice (OD-1)"
+    },
+    {
+      "prop": "display",
+      "values": "'flex' | 'grid' | 'block'",
+      "default": "'flex'",
+      "part": "Root",
+      "note": "ABMEX-owned"
+    },
+    {
+      "prop": "direction",
+      "values": "'row' | 'column'",
+      "default": "'column'",
+      "part": "Root",
+      "note": "ABMEX-owned"
+    },
+    {
+      "prop": "gap",
+      "values": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+      "default": "'md'",
+      "part": "Root",
+      "note": "spacing scale"
+    },
+    {
+      "prop": "align / justify / wrap",
+      "values": "see type",
+      "default": "undefined",
+      "part": "Root",
+      "note": "ABMEX-owned"
+    }
+  ],
+  "states": {
+    "declared": false,
+    "note": "stateless"
+  },
+  "formParticipation": false,
+  "field": false,
+  "events": {
+    "declared": false,
+    "note": "none of its own"
+  },
+  "lifecycle": {
+    "status": "draft",
+    "a11yReviewed": null
+  },
+  "budget": {
+    "gzipBytes": 2048
+  },
+  "tokens": [
+    "--spacing"
+  ],
+  "stories": [
+    "ABMEX/UI-v2/LayoutContainer"
+  ],
+  "native": {
+    "swiftui": "pending"
+  },
+  "coverage": {
+    "exercises": [
+      "CF-01",
+      "CF-02",
+      "CF-05",
+      "CF-07",
+      "CF-12",
+      "CF-27"
+    ],
+    "exempt": {
+      "CF-15": "no parts",
+      "CF-21": "ui package",
+      "CF-26": "formParticipation=false",
+      "CF-29": "field=false"
+    }
+  }
+}

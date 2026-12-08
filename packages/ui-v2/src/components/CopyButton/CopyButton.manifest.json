@@ -1,0 +1,101 @@
+{
+  "$schema": "../../../../../specification/checks/manifest.schema.json",
+  "name": "CopyButton",
+  "package": "@abmex/ui-v2",
+  "entry": "@abmex/ui-v2/CopyButton",
+  "kind": "compound",
+  "composes": [
+    "Button"
+  ],
+  "parts": [
+    "copy-button"
+  ],
+  "partMap": {
+    "Root": "copy-button"
+  },
+  "focusable": "Root",
+  "options": [
+    {
+      "prop": "unstyled",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "ABMEX-owned"
+    },
+    {
+      "prop": "value",
+      "values": "string",
+      "default": "required",
+      "part": "Root",
+      "note": "text to copy"
+    },
+    {
+      "prop": "label / copiedLabel",
+      "values": "string",
+      "default": "'Copy' / 'Copied'",
+      "part": "Root",
+      "note": "visible and announced text"
+    },
+    {
+      "prop": "resetAfter",
+      "values": "number",
+      "default": "2000",
+      "part": "Root",
+      "note": "ms the confirmation stays"
+    },
+    {
+      "prop": "onCopy",
+      "values": "(value) => Promise<void>",
+      "default": "Clipboard API",
+      "part": "Root",
+      "note": "injectable seam"
+    },
+    {
+      "prop": "onCopyError",
+      "values": "(error) => void",
+      "default": "undefined",
+      "part": "Root",
+      "note": "failure callback"
+    }
+  ],
+  "states": {
+    "declared": false,
+    "note": "copied (internal, transient; resets after resetAfter)"
+  },
+  "formParticipation": false,
+  "field": false,
+  "events": {
+    "declared": false,
+    "note": "RAC press via the ABMEX Button"
+  },
+  "lifecycle": {
+    "status": "draft",
+    "a11yReviewed": null
+  },
+  "budget": {
+    "gzipBytes": 2048
+  },
+  "tokens": [],
+  "stories": [
+    "ABMEX/UI-v2/CopyButton"
+  ],
+  "native": {
+    "swiftui": "pending"
+  },
+  "coverage": {
+    "exercises": [
+      "CF-01",
+      "CF-02",
+      "CF-05",
+      "CF-07",
+      "CF-12",
+      "CF-27"
+    ],
+    "exempt": {
+      "CF-15": "no parts",
+      "CF-21": "ui package",
+      "CF-26": "formParticipation=false",
+      "CF-29": "field=false"
+    }
+  }
+}
