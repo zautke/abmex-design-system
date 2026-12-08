@@ -69,7 +69,10 @@ Exactly these, and nothing else without an amendment to this contract:
 
 - An **atom** wraps one RAC component and renders no other system component (CCC-1). Its root is that RAC component; its root element is its focusable element if it has one (CF-12). Example: `Button`.
 - A **compound** renders at least one system component (CCC-2). Its root wraps the RAC component that owns the pattern's state and contexts. Example: `Disclosure`, whose `Trigger` is the ABMEX `Button`.
+- **Kind is about composition, not about parts.** A component whose root and parts all wrap RAC components directly, and that renders no other system component, is an atom with parts (`Tabs`: `List`, `Tab`, `Panels`, `Panel`). The ref rule (section 11) follows the element, not the kind: a root ref reaches the root element, whatever it is.
 - **Parts** are reached only by dot notation (CCC-5). A part gets its props directly from the consumer, who writes it.
+- **Part names for composed components.** A part that composes a standalone ABMEX component takes the RAC slot's name when RAC routes it through a slot (`Dialog.Title` from `slot="title"`, `TextField.Description` from `slot="description"`, `Disclosure.Trigger` from `slot="trigger"`), and otherwise the component's name (`TextField.Label`, `TextField.Input`, `TextField.FieldError`).
+- **RAC components with no element** (`DialogTrigger`, `TooltipTrigger`, `MenuTrigger`, `SubmenuTrigger`) are re-exported unchanged, under their RAC names, from the entry of the component they open (`@abmex/ui-v2/Dialog` exports `DialogTrigger`). They have no manifest, `data-slot` or class of their own, because they render no element; CF-05's "no flat exports" is about parts, and they are not parts.
 - **Entry exports** (CF-05 as amended): the component and its recipe (`Disclosure`, `disclosureVariants`). Parts are never exported flat; part props types are exported as `<Name><Part>Props`.
 - **Which RAC pieces become parts, and their names** (OD-7, CCC-6): a RAC subcomponent that only works inside one pattern becomes a dot part named by dropping the pattern's prefix (`DisclosurePanel` → `Disclosure.Panel`, `CalendarGrid` → `Calendar.Grid`). A RAC component that RAC reuses across patterns (`Button`, `Heading`, `Label`, `Input`, `Popover`, `ListBox` …) is a standalone ABMEX component, and a compound's part composes it. The spec prototype's `Content` is `Panel`; its `Body` is dropped.
 - **`data-slot` and the `abmex-*` class.** Every part renders exactly one element carrying its `data-slot` and its class. When a system component is used as a part, the part's `data-slot` replaces the component's on that element, and the element carries both classes (`Disclosure.Trigger`: `data-slot="disclosure-trigger"`, classes `abmex-Button abmex-Disclosure-Trigger`). Both are set by the system; consumers do not set them.
@@ -220,7 +223,7 @@ Each rule's check and its state. "Test" means a vitest file in `packages/ui-v2` 
 | BCC-03 | No re-implemented RAC behaviour (N1) | D9 | review; tests show behaviour coming from RAC context | review |
 | BCC-04 | Parts consume RAC contexts (N3, CCC-7) | owner 2026-12-08 | test: part works inside the plain RAC pattern | test |
 | BCC-05 | `data-slot` on every part; union equals manifest parts | CF-02 | test | test |
-| BCC-06 | Dot parts only; entry exports the component and its recipe | CF-05 as amended, CCC-5 | test | test |
+| BCC-06 | Dot parts only; entry exports the component, its recipe, and RAC's element-less trigger if it has one | CF-05 as amended, CCC-5 | test | test |
 | BCC-07 | Renders with no provider | CF-27 | test | test |
 | BCC-08 | Styling surfaces are RAC's `className` / `style` forms; consumer wins conflicts | CF-07 as amended | test | test |
 | BCC-09 | `unstyled` removes ABMEX token classes only and reaches every part | D1, CF-06 as amended | test | test |
