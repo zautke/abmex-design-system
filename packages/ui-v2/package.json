@@ -19,13 +19,9 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
-    "./Button": {
-      "types": "./dist/components/Button/index.d.ts",
-      "import": "./dist/components/Button/index.js"
-    },
-    "./Disclosure": {
-      "types": "./dist/components/Disclosure/index.d.ts",
-      "import": "./dist/components/Disclosure/index.js"
+    "./*": {
+      "types": "./dist/components/*/index.d.ts",
+      "import": "./dist/components/*/index.js"
     },
     "./package.json": "./package.json"
   },

@@ -22,7 +22,14 @@ describe('ui-v2 manifests', () => {
       expect(Object.values(manifest.partMap).every((slot) => manifest.parts.includes(slot))).toBe(true);
       expect(manifest.kind === 'atom' ? manifest.composes.length === 0 : manifest.composes.length > 0).toBe(true);
       const source = readFileSync(resolve(COMPONENTS, name, `${name}.tsx`), 'utf8');
-      if (manifest.kind === 'atom') expect(source).not.toMatch(/from '\.\.\/[A-Z]/);
+      if (manifest.kind === 'atom') {
+        // An atom renders no system component; it may reuse a sibling's recipe (`*Variants`) or types.
+        for (const [, names] of source.matchAll(/import\s+(?!type\b)\{([^}]*)\}\s+from\s+'\.\.\/[A-Z]/g)) {
+          for (const name of names!.split(',').map((n) => n.trim()).filter(Boolean)) {
+            expect(name.startsWith('type ') || /Variants$/.test(name), `${name} in atom ${manifest.name}`).toBe(true);
+          }
+        }
+      }
       for (const used of manifest.composes) expect(source).toMatch(new RegExp(`from '\\.\\./${used}/`));
     });
   }

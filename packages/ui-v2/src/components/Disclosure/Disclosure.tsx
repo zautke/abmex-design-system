@@ -9,8 +9,7 @@
 // - Trigger   the ABMEX Button in RAC's "trigger" slot, so this is a compound
 // - Panel     RAC DisclosurePanel
 // - Indicator ABMEX-added decorative chevron; mirrors RAC's data-expanded
-import { useContext, type HTMLAttributes, type Ref } from 'react';
-import type { ButtonRenderProps } from 'react-aria-components';
+import { useContext, type HTMLAttributes, type ReactElement, type Ref } from 'react';
 import {
   Disclosure as RACDisclosure,
   DisclosurePanel as RACDisclosurePanel,
@@ -22,7 +21,7 @@ import {
 } from 'react-aria-components/Disclosure';
 import { Heading as RACHeading, type HeadingProps as RACHeadingProps } from 'react-aria-components/Heading';
 import { tv } from 'tailwind-variants';
-import { composeClassName, createCompoundContext, mergeClassName, useDefaults, type StyleContract } from '../../contract/contract';
+import { composeClassName, createCompoundContext, mergeClassName, partOf, useDefaults, type StyleContract } from '../../contract/contract';
 import { Button, type ButtonProps } from '../Button/Button';
 
 /** Disclosure's look as a recipe, one function per part (OD-1). */
@@ -39,6 +38,10 @@ const styles = disclosureVariants();
 
 /** The props ABMEX adds to RAC Disclosure. `unstyled` on the root reaches every part. */
 export type DisclosureOwnProps = StyleContract;
+
+declare module '../../contract/contract' {
+  interface ComponentDefaults { Disclosure?: DisclosureOwnProps }
+}
 
 export interface DisclosureProps extends RACDisclosureProps, DisclosureOwnProps {
   /** Reaches the wrapper `<div>` (a compound's root is its wrapper, CF-12). */
@@ -76,20 +79,11 @@ function Heading({ className, ...props }: DisclosureHeadingProps) {
   return <RACHeading data-slot="disclosure-heading" {...props} className={mergeClassName(className, unstyled, 'abmex-Disclosure-Heading', styles.heading())} />;
 }
 
-function Trigger({ className, ...props }: DisclosureTriggerProps) {
-  const scope = usePart('Trigger');
-  const unstyled = props.unstyled ?? scope.unstyled;
-  return (
-    <Button
-      variant="ghost"
-      {...props}
-      unstyled={unstyled}
-      slot="trigger"
-      data-slot="disclosure-trigger"
-      className={composeClassName<ButtonRenderProps>(className, unstyled, 'abmex-Disclosure-Trigger', () => styles.trigger())}
-    />
-  );
-}
+const Trigger = partOf<DisclosureTriggerProps>(usePart, 'Disclosure', 'Trigger', Button as (props: DisclosureTriggerProps) => ReactElement, {
+  slot: 'trigger',
+  preset: { variant: 'ghost' },
+  defaults: styles.trigger(),
+});
 
 function Panel({ className, ...props }: DisclosurePanelProps) {
   const { unstyled } = usePart('Panel');

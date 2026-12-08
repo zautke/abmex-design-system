@@ -38,6 +38,10 @@ export interface ButtonOwnProps extends StyleContract {
   size?: 'sm' | 'md' | 'lg';
 }
 
+declare module '../../contract/contract' {
+  interface ComponentDefaults { Button?: ButtonOwnProps }
+}
+
 export interface ButtonProps extends RACButtonProps, ButtonOwnProps {
   /** Reaches the `<button>` element (an atom's root is its focusable element, CF-12). */
   ref?: Ref<HTMLButtonElement>;

@@ -6,12 +6,10 @@
 // part identity (`data-slot`), defaults for ABMEX-owned props, and a named
 // error for a part rendered outside its root.
 import clsx, { type ClassValue } from 'clsx';
-import { createContext, useContext, useMemo, type CSSProperties, type ReactNode } from 'react';
+import { createContext, useContext, useMemo, type ComponentType, type CSSProperties, type ReactElement, type ReactNode } from 'react';
 import { composeRenderProps } from 'react-aria-components/composeRenderProps';
 import type { ClassNameOrFunction } from 'react-aria-components';
 import { twMerge } from 'tailwind-merge';
-import type { ButtonOwnProps } from '../components/Button/Button';
-import type { DisclosureOwnProps } from '../components/Disclosure/Disclosure';
 
 /** Class merge with Tailwind conflict resolution: a later class wins a conflict. */
 export function cn(...inputs: ClassValue[]): string {
@@ -50,6 +48,24 @@ export function mergeClassName(className: string | undefined, unstyled: boolean 
   return cn(identity, !unstyled && defaults, className);
 }
 
+/**
+ * The class list for a part that is itself an ABMEX or RAC component: keeps the
+ * consumer's form (a string stays a string, a RAC state function stays a
+ * function), so it works for parts whose RAC `className` is string-only too.
+ */
+export function partClassName(className: string | undefined, unstyled: boolean | undefined, identity: string, defaults: string): string;
+export function partClassName<S>(
+  className: ClassNameOrFunction<S> | undefined,
+  unstyled: boolean | undefined,
+  identity: string,
+  defaults: string,
+): ClassNameOrFunction<S>;
+export function partClassName<S>(className: ClassNameOrFunction<S> | undefined, unstyled: boolean | undefined, identity: string, defaults: string) {
+  return typeof className === 'function'
+    ? composeClassName<S>(className, unstyled, identity, () => defaults)
+    : mergeClassName(className, unstyled, identity, defaults);
+}
+
 /** A `slotProps` entry: an object, or a function of the component's render state (OD-2). */
 export type SlotPropsValue<P, S> = P | ((state: S) => P);
 
@@ -75,13 +91,11 @@ export function mergeSlotProps<P extends { className?: string; style?: CSSProper
 /**
  * Scoped defaults for ABMEX-owned props only (variant, size, unstyled). RAC's
  * props are defaulted through RAC's own contexts (`ButtonContext`, `Provider`),
- * never through this one, so the two mechanisms never hold the same key.
- * Each component registers its keys here.
+ * never through this one, so the two mechanisms never hold the same key (OD-3).
+ * Each component registers its own entry by module augmentation:
+ * `declare module '../../contract/contract' { interface ComponentDefaults { Button?: ButtonOwnProps } }`.
  */
-export interface ComponentDefaults {
-  Button?: ButtonOwnProps;
-  Disclosure?: DisclosureOwnProps;
-}
+export interface ComponentDefaults {}
 
 const DefaultsContext = createContext<ComponentDefaults>({});
 
@@ -132,4 +146,36 @@ export function createCompoundContext<T extends object>(component: string) {
     return value;
   }
   return [Context, usePart] as const;
+}
+
+/** `TextField` → `text-field`: the `data-slot` spelling of a component or part name. */
+export function kebab(name: string): string {
+  return name.replace(/(?<!^)([A-Z])/g, '-$1').toLowerCase();
+}
+
+/**
+ * A dot part that is an ABMEX component placed in a compound (CCC-5): it checks
+ * presence (CF-15), takes the root's `unstyled` unless it sets its own, carries
+ * `data-slot="<component>-<part>"` and `abmex-<Component>-<Part>` beside the
+ * composed component's own class, and may be preset to a RAC `slot` so the RAC
+ * root's slotted context reaches it (CCC-7).
+ */
+export function partOf<P extends { className?: unknown; unstyled?: boolean }>(
+  usePart: (part: string) => StyleContract,
+  component: string,
+  part: string,
+  Component: ComponentType<P>,
+  options: { slot?: string; defaults?: string; preset?: Partial<P> } = {},
+): (props: P) => ReactElement {
+  const Inner = Component as unknown as ComponentType<Record<string, unknown>>;
+  const dataSlot = `${kebab(component)}-${kebab(part)}`;
+  const identity = `abmex-${component}-${part}`;
+  function Part(props: P) {
+    const scope = usePart(part);
+    const unstyled = props.unstyled ?? scope.unstyled;
+    const className = partClassName(props.className as ClassNameOrFunction<unknown> | undefined, unstyled, identity, options.defaults ?? '');
+    return <Inner {...options.preset} {...props} {...(options.slot ? { slot: options.slot } : {})} unstyled={unstyled} data-slot={dataSlot} className={className} />;
+  }
+  Part.displayName = `${component}.${part}`;
+  return Part;
 }

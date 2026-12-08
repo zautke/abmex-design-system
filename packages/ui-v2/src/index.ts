@@ -2,6 +2,12 @@
 // (docs/decisions/base-component-contract-1.0.md). Prefer the per-component
 // entries (`@abmex/ui-v2/Button`) when bundle size matters (CF-32).
 export { ComponentDefaultsProvider, OrphanPartError, ORPHAN_PART } from './contract/contract';
-export type { ComponentDefaults, StyleContract } from './contract/contract';
+export type { ComponentDefaults, StyleContract, SlotPropsValue } from './contract/contract';
 export * from './components/Button';
 export * from './components/Disclosure';
+export * from './components/FieldError';
+export * from './components/Input';
+export * from './components/Label';
+export * from './components/Text';
+export * from './components/TextArea';
+export * from './components/TextField';

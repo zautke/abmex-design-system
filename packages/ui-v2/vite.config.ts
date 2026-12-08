@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite';
 import dts from 'vite-plugin-dts';
+import { readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const SRC_DIR = resolve(__dirname, 'src');
@@ -7,13 +8,12 @@ const SRC_DIR = resolve(__dirname, 'src');
 // Mirrors packages/ui: ESM only, one module per source file (CF-32 per-component
 // entries), every dependency external so consumers resolve one React and one RAC.
 export default defineConfig({
-  plugins: [dts({ exclude: ['src/**/*.test.tsx', 'src/**/*.stories.tsx'] })],
+  plugins: [dts({ exclude: ['src/**/*.test.ts', 'src/**/*.test.tsx', 'src/**/*.stories.tsx', 'src/**/__tests__/**'] })],
   build: {
     lib: {
       entry: [
         resolve(__dirname, 'src/index.ts'),
-        resolve(__dirname, 'src/components/Button/index.ts'),
-        resolve(__dirname, 'src/components/Disclosure/index.ts'),
+        ...readdirSync(resolve(SRC_DIR, 'components')).map((name) => resolve(SRC_DIR, 'components', name, 'index.ts')),
       ],
       formats: ['es'],
       fileName: (_format, name) => `${name}.js`,
