@@ -1,6 +1,6 @@
 {
   "name": "@abmex/ai",
-  "version": "0.1.0-next.0",
+  "version": "0.1.0",
   "description": "Durable AI-chat persistence: per-origin append-only event log in IndexedDB, WAL-acked local gateway (SQLite/Postgres), fold-on-read projections, one-way replication idempotent by (origin, seq).",
   "type": "module",
   "private": false,

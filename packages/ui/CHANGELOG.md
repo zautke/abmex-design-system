@@ -1,5 +1,26 @@
 # @abmex/ui
 
+## 0.16.0
+
+### Added
+
+- New package `@abmex/ai` 0.1.0 (versioned on its own, outside the `ui`/`themes` lockstep): durable AI-chat persistence as a per-origin, append-only event log.
+  - Root entry: event catalogue v1 (valibot, `type@v`), envelope with canonical sha256 hashing, `clientConfigSchema`/`gatewayConfigSchema` with `parseConfig` (names the missing key and its source), and a pure `TurnFolder`/`foldTurn`.
+  - `@abmex/ai/client`: IndexedDB log (`idb`, strict transactions), fold-on-read projections, BroadcastChannel hints, `sweepInterrupted` under per-turn Web Locks, and `push()` under one Web Lock with byte-capped batches.
+  - `@abmex/ai/react`: `useConversation`, `useConversationList`, `useKv`, `usePending`.
+  - `@abmex/ai/gateway`: Hono server with `/v1/events`, `/v1/digest` and `/v1/health`, SQLite (`better-sqlite3`) and Postgres (`pg`) stores, an upstream forwarder, and the `abmex-ai-gateway` CLI.
+
+### Fixed
+
+- `@abmex/ai/gateway`: CORS preflight on `/v1` is answered before bearer auth. A Postgres insert that loses a concurrent conflict re-reads the stored hash and raises `DivergedError` on mismatch instead of acknowledging a lost event.
+- `@abmex/ai/client`: the log's ack and divergence cache follows broadcasts from other contexts; `sweepInterrupted` re-folds after taking each turn lock.
+- `@abmex/ai/react`: `useConversation` serializes refolds and still refolds on appends that arrive after the first fold.
+
+### Internal
+
+- `@abmex/ai` tests live in `packages/ai/tests` and run in the root `pnpm check`. The workspace denies the `better-sqlite3` install script; the package ships prebuilt binaries.
+- `@abmex/ui` and `@abmex/themes` carry no code change in this release; they move to 0.16.0 in lockstep.
+
 ## 0.15.0
 
 ### Added
