@@ -2,7 +2,7 @@ import * as v from 'valibot';
 
 /**
  * Config SSoT (plan C9, C16). `parseConfig` is pure: it takes an env record and never reads
- * `process.env` or files, so the same schema validates a Merlyn build (VITE_ twins interpolated from
+ * `process.env` or files, so the same schema validates a Vite extension build (VITE_ twins interpolated from
  * `.env`), a Next.js server and the gateway CLI (which loads the file named by `--env`).
  * A missing key fails with the key AND the source named, which is the whole point.
  */

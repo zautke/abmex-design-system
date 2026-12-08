@@ -11,7 +11,7 @@ import {
 } from './events.js';
 
 /**
- * The stream events a provider-agnostic agent loop emits (Merlyn `HarnessEvent`, AI SDK v7
+ * The stream events a provider-agnostic agent loop emits (a harness event stream, AI SDK v7
  * `runTurn`). Only the fields the fold reads are typed; extra fields pass through untouched.
  */
 export type TurnStreamEvent =

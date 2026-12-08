@@ -162,7 +162,7 @@ export function reduceConversation(state: ConversationView, row: LogEventRow): C
     case 'usage.recorded':
       break;
     case 'imported.row':
-      break; // the Merlyn importer folds its own rows (plan S3); the package only stores them
+      break; // the consumer's importer folds its own rows (plan S3); the package only stores them
     default:
       s.anomalies.push({ seq: row.seq, reason: `unknown ${row.type}@${row.v}` });
   }

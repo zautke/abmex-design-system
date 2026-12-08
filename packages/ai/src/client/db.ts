@@ -38,7 +38,7 @@ export const DB_VERSION = 1;
 export type LogDb = IDBPDatabase<LogSchema>;
 
 export interface OpenLogOptions {
-  /** IndexedDB name. Merlyn uses `abmex-ai`; the lab page uses `abmex-ai-s2`. */
+  /** IndexedDB name. Defaults to `abmex-ai`; the lab page uses `abmex-ai-s2`. */
   name: string;
   /**
    * The per-install id to copy into `meta` the FIRST time the DB is created. Later opens ignore it:
