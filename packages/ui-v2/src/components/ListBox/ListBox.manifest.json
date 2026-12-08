@@ -1,0 +1,123 @@
+{
+  "$schema": "../../../../../specification/checks/manifest.schema.json",
+  "name": "ListBox",
+  "package": "@abmex/ui-v2",
+  "entry": "@abmex/ui-v2/ListBox",
+  "kind": "atom",
+  "composes": [],
+  "engine": {
+    "library": "react-aria-components@1.23.0",
+    "export": "ListBox",
+    "underlying": "react-aria-components/ListBox"
+  },
+  "parts": [
+    "list-box",
+    "list-box-item",
+    "list-box-section"
+  ],
+  "partMap": {
+    "Root": "list-box",
+    "Item": "list-box-item",
+    "Section": "list-box-section"
+  },
+  "focusable": "Item",
+  "options": [
+    {
+      "prop": "unstyled",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "ABMEX-owned; drops token classes only"
+    },
+    {
+      "prop": "selectionMode",
+      "values": "'none' | 'single' | 'multiple'",
+      "default": "'none'",
+      "part": "Root",
+      "note": "RAC prop"
+    },
+    {
+      "prop": "selectedKeys / defaultSelectedKeys / onSelectionChange",
+      "values": "Selection",
+      "default": "empty",
+      "part": "Root",
+      "note": "RAC props"
+    },
+    {
+      "prop": "items",
+      "values": "Iterable<T>",
+      "default": "undefined",
+      "part": "Root",
+      "note": "RAC dynamic collection"
+    },
+    {
+      "prop": "disabledKeys",
+      "values": "Iterable<Key>",
+      "default": "undefined",
+      "part": "Root",
+      "note": "RAC prop"
+    },
+    {
+      "prop": "onAction",
+      "values": "(key) => void",
+      "default": "undefined",
+      "part": "Root",
+      "note": "RAC prop"
+    }
+  ],
+  "states": {
+    "declared": false,
+    "note": "RAC useListState owns selection and focus"
+  },
+  "formParticipation": false,
+  "field": false,
+  "events": {
+    "declared": false,
+    "note": "RAC events, RAC order (context handler, then local)"
+  },
+  "lifecycle": {
+    "status": "draft",
+    "a11yReviewed": null
+  },
+  "budget": {
+    "gzipBytes": 3072
+  },
+  "tokens": [
+    "--fg",
+    "--surface-2",
+    "--primary-soft",
+    "--primary-soft-fg",
+    "--radius",
+    "--opacity-disabled"
+  ],
+  "stories": [
+    "ABMEX/UI-v2/ListBox"
+  ],
+  "native": {
+    "swiftui": "pending"
+  },
+  "coverage": {
+    "exercises": [
+      "CF-01",
+      "CF-02",
+      "CF-05",
+      "CF-07",
+      "CF-08",
+      "CF-12",
+      "CF-27",
+      "CF-15"
+    ],
+    "exempt": {
+      "CF-21": "ui package",
+      "CF-26": "formParticipation=false",
+      "CF-29": "field=false"
+    }
+  },
+  "errors": [
+    {
+      "code": "ABMEX_ORPHAN_PART",
+      "name": "OrphanPartError",
+      "when": "any part rendered outside Root"
+    }
+  ]
+}
