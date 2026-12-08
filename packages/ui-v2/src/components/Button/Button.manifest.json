@@ -1,0 +1,39 @@
+{
+  "$schema": "../../../../../specification/checks/manifest.schema.json",
+  "name": "Button",
+  "package": "@abmex/ui-v2",
+  "entry": "@abmex/ui-v2/Button",
+  "kind": "atom",
+  "composes": [],
+  "engine": {
+    "library": "react-aria-components@1.23.0",
+    "export": "Button",
+    "underlying": "react-aria-components/Button"
+  },
+  "parts": ["button"],
+  "partMap": { "Root": "button" },
+  "focusable": "Root",
+  "options": [
+    { "prop": "variant", "values": "'solid' | 'outline' | 'ghost'", "default": "'solid'", "part": "Root", "note": "ABMEX-owned; ComponentDefaultsProvider can set it" },
+    { "prop": "size", "values": "'sm' | 'md' | 'lg'", "default": "'md'", "part": "Root", "note": "ABMEX-owned; ComponentDefaultsProvider can set it" },
+    { "prop": "unstyled", "values": "boolean", "default": "false", "part": "Root", "note": "ABMEX-owned; drops default classes only" },
+    { "prop": "isDisabled", "values": "boolean", "default": "false", "part": "Root", "note": "RAC prop, passed through" },
+    { "prop": "isPending", "values": "boolean", "default": "false", "part": "Root", "note": "RAC prop, passed through" },
+    { "prop": "onPress", "values": "(event: PressEvent) => void", "default": "undefined", "part": "Root", "note": "RAC prop, passed through" },
+    { "prop": "render", "values": "(domProps, renderProps) => ReactElement", "default": "undefined", "part": "Root", "note": "RAC element replacement; must render a <button>" },
+    { "prop": "slot", "values": "string | null", "default": "undefined", "part": "Root", "note": "RAC context slot name, not an ABMEX part" }
+  ],
+  "states": { "declared": false, "note": "stateless; RAC owns hover, press, focus and pending state and mirrors it as data-*" },
+  "formParticipation": false,
+  "field": false,
+  "events": { "declared": false, "note": "RAC press events, order defined by RAC mergeProps (context handler, then local)" },
+  "lifecycle": { "status": "draft", "a11yReviewed": null },
+  "budget": { "gzipBytes": 2048 },
+  "tokens": ["--primary", "--primary-fg", "--primary-hover", "--border", "--fg", "--surface-2", "--surface-3", "--radius", "--opacity-disabled", "--opacity-muted", "--duration-fast", "--focus"],
+  "stories": ["ABMEX/UI-v2/Button"],
+  "native": { "swiftui": "pending" },
+  "coverage": {
+    "exercises": ["CF-01", "CF-02", "CF-05", "CF-07", "CF-08", "CF-11", "CF-12", "CF-27"],
+    "exempt": { "CF-15": "atom: no parts", "CF-26": "formParticipation=false", "CF-29": "field=false", "CF-21": "ui package" }
+  }
+}

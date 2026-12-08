@@ -1,0 +1,29 @@
+// CF-01 for @abmex/ui-v2: every component folder has a manifest that passes the
+// spec schema, names its folder, and states composition truthfully (CCC-1/2:
+// an atom composes nothing, a compound composes at least one system component).
+import { readdirSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import Ajv from 'ajv/dist/2020';
+import { describe, expect, it } from 'vitest';
+
+const ROOT = process.cwd();
+const COMPONENTS = resolve(ROOT, 'packages/ui-v2/src/components');
+const schema = JSON.parse(readFileSync(resolve(ROOT, 'specification/checks/manifest.schema.json'), 'utf8'));
+const validate = new Ajv({ strict: false }).compile(schema);
+
+describe('ui-v2 manifests', () => {
+  for (const name of readdirSync(COMPONENTS)) {
+    it(`${name}.manifest.json is valid and true to its folder`, () => {
+      const manifest = JSON.parse(readFileSync(resolve(COMPONENTS, name, `${name}.manifest.json`), 'utf8'));
+      expect(validate(manifest), JSON.stringify(validate.errors)).toBe(true);
+      expect(manifest.name).toBe(name);
+      expect(manifest.package).toBe('@abmex/ui-v2');
+      expect(manifest.entry).toBe(`@abmex/ui-v2/${name}`);
+      expect(Object.values(manifest.partMap).every((slot) => manifest.parts.includes(slot))).toBe(true);
+      expect(manifest.kind === 'atom' ? manifest.composes.length === 0 : manifest.composes.length > 0).toBe(true);
+      const source = readFileSync(resolve(COMPONENTS, name, `${name}.tsx`), 'utf8');
+      if (manifest.kind === 'atom') expect(source).not.toMatch(/from '\.\.\/[A-Z]/);
+      for (const used of manifest.composes) expect(source).toMatch(new RegExp(`from '\\.\\./${used}/`));
+    });
+  }
+});

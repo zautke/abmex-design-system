@@ -1,0 +1,54 @@
+// Button: an atom wrapping RAC Button. Every RAC prop passes through unchanged
+// (isDisabled, isPending, onPress, slot, render, className and style as
+// RAC's string-or-function forms, children as a render function), so RAC's
+// ButtonContext reaches it: a compound that provides ButtonContext slots
+// (Disclosure's "trigger", for example) can use this Button as that part.
+import type { Ref } from 'react';
+import { Button as RACButton, type ButtonProps as RACButtonProps, type ButtonRenderProps } from 'react-aria-components/Button';
+import { tv } from 'tailwind-variants';
+import { composeClassName, useDefaults, type StyleContract } from '../../contract/contract';
+
+const buttonStyles = tv({
+  base: [
+    'inline-flex items-center justify-center gap-2 rounded-base font-medium select-none cursor-default',
+    'transition-colors duration-fast',
+    'data-disabled:opacity-disabled data-pending:opacity-muted',
+  ],
+  variants: {
+    variant: {
+      solid: 'bg-primary text-primary-fg data-hovered:bg-primary-hover data-pressed:bg-primary-hover',
+      outline: 'border border-border text-fg data-hovered:bg-surface-2 data-pressed:bg-surface-3',
+      ghost: 'text-fg data-hovered:bg-surface-2 data-pressed:bg-surface-3',
+    },
+    size: {
+      sm: 'h-7 px-2 text-sm',
+      md: 'h-8 px-3 text-sm',
+      lg: 'h-10 px-4 text-base',
+    },
+  },
+  defaultVariants: { variant: 'solid', size: 'md' },
+});
+
+/** The props ABMEX adds to RAC Button. All of them can be set by ComponentDefaultsProvider. */
+export interface ButtonOwnProps extends StyleContract {
+  /** @default 'solid' */
+  variant?: 'solid' | 'outline' | 'ghost';
+  /** @default 'md' */
+  size?: 'sm' | 'md' | 'lg';
+}
+
+export interface ButtonProps extends RACButtonProps, ButtonOwnProps {
+  /** Reaches the `<button>` element (an atom's root is its focusable element, CF-12). */
+  ref?: Ref<HTMLButtonElement>;
+}
+
+export function Button(input: ButtonProps) {
+  const { variant, size, unstyled, className, ...props } = useDefaults('Button', input);
+  return (
+    <RACButton
+      data-slot="button"
+      {...props}
+      className={composeClassName<ButtonRenderProps>(className, unstyled, () => buttonStyles({ variant, size }))}
+    />
+  );
+}

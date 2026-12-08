@@ -21,6 +21,7 @@ export default defineConfig({
       'tests/**/*.test.{ts,tsx}',
       'packages/*/tests/**/*.test.{ts,tsx}',
       'specification/checks/**/*.test.{ts,tsx}',
+      'packages/ui-v2/src/**/*.test.{ts,tsx}',
     ],
   },
 });
