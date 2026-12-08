@@ -13,12 +13,14 @@
   "parts": [
     "list-box",
     "list-box-item",
-    "list-box-section"
+    "list-box-section",
+    "list-box-load-more-item"
   ],
   "partMap": {
     "Root": "list-box",
     "Item": "list-box-item",
-    "Section": "list-box-section"
+    "Section": "list-box-section",
+    "LoadMoreItem": "list-box-load-more-item"
   },
   "focusable": "Item",
   "options": [
@@ -63,6 +65,13 @@
       "default": "undefined",
       "part": "Root",
       "note": "RAC prop"
+    },
+    {
+      "prop": "isLoading / onLoadMore",
+      "values": "boolean / () => void",
+      "default": "false / undefined",
+      "part": "LoadMoreItem",
+      "note": "RAC props (infinite loading)"
     }
   ],
   "states": {

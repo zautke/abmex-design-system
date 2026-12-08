@@ -23,6 +23,8 @@ import {
   type TableHeaderProps as RACTableHeaderProps,
   type TableProps as RACTableProps,
   type TableRenderProps,
+  TableLoadMoreItem as RACTableLoadMoreItem,
+  type TableLoadMoreItemProps as RACTableLoadMoreItemProps,
 } from 'react-aria-components/Table';
 import { tv } from 'tailwind-variants';
 import { composeClassName, createCompoundContext, partOf, useDefaults, type StyleContract } from '../../contract/contract';
@@ -30,6 +32,7 @@ import { composeClassName, createCompoundContext, partOf, useDefaults, type Styl
 /** Table's look as a recipe, one function per part (OD-1). */
 export const tableVariants = tv({
   slots: {
+    loadMoreItem: 'text-center text-sm text-fg-muted',
     root: 'w-full border-collapse text-sm text-fg outline-none',
     header: 'border-b border-border',
     column: 'relative h-8 px-2 text-start font-medium text-fg-muted outline-none data-allows-sorting:cursor-default',
@@ -73,6 +76,10 @@ export interface TableFooterProps<T extends object = object> extends RACTableFoo
   ref?: Ref<HTMLTableSectionElement>;
 }
 
+export interface TableLoadMoreItemProps extends RACTableLoadMoreItemProps {
+  ref?: Ref<HTMLTableRowElement>;
+}
+
 const [Scope, usePart] = createCompoundContext<StyleContract>('Table');
 
 function Root(input: TableProps) {
@@ -93,4 +100,6 @@ export const Table = Object.assign(Root, {
   Row: partOf<TableRowProps>(usePart, 'Table', 'Row', RACRow, { rac: true, defaults: styles.row() }) as <T extends object>(props: TableRowProps<T>) => ReactElement,
   Cell: partOf<TableCellProps>(usePart, 'Table', 'Cell', RACCell, { rac: true, defaults: styles.cell() }),
   Footer: partOf<TableFooterProps>(usePart, 'Table', 'Footer', RACTableFooter, { rac: true, defaults: styles.footer() }) as <T extends object>(props: TableFooterProps<T>) => ReactElement,
+  /** RAC's TableLoadMoreItem: the sentinel that loads more items, showing its children while loading. */
+  LoadMoreItem: partOf<TableLoadMoreItemProps>(usePart, 'Table', 'LoadMoreItem', RACTableLoadMoreItem, { rac: true, defaults: styles.loadMoreItem() }) as (props: TableLoadMoreItemProps) => ReactElement,
 });

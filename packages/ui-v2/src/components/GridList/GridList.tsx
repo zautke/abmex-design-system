@@ -16,6 +16,8 @@ import {
   type GridListProps as RACGridListProps,
   type GridListRenderProps,
   type GridListSectionProps as RACGridListSectionProps,
+  GridListLoadMoreItem as RACGridListLoadMoreItem,
+  type GridListLoadMoreItemProps as RACGridListLoadMoreItemProps,
 } from 'react-aria-components/GridList';
 import { tv } from 'tailwind-variants';
 import { composeClassName, createCompoundContext, partOf, useDefaults, type StyleContract } from '../../contract/contract';
@@ -24,7 +26,8 @@ import { listBoxVariants } from '../ListBox/ListBox';
 /** GridList's look as a recipe, one function per part (OD-1); rows look like ListBox items. */
 export const gridListVariants = tv({
   extend: listBoxVariants,
-  slots: { header: 'px-2 pt-2 pb-1 text-sm font-medium text-fg-muted', item: 'data-dragging:opacity-muted' },
+  slots: {
+    loadMoreItem: 'flex items-center justify-center py-2 text-sm text-fg-muted', header: 'px-2 pt-2 pb-1 text-sm font-medium text-fg-muted', item: 'data-dragging:opacity-muted' },
 });
 const styles = gridListVariants();
 
@@ -47,6 +50,10 @@ export interface GridListHeaderProps extends RACGridListHeaderProps {
   ref?: Ref<HTMLDivElement>;
 }
 
+export interface GridListLoadMoreItemProps extends RACGridListLoadMoreItemProps {
+  ref?: Ref<HTMLDivElement>;
+}
+
 const [Scope, usePart] = createCompoundContext<StyleContract>('GridList');
 
 function Root<T extends object>(input: GridListProps<T>) {
@@ -63,4 +70,6 @@ export const GridList = Object.assign(Root, {
   Item: partOf<GridListItemProps>(usePart, 'GridList', 'Item', RACGridListItem, { rac: true, defaults: styles.item() }) as <T extends object>(props: GridListItemProps<T>) => ReactElement,
   Section: partOf<GridListSectionProps>(usePart, 'GridList', 'Section', RACGridListSection, { rac: true, defaults: styles.section() }) as <T extends object>(props: GridListSectionProps<T>) => ReactElement,
   Header: partOf<GridListHeaderProps>(usePart, 'GridList', 'Header', RACGridListHeader, { rac: true, defaults: styles.header() }),
+  /** RAC's GridListLoadMoreItem: the sentinel that loads more items, showing its children while loading. */
+  LoadMoreItem: partOf<GridListLoadMoreItemProps>(usePart, 'GridList', 'LoadMoreItem', RACGridListLoadMoreItem, { rac: true, defaults: styles.loadMoreItem() }) as (props: GridListLoadMoreItemProps) => ReactElement,
 });

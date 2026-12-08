@@ -27,14 +27,16 @@ export type { SheetTriggerProps } from 'react-aria-components/Sheet';
 /** Sheet's look as a recipe, one function per part (OD-1). */
 export const sheetVariants = tv({
   slots: {
-    overlay: 'fixed inset-0 z-layer-modal',
+    // RAC positions the overlay and the sheet with inline styles (a flex column that centres its
+    // child); ABMEX only sizes the sheet along its edge and draws it.
+    overlay: 'z-layer-modal',
     backdrop: 'fixed inset-0 bg-backdrop data-entering:animate-fade-in data-exiting:animate-fade-out',
     root: [
-      'fixed bg-overlay text-fg shadow-overlay border-border outline-none',
-      'data-[position=bottom]:inset-x-0 data-[position=bottom]:bottom-0 data-[position=bottom]:rounded-t-base data-[position=bottom]:border-t',
-      'data-[position=top]:inset-x-0 data-[position=top]:top-0 data-[position=top]:rounded-b-base data-[position=top]:border-b',
-      'data-[position=left]:inset-y-0 data-[position=left]:left-0 data-[position=left]:w-80 data-[position=left]:border-e',
-      'data-[position=right]:inset-y-0 data-[position=right]:right-0 data-[position=right]:w-80 data-[position=right]:border-s',
+      'bg-overlay text-fg shadow-overlay border-border outline-none',
+      'data-[position=bottom]:w-full data-[position=bottom]:rounded-t-base data-[position=bottom]:border-t',
+      'data-[position=top]:w-full data-[position=top]:rounded-b-base data-[position=top]:border-b',
+      'data-[position=left]:h-full data-[position=left]:w-80 data-[position=left]:border-e',
+      'data-[position=right]:h-full data-[position=right]:w-80 data-[position=right]:border-s',
     ],
     content: 'flex flex-col gap-3 p-4 outline-none',
   },

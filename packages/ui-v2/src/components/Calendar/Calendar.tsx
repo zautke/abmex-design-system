@@ -14,6 +14,10 @@ import {
   CalendarGridHeader as RACCalendarGridHeader,
   CalendarHeaderCell as RACCalendarHeaderCell,
   CalendarHeading as RACCalendarHeading,
+  CalendarMonthPicker as RACCalendarMonthPicker,
+  CalendarYearPicker as RACCalendarYearPicker,
+  type CalendarMonthPickerProps as RACCalendarMonthPickerProps,
+  type CalendarYearPickerProps as RACCalendarYearPickerProps,
   type CalendarCellProps as RACCalendarCellProps,
   type CalendarGridBodyProps as RACCalendarGridBodyProps,
   type CalendarGridHeaderProps as RACCalendarGridHeaderProps,
@@ -25,8 +29,10 @@ import {
   type CalendarSelectionMode,
 } from 'react-aria-components/Calendar';
 import { tv } from 'tailwind-variants';
-import { composeClassName, createCompoundContext, partOf, useDefaults, type StyleContract } from '../../contract/contract';
+import { cn, composeClassName, createCompoundContext, kebab, partOf, useDefaults, type StyleContract } from '../../contract/contract';
 import { Button, type ButtonProps } from '../Button/Button';
+import { ListBox } from '../ListBox/ListBox';
+import { Select } from '../Select/Select';
 
 /** Calendar's look as a recipe, one function per part (OD-1). RangeCalendar extends it. */
 export const calendarVariants = tv({
@@ -39,6 +45,7 @@ export const calendarVariants = tv({
     gridHeader: '',
     headerCell: 'size-8 text-center text-xs font-medium text-fg-muted',
     gridBody: '',
+    picker: 'w-fit',
     cell: [
       'flex size-8 items-center justify-center rounded-base cursor-default outline-none transition-colors duration-fast',
       'data-hovered:bg-surface-2 data-selected:bg-primary data-selected:text-primary-fg data-outside-month:hidden',
@@ -63,6 +70,16 @@ export type CalendarGridHeaderProps = RACCalendarGridHeaderProps;
 export type CalendarHeaderCellProps = RACCalendarHeaderCellProps;
 export type CalendarGridBodyProps = RACCalendarGridBodyProps;
 export type CalendarCellProps = RACCalendarCellProps;
+/** RAC's picker props; `children` is optional: by default the picker is an ABMEX Select. */
+export type CalendarMonthPickerProps = Omit<RACCalendarMonthPickerProps, 'children'> & Partial<Pick<RACCalendarMonthPickerProps, 'children'>>;
+export type CalendarYearPickerProps = Omit<RACCalendarYearPickerProps, 'children'> & Partial<Pick<RACCalendarYearPickerProps, 'children'>>;
+
+interface PickerAria {
+  'aria-label': string;
+  value: string | number;
+  onChange: (key: string | number | null) => void;
+  items: { id: number; formatted: string }[];
+}
 
 type CalendarStyles = ReturnType<typeof calendarVariants>;
 
@@ -91,7 +108,37 @@ export function calendarParts(usePart: (part: string) => StyleContract, componen
       </RawGrid>
     );
   }
-  return { Heading: partOf<CalendarHeadingProps>(usePart, component, 'Heading', RACCalendarHeading, { rac: true, defaults: styles.heading() }), Previous: step('Previous'), Next: step('Next'), Grid, GridHeader, HeaderCell, GridBody, Cell };
+  // RAC's month and year pickers render no element: they compute the label, value, change handler
+  // and items and hand them to a render function. By default ABMEX renders them as an ABMEX Select
+  // (an internally rendered part); a consumer's `children` replaces it.
+  const picker = (part: 'MonthPicker' | 'YearPicker') => (aria: PickerAria, unstyled: boolean | undefined) => {
+    return (
+      <Select
+        aria-label={aria['aria-label']}
+        selectedKey={aria.value}
+        onSelectionChange={(key) => aria.onChange(key)}
+        data-slot={`${kebab(component)}-${kebab(part)}`}
+        unstyled={unstyled}
+        className={cn(`abmex-${component}-${part}`, !unstyled && styles.picker())}
+      >
+        <Select.Trigger size="sm" variant="ghost"><Select.Value /><Select.Indicator /></Select.Trigger>
+        <Select.Popover>
+          <Select.ListBox items={aria.items}>{(item) => <ListBox.Item id={item.id}>{item.formatted}</ListBox.Item>}</Select.ListBox>
+        </Select.Popover>
+      </Select>
+    );
+  };
+  const renderMonth = picker('MonthPicker');
+  const renderYear = picker('YearPicker');
+  function MonthPicker({ children, ...props }: CalendarMonthPickerProps) {
+    const { unstyled } = usePart('MonthPicker');
+    return <RACCalendarMonthPicker {...props}>{children ?? ((aria) => renderMonth(aria as unknown as PickerAria, unstyled))}</RACCalendarMonthPicker>;
+  }
+  function YearPicker({ children, ...props }: CalendarYearPickerProps) {
+    const { unstyled } = usePart('YearPicker');
+    return <RACCalendarYearPicker {...props}>{children ?? ((aria) => renderYear(aria as unknown as PickerAria, unstyled))}</RACCalendarYearPicker>;
+  }
+  return { Heading: partOf<CalendarHeadingProps>(usePart, component, 'Heading', RACCalendarHeading, { rac: true, defaults: styles.heading() }), Previous: step('Previous'), Next: step('Next'), MonthPicker, YearPicker, Grid, GridHeader, HeaderCell, GridBody, Cell };
 }
 
 const styles = calendarVariants();
@@ -106,5 +153,5 @@ function Root<T extends DateValue, M extends CalendarSelectionMode = 'single'>(i
   );
 }
 
-/** `Calendar` (root) with `.Heading`, `.Previous`, `.Next`, `.Grid`, `.GridHeader`, `.HeaderCell`, `.GridBody`, `.Cell`. */
+/** `Calendar` (root) with `.Heading`, `.Previous`, `.Next`, `.MonthPicker`, `.YearPicker`, `.Grid`, `.GridHeader`, `.HeaderCell`, `.GridBody`, `.Cell`. */
 export const Calendar = Object.assign(Root, calendarParts(usePart, 'Calendar', styles));

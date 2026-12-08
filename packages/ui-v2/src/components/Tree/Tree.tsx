@@ -17,6 +17,8 @@ import {
   type TreeProps as RACTreeProps,
   type TreeRenderProps,
   type TreeSectionProps as RACTreeSectionProps,
+  TreeLoadMoreItem as RACTreeLoadMoreItem,
+  type TreeLoadMoreItemProps as RACTreeLoadMoreItemProps,
 } from 'react-aria-components/Tree';
 import { tv } from 'tailwind-variants';
 import { composeClassName, createCompoundContext, partOf, useDefaults, type StyleContract } from '../../contract/contract';
@@ -27,6 +29,7 @@ import { listBoxVariants } from '../ListBox/ListBox';
 export const treeVariants = tv({
   extend: listBoxVariants,
   slots: {
+    loadMoreItem: 'flex items-center justify-center py-2 text-sm text-fg-muted',
     item: 'ps-[calc(var(--tree-item-level,1)*1rem)]',
     header: 'px-2 pt-2 pb-1 text-sm font-medium text-fg-muted',
     chevron: 'h-6 w-6 px-0 transition-transform duration-fast [[data-expanded]_&]:rotate-90',
@@ -55,6 +58,10 @@ export interface TreeHeaderProps extends RACTreeHeaderProps {
 }
 export type TreeChevronProps = Omit<ButtonProps, 'slot'>;
 
+export interface TreeLoadMoreItemProps extends RACTreeLoadMoreItemProps {
+  ref?: Ref<HTMLDivElement>;
+}
+
 const [Scope, usePart] = createCompoundContext<StyleContract>('Tree');
 
 function Root<T extends object>(input: TreeProps<T>) {
@@ -78,4 +85,6 @@ export const Tree = Object.assign(Root, {
   }),
   Section: partOf<TreeSectionProps>(usePart, 'Tree', 'Section', RACTreeSection, { rac: true, defaults: styles.section() }) as <T extends object>(props: TreeSectionProps<T>) => ReactElement,
   Header: partOf<TreeHeaderProps>(usePart, 'Tree', 'Header', RACTreeHeader, { rac: true, defaults: styles.header() }),
+  /** RAC's TreeLoadMoreItem: the sentinel that loads more items, showing its children while loading. */
+  LoadMoreItem: partOf<TreeLoadMoreItemProps>(usePart, 'Tree', 'LoadMoreItem', RACTreeLoadMoreItem, { rac: true, defaults: styles.loadMoreItem() }) as (props: TreeLoadMoreItemProps) => ReactElement,
 });

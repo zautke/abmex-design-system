@@ -14,13 +14,15 @@
     "grid-list",
     "grid-list-item",
     "grid-list-section",
-    "grid-list-header"
+    "grid-list-header",
+    "grid-list-load-more-item"
   ],
   "partMap": {
     "Root": "grid-list",
     "Item": "grid-list-item",
     "Section": "grid-list-section",
-    "Header": "grid-list-header"
+    "Header": "grid-list-header",
+    "LoadMoreItem": "grid-list-load-more-item"
   },
   "focusable": "Item",
   "options": [
@@ -65,6 +67,13 @@
       "default": "undefined",
       "part": "Root",
       "note": "RAC prop"
+    },
+    {
+      "prop": "isLoading / onLoadMore",
+      "values": "boolean / () => void",
+      "default": "false / undefined",
+      "part": "LoadMoreItem",
+      "note": "RAC props (infinite loading)"
     }
   ],
   "states": {

@@ -38,7 +38,7 @@ describe('Menu (atom with parts on RAC Menu)', () => {
   });
 
   it('renders inline with no provider (CF-27)', () => {
-    const { container } = render(<Menu aria-label="Inline"><Menu.Section><Menu.Item id="a">A</Menu.Item></Menu.Section></Menu>);
+    const { container } = render(<Menu aria-label="Inline"><Menu.Section><Menu.Item id="a">A</Menu.Item></Menu.Section><Menu.LoadMoreItem isLoading>Loading…</Menu.LoadMoreItem></Menu>);
     expectAnatomy(container, manifest, { all: true });
     expect(screen.getByRole('menuitem', { name: 'A' })).toBeTruthy();
   });

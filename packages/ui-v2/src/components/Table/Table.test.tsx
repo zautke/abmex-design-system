@@ -27,6 +27,7 @@ describe('Table (atom with parts on RAC Table)', () => {
           <Table.Body>
             <Table.Row id="a"><Table.Cell><Checkbox slot="selection" /></Table.Cell><Table.Cell>a.txt</Table.Cell><Table.Cell>1 KB</Table.Cell></Table.Row>
             <Table.Row id="b"><Table.Cell><Checkbox slot="selection" /></Table.Cell><Table.Cell>b.txt</Table.Cell><Table.Cell>2 KB</Table.Cell></Table.Row>
+            <Table.LoadMoreItem isLoading>Loading…</Table.LoadMoreItem>
           </Table.Body>
           <Table.Footer><Table.Row><Table.Cell>Total</Table.Cell><Table.Cell>2 files</Table.Cell><Table.Cell>3 KB</Table.Cell></Table.Row></Table.Footer>
         </Table>

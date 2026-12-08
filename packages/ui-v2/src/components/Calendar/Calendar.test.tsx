@@ -18,6 +18,8 @@ export const CalendarFixture = ({ C = Calendar, ...props }: { C?: typeof Calenda
       <C.Heading />
       <C.Next>›</C.Next>
     </header>
+    <C.MonthPicker />
+    <C.YearPicker />
     <C.Grid>
       <C.GridHeader>{(day: string) => <C.HeaderCell>{day}</C.HeaderCell>}</C.GridHeader>
       <C.GridBody>{(date: CalendarDate) => <C.Cell date={date} />}</C.GridBody>
@@ -49,5 +51,20 @@ describe('Calendar (compound on RAC Calendar)', () => {
     const quiet = vi.spyOn(console, 'error').mockImplementation(() => {});
     expect(() => render(<Calendar.Next>›</Calendar.Next>)).toThrow(OrphanPartError);
     quiet.mockRestore();
+  });
+});
+
+describe('Calendar month and year pickers', () => {
+  it('the default MonthPicker is an ABMEX Select driven by RAC: choosing a month moves the calendar', async () => {
+    const user = userEvent.setup();
+    const { container } = render(
+      <I18nProvider locale="en-US">
+        <CalendarFixture defaultFocusedValue={new CalendarDate(2026, 12, 8)} />
+      </I18nProvider>,
+    );
+    const monthTrigger = container.querySelector<HTMLElement>('[data-slot="calendar-month-picker"] button')!;
+    await user.click(monthTrigger);
+    await user.click(screen.getByRole('option', { name: 'Mar' }));
+    expect(screen.getByRole('heading').textContent).toContain('March 2026');
   });
 });

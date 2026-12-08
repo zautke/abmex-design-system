@@ -12,6 +12,8 @@ import {
   type ListBoxProps as RACListBoxProps,
   type ListBoxRenderProps,
   type ListBoxSectionProps as RACListBoxSectionProps,
+  ListBoxLoadMoreItem as RACListBoxLoadMoreItem,
+  type ListBoxLoadMoreItemProps as RACListBoxLoadMoreItemProps,
 } from 'react-aria-components/ListBox';
 import { tv } from 'tailwind-variants';
 import { composeClassName, createCompoundContext, partOf, useDefaults, type StyleContract } from '../../contract/contract';
@@ -19,6 +21,7 @@ import { composeClassName, createCompoundContext, partOf, useDefaults, type Styl
 /** ListBox's look as a recipe, one function per part (OD-1). Menu reuses `item`. */
 export const listBoxVariants = tv({
   slots: {
+    loadMoreItem: 'flex items-center justify-center py-2 text-sm text-fg-muted',
     root: 'flex flex-col gap-0.5 p-1 outline-none overflow-auto',
     item: [
       'flex items-center gap-2 min-h-8 px-2 rounded-base text-sm text-fg cursor-default select-none outline-none',
@@ -45,6 +48,10 @@ export interface ListBoxSectionProps<T extends object = object> extends RACListB
   ref?: Ref<HTMLElement>;
 }
 
+export interface ListBoxLoadMoreItemProps extends RACListBoxLoadMoreItemProps {
+  ref?: Ref<HTMLDivElement>;
+}
+
 const [Scope, usePart] = createCompoundContext<StyleContract>('ListBox');
 
 function Root<T extends object>(input: ListBoxProps<T>) {
@@ -60,4 +67,6 @@ function Root<T extends object>(input: ListBoxProps<T>) {
 export const ListBox = Object.assign(Root, {
   Item: partOf<ListBoxItemProps>(usePart, 'ListBox', 'Item', RACListBoxItem, { rac: true, defaults: styles.item() }) as <T extends object>(props: ListBoxItemProps<T>) => ReactElement,
   Section: partOf<ListBoxSectionProps>(usePart, 'ListBox', 'Section', RACListBoxSection, { rac: true, defaults: styles.section() }) as <T extends object>(props: ListBoxSectionProps<T>) => ReactElement,
+  /** RAC's ListBoxLoadMoreItem: the sentinel that loads more items, showing its children while loading. */
+  LoadMoreItem: partOf<ListBoxLoadMoreItemProps>(usePart, 'ListBox', 'LoadMoreItem', RACListBoxLoadMoreItem, { rac: true, defaults: styles.loadMoreItem() }) as (props: ListBoxLoadMoreItemProps) => ReactElement,
 });

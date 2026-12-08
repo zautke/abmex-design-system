@@ -13,6 +13,8 @@ import {
   type MenuItemProps as RACMenuItemProps,
   type MenuProps as RACMenuProps,
   type MenuSectionProps as RACMenuSectionProps,
+  MenuLoadMoreItem as RACMenuLoadMoreItem,
+  type MenuLoadMoreItemProps as RACMenuLoadMoreItemProps,
 } from 'react-aria-components/Menu';
 import { tv } from 'tailwind-variants';
 import { composeClassName, createCompoundContext, partOf, useDefaults, type StyleContract } from '../../contract/contract';
@@ -24,7 +26,8 @@ export type { MenuTriggerProps, SubmenuTriggerProps } from 'react-aria-component
 /** Menu's look as a recipe, one function per part (OD-1); items look like ListBox items. */
 export const menuVariants = tv({
   extend: listBoxVariants,
-  slots: { root: 'min-w-40', item: 'data-open:bg-surface-2' },
+  slots: {
+    loadMoreItem: 'flex items-center justify-center py-2 text-sm text-fg-muted', root: 'min-w-40', item: 'data-open:bg-surface-2' },
 });
 const styles = menuVariants();
 
@@ -44,6 +47,10 @@ export interface MenuSectionProps<T extends object = object> extends RACMenuSect
   ref?: Ref<HTMLElement>;
 }
 
+export interface MenuLoadMoreItemProps extends RACMenuLoadMoreItemProps {
+  ref?: Ref<HTMLDivElement>;
+}
+
 const [Scope, usePart] = createCompoundContext<StyleContract>('Menu');
 
 function Root<T extends object>(input: MenuProps<T>) {
@@ -59,4 +66,6 @@ function Root<T extends object>(input: MenuProps<T>) {
 export const Menu = Object.assign(Root, {
   Item: partOf<MenuItemProps>(usePart, 'Menu', 'Item', RACMenuItem, { rac: true, defaults: styles.item() }) as <T extends object>(props: MenuItemProps<T>) => ReactElement,
   Section: partOf<MenuSectionProps>(usePart, 'Menu', 'Section', RACMenuSection, { rac: true, defaults: styles.section() }) as <T extends object>(props: MenuSectionProps<T>) => ReactElement,
+  /** RAC's MenuLoadMoreItem: the sentinel that loads more items, showing its children while loading. */
+  LoadMoreItem: partOf<MenuLoadMoreItemProps>(usePart, 'Menu', 'LoadMoreItem', RACMenuLoadMoreItem, { rac: true, defaults: styles.loadMoreItem() }) as (props: MenuLoadMoreItemProps) => ReactElement,
 });

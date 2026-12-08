@@ -18,6 +18,7 @@ describe('GridList (atom with parts on RAC GridList)', () => {
           <GridList.Header>Recent</GridList.Header>
           <GridList.Item id="a">Report.pdf</GridList.Item>
         </GridList.Section>
+        <GridList.LoadMoreItem isLoading>Loading…</GridList.LoadMoreItem>
       </GridList>,
     );
     expectAnatomy(container, manifest, { all: true });

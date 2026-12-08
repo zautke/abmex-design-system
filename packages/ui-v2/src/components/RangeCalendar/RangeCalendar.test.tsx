@@ -20,6 +20,8 @@ describe('RangeCalendar (compound on RAC RangeCalendar)', () => {
           <RangeCalendar.Previous>‹</RangeCalendar.Previous>
           <RangeCalendar.Heading />
           <RangeCalendar.Next>›</RangeCalendar.Next>
+          <RangeCalendar.MonthPicker />
+          <RangeCalendar.YearPicker />
           <RangeCalendar.Grid>
             <RangeCalendar.GridHeader>{(day) => <RangeCalendar.HeaderCell>{day}</RangeCalendar.HeaderCell>}</RangeCalendar.GridHeader>
             <RangeCalendar.GridBody>{(date) => <RangeCalendar.Cell date={date} />}</RangeCalendar.GridBody>

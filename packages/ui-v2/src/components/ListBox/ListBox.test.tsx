@@ -18,6 +18,7 @@ const Fixture = (props: ListBoxProps) => (
       <ListBox.Item id="lime">Lime</ListBox.Item>
     </ListBox.Section>
     <ListBox.Item id="apple" isDisabled>Apple</ListBox.Item>
+    <ListBox.LoadMoreItem isLoading>Loading more…</ListBox.LoadMoreItem>
   </ListBox>
 );
 
@@ -26,7 +27,7 @@ describe('ListBox (atom with parts on RAC ListBox)', () => {
     const { container } = render(<Fixture />);
     expectAnatomy(container, manifest, { all: true });
     expect(screen.getByRole('listbox', { name: 'Fruit' })).toBeTruthy();
-    expect(screen.getAllByRole('option')).toHaveLength(3);
+    expect(screen.getAllByRole('option').filter((o) => o.dataset.slot === 'list-box-item')).toHaveLength(3);
     expect(screen.getByRole('group').getAttribute('aria-labelledby')).toBe(screen.getByText('Citrus').id);
   });
 

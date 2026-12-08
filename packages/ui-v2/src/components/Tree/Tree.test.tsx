@@ -29,6 +29,7 @@ describe('Tree (compound on RAC Tree)', () => {
           <Tree.Header>Workspace</Tree.Header>
           <Row id="src" title="src"><Row id="index" title="index.ts" /></Row>
         </Tree.Section>
+        <Tree.LoadMoreItem isLoading>Loading…</Tree.LoadMoreItem>
       </Tree>,
     );
     expectAnatomy(container, manifest, { all: true });

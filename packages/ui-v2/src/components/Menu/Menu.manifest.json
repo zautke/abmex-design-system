@@ -13,12 +13,14 @@
   "parts": [
     "menu",
     "menu-item",
-    "menu-section"
+    "menu-section",
+    "menu-load-more-item"
   ],
   "partMap": {
     "Root": "menu",
     "Item": "menu-item",
-    "Section": "menu-section"
+    "Section": "menu-section",
+    "LoadMoreItem": "menu-load-more-item"
   },
   "focusable": "Item",
   "options": [
@@ -49,6 +51,13 @@
       "default": "undefined",
       "part": "Root",
       "note": "RAC dynamic collection"
+    },
+    {
+      "prop": "isLoading / onLoadMore",
+      "values": "boolean / () => void",
+      "default": "false / undefined",
+      "part": "LoadMoreItem",
+      "note": "RAC props (infinite loading)"
     }
   ],
   "states": {

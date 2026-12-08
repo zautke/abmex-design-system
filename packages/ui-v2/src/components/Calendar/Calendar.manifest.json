@@ -5,7 +5,9 @@
   "entry": "@abmex/ui-v2/Calendar",
   "kind": "compound",
   "composes": [
-    "Button"
+    "Button",
+    "Select",
+    "ListBox"
   ],
   "engine": {
     "library": "react-aria-components@1.23.0",
@@ -21,7 +23,9 @@
     "calendar-grid-header",
     "calendar-header-cell",
     "calendar-grid-body",
-    "calendar-cell"
+    "calendar-cell",
+    "calendar-month-picker",
+    "calendar-year-picker"
   ],
   "partMap": {
     "Root": "calendar",
@@ -32,7 +36,9 @@
     "GridHeader": "calendar-grid-header",
     "HeaderCell": "calendar-header-cell",
     "GridBody": "calendar-grid-body",
-    "Cell": "calendar-cell"
+    "Cell": "calendar-cell",
+    "MonthPicker": "calendar-month-picker",
+    "YearPicker": "calendar-year-picker"
   },
   "focusable": "Cell",
   "options": [
@@ -70,6 +76,13 @@
       "default": "{ months: 1 }",
       "part": "Root",
       "note": "RAC prop"
+    },
+    {
+      "prop": "format",
+      "values": "'numeric' | '2-digit' | 'long' | 'short' | 'narrow'",
+      "default": "RAC default",
+      "part": "MonthPicker",
+      "note": "RAC prop; default picker is an ABMEX Select, children replace it"
     }
   ],
   "states": {

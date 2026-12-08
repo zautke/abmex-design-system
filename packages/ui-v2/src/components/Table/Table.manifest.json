@@ -18,7 +18,8 @@
     "table-body",
     "table-row",
     "table-cell",
-    "table-footer"
+    "table-footer",
+    "table-load-more-item"
   ],
   "partMap": {
     "Root": "table",
@@ -28,7 +29,8 @@
     "Body": "table-body",
     "Row": "table-row",
     "Cell": "table-cell",
-    "Footer": "table-footer"
+    "Footer": "table-footer",
+    "LoadMoreItem": "table-load-more-item"
   },
   "focusable": "Row",
   "options": [
@@ -80,6 +82,13 @@
       "default": "undefined",
       "part": "Root",
       "note": "RAC prop"
+    },
+    {
+      "prop": "isLoading / onLoadMore",
+      "values": "boolean / () => void",
+      "default": "false / undefined",
+      "part": "LoadMoreItem",
+      "note": "RAC props (infinite loading)"
     }
   ],
   "states": {
