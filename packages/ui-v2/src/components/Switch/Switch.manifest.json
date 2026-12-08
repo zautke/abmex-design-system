@@ -1,0 +1,113 @@
+{
+  "$schema": "../../../../../specification/checks/manifest.schema.json",
+  "name": "Switch",
+  "package": "@abmex/ui-v2",
+  "entry": "@abmex/ui-v2/Switch",
+  "kind": "atom",
+  "composes": [],
+  "engine": {
+    "library": "react-aria-components@1.23.0",
+    "export": "Switch",
+    "underlying": "react-aria-components/Switch"
+  },
+  "parts": [
+    "switch",
+    "switch-track",
+    "switch-thumb"
+  ],
+  "partMap": {
+    "Root": "switch",
+    "Track": "switch-track",
+    "Thumb": "switch-thumb"
+  },
+  "focusable": "Root",
+  "options": [
+    {
+      "prop": "unstyled",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "ABMEX-owned; drops token classes only"
+    },
+    {
+      "prop": "isSelected / defaultSelected / onChange",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "RAC props"
+    },
+    {
+      "prop": "isDisabled / isReadOnly",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "RAC props"
+    },
+    {
+      "prop": "name / value",
+      "values": "string",
+      "default": "undefined",
+      "part": "Root",
+      "note": "RAC props; form participation"
+    },
+    {
+      "prop": "slotProps.track / slotProps.thumb",
+      "values": "HTMLAttributes | (state) => HTMLAttributes",
+      "default": "undefined",
+      "part": "Track",
+      "note": "OD-2: internally rendered parts"
+    }
+  ],
+  "states": {
+    "declared": false,
+    "note": "RAC useToggleState"
+  },
+  "formParticipation": true,
+  "field": false,
+  "events": {
+    "declared": false,
+    "note": "RAC events, RAC order (context handler, then local)"
+  },
+  "lifecycle": {
+    "status": "draft",
+    "a11yReviewed": null
+  },
+  "budget": {
+    "gzipBytes": 4096
+  },
+  "tokens": [
+    "--border-strong",
+    "--surface-3",
+    "--primary",
+    "--primary-fg",
+    "--fg",
+    "--focus",
+    "--ring-width",
+    "--ring-offset",
+    "--radius",
+    "--duration-fast"
+  ],
+  "stories": [
+    "ABMEX/UI-v2/Switch"
+  ],
+  "native": {
+    "swiftui": "pending"
+  },
+  "coverage": {
+    "exercises": [
+      "CF-01",
+      "CF-02",
+      "CF-05",
+      "CF-07",
+      "CF-08",
+      "CF-12",
+      "CF-27",
+      "CF-26"
+    ],
+    "exempt": {
+      "CF-21": "ui package",
+      "CF-29": "field=false",
+      "CF-15": "track and thumb are rendered by Switch itself"
+    }
+  }
+}

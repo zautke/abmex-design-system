@@ -10,7 +10,8 @@ describe('mergeSlotProps (OD-2, MUI model)', () => {
   });
 
   it('slotProps wins except className and style, which merge with the consumer winning', () => {
-    const merged = mergeSlotProps(own, { className: 'h-6 mine', style: { opacity: 0 }, title: 'consumer' }, {});
+    const slot: HTMLAttributes<HTMLSpanElement> = { className: 'h-6 mine', style: { opacity: 0 }, title: 'consumer' };
+    const merged = mergeSlotProps(own, slot, {});
     expect(merged.title).toBe('consumer');
     expect(merged.role).toBe('img');
     expect(merged.className).toBe('text-fg h-6 mine');
@@ -18,7 +19,8 @@ describe('mergeSlotProps (OD-2, MUI model)', () => {
   });
 
   it('accepts a function of render state', () => {
-    const merged = mergeSlotProps(own, ({ isSelected }: { isSelected: boolean }) => ({ title: isSelected ? 'on' : 'off' }), { isSelected: true });
+    const slot = ({ isSelected }: { isSelected: boolean }): HTMLAttributes<HTMLSpanElement> => ({ title: isSelected ? 'on' : 'off' });
+    const merged = mergeSlotProps(own, slot, { isSelected: true });
     expect(merged.title).toBe('on');
   });
 });

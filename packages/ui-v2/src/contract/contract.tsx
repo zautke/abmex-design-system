@@ -75,17 +75,19 @@ export type SlotPropsValue<P, S> = P | ((state: S) => P);
  * `className` (merged, consumer wins Tailwind conflicts) and `style` (merged
  * property by property, consumer wins).
  */
-export function mergeSlotProps<P extends { className?: string; style?: CSSProperties }, S>(
-  own: P,
-  slot: SlotPropsValue<Partial<P>, S> | undefined,
-  state: S,
-): P {
-  const consumer: Partial<P> = (typeof slot === 'function' ? slot(state) : slot) ?? {};
-  const merged = { ...own, ...consumer };
+export function mergeSlotProps<P extends SlotPart, S>(own: P, slot: SlotPropsValue<SlotPart, S> | undefined, state: S): P {
+  const consumer: SlotPart = (typeof slot === 'function' ? slot(state) : slot) ?? {};
+  const merged: P = { ...own, ...consumer };
   const className = cn(own.className, consumer.className);
   if (className) merged.className = className;
   if (own.style || consumer.style) merged.style = { ...own.style, ...consumer.style };
   return merged;
+}
+
+/** What `mergeSlotProps` needs to know about a part's props. */
+export interface SlotPart {
+  className?: string;
+  style?: CSSProperties;
 }
 
 /**
@@ -189,4 +191,17 @@ export function partOf<P extends { className?: unknown; unstyled?: boolean }>(
   }
   Part.displayName = `${component}.${part}`;
   return Part;
+}
+
+/**
+ * RAC render state as RAC's own data attributes (`isSelected` → `data-selected`),
+ * for an element ABMEX renders inside a RAC component (a checkbox box, a switch
+ * thumb), so it can be styled by state without a `group` selector (CF-08).
+ */
+export function mirrorState(state: object, names: readonly string[]): Record<`data-${string}`, true | undefined> {
+  const out: Record<`data-${string}`, true | undefined> = {};
+  for (const name of names) {
+    out[`data-${kebab(name.replace(/^is/, ''))}`] = (state as Record<string, unknown>)[name] ? true : undefined;
+  }
+  return out;
 }

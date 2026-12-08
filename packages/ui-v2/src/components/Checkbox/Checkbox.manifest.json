@@ -1,0 +1,117 @@
+{
+  "$schema": "../../../../../specification/checks/manifest.schema.json",
+  "name": "Checkbox",
+  "package": "@abmex/ui-v2",
+  "entry": "@abmex/ui-v2/Checkbox",
+  "kind": "atom",
+  "composes": [],
+  "engine": {
+    "library": "react-aria-components@1.23.0",
+    "export": "Checkbox",
+    "underlying": "react-aria-components/Checkbox"
+  },
+  "parts": [
+    "checkbox",
+    "checkbox-box"
+  ],
+  "partMap": {
+    "Root": "checkbox",
+    "Box": "checkbox-box"
+  },
+  "focusable": "Root",
+  "options": [
+    {
+      "prop": "unstyled",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "ABMEX-owned; drops token classes only"
+    },
+    {
+      "prop": "isSelected / defaultSelected / onChange",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "RAC props"
+    },
+    {
+      "prop": "isIndeterminate",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "RAC prop"
+    },
+    {
+      "prop": "isDisabled / isInvalid / isRequired",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "RAC props"
+    },
+    {
+      "prop": "name / value",
+      "values": "string",
+      "default": "undefined",
+      "part": "Root",
+      "note": "RAC props; form participation"
+    },
+    {
+      "prop": "slotProps.box",
+      "values": "HTMLAttributes | (state) => HTMLAttributes",
+      "default": "undefined",
+      "part": "Box",
+      "note": "OD-2: internally rendered box"
+    }
+  ],
+  "states": {
+    "declared": false,
+    "note": "RAC useToggleState"
+  },
+  "formParticipation": true,
+  "field": false,
+  "events": {
+    "declared": false,
+    "note": "RAC events, RAC order (context handler, then local)"
+  },
+  "lifecycle": {
+    "status": "draft",
+    "a11yReviewed": null
+  },
+  "budget": {
+    "gzipBytes": 4096
+  },
+  "tokens": [
+    "--border-strong",
+    "--surface",
+    "--primary",
+    "--primary-fg",
+    "--danger",
+    "--focus",
+    "--ring-width",
+    "--ring-offset",
+    "--radius"
+  ],
+  "stories": [
+    "ABMEX/UI-v2/Checkbox"
+  ],
+  "native": {
+    "swiftui": "pending"
+  },
+  "coverage": {
+    "exercises": [
+      "CF-01",
+      "CF-02",
+      "CF-05",
+      "CF-07",
+      "CF-08",
+      "CF-12",
+      "CF-27",
+      "CF-26"
+    ],
+    "exempt": {
+      "CF-21": "ui package",
+      "CF-29": "field=false",
+      "CF-15": "the box part is rendered by Checkbox itself"
+    }
+  }
+}

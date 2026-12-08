@@ -1,0 +1,127 @@
+{
+  "$schema": "../../../../../specification/checks/manifest.schema.json",
+  "name": "GridList",
+  "package": "@abmex/ui-v2",
+  "entry": "@abmex/ui-v2/GridList",
+  "kind": "atom",
+  "composes": [],
+  "engine": {
+    "library": "react-aria-components@1.23.0",
+    "export": "GridList",
+    "underlying": "react-aria-components/GridList"
+  },
+  "parts": [
+    "grid-list",
+    "grid-list-item",
+    "grid-list-section",
+    "grid-list-header"
+  ],
+  "partMap": {
+    "Root": "grid-list",
+    "Item": "grid-list-item",
+    "Section": "grid-list-section",
+    "Header": "grid-list-header"
+  },
+  "focusable": "Item",
+  "options": [
+    {
+      "prop": "unstyled",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "ABMEX-owned; drops token classes only"
+    },
+    {
+      "prop": "selectionMode",
+      "values": "'none' | 'single' | 'multiple'",
+      "default": "'none'",
+      "part": "Root",
+      "note": "RAC prop"
+    },
+    {
+      "prop": "selectedKeys / defaultSelectedKeys / onSelectionChange",
+      "values": "Selection",
+      "default": "empty",
+      "part": "Root",
+      "note": "RAC props"
+    },
+    {
+      "prop": "items",
+      "values": "Iterable<T>",
+      "default": "undefined",
+      "part": "Root",
+      "note": "RAC dynamic collection"
+    },
+    {
+      "prop": "onAction",
+      "values": "(key) => void",
+      "default": "undefined",
+      "part": "Root",
+      "note": "RAC prop"
+    },
+    {
+      "prop": "dragAndDropHooks",
+      "values": "DragAndDropHooks",
+      "default": "undefined",
+      "part": "Root",
+      "note": "RAC prop"
+    }
+  ],
+  "states": {
+    "declared": false,
+    "note": "RAC useListState"
+  },
+  "formParticipation": false,
+  "field": false,
+  "events": {
+    "declared": false,
+    "note": "RAC events, RAC order (context handler, then local)"
+  },
+  "lifecycle": {
+    "status": "draft",
+    "a11yReviewed": null
+  },
+  "budget": {
+    "gzipBytes": 4096
+  },
+  "tokens": [
+    "--fg",
+    "--fg-muted",
+    "--surface-2",
+    "--primary-soft",
+    "--primary-soft-fg",
+    "--radius",
+    "--opacity-disabled",
+    "--opacity-muted"
+  ],
+  "stories": [
+    "ABMEX/UI-v2/GridList"
+  ],
+  "native": {
+    "swiftui": "pending"
+  },
+  "coverage": {
+    "exercises": [
+      "CF-01",
+      "CF-02",
+      "CF-05",
+      "CF-07",
+      "CF-08",
+      "CF-12",
+      "CF-27",
+      "CF-15"
+    ],
+    "exempt": {
+      "CF-21": "ui package",
+      "CF-29": "field=false",
+      "CF-26": "formParticipation=false"
+    }
+  },
+  "errors": [
+    {
+      "code": "ABMEX_ORPHAN_PART",
+      "name": "OrphanPartError",
+      "when": "any part rendered outside Root"
+    }
+  ]
+}
