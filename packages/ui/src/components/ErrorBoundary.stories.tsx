@@ -2,9 +2,9 @@ import { useState } from 'react';
 import preview from '@abmex/storybook/preview';
 import { ErrorBoundary } from './ErrorBoundary';
 
-function Faulty() {
+function Faulty({ message }: { message: string }) {
   const [broken, setBroken] = useState(false);
-  if (broken) throw new Error('The preview could not be rendered.');
+  if (broken) throw new Error(message);
   return (
     <div style={{ display: 'grid', gap: 'calc(var(--spacing) * 3)', justifyItems: 'start', color: 'var(--fg)' }}>
       <p style={{ margin: 0 }}>This panel renders normally until it fails.</p>
@@ -14,12 +14,17 @@ function Faulty() {
 }
 
 const meta = preview.meta({
-  title: 'ABMEX/Components/ErrorBoundary',
-  component: ErrorBoundary,
+  title: 'ABMEX/UI/ErrorBoundary',
   parameters: { layout: 'fullscreen' },
-  render: () => (
+  // The boundary's only prop is its children; the controls drive the content it wraps.
+  args: { message: 'The preview could not be rendered.', content: 'Nothing failed, so the children render unchanged.' },
+  argTypes: {
+    message: { control: 'text', description: 'Message of the error the child throws; the fallback shows it' },
+    content: { control: 'text', description: 'Text of the healthy child' },
+  },
+  render: ({ message }) => (
     <div style={{ height: '24rem' }}>
-      <ErrorBoundary><Faulty /></ErrorBoundary>
+      <ErrorBoundary><Faulty key={message} message={message} /></ErrorBoundary>
     </div>
   ),
 });
@@ -29,5 +34,5 @@ const meta = preview.meta({
 export const Default = meta.story({});
 
 export const HealthyChildren = meta.story({
-  render: () => <ErrorBoundary><p style={{ color: 'var(--fg)' }}>Nothing failed, so the children render unchanged.</p></ErrorBoundary>,
+  render: ({ content }) => <ErrorBoundary><p style={{ color: 'var(--fg)' }}>{content}</p></ErrorBoundary>,
 });

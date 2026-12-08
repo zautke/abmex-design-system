@@ -8,7 +8,7 @@ const picture = (label: string) =>
   )}`;
 
 const meta = preview.meta({
-  title: 'ABMEX/Components/ImageGallery',
+  title: 'ABMEX/UI/ImageGallery',
   component: ImageGallery,
   args: {
     children: (

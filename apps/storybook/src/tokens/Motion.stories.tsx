@@ -17,15 +17,19 @@ const dot = (moved: boolean, duration: string, ease: string) => ({
 const meta = preview.meta({ title: 'ABMEX/Tokens/Motion', parameters: { layout: 'fullscreen' } });
 
 // Every duration collapses to 1ms under prefers-reduced-motion, so the dots jump instead of gliding.
+const byName = (filter: string) => (name: string) => name.includes(filter);
+
 export const Durations = meta.story({
-  render: () => {
+  args: { filter: '' },
+  argTypes: { filter: { control: 'text', description: 'Show only tokens whose name contains this text' } },
+  render: ({ filter }) => {
     const [moved, setMoved] = useState(false);
     return (
       <div style={page}>
         <button type="button" onClick={() => setMoved(m => !m)} style={{ justifySelf: 'start' }}>Play durations</button>
         <TokenTable
           caption="Durations (ease: --ease)"
-          rows={Object.entries(durations).map(([name, seconds]) => {
+          rows={Object.entries(durations).filter(([name]) => byName(filter)(name)).map(([name, seconds]) => {
             const cssVar = name === 'duration' ? '--duration' : `--duration-${name}`;
             return { name, cssVar, specimen: <span style={track}><span style={dot(moved, cssVar, '--ease')} /></span>, usage: `${Math.round(seconds * 1000)} ms in motion.tokens.json` };
           })}
@@ -36,14 +40,16 @@ export const Durations = meta.story({
 });
 
 export const Easings = meta.story({
-  render: () => {
+  args: { filter: '' },
+  argTypes: { filter: { control: 'text', description: 'Show only tokens whose name contains this text' } },
+  render: ({ filter }) => {
     const [moved, setMoved] = useState(false);
     return (
       <div style={page}>
         <button type="button" onClick={() => setMoved(m => !m)} style={{ justifySelf: 'start' }}>Play easings</button>
         <TokenTable
           caption="Easings (duration: --duration-slow)"
-          rows={Object.entries(easings).map(([name, curve]) => ({ name, cssVar: `--${name}`, specimen: <span style={track}><span style={dot(moved, '--duration-slow', `--${name}`)} /></span>, usage: `cubic-bezier(${curve.join(', ')})` }))}
+          rows={Object.entries(easings).filter(([name]) => byName(filter)(name)).map(([name, curve]) => ({ name, cssVar: `--${name}`, specimen: <span style={track}><span style={dot(moved, '--duration-slow', `--${name}`)} /></span>, usage: `cubic-bezier(${curve.join(', ')})` }))}
         />
       </div>
     );
@@ -52,13 +58,15 @@ export const Easings = meta.story({
 
 // Looping animations stop outright under reduced motion; the others collapse to 1ms.
 export const NamedAnimations = meta.story({
-  render: () => {
+  args: { filter: '' },
+  argTypes: { filter: { control: 'text', description: 'Show only tokens whose name contains this text' } },
+  render: ({ filter }) => {
     const [run, setRun] = useState(0);
     return (
       <div style={page}>
         <button type="button" onClick={() => setRun(r => r + 1)} style={{ justifySelf: 'start' }}>Replay</button>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(11rem, 1fr))', gap: 'calc(var(--spacing) * 4)' }}>
-          {animations.map(name => (
+          {animations.filter(byName(filter)).map(name => (
             <figure key={`${name}-${run}`} style={{ margin: 0, display: 'grid', gap: 'calc(var(--spacing) * 2)', overflow: 'hidden', padding: 'calc(var(--spacing) * 3)', border: '1px solid var(--border)', background: 'var(--surface)' }}>
               <div className={`animate-${name}`} style={{ blockSize: '2.5rem', borderRadius: 'var(--radius)', background: name === 'shimmer' ? 'linear-gradient(90deg, var(--surface-2), var(--primary-soft), var(--surface-2)) 0 0 / 200% 100%' : 'var(--primary)' }} />
               <figcaption><code style={{ fontFamily: 'var(--font-mono)', color: 'var(--fg)' }}>animate-{name}</code></figcaption>

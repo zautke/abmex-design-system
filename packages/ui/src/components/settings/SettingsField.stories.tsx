@@ -24,7 +24,7 @@ function ProviderChoice() {
 }
 
 const meta = preview.meta({
-  title: 'ABMEX/Components/SettingsField',
+  title: 'ABMEX/UI/SettingsField',
   component: SettingsField,
   args: {
     label: 'Default provider',

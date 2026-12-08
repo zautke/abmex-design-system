@@ -4,7 +4,7 @@ import { ModelBadgeRow } from './ModelBadgeRow';
 const listStyle = { listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column' as const, gap: 'calc(var(--spacing) * 2)', maxWidth: '40rem' };
 
 const meta = preview.meta({
-  title: 'ABMEX/Components/ModelBadgeRow',
+  title: 'ABMEX/UI/ModelBadgeRow',
   component: ModelBadgeRow,
   args: { label: 'model-a' },
   decorators: [Story => <ul style={listStyle}><Story /></ul>],

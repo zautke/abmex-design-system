@@ -10,7 +10,7 @@ const entries: FileListEntry[] = [
 ];
 
 const meta = preview.meta({
-  title: 'ABMEX/Components/FileList',
+  title: 'ABMEX/UI/FileList',
   component: FileList,
   args: {
     entries,

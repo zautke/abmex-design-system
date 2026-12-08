@@ -4,7 +4,7 @@ import { BaseLayoutContainer } from './BaseLayoutContainer';
 const cell = { padding: 'calc(var(--spacing) * 3)', background: 'var(--surface-2)', border: '1px solid var(--border)', color: 'var(--fg)' };
 
 const meta = preview.meta({
-  title: 'ABMEX/Components/BaseLayoutContainer',
+  title: 'ABMEX/UI/BaseLayoutContainer',
   component: BaseLayoutContainer,
   args: { options: { display: 'flex', direction: 'row', gap: 'calc(var(--spacing) * 3)' } },
   render: args => (

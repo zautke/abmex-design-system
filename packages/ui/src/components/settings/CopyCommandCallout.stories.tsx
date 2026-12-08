@@ -8,7 +8,7 @@ const COMMANDS = [
 ];
 
 const meta = preview.meta({
-  title: 'ABMEX/Components/CopyCommandCallout',
+  title: 'ABMEX/UI/CopyCommandCallout',
   component: CopyCommandCallout,
   args: {
     title: 'The server refused this origin',

@@ -4,7 +4,7 @@ import { RotateCcw, Settings, Trash2 } from 'lucide-react';
 import { IconButton } from './IconButton';
 
 const meta = preview.meta({
-  title: 'ABMEX/Components/IconButton',
+  title: 'ABMEX/UI/IconButton',
   component: IconButton,
   args: { label: 'Reset', onAction: fn(), options: { size: 'md', variant: 'ghost' }, children: <RotateCcw /> },
   argTypes: { children: { control: false } },

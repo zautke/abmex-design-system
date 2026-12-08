@@ -80,7 +80,7 @@ function Harness(props: ConversationsDrawerProps) {
 }
 
 const meta = preview.meta({
-  title: 'ABMEX/Components/ConversationsDrawer',
+  title: 'ABMEX/UI/ConversationsDrawer',
   component: ConversationsDrawer,
   args: {
     isOpen: true,

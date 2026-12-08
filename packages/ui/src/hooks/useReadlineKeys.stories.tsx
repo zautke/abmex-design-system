@@ -25,7 +25,7 @@ function Harness({ initial }: { initial: string }) {
 }
 
 const meta = preview.meta({
-  title: 'ABMEX/Hooks/useReadlineKeys',
+  title: 'ABMEX/UI/Hooks/useReadlineKeys',
   args: { initial: 'The quick brown fox jumps over the lazy dog' },
   render: args => <Harness initial={args.initial} />,
 });

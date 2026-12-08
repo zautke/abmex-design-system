@@ -2,7 +2,7 @@ import preview from '@abmex/storybook/preview';
 import { Text } from './Text';
 
 const meta = preview.meta({
-  title: 'ABMEX/Components/Text',
+  title: 'ABMEX/UI/Text',
   component: Text,
   args: { children: 'Deployment finished in 2 min', options: { tone: 'inherit', truncate: false } },
 });

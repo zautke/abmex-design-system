@@ -38,9 +38,39 @@ export default defineMain({
     '../src/tokens/*.stories.tsx',
     '../src/theme/*.stories.tsx',
     '../../../packages/ui/src/**/*.stories.tsx',
+    '../../../packages/ui-v2/src/**/*.stories.tsx',
   ],
   addons: ['@storybook/addon-docs', '@storybook/addon-themes', '@storybook/addon-a11y'],
   core: { disableTelemetry: true },
+  // react-docgen-typescript reads each component's props from its TypeScript
+  // types, so every component story gets controls. Storybook 11's default
+  // server-side docgen ignores reactDocgenTypescriptOptions, so it is turned
+  // off here (Storybook 11 docs, main-config-typescript; the option is
+  // deprecated and goes away in Storybook 12).
+  features: { docgenServer: false },
+  typescript: {
+    reactDocgen: 'react-docgen-typescript',
+    reactDocgenTypescriptOptions: {
+      // Docgen only reads files in its TypeScript project; this one covers every
+      // component source (the typecheck project covers stories only).
+      // (`app` and `repo` end in a slash; a doubled slash makes the globs miss.)
+      tsconfigPath: `${app}tsconfig.docgen.json`,
+      include: [`${app}src/**/*.tsx`, `${repo}packages/ui/src/**/*.tsx`, `${repo}packages/ui-v2/src/**/*.tsx`],
+      shouldExtractLiteralValuesFromEnum: true,
+      shouldRemoveUndefinedFromOptional: true,
+      // Keep the system's own props and React Aria's public props on the
+      // components that wrap it; drop every other package's props (the DOM
+      // attributes from @types/react above all) and React Aria's pass-through
+      // of every DOM event and global attribute (about 70 per component).
+      propFilter: (prop) => {
+        const file = prop.parent?.fileName ?? prop.declarations?.[0]?.fileName;
+        if (!file || !file.includes('node_modules')) return true;
+        if (prop.parent && ['GlobalDOMEvents', 'GlobalDOMAttributes'].includes(prop.parent.name)) return false;
+        const pkg = file.slice(file.lastIndexOf('node_modules/') + 'node_modules/'.length);
+        return /^(react-aria-components|react-aria|@react-aria|@react-types)\//.test(pkg);
+      },
+    },
+  },
   storySorts: [
     {
       method: 'alphabetical',
@@ -49,8 +79,9 @@ export default defineMain({
         'ABMEX', [
           'Tokens', ['Color', 'Typography', 'Motion', 'Scale', 'Stacking', 'Opacity'],
           'Theme', ['Modes', 'Families', 'Theme controller', 'Theme editor'],
-          'Components',
-          'Hooks',
+          'UI', ['*', 'Hooks'],
+          'UI-v2',
+          'AI',
         ],
       ],
     },

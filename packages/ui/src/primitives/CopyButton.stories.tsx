@@ -3,7 +3,7 @@ import { fn } from 'storybook/test';
 import { CopyButton } from './CopyButton';
 
 const meta = preview.meta({
-  title: 'ABMEX/Components/CopyButton',
+  title: 'ABMEX/UI/CopyButton',
   component: CopyButton,
   // The clipboard is injected; the spy resolves so the confirmation shows without clipboard access.
   args: { value: 'pnpm add @abmex/ui', label: 'Copy', copiedLabel: 'Copied', iconOnly: false, resetMs: 2000, onCopy: fn(async () => {}) },

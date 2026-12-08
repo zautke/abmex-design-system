@@ -3,7 +3,7 @@ import { BodyLayoutContainer } from './LayoutContainer';
 
 // Fixed-region alias of LayoutContainer: region="body".
 const meta = preview.meta({
-  title: 'ABMEX/Components/BodyLayoutContainer',
+  title: 'ABMEX/UI/BodyLayoutContainer',
   component: BodyLayoutContainer,
   args: { options: { display: 'flex', direction: 'column', gap: 'calc(var(--spacing) * 2)' } },
   render: args => (

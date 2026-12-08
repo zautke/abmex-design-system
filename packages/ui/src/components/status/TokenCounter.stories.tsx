@@ -19,7 +19,7 @@ const cumulative: TokenUsage = {
 };
 
 const meta = preview.meta({
-  title: 'ABMEX/Components/TokenCounter',
+  title: 'ABMEX/UI/TokenCounter',
   component: TokenCounter,
   args: { latest, cumulative, unavailable: false },
   argTypes: { unavailable: { control: 'boolean' } },

@@ -102,7 +102,7 @@ function Store({ initialThemes, initialActiveId, ...args }: StoryArgs & { initia
 }
 
 const meta = preview.meta({
-  title: 'ABMEX/Components/ThemeEditorPanel',
+  title: 'ABMEX/UI/ThemeEditorPanel',
   component: ThemeEditorPanel,
   args: {
     cssText: CSS_TEXT,

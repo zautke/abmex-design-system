@@ -22,7 +22,7 @@ function Toggle(args: ThemeEditorButtonProps) {
 }
 
 const meta = preview.meta({
-  title: 'ABMEX/Components/ThemeEditorButton',
+  title: 'ABMEX/UI/ThemeEditorButton',
   component: ThemeEditorButton,
   args: { isOpen: false, label: 'Toggle theme editor', onPress: fn() },
   argTypes: { isOpen: { control: 'boolean' } },

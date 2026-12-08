@@ -2,7 +2,7 @@ import preview from '@abmex/storybook/preview';
 import { ChatEmptyState } from './ChatEmptyState';
 
 const meta = preview.meta({
-  title: 'ABMEX/Components/ChatEmptyState',
+  title: 'ABMEX/UI/ChatEmptyState',
   component: ChatEmptyState,
   args: {},
   argTypes: { children: { control: 'text' } },

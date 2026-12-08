@@ -11,7 +11,7 @@ const rows = (names: string[]) =>
   ));
 
 const meta = preview.meta({
-  title: 'ABMEX/Components/SettingsList',
+  title: 'ABMEX/UI/SettingsList',
   component: SettingsList,
   args: { children: rows(['Item A', 'Item B', 'Item C']) },
   argTypes: { children: { control: false } },

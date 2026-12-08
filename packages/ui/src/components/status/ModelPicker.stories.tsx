@@ -41,7 +41,7 @@ function Harness({ selectedModel: initial, onModelChange, ...rest }: ModelPicker
 }
 
 const meta = preview.meta({
-  title: 'ABMEX/Components/ModelPicker',
+  title: 'ABMEX/UI/ModelPicker',
   component: ModelPicker,
   args: { models, selectedModel: models[0] ?? null, onModelChange: fn(), disabled: false },
   argTypes: { disabled: { control: 'boolean' }, renderModelAccessory: { control: false } },

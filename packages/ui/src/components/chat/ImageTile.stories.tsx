@@ -20,7 +20,7 @@ const actionStyle = {
 };
 
 const meta = preview.meta({
-  title: 'ABMEX/Components/ImageTile',
+  title: 'ABMEX/UI/ImageTile',
   component: ImageTile,
   args: { src: picture, alt: 'Example screenshot' },
   argTypes: { muted: { control: 'boolean' } },

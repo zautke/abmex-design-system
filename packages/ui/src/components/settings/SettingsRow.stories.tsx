@@ -8,7 +8,7 @@ import { SettingsRow } from './SettingsLayout';
 const onRemove = fn();
 
 const meta = preview.meta({
-  title: 'ABMEX/Components/SettingsRow',
+  title: 'ABMEX/UI/SettingsRow',
   component: SettingsRow,
   args: {
     children: (

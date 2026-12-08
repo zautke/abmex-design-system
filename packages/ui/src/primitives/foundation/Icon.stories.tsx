@@ -3,7 +3,7 @@ import { FileText } from 'lucide-react';
 import { Icon } from './Icon';
 
 const meta = preview.meta({
-  title: 'ABMEX/Components/Icon',
+  title: 'ABMEX/UI/Icon',
   component: Icon,
   args: { label: 'Document', options: { size: 'md' }, children: <FileText /> },
   argTypes: { children: { control: false } },

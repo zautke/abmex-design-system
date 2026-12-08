@@ -31,7 +31,7 @@ There is no pre-commit hook, and none is proposed: CI on every pull request is t
 | Type tests (`tests/package-types.ts`, `packages/ui/type-tests/foundation.tsx` restored) | Public type surface compiles under strict; Base Component Contract types | Packages |
 | `publish.yml` version checks | Both packages share a version; trunk versions are exactly three numbers | Publish only |
 
-`pnpm typecheck` also type-checks every story file and the Storybook app (`apps/storybook`, since 2026-12-07). Not in `pnpm check`, run by hand: `pnpm build-storybook`, `pnpm test:browser` (Playwright: tab focus and timing; Tailwind `dark:` and `light:` variants across nested scopes, restored), and the Swift theme tests.
+`pnpm typecheck` also type-checks every story file and the Storybook app (`apps/storybook`, since 2026-12-07). Not in `pnpm check`, run by hand: `pnpm build-storybook`, `pnpm test:storybook` (builds the static site, then opens every story in headless Chrome and fails on any whose Controls panel reads "This story has no controls"; since 2026-12-08), `pnpm test:browser` (Playwright: tab focus and timing; Tailwind `dark:` and `light:` variants across nested scopes, restored), and the Swift theme tests.
 
 ### The ratchet baseline on 2026-12-06
 
