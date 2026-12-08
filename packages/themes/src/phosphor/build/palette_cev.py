@@ -65,12 +65,12 @@ SHADOW = {
  'dark': {
    'shadow-surface': 'none',
    'shadow-field':   'none',
-   'shadow-overlay': '0 24px 56px rgba(0, 0, 0, 0.15)',
+   'shadow-overlay': '0 1.5rem 3.5rem rgba(0, 0, 0, 0.15)',
  },
  'light': {
-   'shadow-surface': '0 1px 3px rgba(0, 0, 0, 0.08)',
-   'shadow-field':   '0 1px 2px rgba(0, 0, 0, 0.05)',
-   'shadow-overlay': '0 24px 56px rgba(0, 0, 0, 0.15)',
+   'shadow-surface': '0 0.0625rem 0.1875rem rgba(0, 0, 0, 0.08)',
+   'shadow-field':   '0 0.0625rem 0.125rem rgba(0, 0, 0, 0.05)',
+   'shadow-overlay': '0 1.5rem 3.5rem rgba(0, 0, 0, 0.15)',
  },
 }
 

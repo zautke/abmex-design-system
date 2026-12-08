@@ -36,7 +36,7 @@ export const Scale = meta.story({
         <section key={group.name} style={{ display: 'grid', gap: 'calc(var(--spacing) * 4)' }}>
           <h2 style={{ margin: 0, fontSize: '0.75rem', color: 'var(--fg-muted)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>{group.name}</h2>
           {group.styles.map(style => (
-            <div key={style.name} style={{ display: 'grid', gridTemplateColumns: '12rem 1fr', gap: 'calc(var(--spacing) * 4)', alignItems: 'baseline', borderBlockEnd: '1px solid var(--border)', paddingBlockEnd: 'calc(var(--spacing) * 3)' }}>
+            <div key={style.name} style={{ display: 'grid', gridTemplateColumns: '12rem 1fr', gap: 'calc(var(--spacing) * 4)', alignItems: 'baseline', borderBlockEnd: 'var(--border-width) solid var(--border)', paddingBlockEnd: 'calc(var(--spacing) * 3)' }}>
               <div style={{ display: 'grid', gap: 'var(--spacing)', color: 'var(--fg-muted)', fontFamily: 'var(--font-mono)', fontSize: '0.75rem' }}>
                 <span style={{ color: 'var(--fg-strong)' }}>{style.name}</span>
                 <span>{style.fontSize} / {style.lineHeight} · {style.fontWeight}</span>

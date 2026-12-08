@@ -67,7 +67,7 @@ export const NamedAnimations = meta.story({
         <button type="button" onClick={() => setRun(r => r + 1)} style={{ justifySelf: 'start' }}>Replay</button>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(11rem, 1fr))', gap: 'calc(var(--spacing) * 4)' }}>
           {animations.filter(byName(filter)).map(name => (
-            <figure key={`${name}-${run}`} style={{ margin: 0, display: 'grid', gap: 'calc(var(--spacing) * 2)', overflow: 'hidden', padding: 'calc(var(--spacing) * 3)', border: '1px solid var(--border)', background: 'var(--surface)' }}>
+            <figure key={`${name}-${run}`} style={{ margin: 0, display: 'grid', gap: 'calc(var(--spacing) * 2)', overflow: 'hidden', padding: 'calc(var(--spacing) * 3)', border: 'var(--border-width) solid var(--border)', background: 'var(--surface)' }}>
               <div className={`animate-${name}`} style={{ blockSize: '2.5rem', borderRadius: 'var(--radius)', background: name === 'shimmer' ? 'linear-gradient(90deg, var(--surface-2), var(--primary-soft), var(--surface-2)) 0 0 / 200% 100%' : 'var(--primary)' }} />
               <figcaption><code style={{ fontFamily: 'var(--font-mono)', color: 'var(--fg)' }}>animate-{name}</code></figcaption>
             </figure>

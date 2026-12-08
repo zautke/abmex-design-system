@@ -12,7 +12,7 @@ const groups: [string, (name: string) => boolean][] = [
 ];
 
 const swatch = (name: string) => (
-  <span style={{ display: 'inline-block', inlineSize: '3rem', blockSize: '1.75rem', background: `var(--${name})`, border: '1px solid var(--border-strong)', borderRadius: 'var(--radius)' }} />
+  <span style={{ display: 'inline-block', inlineSize: '3rem', blockSize: '1.75rem', background: `var(--${name})`, border: 'var(--border-width) solid var(--border-strong)', borderRadius: 'var(--radius)' }} />
 );
 
 const meta = preview.meta({ title: 'ABMEX/Tokens/Color', parameters: { layout: 'fullscreen' } });
@@ -35,7 +35,7 @@ export const TextOnSurfaces = meta.story({
   render: ({ specimen }) => (
     <div style={{ ...page, gridTemplateColumns: 'repeat(auto-fill, minmax(14rem, 1fr))' }}>
       {['bg', 'surface', 'surface-2', 'surface-3', 'overlay', 'field'].map(ground => (
-        <div key={ground} style={{ background: `var(--${ground})`, border: '1px solid var(--border)', padding: 'calc(var(--spacing) * 4)', display: 'grid', gap: 'var(--spacing)' }}>
+        <div key={ground} style={{ background: `var(--${ground})`, border: 'var(--border-width) solid var(--border)', padding: 'calc(var(--spacing) * 4)', display: 'grid', gap: 'var(--spacing)' }}>
           <code style={{ color: 'var(--fg-muted)' }}>--{ground}</code>
           {['fg-strong', 'fg', 'fg-sage', 'fg-muted', 'fg-disabled'].map(fg => <span key={fg} style={{ color: `var(--${fg})` }}>{specimen || `--${fg}`}</span>)}
         </div>

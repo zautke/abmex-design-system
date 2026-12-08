@@ -21,7 +21,7 @@ export const Layers = meta.story({
         {[...shown].reverse().map((name, i) => {
           const position = shown.length - 1 - i;
           return (
-            <div key={name} style={{ position: 'absolute', insetInlineStart: `${position * 3}rem`, insetBlockStart: `${position * 2}rem`, zIndex: `var(--${name})`, inlineSize: '14rem', padding: 'calc(var(--spacing) * 3)', background: 'var(--overlay)', border: '1px solid var(--border-strong)', boxShadow: 'var(--shadow-overlay)', color: 'var(--fg)' }}>
+            <div key={name} style={{ position: 'absolute', insetInlineStart: `${position * 3}rem`, insetBlockStart: `${position * 2}rem`, zIndex: `var(--${name})`, inlineSize: '14rem', padding: 'calc(var(--spacing) * 3)', background: 'var(--overlay)', border: 'var(--border-width) solid var(--border-strong)', boxShadow: 'var(--shadow-overlay)', color: 'var(--fg)' }}>
               <code style={{ fontFamily: 'var(--font-mono)' }}>{specimen || `--${name}`}</code>
             </div>
           );

@@ -16,7 +16,8 @@ if (!env.ABMEX_STORYBOOK_HOST || !env.ABMEX_STORYBOOK_PORT) {
 // and src/abmex-skin.css win, and rewrites the kit's dark-scheme media queries
 // as `data-mode="dark"` selectors, so the toolbar mode alone decides the mode:
 // the :root block in theme.css becomes a [data-mode="dark"] rule, and every
-// nested dark or light query becomes `&` under a scope of that mode.
+// nested dark or light query becomes `&` under a scope of that mode. It also
+// rewrites every px length as rem (see below).
 const kitCss = /[\\/]src[\\/]react-aria[\\/].+\.css(\?.*)?$/;
 const kitLayer: Plugin = {
   name: 'abmex-react-aria-kit-layer',
@@ -26,7 +27,12 @@ const kitLayer: Plugin = {
       .replace(/@media \(prefers-color-scheme: dark\) \{(\s*):root \{/g, '[data-mode="dark"] {$1& {')
       .replace(/@media \(prefers-color-scheme: (dark|light)\) \{/g, '&:where([data-mode="$1"], [data-mode="$1"] *) {');
     if (css.includes('prefers-color-scheme')) this.error(`Unhandled prefers-color-scheme query in ${id}`);
-    return { code: `@layer react-aria-kit {\n${css}\n}`, map: null };
+    // Every px length becomes rem (16px = 1rem), so the kit scales with the root
+    // font size like the system does and computes the same at a 16px root.
+    // n/16 is exact in binary, so no value is rounded.
+    const sized = css.replace(/(?<![\w.#-])(-?)(\d*\.?\d+)px\b/g, (_, sign: string, n: string) => `${sign}${Number(n) / 16}rem`);
+    if (/\dpx\b/.test(sized)) this.error(`Unconverted px length in ${id}`);
+    return { code: `@layer react-aria-kit {\n${sized}\n}`, map: null };
   },
 };
 

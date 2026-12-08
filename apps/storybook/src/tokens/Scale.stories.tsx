@@ -4,7 +4,7 @@ import { TokenTable, page } from './TokenTable';
 
 const meta = preview.meta({ title: 'ABMEX/Tokens/Scale', parameters: { layout: 'fullscreen' } });
 
-// On the web the spacing scale is Tailwind's --spacing unit (4px): space-n is n units.
+// On the web the spacing scale is Tailwind's --spacing unit (0.25rem): space-n is n units.
 export const Spacing = meta.story({
   args: { filter: '' },
   argTypes: { filter: { control: 'text', description: 'Show only tokens whose name contains this text' } },
@@ -30,7 +30,7 @@ export const Radius = meta.story({
         caption="Radius"
         rows={tokens.radius.tokens.filter(t => t.name.includes(filter)).map(t => ({
           name: t.name, cssVar: `--${t.name}`, usage: t.usage,
-          specimen: <span style={{ display: 'inline-block', inlineSize: '3rem', blockSize: '3rem', background: 'var(--surface-2)', border: '1px solid var(--border-strong)', borderRadius: `var(--${t.name}, ${t.value})` }} />,
+          specimen: <span style={{ display: 'inline-block', inlineSize: '3rem', blockSize: '3rem', background: 'var(--surface-2)', border: 'var(--border-width) solid var(--border-strong)', borderRadius: `var(--${t.name}, ${t.value})` }} />,
         }))}
       />
     </div>

@@ -56,7 +56,7 @@ function ColorPicker({ initial }: { initial: string }) {
     <div style={{ display: 'grid', gap: 'calc(var(--spacing) * 3)', padding: 'calc(var(--spacing) * 6)', inlineSize: '24rem', color: 'var(--fg)' }}>
       <ColorSystem color={color} onChange={setColor} />
       <output style={{ display: 'flex', gap: 'calc(var(--spacing) * 2)', alignItems: 'center', fontFamily: 'var(--font-mono)' }}>
-        <span style={{ inlineSize: '1.5rem', blockSize: '1.5rem', background: color, border: '1px solid var(--border)' }} />{color}
+        <span style={{ inlineSize: '1.5rem', blockSize: '1.5rem', background: color, border: 'var(--border-width) solid var(--border)' }} />{color}
       </output>
     </div>
   );

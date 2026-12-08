@@ -124,3 +124,39 @@ test('non-colour token categories compile to utilities and collapse under reduce
   for (const name of ['duration', 'duration-fast', 'duration-pop', 'duration-tab-enter']) assert.match(reduced, new RegExp(`--${name}: 1ms`));
   assert.match(motion, /--pop-duration: var\(--duration-pop\)/);
 });
+
+// Lengths are rem (16px = 1rem); a px length is allowed only as a listed
+// exception, each recorded in docs/governance/TOKENS.md ("px exceptions").
+const PX_LENGTH = /(?<![\w.#-])-?(?:\d*\.)?\d+px\b/g;
+const PX_EXCEPTIONS = [
+  { file: 'phosphor/phosphor.tokens.css', text: '--border-width: 1px;' },
+];
+const stripComments = (text) => text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|\s)\/\/.*$/gm, '$1');
+const pxLengths = (text) => (stripComments(text).match(PX_LENGTH) ?? []).filter((v) => !/^-?0*\.?0+px$/.test(v));
+
+test('built theme CSS has no px length except the listed hairline exceptions', async () => {
+  const { readdir } = await import('node:fs/promises');
+  const themes = resolve('packages/themes/dist');
+  const files = (await readdir(themes, { recursive: true })).filter((f) => f.endsWith('.css'));
+  assert.ok(files.length >= 5, 'theme CSS is built');
+  const found = [];
+  for (const file of files) {
+    let text = stripComments(await readFile(resolve(themes, file), 'utf8'));
+    for (const exception of PX_EXCEPTIONS.filter((e) => e.file === file)) {
+      assert.ok(text.includes(exception.text), `stale px exception: ${file} ${exception.text}`);
+      text = text.replace(exception.text, '');
+    }
+    for (const value of pxLengths(text)) found.push(`${file}: ${value}`);
+  }
+  assert.deepEqual(found, []);
+});
+
+test('@abmex/ui source has no literal px length', async () => {
+  const { readdir } = await import('node:fs/promises');
+  const src = resolve('packages/ui/src');
+  const files = (await readdir(src, { recursive: true }))
+    .filter((f) => /\.(tsx?|css)$/.test(f) && !/\.(stories|test)\.tsx?$/.test(f));
+  const found = [];
+  for (const file of files) for (const value of pxLengths(await readFile(resolve(src, file), 'utf8'))) found.push(`${file}: ${value}`);
+  assert.deepEqual(found, []);
+});
