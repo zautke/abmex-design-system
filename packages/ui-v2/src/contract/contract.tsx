@@ -153,8 +153,18 @@ export function kebab(name: string): string {
   return name.replace(/(?<!^)([A-Z])/g, '-$1').toLowerCase();
 }
 
+export interface PartOptions<P> {
+  /** RAC `slot` preset, so the RAC root's slotted context reaches the part (CCC-7). */
+  slot?: string;
+  /** The compound recipe's class string for this part. */
+  defaults?: string;
+  preset?: Partial<P>;
+  /** The part wraps a RAC component directly (it takes no `unstyled` prop; the root's applies). */
+  rac?: boolean;
+}
+
 /**
- * A dot part that is an ABMEX component placed in a compound (CCC-5): it checks
+ * A dot part that is an ABMEX or RAC component placed in a compound (CCC-5): it checks
  * presence (CF-15), takes the root's `unstyled` unless it sets its own, carries
  * `data-slot="<component>-<part>"` and `abmex-<Component>-<Part>` beside the
  * composed component's own class, and may be preset to a RAC `slot` so the RAC
@@ -165,7 +175,7 @@ export function partOf<P extends { className?: unknown; unstyled?: boolean }>(
   component: string,
   part: string,
   Component: ComponentType<P>,
-  options: { slot?: string; defaults?: string; preset?: Partial<P> } = {},
+  options: PartOptions<P> = {},
 ): (props: P) => ReactElement {
   const Inner = Component as unknown as ComponentType<Record<string, unknown>>;
   const dataSlot = `${kebab(component)}-${kebab(part)}`;
@@ -174,7 +184,8 @@ export function partOf<P extends { className?: unknown; unstyled?: boolean }>(
     const scope = usePart(part);
     const unstyled = props.unstyled ?? scope.unstyled;
     const className = partClassName(props.className as ClassNameOrFunction<unknown> | undefined, unstyled, identity, options.defaults ?? '');
-    return <Inner {...options.preset} {...props} {...(options.slot ? { slot: options.slot } : {})} unstyled={unstyled} data-slot={dataSlot} className={className} />;
+    const own = options.rac ? {} : { unstyled };
+    return <Inner {...options.preset} {...props} {...(options.slot ? { slot: options.slot } : {})} {...own} data-slot={dataSlot} className={className} />;
   }
   Part.displayName = `${component}.${part}`;
   return Part;

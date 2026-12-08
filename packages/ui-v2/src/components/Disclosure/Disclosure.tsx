@@ -5,7 +5,7 @@
 // contexts; none of them re-implements what RAC provides.
 //
 // Parts (CCC-5, dot notation only):
-// - Heading   RAC Heading (h3 by default; `level` changes it)
+// - Heading   the ABMEX Heading (RAC Heading, h3 by default; `level` changes it)
 // - Trigger   the ABMEX Button in RAC's "trigger" slot, so this is a compound
 // - Panel     RAC DisclosurePanel
 // - Indicator ABMEX-added decorative chevron; mirrors RAC's data-expanded
@@ -19,16 +19,16 @@ import {
   type DisclosureProps as RACDisclosureProps,
   type DisclosureRenderProps,
 } from 'react-aria-components/Disclosure';
-import { Heading as RACHeading, type HeadingProps as RACHeadingProps } from 'react-aria-components/Heading';
 import { tv } from 'tailwind-variants';
 import { composeClassName, createCompoundContext, mergeClassName, partOf, useDefaults, type StyleContract } from '../../contract/contract';
 import { Button, type ButtonProps } from '../Button/Button';
+import { Heading as HeadingComponent, type HeadingProps } from '../Heading/Heading';
 
 /** Disclosure's look as a recipe, one function per part (OD-1). */
 export const disclosureVariants = tv({
   slots: {
     root: 'flex flex-col',
-    heading: 'm-0 text-base',
+    heading: '',
     trigger: 'w-full justify-between',
     panel: 'px-3 pb-3 text-fg',
     indicator: 'inline-flex size-4 shrink-0 transition-transform duration-fast data-expanded:rotate-90',
@@ -47,9 +47,7 @@ export interface DisclosureProps extends RACDisclosureProps, DisclosureOwnProps 
   /** Reaches the wrapper `<div>` (a compound's root is its wrapper, CF-12). */
   ref?: Ref<HTMLDivElement>;
 }
-export interface DisclosureHeadingProps extends RACHeadingProps {
-  ref?: Ref<HTMLHeadingElement>;
-}
+export type DisclosureHeadingProps = HeadingProps;
 /** Every ABMEX Button prop except `slot`, which is always "trigger". */
 export type DisclosureTriggerProps = Omit<ButtonProps, 'slot'>;
 export interface DisclosurePanelProps extends RACDisclosurePanelProps {
@@ -74,10 +72,7 @@ function Root(input: DisclosureProps) {
   );
 }
 
-function Heading({ className, ...props }: DisclosureHeadingProps) {
-  const { unstyled } = usePart('Heading');
-  return <RACHeading data-slot="disclosure-heading" {...props} className={mergeClassName(className, unstyled, 'abmex-Disclosure-Heading', styles.heading())} />;
-}
+const Heading = partOf<DisclosureHeadingProps>(usePart, 'Disclosure', 'Heading', HeadingComponent, { defaults: styles.heading() });
 
 const Trigger = partOf<DisclosureTriggerProps>(usePart, 'Disclosure', 'Trigger', Button as (props: DisclosureTriggerProps) => ReactElement, {
   slot: 'trigger',
