@@ -7,12 +7,18 @@ import Ajv from 'ajv/dist/2020';
 import { describe, expect, it } from 'vitest';
 
 const ROOT = process.cwd();
-const COMPONENTS = resolve(ROOT, 'packages/ui-v2/src/components');
+const SRC = resolve(ROOT, 'packages/ui-v2/src');
 const schema = JSON.parse(readFileSync(resolve(ROOT, 'specification/checks/manifest.schema.json'), 'utf8'));
 const validate = new Ajv({ strict: false }).compile(schema);
 
+// GOVERNANCE.md lifecycle: alpha means "exported under /experimental", so an alpha
+// component lives in src/experimental (entry @abmex/ui-v2/experimental/<Name>) and
+// nothing else does.
 describe('ui-v2 manifests', () => {
-  for (const name of readdirSync(COMPONENTS)) {
+  for (const [area, COMPONENTS, entryPrefix] of [
+    ['components', resolve(SRC, 'components'), '@abmex/ui-v2/'],
+    ['experimental', resolve(SRC, 'experimental'), '@abmex/ui-v2/experimental/'],
+  ] as const) for (const name of readdirSync(COMPONENTS)) {
     const files = readdirSync(resolve(COMPONENTS, name));
     if (files.length === 1 && files[0] === 'index.ts') {
       // Element-less RAC component (contract section 5): re-exported unchanged, no manifest.
@@ -27,7 +33,8 @@ describe('ui-v2 manifests', () => {
       expect(validate(manifest), JSON.stringify(validate.errors)).toBe(true);
       expect(manifest.name).toBe(name);
       expect(manifest.package).toBe('@abmex/ui-v2');
-      expect(manifest.entry).toBe(`@abmex/ui-v2/${name}`);
+      expect(manifest.entry).toBe(`${entryPrefix}${name}`);
+      expect(manifest.lifecycle.status === 'alpha', `${name}: alpha if and only if under src/experimental`).toBe(area === 'experimental');
       expect(Object.values(manifest.partMap).every((slot) => manifest.parts.includes(slot))).toBe(true);
       expect(manifest.kind === 'atom' ? manifest.composes.length === 0 : manifest.composes.length > 0).toBe(true);
       const source = readFileSync(resolve(COMPONENTS, name, `${name}.tsx`), 'utf8');
@@ -41,10 +48,10 @@ describe('ui-v2 manifests', () => {
       }
       // A compound may render a component through a sibling's part helper (dateFieldParts, calendarParts):
       // look one module deep.
-      const imported = (text: string) => [...text.matchAll(/from '\.\.\/([A-Z]\w*)\//g)].map((m) => m[1]!);
+      const imported = (text: string) => [...text.matchAll(/from '\.\.\/(?:\.\.\/components\/)?([A-Z]\w*)\//g)].map((m) => m[1]!);
       const reachable = new Set(imported(source));
       for (const sibling of [...reachable]) {
-        for (const name of imported(readFileSync(resolve(COMPONENTS, sibling, `${sibling}.tsx`), 'utf8'))) reachable.add(name);
+        for (const name of imported(readFileSync(resolve(SRC, 'components', sibling, `${sibling}.tsx`), 'utf8'))) reachable.add(name);
       }
       for (const used of manifest.composes) expect(reachable, `${name} composes ${used}`).toContain(used);
     });

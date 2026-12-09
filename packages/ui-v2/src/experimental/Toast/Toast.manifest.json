@@ -2,7 +2,7 @@
   "$schema": "../../../../../specification/checks/manifest.schema.json",
   "name": "Toast",
   "package": "@abmex/ui-v2",
-  "entry": "@abmex/ui-v2/Toast",
+  "entry": "@abmex/ui-v2/experimental/Toast",
   "kind": "compound",
   "composes": [
     "Text",
@@ -72,9 +72,9 @@
     "note": "RAC ToastQueue.subscribe and the onClose of each queued toast"
   },
   "lifecycle": {
-    "status": "experimental",
+    "status": "alpha",
     "a11yReviewed": null,
-    "note": "RAC 1.23.0 ships the toast pattern as UNSTABLE_*; ABMEX names are stable, the behaviour underneath may change until RAC drops the prefix"
+    "note": "Tracks RAC 1.23.0's UNSTABLE_Toast, UNSTABLE_ToastRegion, UNSTABLE_ToastList, UNSTABLE_ToastContent and UNSTABLE_ToastQueue. Stays alpha, exported only from @abmex/ui-v2/experimental/Toast, until RAC stabilises the pattern; promotion to @abmex/ui-v2/Toast goes through the CF-17 transition."
   },
   "budget": {
     "gzipBytes": 6144
@@ -86,7 +86,7 @@
     "--layer-toast"
   ],
   "stories": [
-    "ABMEX/UI-v2/Toast"
+    "ABMEX/UI-v2/Experimental/Toast"
   ],
   "native": {
     "swiftui": "pending"

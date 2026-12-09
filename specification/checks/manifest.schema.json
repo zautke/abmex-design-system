@@ -9,7 +9,7 @@
     "$schema": { "type": "string" },
     "name": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*$" },
     "package": { "enum": ["@abmex/ui", "@abmex/ui-v2", "@abmex/ai", "@abmex/themes"] },
-    "entry": { "type": "string", "pattern": "^@abmex/(ui|ui-v2|ai|themes)/[A-Z][A-Za-z0-9]*$" },
+    "entry": { "type": "string", "pattern": "^@abmex/(ui|ui-v2|ai|themes)/(experimental/)?[A-Z][A-Za-z0-9]*$" },
     "kind": { "enum": ["atom", "compound"] },
     "engine": {
       "type": "object",
@@ -40,7 +40,7 @@
     "lifecycle": {
       "type": "object",
       "required": ["status", "a11yReviewed"],
-      "properties": { "status": { "enum": ["draft", "experimental", "alpha", "beta", "stable", "deprecated"] }, "a11yReviewed": { "type": ["string", "null"] }, "note": { "type": "string" } }
+      "properties": { "status": { "enum": ["draft", "alpha", "beta", "stable", "deprecated"] }, "a11yReviewed": { "type": ["string", "null"] }, "note": { "type": "string" } }
     },
     "budget": { "type": "object", "required": ["gzipBytes"], "properties": { "gzipBytes": { "type": "integer", "minimum": 1 } } },
     "tokens": { "type": "array", "items": { "type": "string" } },

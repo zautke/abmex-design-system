@@ -1,8 +1,10 @@
 // Toast: compounds on RAC's toast pattern, which RAC 1.23.0 still ships under
 // UNSTABLE_ names (UNSTABLE_ToastRegion, UNSTABLE_ToastList, UNSTABLE_Toast,
 // UNSTABLE_ToastContent, UNSTABLE_ToastQueue). ABMEX gives them stable names in
-// RAC's structure, so a consumer's code does not change when RAC drops the
-// prefix; the manifest marks the component experimental until then.
+// RAC's structure. Lifecycle alpha: it ships only from
+// `@abmex/ui-v2/experimental/Toast` (GOVERNANCE.md: alpha = exported under
+// /experimental) until RAC stabilises the pattern and the CF-17 transition
+// promotes it to the normal entry.
 //
 // - ToastQueue   RAC's queue, re-exported: add, close, pause, resume, subscribe
 // - ToastRegion  RAC ToastRegion: the landmark, portalled to document.body
@@ -30,8 +32,8 @@ import {
 } from 'react-aria-components/Toast';
 import { tv } from 'tailwind-variants';
 import { composeClassName, createCompoundContext, mergeClassName, partOf, useDefaults, type StyleContract } from '../../contract/contract';
-import { Button, type ButtonProps } from '../Button/Button';
-import { Text, type TextProps } from '../Text/Text';
+import { Button, type ButtonProps } from '../../components/Button/Button';
+import { Text, type TextProps } from '../../components/Text/Text';
 
 export { UNSTABLE_ToastQueue as ToastQueue } from 'react-aria-components/Toast';
 export type { QueuedToast, ToastOptions, ToastState } from 'react-aria-components/Toast';

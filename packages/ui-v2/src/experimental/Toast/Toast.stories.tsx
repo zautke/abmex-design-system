@@ -1,12 +1,12 @@
 import preview from '@abmex/storybook/preview';
 import { useState } from 'react';
-import { Button } from '../Button/Button';
+import { Button } from '../../components/Button/Button';
 import { Toast, ToastQueue, ToastRegion } from './Toast';
 
 interface Note { title: string; description?: string }
 
 const meta = preview.meta({
-  title: 'ABMEX/UI-v2/Toast',
+  title: 'ABMEX/UI-v2/Experimental/Toast',
   // ToastRegion needs a queue and a render function, which a story owns; the control is ABMEX's `unstyled`.
   args: { unstyled: false },
   argTypes: { unstyled: { control: 'boolean' } },

@@ -1,5 +1,5 @@
-// CF-32: one entry per component (`@abmex/ui-v2/Toast`). CF-05: the two compounds in RAC's structure, the recipe, and RAC's queue.
-// Experimental: RAC 1.23.0 ships these as UNSTABLE_*; the ABMEX names stay stable when RAC drops the prefix.
+// CF-32: one entry per component, here `@abmex/ui-v2/experimental/Toast` (lifecycle alpha; RAC 1.23.0 ships these as UNSTABLE_*).
+// CF-05: the two compounds in RAC's structure, the recipe, and RAC's queue.
 export { Toast, ToastQueue, ToastRegion, toastVariants } from './Toast';
 export type {
   QueuedToast,

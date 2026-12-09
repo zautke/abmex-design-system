@@ -2,6 +2,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { createRef, type ReactElement } from 'react';
 import { OrphanPartError } from '../../contract/contract';
 import { expectAnatomy } from '../../contract/__tests__/anatomy';
@@ -40,7 +42,14 @@ describe('Toast (compounds on RAC UNSTABLE_Toast*, stable ABMEX names)', () => {
     expect(Object.keys(entry).sort()).toEqual(['Toast', 'ToastQueue', 'ToastRegion', 'toastVariants']);
     expect(typeof ToastRegion.List).toBe('function');
     for (const part of ['Content', 'Title', 'Description', 'Close']) expect(typeof (Toast as unknown as Record<string, unknown>)[part]).toBe('function');
-    expect(manifest.lifecycle.status).toBe('experimental');
+    expect(manifest.lifecycle.status).toBe('alpha');
+  });
+
+  it('ships only from @abmex/ui-v2/experimental/Toast (alpha = exported under /experimental, GOVERNANCE.md)', () => {
+    expect(readFileSync(resolve(process.cwd(), 'packages/ui-v2/src/index.ts'), 'utf8')).not.toMatch(/Toast/);
+    const exports = JSON.parse(readFileSync(resolve(process.cwd(), 'packages/ui-v2/package.json'), 'utf8')).exports;
+    expect(exports['./experimental/*'].import).toBe('./dist/experimental/*/index.js');
+    expect(manifest.entry).toBe('@abmex/ui-v2/experimental/Toast');
   });
 
   it('renders nothing while the queue is empty, and every part with no provider once a toast is queued (CF-27, CF-02, OD-6)', () => {

@@ -64,7 +64,7 @@ const MUTATIONS: Mutation[] = [
   {
     name: 'item-labelledby-without-description',
     reason:
-      'react-aria labels a GridList row, Tree item or Tag by its own id plus a useSlotId description id; with no description rendered the slot id resolves to null after mount and the attribute is dropped',
+      'react-aria labels a GridList row, Tree item or Tag by its own id plus a useSlotId description id; with no description rendered the slot id resolves to null after mount and the attribute is dropped. Upstream exception, SPEC CF-25 (react-aria 3.54.0 dist/private/gridlist/useGridListItem.mjs:281)',
     matches: (d) => {
       const [self, slot, extra] = (d.before ?? '').split(' ');
       return d.attribute === 'aria-labelledby' && d.after === null && self === d.element.id && !!slot && !d.staticIds.has(slot) && extra === undefined;
@@ -73,7 +73,7 @@ const MUTATIONS: Mutation[] = [
   {
     name: 'date-segment-self-label',
     reason:
-      'react-aria useDateSegment labels a segment by its own id plus the field label; the server pass names a provisional id that is replaced by the segment id after mount',
+      'react-aria useDateSegment labels a segment by its own id plus the field label; the server pass names a provisional id that is replaced by the segment id after mount. Upstream exception, SPEC CF-25 (react-aria 3.54.0 dist/private/datepicker/useDateSegment.mjs:311-318)',
     matches: (d) => {
       const [first, ...rest] = (d.before ?? '').split(' ');
       return (
@@ -85,7 +85,8 @@ const MUTATIONS: Mutation[] = [
 
 /** Counted by the two id rules below, which need both trees. */
 const ID_RULES = {
-  'dangling-idrefs': 'RAC useSlotId removes ids from aria-labelledby/aria-describedby when the slot they name (Label, Description, FieldError) is not rendered',
+  'dangling-idrefs':
+    'RAC useSlotId removes ids from aria-labelledby/aria-describedby when the slot they name (Label, Description, FieldError) is not rendered. Upstream exception, SPEC CF-25 (react-aria 3.54.0 dist/private/utils/useId.mjs:97-117)',
   'regenerated-ids': 'RAC collections rebuild their items on the client, so useId ids and generated keys change; every reference keeps the same structure',
 } as const;
 

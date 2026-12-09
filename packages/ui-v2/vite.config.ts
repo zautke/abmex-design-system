@@ -13,7 +13,8 @@ export default defineConfig({
     lib: {
       entry: [
         resolve(__dirname, 'src/index.ts'),
-        ...readdirSync(resolve(SRC_DIR, 'components')).map((name) => resolve(SRC_DIR, 'components', name, 'index.ts')),
+        // Alpha components live under src/experimental and ship as `@abmex/ui-v2/experimental/<Name>` (GOVERNANCE.md lifecycle).
+        ...['components', 'experimental'].flatMap((dir) => readdirSync(resolve(SRC_DIR, dir)).map((name) => resolve(SRC_DIR, dir, name, 'index.ts'))),
       ],
       formats: ['es'],
       fileName: (_format, name) => `${name}.js`,

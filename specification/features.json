@@ -147,8 +147,7 @@
       "scope": "common",
       "status": "final",
       "check": "checks/cf17-lifecycle.mjs",
-      "landedLayer": null,
-      "amended": "2026-12-08 lead order: off-ladder status experimental for upstream-unstable engines (Toast); see SPEC.md"
+      "landedLayer": null
     },
     {
       "id": "CF-18",
@@ -215,7 +214,7 @@
       "status": "final",
       "check": "checks/cf25-ssr.test.tsx",
       "landedLayer": 2,
-      "amended": "2026-12-08: RAC upstream id-pair exceptions declared in packages/ui-v2/src/contract/ssr.test.tsx; owner decision open; see SPEC.md"
+      "amended": "2026-12-08 lead ruling: two RAC upstream id-pair exceptions accepted and declared in packages/ui-v2/src/contract/ssr.test.tsx; see SPEC.md"
     },
     {
       "id": "CF-26",

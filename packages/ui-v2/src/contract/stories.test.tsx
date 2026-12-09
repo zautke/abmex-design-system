@@ -15,18 +15,23 @@ import { storyModules, stories } from './__tests__/stories';
 
 afterEach(cleanup);
 
-const COMPONENTS = resolve(process.cwd(), 'packages/ui-v2/src/components');
+const SRC = resolve(process.cwd(), 'packages/ui-v2/src');
+// Alpha components (src/experimental) are titled under Experimental, matching their entry path.
+const AREAS = { components: 'ABMEX/UI-v2/', experimental: 'ABMEX/UI-v2/Experimental/' } as const;
 
 describe('ui-v2 story index', () => {
-  for (const folder of readdirSync(COMPONENTS)) {
-    const manifestPath = resolve(COMPONENTS, folder, `${folder}.manifest.json`);
-    if (!existsSync(manifestPath)) continue;
-    it(`${folder} has stories under ABMEX/UI-v2/${folder}`, () => {
-      const module = storyModules.find((m) => m.folder === folder);
-      expect(module?.title).toBe(`ABMEX/UI-v2/${folder}`);
-      expect(stories.filter((s) => s.folder === folder).length).toBeGreaterThan(0);
-      expect(JSON.parse(readFileSync(manifestPath, 'utf8')).stories).toEqual([`ABMEX/UI-v2/${folder}`]);
-    });
+  for (const [area, prefix] of Object.entries(AREAS)) {
+    for (const folder of readdirSync(resolve(SRC, area))) {
+      const manifestPath = resolve(SRC, area, folder, `${folder}.manifest.json`);
+      if (!existsSync(manifestPath)) continue;
+      const title = `${prefix}${folder}`;
+      it(`${folder} has stories under ${title}`, () => {
+        const module = storyModules.find((m) => m.area === area && m.folder === folder);
+        expect(module?.title).toBe(title);
+        expect(stories.filter((s) => s.area === area && s.folder === folder).length).toBeGreaterThan(0);
+        expect(JSON.parse(readFileSync(manifestPath, 'utf8')).stories).toEqual([title]);
+      });
+    }
   }
 });
 
