@@ -48,7 +48,9 @@ export default defineMain({
     '../../../packages/ui/src/**/*.stories.tsx',
     '../../../packages/ui-v2/src/**/*.stories.tsx',
   ],
-  addons: ['@storybook/addon-docs', '@storybook/addon-themes', '@storybook/addon-a11y'],
+  // addon-mcp serves an MCP server (docs-list, docs-show, docs-show-story) on the
+  // dev server at the default endpoint /mcp.
+  addons: ['@storybook/addon-docs', '@storybook/addon-themes', '@storybook/addon-a11y', '@storybook/addon-mcp'],
   core: { disableTelemetry: true },
   // react-docgen-typescript reads each component's props from its TypeScript
   // types, so every component story gets controls. Storybook 11's default
