@@ -22,7 +22,7 @@ import { formatChannelDisplay, normalizeChannelValue } from './channelValue';
 export const colorSystemVariants = tv({
   slots: {
     root: 'flex w-80 max-w-full gap-3 rounded-base border border-border bg-overlay p-3 text-fg shadow-overlay',
-    picker: 'w-25 shrink-0 [&_.react-colorful]:h-30 [&_.react-colorful]:w-full',
+    picker: 'w-25 shrink-0',
     controls: 'flex min-w-0 flex-1 flex-col gap-2',
     hex: 'grid grid-cols-[2rem_1fr] items-center gap-1.5 [&_input]:font-mono [&_input]:text-2xs',
     group: 'flex flex-col gap-1',
@@ -63,6 +63,8 @@ function formatOklchCss(c: Oklch): string {
   const h = Number(((((c.h ?? 0) % 360) + 360) % 360).toFixed(2));
   return `oklch(${l}% ${ch} ${h})`;
 }
+
+const PICKER_SIZE = { width: '100%', height: '7.5rem' };
 
 const CHANNEL_NAMES: Record<string, string> = { R: 'Red', G: 'Green', B: 'Blue', H: 'Hue', S: 'Saturation', L: 'Lightness', C: 'Chroma' };
 
@@ -152,7 +154,8 @@ export function ColorSystem(input: ColorSystemProps) {
     <div data-slot="color-system" {...props} className={cn('abmex-ColorSystem', s('root'), className)}>
       {/* A labelled group gives react-colorful's two drag surfaces an accessible name. */}
       <div role="group" aria-label="Color picker" data-slot="color-system-picker" className={cn('abmex-ColorSystem-Picker', s('picker'))}>
-        <HexColorPicker color={hex} onChange={fromHex} />
+        {/* Inline size: react-colorful injects an unlayered stylesheet (200 by 200 px) that beats any utility layer. */}
+        <HexColorPicker color={hex} onChange={fromHex} style={PICKER_SIZE} />
       </div>
       <div className={cn(s('controls'))}>
         <TextField

@@ -16,6 +16,7 @@ import { ColorSystem } from '../ColorSystem/ColorSystem';
 import { Dialog, DialogTrigger } from '../Dialog/Dialog';
 import { Disclosure } from '../Disclosure/Disclosure';
 import { Heading } from '../Heading/Heading';
+import { Icon } from '../Icon/Icon';
 import { IconButton } from '../IconButton/IconButton';
 import { ListBox } from '../ListBox/ListBox';
 import { Popover } from '../Popover/Popover';
@@ -198,7 +199,7 @@ export function ThemeEditor(input: ThemeEditorProps) {
             }
           }}
         >
-          {ICONS.reset}
+          <Icon size="sm" unstyled={unstyled}>{ICONS.reset}</Icon>
           Reset all
         </Button>
       </header>

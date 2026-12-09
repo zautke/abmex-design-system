@@ -29,7 +29,7 @@ export const markdownRendererVariants = tv({
     '[&_blockquote]:my-2 [&_blockquote]:border-s-2 [&_blockquote]:border-border-strong [&_blockquote]:ps-3 [&_blockquote]:text-fg-muted',
     '[&_:not(pre)>code]:rounded-base [&_:not(pre)>code]:bg-surface-2 [&_:not(pre)>code]:px-1.5 [&_:not(pre)>code]:py-0.5 [&_:not(pre)>code]:font-mono [&_:not(pre)>code]:text-[0.85em] [&_:not(pre)>code]:text-success-soft-fg',
     '[&_table]:my-2 [&_table]:w-full [&_table]:border-collapse [&_table]:text-start',
-    '[&_th]:border-b-2 [&_th]:border-border [&_th]:px-3 [&_th]:py-2 [&_th]:font-semibold [&_td]:border-b [&_td]:border-border [&_td]:px-3 [&_td]:py-2',
+    '[&_th]:text-start [&_th]:border-b-2 [&_th]:border-border [&_th]:px-3 [&_th]:py-2 [&_th]:font-semibold [&_td]:border-b [&_td]:border-border [&_td]:px-3 [&_td]:py-2',
     '[&_hr]:my-4 [&_hr]:border-border',
   ],
 });

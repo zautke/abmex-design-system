@@ -4,7 +4,7 @@
   "package": "@abmex/ui-v2",
   "entry": "@abmex/ui-v2/ThemeEditor",
   "kind": "compound",
-  "composes": ["Heading", "Text", "Button", "IconButton", "Select", "ListBox", "TextField", "SearchField", "Disclosure", "Dialog", "Popover", "ColorSystem"],
+  "composes": ["Heading", "Icon", "Text", "Button", "IconButton", "Select", "ListBox", "TextField", "SearchField", "Disclosure", "Dialog", "Popover", "ColorSystem"],
   "parts": ["theme-editor", "theme-editor-header", "theme-editor-body", "theme-editor-row"],
   "partMap": {
     "Root": "theme-editor",

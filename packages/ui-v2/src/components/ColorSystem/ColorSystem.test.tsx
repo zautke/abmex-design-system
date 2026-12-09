@@ -48,6 +48,9 @@ describe('ColorSystem (compound on Slider and TextField, react-colorful, culori)
     // getByRole throws unless exactly one slider has the name, so nine passes mean nine distinct names.
     for (const group of ['RGB Red', 'RGB Green', 'RGB Blue', 'HSL Hue', 'HSL Saturation', 'HSL Lightness', 'OKLCH Lightness', 'OKLCH Chroma', 'OKLCH Hue']) slider(container, group);
     within(container).getByRole('group', { name: 'Color picker' });
+    // Units in the screen-reader readout match the visual meaning.
+    expect(slider(container, 'HSL Saturation').getAttribute('aria-valuetext')).toMatch(/%$/);
+    expect(slider(container, 'OKLCH Hue').getAttribute('aria-valuetext')).toMatch(/deg$/);
   });
 
   it('unparseable colour falls back to black; out-of-gamut values stay inside every slider bound; no signed zero', () => {
