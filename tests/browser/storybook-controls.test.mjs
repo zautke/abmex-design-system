@@ -1,27 +1,35 @@
 #!/usr/bin/env node
-// Every story in the built Storybook shows controls: opens each story of
-// apps/storybook/storybook-static in the manager UI, in headless Chrome, and
-// fails on any whose Controls panel reads "This story has no controls".
+// Every story in the built Storybook shows controls and a code snippet: opens
+// each story of apps/storybook/storybook-static in the manager UI, in headless
+// Chrome, and fails on any whose Controls panel reads "This story has no
+// controls", or whose Code panel is missing, empty, a placeholder ("No code
+// available", `<Story />`, an empty fragment) or names a component it cannot
+// resolve (a minified `$…$export$…` name, "No Display Name").
+// Stories tagged `negative-fixture` must fail the code check (they prove it can).
 // Build first: `pnpm build-storybook`.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { extname, join, resolve } from 'node:path';
 import { chromium } from '@playwright/test';
 
 function Usage() {
-  console.log(`Usage: node tests/browser/storybook-controls.test.mjs [-h|--help] [-j|--jobs <n>]
+  console.log(`Usage: node tests/browser/storybook-controls.test.mjs [-h|--help] [-j|--jobs <n>] [-f|--filter <text>]
 
-  -j, --jobs <n>   pages checked in parallel (default 4)
-  -h, --help       this text`);
+  -j, --jobs <n>       pages checked in parallel (default 4)
+  -f, --filter <text>  only stories whose id contains <text> (negative fixtures always run)
+  -d, --dump <file>    write every story's Code panel snippet to <file> (JSON, id -> code)
+  -h, --help           this text`);
 }
 const argv = process.argv.slice(2);
-const opts = { jobs: 4 };
+const opts = { jobs: 4, filter: '', dump: '' };
 for (let i = 0; i < argv.length; i++) {
   const a = argv[i];
   if (a === '-h' || a === '--help') { Usage(); process.exit(0); }
   else if (a === '-j' || a === '--jobs') opts.jobs = Number(argv[++i]);
+  else if (a === '-f' || a === '--filter') opts.filter = argv[++i] ?? '';
+  else if (a === '-d' || a === '--dump') opts.dump = argv[++i] ?? '';
   else { Usage(); process.exit(2); }
 }
 if (!(opts.jobs > 0)) { Usage(); process.exit(2); }
@@ -29,9 +37,26 @@ if (!(opts.jobs > 0)) { Usage(); process.exit(2); }
 const root = resolve('apps/storybook/storybook-static');
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.png': 'image/png' };
 
-test('every story in the built Storybook has controls', async () => {
+/** Why a Code panel snippet is not real code, or null when it is. */
+function codeProblem(text) {
+  const code = (text ?? '').trim();
+  if (!code) return 'empty';
+  if (/^No code available/i.test(code)) return 'placeholder "No code available"';
+  if (/^<Story\s*\/>$/.test(code)) return 'placeholder <Story />';
+  if (/^<>\s*<\/>$/.test(code) || /^<Fragment\s*\/>$/.test(code)) return 'empty fragment';
+  if (/No Display Name/.test(code)) return 'unresolved component name ("No Display Name")';
+  if (/\[object Object\]/.test(code)) return 'unprintable prop value ([object Object])';
+  if (/function\s*[\w$]*\s*\(\)\s*\{\s*\}/.test(code)) return 'minified function placeholder';
+  if (/\$[0-9a-f]{6,}\$(export|var)\$/.test(code)) return 'unresolved component name (bundler-mangled)';
+  return null;
+}
+
+test('every story in the built Storybook has controls and a code snippet', async () => {
   const { entries } = JSON.parse(await readFile(join(root, 'index.json'), 'utf8'));
-  const ids = Object.values(entries).filter((e) => e.type === 'story').map((e) => e.id);
+  const all = Object.values(entries).filter((e) => e.type === 'story');
+  const negative = new Set(all.filter((e) => e.tags?.includes('negative-fixture')).map((e) => e.id));
+  const ids = all.map((e) => e.id).filter((id) => negative.has(id) || id.includes(opts.filter));
+  assert.ok(negative.size > 0, 'no story is tagged negative-fixture: the code check is unproven');
   assert.ok(ids.length > 0, 'index.json lists no stories; run pnpm build-storybook');
 
   // Port 0: the OS picks a free port, so the check never collides with a running server.
@@ -51,6 +76,9 @@ test('every story in the built Storybook has controls', async () => {
   const browser = await chromium.launch({ channel: process.env.ABMEX_BROWSER_CHANNEL || 'chrome', headless: true });
   const noControls = [];
   const unrendered = [];
+  const noCode = [];
+  const snippets = {};
+  const caught = [];
   try {
     const queue = [...ids];
     await Promise.all(Array.from({ length: opts.jobs }, async () => {
@@ -76,11 +104,31 @@ test('every story in the built Storybook has controls', async () => {
           window.dispatchEvent(new PopStateEvent('popstate', { state: null }));
         }), id);
         if (event !== 'storyRendered') { unrendered.push(`${id} (${event})`); continue; }
-        // The panel's empty state appears 100 ms after it renders; read it once settled.
-        await page.waitForTimeout(300);
-        const ok = await panel.locator('table').count();
+        // The panel's empty state appears 100 ms after it renders, and on a cold
+        // first load the args table can arrive later still: poll for up to 3 s.
+        let ok = 0;
+        for (let tries = 0; tries < 10 && !ok; tries++) {
+          await page.waitForTimeout(300);
+          ok = await panel.locator('table').count();
+        }
         if (!ok && await panel.getByText('This story has no controls').count()) noControls.push(id);
         else if (!ok) unrendered.push(`${id} (no controls table)`);
+        // The Code panel: open its tab, wait for the snippet (it arrives on the channel after render), read it.
+        const codeTab = panel.getByRole('tab', { name: /^Code$/ });
+        let problem = 'no Code panel';
+        if (await codeTab.count()) {
+          await codeTab.click();
+          for (let tries = 0; tries < 20; tries++) {
+            const pre = panel.locator('pre');
+            snippets[id] = await pre.count() ? await pre.first().innerText() : await panel.innerText().then((t) => (/No code available/i.test(t) ? 'No code available' : ''));
+            problem = codeProblem(snippets[id]);
+            if (!problem) break;
+            await page.waitForTimeout(150);
+          }
+          await panel.getByRole('tab', { name: /^Controls/ }).click();
+        }
+        if (negative.has(id)) { if (problem) caught.push(id); else noCode.push(`${id} (negative fixture passed the code check)`); }
+        else if (problem) noCode.push(`${id} (${problem})`);
       }
       await page.close();
     }));
@@ -88,7 +136,11 @@ test('every story in the built Storybook has controls', async () => {
     await browser.close();
     server.close();
   }
-  console.log(`stories: ${ids.length}; without controls: ${noControls.length}; not rendered: ${unrendered.length}`);
+  if (opts.dump) await writeFile(opts.dump, JSON.stringify(snippets, null, 2));
+  console.log(`stories: ${ids.length - negative.size}; without controls: ${noControls.length}; not rendered: ${unrendered.length}; without a code snippet: ${noCode.length}; negative fixtures caught: ${caught.length} of ${negative.size}`);
+  for (const line of noCode) console.log(`  no code: ${line}`);
   assert.deepEqual(noControls, [], 'stories whose Controls panel reads "This story has no controls"');
+  assert.deepEqual(noCode, [], 'stories whose Code panel shows no real snippet (or a negative fixture the check missed)');
+  assert.equal(caught.length, negative.size, 'every negative fixture fails the code check');
   assert.deepEqual(unrendered, [], 'stories that did not render (or rendered no controls panel) within 30 s');
 });

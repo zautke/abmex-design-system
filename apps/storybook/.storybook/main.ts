@@ -43,6 +43,8 @@ export default defineMain({
     { directory: '../src/react-aria/hooks/stories', files: '*.stories.tsx', titlePrefix: 'React Aria/Hooks' },
     '../src/tokens/*.stories.tsx',
     '../src/theme/*.stories.tsx',
+    // Negative fixtures for tests/browser/storybook-controls.test.mjs (tagged !dev: never in the sidebar).
+    '../src/checks/*.stories.tsx',
     '../../../packages/ui/src/**/*.stories.tsx',
     '../../../packages/ui-v2/src/**/*.stories.tsx',
   ],
@@ -109,6 +111,9 @@ export default defineMain({
         ],
       },
       server: { host: env.ABMEX_STORYBOOK_HOST, port: Number(env.ABMEX_STORYBOOK_PORT), strictPort: true },
+      // The Code panel names each component by its function name; the minifier
+      // would turn <NavigationTree> into <_>. Keep names in the static build.
+      esbuild: { keepNames: true },
     });
   },
 });
