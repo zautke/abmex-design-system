@@ -1,5 +1,38 @@
 # @abmex/ui
 
+## 0.18.0
+
+Ships the `@abmex/ai` work first stamped 0.16.0 on its branch; 0.16.0 was never released, and the release follows 0.17.0.
+
+### Added
+
+- New package `@abmex/ai` 0.1.0 (versioned on its own, outside the `ui`/`themes` lockstep): durable AI-chat persistence as a per-origin, append-only event log.
+  - Root entry: event catalogue v1 (valibot, `type@v`), envelope with canonical sha256 hashing, `clientConfigSchema`/`gatewayConfigSchema` with `parseConfig` (names the missing key and its source), and a pure `TurnFolder`/`foldTurn`.
+  - `@abmex/ai/client`: IndexedDB log (`idb`, strict transactions), fold-on-read projections, BroadcastChannel hints, `sweepInterrupted` under per-turn Web Locks, and `push()` under one Web Lock with byte-capped batches.
+  - `@abmex/ai/react`: `useConversation`, `useConversationList`, `useKv`, `usePending`.
+  - `@abmex/ai/gateway`: Hono server with `/v1/events`, `/v1/digest` and `/v1/health`, SQLite (`better-sqlite3`) and Postgres (`pg`) stores, an upstream forwarder, and the `abmex-ai-gateway` CLI.
+
+### Fixed
+
+- `@abmex/ai/gateway`: CORS preflight on `/v1` is answered before bearer auth. A Postgres insert that loses a concurrent conflict re-reads the stored hash and raises `DivergedError` on mismatch instead of acknowledging a lost event.
+- `@abmex/ai/client`: the log's ack and divergence cache follows broadcasts from other contexts; `sweepInterrupted` re-folds after taking each turn lock.
+- `@abmex/ai/react`: every hook (`useConversation`, `useConversationList`, `useKv`, `usePending`) serializes its refolds through one queue, so an older read never overwrites a newer view, and `useConversation` still refolds on appends that arrive after the first fold.
+- `@abmex/ai/client`: `Log.append` aborts its transaction when a row cannot be stored (for example a `DataCloneError`), so no earlier row of the batch commits.
+- `@abmex/ai/client`: `push()` advances the cursor only on an explicit integer `ackedSeq`; a 200 without one (`{}`, an HTML page) is a `decode` error. `Log.append` recomputes every hash and refuses a supplied hash that does not match. Folds skip a `type@v` outside the catalogue (a conversation records it as an anomaly) instead of reading it as v1.
+- `@abmex/ai`: wire normalization and `fromWireValue` keep an own `__proto__` property, so replication and event hashes no longer drop it. `@abmex/ai/client`: a `kv.set` for the key `__proto__` is stored as an own setting instead of changing the folded object's prototype. Without Web Locks, `sweepInterrupted` skips a turn that `withTurnLock` holds in the same context instead of interrupting it mid-stream.
+- `@abmex/ai/gateway`: the `abmex-ai-gateway` bin starts when invoked through the `node_modules/.bin` symlink. The Postgres store binds `x-abmex-ctx` per request, so overlapping requests no longer mislabel each other's rows.
+- `@abmex/ai/client`: folds validate a known event's payload against its catalogue schema; a stored row that fails it (for example `conversation.created@1` with a `null` payload) is skipped and recorded as an anomaly instead of making every refold throw. A `conversation.snapshot` or `kv.snapshot` older than the state already folded (its `throughSeq` below the folded cursor) is not adopted, so rows written between capture and append are no longer erased. A `part.appended`, `part.delta` or `part.state` after its turn's `turn.finished` or `turn.interrupted` is recorded as an anomaly instead of changing the ended message.
+- `@abmex/ai/react`: `useConversation` publishes a new view per update and never mutates an earlier one; `foldConversationFrom` no longer mutates its input, and a message or part it changes is replaced, so `React.memo` and `[view.messages]` dependencies see updates while untouched messages keep their identity.
+- `@abmex/ai/client`: `foldConversationList` takes an optional `ConversationListCache` and reads only rows newer than each conversation's cached cursor; `useConversationList` keeps one, so a streamed delta no longer rereads every conversation's history.
+- `@abmex/ai/client`: `Log.append` clones the whole batch before its first await, so a payload the caller mutates while hashing runs is stored as hashed instead of under a stale hash that the gateway would refuse on every push. `push()` checks for an already-aborted `signal` before each request, so a cancel before the call or between batches stops replication.
+- `@abmex/ai/gateway`: `POST /v1/events` validates each row's envelope (positive integer `seq`, integer `v >= 1`, non-negative integer `ts`, non-empty `aggregate` and `type`, hex `hash`) before the store, so a hash-valid row with a negative or fractional `seq` is refused with 400 instead of being stored where no read returns it; an unknown `type@v` payload is still accepted. The upstream forwarder honours `push()`'s byte budget (a prefix that fits, or one oversized row alone) instead of sending up to 500 rows of blob chunks in one request.
+- `@abmex/ai/react`: `useKv`, `useConversationList` and `usePending` reset to their empty state when `client` becomes `undefined`, as `useConversation` already did, instead of rendering the previous client's data.
+
+### Internal
+
+- `@abmex/ai` tests live in `packages/ai/tests` and run in the root `pnpm check`. The workspace denies the `better-sqlite3` install script; the package ships prebuilt binaries.
+- `@abmex/ui` and `@abmex/themes` carry no code change in this release; they move to 0.18.0 in lockstep.
+
 ## 0.17.0
 
 ### Changed
