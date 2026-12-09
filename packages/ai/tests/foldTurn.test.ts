@@ -79,3 +79,14 @@ describe('parseConfig', () => {
     expect(c.ABMEX_AI_GATEWAY_URL).toBe('http://127.0.0.1:12345');
   });
 });
+
+describe('wire normalization', () => {
+  it('keeps an own __proto__ property through toWireValue, fromWireValue and the hash', async () => {
+    const { canonical, fromWireValue, toWireValue } = await import('../src/hash.js');
+    const value = JSON.parse('{"__proto__":{"setting":"kept"},"normal":1}');
+    expect(canonical(value)).toBe('{"__proto__":{"setting":"kept"},"normal":1}');
+    const back = fromWireValue(toWireValue(value)) as Record<string, unknown>;
+    expect(Object.getOwnPropertyDescriptor(back, '__proto__')?.value).toEqual({ setting: 'kept' });
+    expect(canonical({ normal: 1 })).not.toBe(canonical(value));
+  });
+});

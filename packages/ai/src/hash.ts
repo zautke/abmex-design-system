@@ -20,8 +20,13 @@ export function fromWireValue(value: unknown): unknown {
   const rec = value as Record<string, unknown>;
   if (typeof rec.$bytes === 'string' && Object.keys(rec).length === 1) return fromBase64(rec.$bytes);
   const out: Record<string, unknown> = {};
-  for (const [k, v] of Object.entries(rec)) out[k] = fromWireValue(v);
+  for (const [k, v] of Object.entries(rec)) setOwn(out, k, fromWireValue(v));
   return out;
+}
+
+/** Own data property, so a key such as `__proto__` is kept instead of invoking the prototype setter. */
+function setOwn(out: Record<string, unknown>, key: string, value: unknown): void {
+  Object.defineProperty(out, key, { value, enumerable: true, writable: true, configurable: true });
 }
 
 function normalize(value: unknown): unknown {
@@ -31,7 +36,7 @@ function normalize(value: unknown): unknown {
   const out: Record<string, unknown> = {};
   for (const key of Object.keys(value as Record<string, unknown>).sort()) {
     const v = (value as Record<string, unknown>)[key];
-    if (v !== undefined) out[key] = normalize(v);
+    if (v !== undefined) setOwn(out, key, normalize(v));
   }
   return out;
 }
