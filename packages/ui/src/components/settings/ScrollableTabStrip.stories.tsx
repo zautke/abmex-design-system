@@ -41,7 +41,7 @@ function Controlled({ width = '20rem', ...args }: ScrollableTabStripProps & { wi
 }
 
 const meta = preview.meta({
-  title: 'ABMEX/Components/ScrollableTabStrip',
+  title: 'ABMEX/UI/ScrollableTabStrip',
   component: ScrollableTabStrip,
   args: {
     tabs: MANY,

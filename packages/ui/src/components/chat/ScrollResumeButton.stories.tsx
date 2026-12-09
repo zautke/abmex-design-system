@@ -3,7 +3,7 @@ import { fn } from 'storybook/test';
 import { ScrollResumeButton } from './ScrollResumeButton';
 
 const meta = preview.meta({
-  title: 'ABMEX/Components/ScrollResumeButton',
+  title: 'ABMEX/UI/ScrollResumeButton',
   component: ScrollResumeButton,
   args: { onPress: fn() },
   argTypes: { label: { control: 'text' } },

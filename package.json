@@ -14,7 +14,8 @@
     "spec:check": "vitest run specification/checks",
     "test:types": "tsc --noEmit --strict --skipLibCheck false --moduleResolution Bundler --module ESNext --target ES2022 --jsx react-jsx tests/package-types.ts packages/ui/type-tests/foundation.tsx",
     "storybook": "pnpm --filter @abmex/storybook storybook",
-    "build-storybook": "pnpm --filter @abmex/storybook build-storybook"
+    "build-storybook": "pnpm --filter @abmex/storybook build-storybook",
+    "test:storybook": "pnpm build-storybook && node tests/browser/storybook-controls.test.mjs"
   },
   "devDependencies": {
     "@heroui/react": "3.2.2",

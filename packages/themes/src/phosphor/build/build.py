@@ -41,12 +41,12 @@ SHADOW = fam('SHADOW', {
  'dark': {
    'shadow-surface': 'none',
    'shadow-field':   'none',
-   'shadow-overlay': '0 0 0 1px rgba(168, 191, 174, 0.06), 0 16px 40px -12px rgba(0, 0, 0, 0.7)',
+   'shadow-overlay': '0 0 0 0.0625rem rgba(168, 191, 174, 0.06), 0 1rem 2.5rem -0.75rem rgba(0, 0, 0, 0.7)',
  },
  'light': {
-   'shadow-surface': '0 1px 2px 0 rgba(9, 27, 19, 0.06), 0 0 0 1px rgba(9, 27, 19, 0.03)',
-   'shadow-field':   '0 1px 2px 0 rgba(9, 27, 19, 0.05)',
-   'shadow-overlay': '0 2px 8px 0 rgba(9, 27, 19, 0.08), 0 14px 32px -6px rgba(9, 27, 19, 0.14)',
+   'shadow-surface': '0 0.0625rem 0.125rem 0 rgba(9, 27, 19, 0.06), 0 0 0 0.0625rem rgba(9, 27, 19, 0.03)',
+   'shadow-field':   '0 0.0625rem 0.125rem 0 rgba(9, 27, 19, 0.05)',
+   'shadow-overlay': '0 0.125rem 0.5rem 0 rgba(9, 27, 19, 0.08), 0 0.875rem 2rem -0.375rem rgba(9, 27, 19, 0.14)',
  },
 })
 ORDER = (['bg','bg-sunken','surface','surface-2','surface-3','overlay','field','border','border-strong',
@@ -69,7 +69,7 @@ USAGE = {
  'fg-strong': 'Headings, active labels, values on every ground.',
  'fg-muted': 'Secondary text, captions, placeholders: 4.5:1 on every ground up to `surface-2`.',
  'fg-disabled': 'Disabled labels only (WCAG-exempt).',
- 'focus': 'Focus ring, 2px solid with 2px offset; 3:1 on every ground.',
+ 'focus': 'Focus ring, 0.125rem (2px) solid with 0.125rem offset; 3:1 on every ground.',
  'link': 'Inline links on any ground.',
  'selection': 'Text selection and highlighted search matches.',
  'code-bg': 'Code surface: blends toward app bg, bordered by `border`.',
@@ -173,10 +173,10 @@ ROOT_BLOCK = fam('ROOT_BLOCK', '''/* Non-color tokens (theme-independent) */
 :root {
   --theme-attribute: data-mode;     /* how this theme is scoped; read by createThemeController */
   --radius: 0.25rem;          /* crisp instrument corners; every radius derives from this */
-  --tab-flare: 6px;           /* folder tab: top radius and the outward flare at its foot */
-  --border-width: 1px;
-  --ring-width: 2px;
-  --ring-offset: 2px;
+  --tab-flare: 0.375rem;      /* folder tab: top radius and the outward flare at its foot */
+  --border-width: 1px;        /* hairline: stays px at any root size (TOKENS.md, px exceptions) */
+  --ring-width: 0.125rem;
+  --ring-offset: 0.125rem;
   --font-sans: "Rethink Sans", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Rethink Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Victor Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
@@ -272,7 +272,7 @@ tw = HEADER.format(title='Tailwind v4 layer') + '''
   --ease-anticipate: var(--ease-anticipate);
   --ease-bounce: var(--ease-bounce);
 
-  /* The smallest text step is 11px. */
+  /* The smallest text step is 0.6875rem (11px at a 16px root). */
   --text-2xs: 0.6875rem;
   --text-2xs--line-height: 1rem;
 }
@@ -304,7 +304,7 @@ tw = HEADER.format(title='Tailwind v4 layer') + '''
   @keyframes shimmer { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
   @keyframes pulse-subtle { 0%, 100% { opacity: 1; } 50% { opacity: 0.8; } }
   @keyframes progress-indeterminate { 0% { transform: translateX(-100%); } 100% { transform: translateX(300%); } }
-  @keyframes shake { 0%, 100% { transform: translateX(0); } 10%, 30%, 50%, 70%, 90% { transform: translateX(-4px); } 20%, 40%, 60%, 80% { transform: translateX(4px); } }
+  @keyframes shake { 0%, 100% { transform: translateX(0); } 10%, 30%, 50%, 70%, 90% { transform: translateX(-0.25rem); } 20%, 40%, 60%, 80% { transform: translateX(0.25rem); } }
 }
 
 /* A looping animation with a 1ms duration would flicker, so the loops stop
@@ -513,26 +513,26 @@ tokens = {
                 'mono': '"Victor Mono", ui-monospace, SFMono-Regular, Menlo, monospace'},
    'groups': [
      {'name':'Display','family':'display','styles':[
-       {'name':'display-xl','fontSize':'40px','lineHeight':'44px','fontWeight':600,'letterSpacing':'-0.025em','usage':'Page and hero titles, one per view.','sample':'Conversation initiation'},
-       {'name':'display-lg','fontSize':'28px','lineHeight':'34px','fontWeight':600,'letterSpacing':'-0.02em','usage':'Section titles.'},
-       {'name':'display-md','fontSize':'20px','lineHeight':'26px','fontWeight':600,'letterSpacing':'-0.015em','usage':'Panel and dialog titles.'}]},
+       {'name':'display-xl','fontSize':'2.5rem','lineHeight':'2.75rem','fontWeight':600,'letterSpacing':'-0.025em','usage':'Page and hero titles, one per view.','sample':'Conversation initiation'},
+       {'name':'display-lg','fontSize':'1.75rem','lineHeight':'2.125rem','fontWeight':600,'letterSpacing':'-0.02em','usage':'Section titles.'},
+       {'name':'display-md','fontSize':'1.25rem','lineHeight':'1.625rem','fontWeight':600,'letterSpacing':'-0.015em','usage':'Panel and dialog titles.'}]},
      {'name':'Text','family':'sans','styles':[
-       {'name':'title','fontSize':'16px','lineHeight':'24px','fontWeight':600,'usage':'Card titles, table headers in prose layouts.'},
-       {'name':'body','fontSize':'15px','lineHeight':'22px','fontWeight':400,'usage':'Default UI and prose text in `fg`.'},
-       {'name':'body-sm','fontSize':'13px','lineHeight':'20px','fontWeight':400,'usage':'Dense UI, helper text in `fg-muted`.'},
-       {'name':'label','fontSize':'12px','lineHeight':'16px','fontWeight':500,'letterSpacing':'0.01em','usage':'Form labels, badges, button text at sm size.'}]},
+       {'name':'title','fontSize':'1rem','lineHeight':'1.5rem','fontWeight':600,'usage':'Card titles, table headers in prose layouts.'},
+       {'name':'body','fontSize':'0.9375rem','lineHeight':'1.375rem','fontWeight':400,'usage':'Default UI and prose text in `fg`.'},
+       {'name':'body-sm','fontSize':'0.8125rem','lineHeight':'1.25rem','fontWeight':400,'usage':'Dense UI, helper text in `fg-muted`.'},
+       {'name':'label','fontSize':'0.75rem','lineHeight':'1rem','fontWeight':500,'letterSpacing':'0.01em','usage':'Form labels, badges, button text at sm size.'}]},
      {'name':'Data','family':'mono','styles':[
-       {'name':'mono','fontSize':'13px','lineHeight':'20px','fontWeight':400,'usage':'Code, terminal output, token counts, hex values, IDs.','sample':'158,029 tokens · 15% used'},
-       {'name':'mono-sm','fontSize':'12px','lineHeight':'18px','fontWeight':400,'usage':'Status lines, key hints (ctrl+p), table numerics.'},
-       {'name':'mono-emphasis','fontSize':'13px','lineHeight':'20px','fontWeight':400,'fontStyle':'italic','usage':'Victor Mono cursive italic in `emphasis-soft-fg` for emphasis inside data.'}]}]},
- 'spacing': {'tokens': [{'name': f'space-{n}', 'value': f'{n*4}px', 'usage': u} for n,u in
+       {'name':'mono','fontSize':'0.8125rem','lineHeight':'1.25rem','fontWeight':400,'usage':'Code, terminal output, token counts, hex values, IDs.','sample':'158,029 tokens · 15% used'},
+       {'name':'mono-sm','fontSize':'0.75rem','lineHeight':'1.125rem','fontWeight':400,'usage':'Status lines, key hints (ctrl+p), table numerics.'},
+       {'name':'mono-emphasis','fontSize':'0.8125rem','lineHeight':'1.25rem','fontWeight':400,'fontStyle':'italic','usage':'Victor Mono cursive italic in `emphasis-soft-fg` for emphasis inside data.'}]}]},
+ 'spacing': {'tokens': [{'name': f'space-{n}', 'value': f'{n/4:g}rem', 'usage': u} for n,u in
    ((1,'Icon-to-label gap, badge padding-y.'),(2,'Control padding-y, tight stacks.'),(3,'Control padding-x, table cell padding.'),
     (4,'Card padding (dense), form row gap.'),(6,'Card padding, section gap inside panels.'),(8,'Panel gutters.'),(12,'Page section spacing.'))]},
  'radius': {'tokens': [
-   {'name':'radius-sm','value':'2px','usage':'Badges, kbd, checkboxes (shadcn radius-sm ≈ 0.6×).'},
-   {'name':'radius','value':'4px','usage':'Base: buttons, cards, menus (--radius, shadcn radius-lg).'},
-   {'name':'radius-field','value':'6px','usage':'Inputs and selects (HeroUI field-radius = 1.5×).'},
-   {'name':'radius-full','value':'9999px','usage':'Status dots, avatars, switches.'}]},
+   {'name':'radius-sm','value':'0.125rem','usage':'Badges, kbd, checkboxes (shadcn radius-sm ≈ 0.6×).'},
+   {'name':'radius','value':'0.25rem','usage':'Base: buttons, cards, menus (--radius, shadcn radius-lg).'},
+   {'name':'radius-field','value':'0.375rem','usage':'Inputs and selects (HeroUI field-radius = 1.5×).'},
+   {'name':'radius-full','value':'624.9375rem','usage':'Status dots, avatars, switches.'}]},
  'shadow': {'tokens': [{'name': f'{k}', 'value': {'dark': SHADOW['dark'][k], 'light': SHADOW['light'][k]},
    'usage': {'shadow-surface':'Cards: none in dark (hairline does the work), a faint lift on paper.',
              'shadow-field':'Inputs.','shadow-overlay':'Popovers, menus, dialogs.'}[k]} for k in SHADOW['dark']]},

@@ -23,7 +23,7 @@ function Harness({ axis }: { axis: OverflowAxis }) {
 }
 
 const meta = preview.meta({
-  title: 'ABMEX/Hooks/useOverflowEdges',
+  title: 'ABMEX/UI/Hooks/useOverflowEdges',
   args: { axis: 'x' as OverflowAxis },
   argTypes: { axis: { control: 'inline-radio', options: ['x', 'y'] } },
   render: args => <Harness axis={args.axis} />,

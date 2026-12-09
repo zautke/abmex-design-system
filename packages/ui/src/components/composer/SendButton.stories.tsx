@@ -3,7 +3,7 @@ import { fn } from 'storybook/test';
 import { SendButton } from './SendButton';
 
 const meta = preview.meta({
-  title: 'ABMEX/Components/SendButton',
+  title: 'ABMEX/UI/SendButton',
   component: SendButton,
   args: { onSend: fn(), disabled: false },
   argTypes: { disabled: { control: 'boolean' } },

@@ -27,7 +27,7 @@ function Tile({ children }: { children: ReactNode }) {
 }
 
 const meta = preview.meta({
-  title: 'ABMEX/Components/CornerRemoveButton',
+  title: 'ABMEX/UI/CornerRemoveButton',
   component: CornerRemoveButton,
   args: { label: 'Remove image.png', onClick: fn() },
   argTypes: { pressed: { control: 'boolean' } },

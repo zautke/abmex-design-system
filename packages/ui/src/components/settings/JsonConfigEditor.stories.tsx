@@ -61,7 +61,7 @@ function Consumer(args: JsonConfigEditorProps) {
 }
 
 const meta = preview.meta({
-  title: 'ABMEX/Components/JsonConfigEditor',
+  title: 'ABMEX/UI/JsonConfigEditor',
   component: JsonConfigEditor,
   args: {
     text: CONFIG,

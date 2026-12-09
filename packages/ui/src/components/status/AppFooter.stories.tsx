@@ -2,7 +2,7 @@ import preview from '@abmex/storybook/preview';
 import { AppFooter } from './AppFooter';
 
 const meta = preview.meta({
-  title: 'ABMEX/Components/AppFooter',
+  title: 'ABMEX/UI/AppFooter',
   component: AppFooter,
   args: { version: '1.0.0' },
   argTypes: { version: { control: 'text' } },

@@ -3,7 +3,7 @@ import { fn } from 'storybook/test';
 import { Button } from './Button';
 
 const meta = preview.meta({
-  title: 'ABMEX/Components/Button',
+  title: 'ABMEX/UI/Button',
   component: Button,
   args: { children: 'Save', options: { size: 'md', variant: 'solid' }, disabled: false, onAction: fn() },
 });

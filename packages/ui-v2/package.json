@@ -1,6 +1,6 @@
 {
   "name": "@abmex/ui-v2",
-  "version": "0.15.0",
+  "version": "0.17.0",
   "description": "ABMEX components on React Aria Components, Base Component Contract 1.0. Replaces @abmex/ui at cutover.",
   "type": "module",
   "private": false,

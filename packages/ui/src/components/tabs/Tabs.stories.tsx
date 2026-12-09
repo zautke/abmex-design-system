@@ -44,7 +44,7 @@ function Sheets({ orientation = 'horizontal', density, motion, onValueChange }: 
 }
 
 const meta = preview.meta({
-  title: 'ABMEX/Components/Tabs',
+  title: 'ABMEX/UI/Tabs',
   component: Tabs,
   args: { orientation: 'horizontal', density: 'comfortable', motion: 'standard', onValueChange: fn() },
   argTypes: {

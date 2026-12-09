@@ -34,7 +34,7 @@ function Echo(args: ColorSystemProps) {
 }
 
 const meta = preview.meta({
-  title: 'ABMEX/Components/ColorSystem',
+  title: 'ABMEX/UI/ColorSystem',
   component: ColorSystem,
   args: { color: SEED, onChange: fn() },
   argTypes: {

@@ -3,7 +3,7 @@ import { ChatColumnLayoutContainer } from './LayoutContainer';
 
 // Fixed-region alias of LayoutContainer: region="chat-column".
 const meta = preview.meta({
-  title: 'ABMEX/Components/ChatColumnLayoutContainer',
+  title: 'ABMEX/UI/ChatColumnLayoutContainer',
   component: ChatColumnLayoutContainer,
   args: { options: { display: 'flex', direction: 'column', gap: 'calc(var(--spacing) * 2)' } },
   render: args => (

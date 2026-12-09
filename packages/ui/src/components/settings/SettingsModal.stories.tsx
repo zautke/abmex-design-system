@@ -76,7 +76,7 @@ function Consumer(args: SettingsModalProps) {
 }
 
 const meta = preview.meta({
-  title: 'ABMEX/Components/SettingsModal',
+  title: 'ABMEX/UI/SettingsModal',
   component: SettingsModal,
   args: {
     isOpen: true,

@@ -10,7 +10,7 @@ const plan: TaskItem[] = [
 ];
 
 const meta = preview.meta({
-  title: 'ABMEX/Components/TaskList',
+  title: 'ABMEX/UI/TaskList',
   component: TaskList,
   args: { items: plan },
 });

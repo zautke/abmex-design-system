@@ -19,7 +19,7 @@ const meter = (used: number, overrides: Partial<ContextMeterValues> = {}): Conte
 };
 
 const meta = preview.meta({
-  title: 'ABMEX/Components/ContextWindowTracker',
+  title: 'ABMEX/UI/ContextWindowTracker',
   component: ContextWindowTracker,
   args: { meter: meter(48_000), unavailable: false },
   argTypes: { unavailable: { control: 'boolean' } },

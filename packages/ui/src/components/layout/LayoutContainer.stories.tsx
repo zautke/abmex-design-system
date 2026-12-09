@@ -4,7 +4,7 @@ import { LayoutContainer } from './LayoutContainer';
 const box = { padding: 'calc(var(--spacing) * 3)', border: '1px solid var(--border)', background: 'var(--surface)', color: 'var(--fg)' };
 
 const meta = preview.meta({
-  title: 'ABMEX/Components/LayoutContainer',
+  title: 'ABMEX/UI/LayoutContainer',
   component: LayoutContainer,
   args: { region: 'body', options: { display: 'flex', direction: 'column', gap: 'calc(var(--spacing) * 2)' } },
   argTypes: { region: { control: 'select', options: ['app-root', 'header', 'body', 'chat-column', 'chat-main', 'input-region', 'overlay'] } },
