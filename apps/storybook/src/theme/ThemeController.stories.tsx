@@ -6,9 +6,9 @@ import { Specimen } from './Specimen';
 
 // The controller drives a local element, not <html>, so it never fights the toolbar.
 // No storage key is passed: nothing is persisted.
-function Controlled({ target }: { target: HTMLElement }) {
-  const theme = useThemeController({ target, initial: 'dark' });
-  const [ms, setMs] = useState(550);
+function Controlled({ target, initial, transitionMs }: { target: HTMLElement; initial: ThemePreference; transitionMs: number }) {
+  const theme = useThemeController({ target, initial });
+  const [ms, setMs] = useState(transitionMs);
   return (
     <div style={{ display: 'grid', gap: 'calc(var(--spacing) * 3)', color: 'var(--fg)' }}>
       <div style={{ display: 'flex', gap: 'calc(var(--spacing) * 3)', alignItems: 'center', flexWrap: 'wrap' }}>
@@ -25,12 +25,13 @@ function Controlled({ target }: { target: HTMLElement }) {
   );
 }
 
-function Harness() {
+function Harness({ initial, transitionMs }: { initial: ThemePreference; transitionMs: number }) {
   const [target, setTarget] = useState<HTMLElement | null>(null);
   return (
     <div style={{ padding: 'calc(var(--spacing) * 6)', display: 'grid', gap: 'calc(var(--spacing) * 4)' }}>
       <div ref={setTarget} data-mode="dark" style={{ display: 'grid', gap: 'calc(var(--spacing) * 4)', padding: 'calc(var(--spacing) * 4)', background: 'var(--bg)' }}>
-        {target && <Controlled target={target} />}
+        {/* Changing a control restarts the controller with the new inputs. */}
+        {target && <Controlled key={`${initial}-${transitionMs}`} target={target} initial={initial} transitionMs={transitionMs} />}
         <Specimen title="Scope driven by createThemeController" />
       </div>
     </div>
@@ -39,4 +40,11 @@ function Harness() {
 
 const meta = preview.meta({ title: 'ABMEX/Theme/Theme controller', parameters: { layout: 'fullscreen' } });
 
-export const ToggleAndSlider = meta.story({ render: () => <Harness /> });
+export const ToggleAndSlider = meta.story({
+  args: { initial: 'dark' as ThemePreference, transitionMs: 550 },
+  argTypes: {
+    initial: { control: 'inline-radio', options: ['dark', 'light', 'system'], description: 'The controller\'s `initial` preference' },
+    transitionMs: { control: { type: 'range', min: 0, max: 2000, step: 50 }, description: 'Starting value of the transition slider, in ms' },
+  },
+  render: ({ initial, transitionMs }) => <Harness initial={initial} transitionMs={transitionMs} />,
+});

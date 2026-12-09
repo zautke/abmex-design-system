@@ -24,7 +24,7 @@ function Harness({ spaces }: { spaces: TabIndentSpaces }) {
 }
 
 const meta = preview.meta({
-  title: 'ABMEX/Hooks/useTabIndent',
+  title: 'ABMEX/UI/Hooks/useTabIndent',
   args: { spaces: 2 as TabIndentSpaces },
   argTypes: { spaces: { control: 'inline-radio', options: [2, 4] } },
   render: args => <Harness spaces={args.spaces} />,

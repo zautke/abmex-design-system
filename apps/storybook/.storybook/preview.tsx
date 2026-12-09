@@ -20,6 +20,9 @@ const withFamily: Decorator = (Story, context) => {
 
 export default definePreview({
   addons: [addonDocs(), addonThemes(), addonA11y()],
+  // Every story file gets a Docs page; its props table and controls come from
+  // react-docgen-typescript (see main.ts).
+  tags: ['autodocs'],
   globalTypes: {
     family: {
       description: 'Theme family',

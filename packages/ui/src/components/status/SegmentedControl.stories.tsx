@@ -25,7 +25,7 @@ function Harness({ value: initial, onChange, ...rest }: SegmentedControlProps<st
 }
 
 const meta = preview.meta({
-  title: 'ABMEX/Components/SegmentedControl',
+  title: 'ABMEX/UI/SegmentedControl',
   component: SegmentedControl,
   args: { options: effort, value: 'medium', label: 'Reasoning effort', size: 'sm', disabled: false, onChange: fn() },
   argTypes: {

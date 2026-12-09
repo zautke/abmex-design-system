@@ -32,7 +32,7 @@ export interface TokenRow {
   value?: string;
 }
 
-const cell: CSSProperties = { padding: 'calc(var(--spacing) * 2) calc(var(--spacing) * 3)', borderBlockEnd: '1px solid var(--border)', verticalAlign: 'middle', textAlign: 'start' };
+const cell: CSSProperties = { padding: 'calc(var(--spacing) * 2) calc(var(--spacing) * 3)', borderBlockEnd: 'var(--border-width) solid var(--border)', verticalAlign: 'middle', textAlign: 'start' };
 
 /** Name, specimen, computed value and usage for a list of tokens. */
 export function TokenTable({ rows, caption }: { rows: TokenRow[]; caption: string }) {

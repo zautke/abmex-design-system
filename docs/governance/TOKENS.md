@@ -37,11 +37,11 @@ A design system needs every row below. "Status" is the state of the web output t
 | Colour: intents | `primary`, `danger`, `success`, `warning`, `info`, `emphasis`, each with `-fg`, `-hover`, `-soft`, `-soft-fg` | Present |
 | Colour: utility | `border`, `focus`, `link`, `selection`, `scrollbar`, `code-bg`, `chart-1` to `chart-5` | Present |
 | Colour: syntax | `code-token-<kind>` (comment, keyword, string, number, function, tag, attribute, punctuation, inserted, deleted) | Missing as tokens; held in a script object today |
-| Spacing | `space-<n>` on one scale of 4px steps | Present: on the web the scale is Tailwind's `--spacing` unit (4px), so `p-4` is `space-4`; the generator emits the named steps for Swift |
+| Spacing | `space-<n>` on one scale of 0.25rem (4px) steps | Present: on the web the scale is Tailwind's `--spacing` unit (0.25rem), so `p-4` is `space-4`; the generator emits the named steps for Swift, in points |
 | Size | control heights, icon sizes, icon-button sizes, measure (reading width) | Missing |
 | Radius | `radius` (utility `rounded-base`), `radius-field` (`rounded-field`), `rounded-full` | Present. The names `radius-sm`, `-md`, `-lg` are not used: they are Tailwind's stock names with other values (see the rule below) |
 | Border and ring | `border-width`, `ring-width`, `ring-offset` | Present |
-| Typography | families; a type scale of `text-<step>` with size and line height; weights; tracking | Families, and `text-2xs` (11px) below Tailwind's stock scale, which is used unchanged above it |
+| Typography | families; a type scale of `text-<step>` with size and line height; weights; tracking | Families, and `text-2xs` (0.6875rem, 11px) below Tailwind's stock scale, which is used unchanged above it |
 | Shadow and elevation | `shadow-<level>`, `overlay-shadow` | Partial |
 | Stacking layers | `layer-base`, `layer-sticky`, `layer-dropdown`, `layer-overlay`, `layer-modal`, `layer-toast`, `layer-tooltip` | Present (`scale.tokens.json`); utilities `z-layer-<name>` |
 | Opacity | `opacity-disabled`, `opacity-muted`, `opacity-scrim` | Present (`scale.tokens.json`); utilities of the same names |
@@ -53,9 +53,21 @@ Rules for categories:
 
 - **One scale per category, one name per value.** The duplicated motion tokens (`--pop-duration` and `--duration-pop`) collapse to one name with the other kept as a deprecated alias for one release.
 - **System scales do not occupy Tailwind's stock names with different values.** A donor project's `--text-xs: 14px` would silently resize every existing `text-xs`. System steps either keep Tailwind's meaning or use their own names.
-- **The smallest text step is 11px.** No `3xs` at 10px.
+- **The smallest text step is 0.6875rem (11px).** No `3xs` at 0.625rem (10px).
 - **Reduced motion is handled in the motion tokens.** Under `prefers-reduced-motion`, duration tokens collapse to near zero in one place, so no component needs its own guard for token-driven motion.
 - **Colour contrast is a build gate.** Every role pair that is meant to be used together is audited at generation time and the build fails under 4.5:1 for text and 3:1 for control boundaries. A new role declares its pairs.
+
+### Units
+
+Every length is `rem`, with 16px = 1rem, so computed values are unchanged at the browser's default 16px root and the whole system scales when a user enlarges the root font size (owner ruling 2026-12-07). This covers type sizes and line heights, spacing, radius, border and ring widths, tab geometry, shadow offsets and blurs, and distances in keyframes, in token sources, generators and built CSS, and every literal length in `@abmex/ui`. Native outputs (Swift) keep points: the generator multiplies rem by 16. Fluid sizing with `clamp()` is ruled for later and is not used.
+
+**px exceptions.** A px length is allowed only when it is listed here; `tests/package-css.test.mjs` fails on any other px length in the built theme CSS (zero lengths aside) and on any literal px length in `@abmex/ui` source.
+
+| Token or place | Value | Why it stays px |
+|---|---|---|
+| `--border-width` (`phosphor.tokens.css`) | `1px` | Hairline. In rem it would grow with the root font size and render as two device pixels on high-density screens. Components route hairlines through this token, never a literal `1px`. |
+
+Measurements read at run time (such as an element's `scrollHeight`) are px by nature and are not lengths the system defines.
 
 ## 4. Themes: three independent axes
 

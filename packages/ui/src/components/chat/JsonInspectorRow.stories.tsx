@@ -4,7 +4,7 @@ import { JsonInspectorRow } from './JsonInspectorRow';
 const listStyle = { listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column' as const, gap: 'calc(var(--spacing) * 2)', maxWidth: '40rem' };
 
 const meta = preview.meta({
-  title: 'ABMEX/Components/JsonInspectorRow',
+  title: 'ABMEX/UI/JsonInspectorRow',
   component: JsonInspectorRow,
   args: {
     label: 'message',

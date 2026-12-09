@@ -9,7 +9,7 @@ export function Counter({ start = 0 }: { start?: number }) {
 }`;
 
 const meta = preview.meta({
-  title: 'ABMEX/Components/CodeBlock',
+  title: 'ABMEX/UI/CodeBlock',
   component: CodeBlock,
   args: { language: 'tsx', value: tsx },
   argTypes: { language: { control: 'select', options: ['tsx', 'ts', 'json', 'bash', 'css', 'python', ''] } },

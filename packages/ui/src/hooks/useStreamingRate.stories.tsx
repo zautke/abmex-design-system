@@ -29,7 +29,7 @@ function Harness({ usage }: { usage?: StreamingRateUsage }) {
 }
 
 const meta = preview.meta({
-  title: 'ABMEX/Hooks/useStreamingRate',
+  title: 'ABMEX/UI/Hooks/useStreamingRate',
   args: { usage: undefined as StreamingRateUsage | undefined },
   render: args => <Harness usage={args.usage} />,
 });

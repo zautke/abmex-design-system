@@ -7,7 +7,7 @@ import type { TabsOrientation } from '../tabs/Tabs';
 import { ButtonGroup } from './ButtonGroup';
 
 const meta = preview.meta({
-  title: 'ABMEX/Components/ButtonGroup',
+  title: 'ABMEX/UI/ButtonGroup',
   component: ButtonGroup,
   args: { variant: 'joined', 'aria-label': 'View options' },
   argTypes: { variant: { control: 'inline-radio', options: ['joined', 'spaced'] } },

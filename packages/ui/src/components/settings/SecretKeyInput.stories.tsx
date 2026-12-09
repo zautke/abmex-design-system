@@ -30,7 +30,7 @@ function Controlled(args: SecretKeyInputProps) {
 }
 
 const meta = preview.meta({
-  title: 'ABMEX/Components/SecretKeyInput',
+  title: 'ABMEX/UI/SecretKeyInput',
   component: SecretKeyInput,
   args: {
     label: 'API key',

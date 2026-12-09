@@ -3,7 +3,7 @@ import { AppRootLayoutContainer } from './LayoutContainer';
 
 // Fixed-region alias of LayoutContainer: region="app-root".
 const meta = preview.meta({
-  title: 'ABMEX/Components/AppRootLayoutContainer',
+  title: 'ABMEX/UI/AppRootLayoutContainer',
   component: AppRootLayoutContainer,
   args: { options: { display: 'flex', direction: 'column', gap: 'calc(var(--spacing) * 2)' } },
   render: args => (

@@ -3,7 +3,7 @@ import { fn } from 'storybook/test';
 import { StopButton } from './StopButton';
 
 const meta = preview.meta({
-  title: 'ABMEX/Components/StopButton',
+  title: 'ABMEX/UI/StopButton',
   component: StopButton,
   args: { onStop: fn(), disabled: false },
   argTypes: { disabled: { control: 'boolean' } },

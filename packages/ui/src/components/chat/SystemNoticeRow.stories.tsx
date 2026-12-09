@@ -5,7 +5,7 @@ import { SystemNoticeRow } from './SystemNoticeRow';
 const listStyle = { listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column' as const, gap: 'calc(var(--spacing) * 2)', maxWidth: '40rem' };
 
 const meta = preview.meta({
-  title: 'ABMEX/Components/SystemNoticeRow',
+  title: 'ABMEX/UI/SystemNoticeRow',
   component: SystemNoticeRow,
   args: { children: 'Generation stopped' },
   argTypes: { children: { control: 'text' } },

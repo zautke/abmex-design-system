@@ -5,7 +5,7 @@ import { ComponentDefaultsProvider } from './contract';
 import { Text } from './Text';
 
 const meta = preview.meta({
-  title: 'ABMEX/Components/ComponentDefaultsProvider',
+  title: 'ABMEX/UI/ComponentDefaultsProvider',
   component: ComponentDefaultsProvider,
   args: { defaults: { Button: { options: { variant: 'outline', size: 'sm' } }, Text: { options: { tone: 'muted' } } } },
   render: args => (

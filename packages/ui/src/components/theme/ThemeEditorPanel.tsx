@@ -143,7 +143,7 @@ export function ThemeEditorPanel({
   };
 
   return (
-    <div className="bg-themeedit-bg text-fg-strong font-sans p-4 flex flex-col border-l border-themeedit-border w-full sm:w-[350px] max-w-[350px] flex-shrink-0 h-full overflow-hidden">
+    <div className="bg-themeedit-bg text-fg-strong font-sans p-4 flex flex-col border-l border-themeedit-border w-full sm:w-[21.875rem] max-w-[21.875rem] flex-shrink-0 h-full overflow-hidden">
       <header className="mb-4 flex flex-col gap-3 pb-4 border-b border-themeedit-title-border flex-shrink-0">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 relative">
@@ -171,7 +171,7 @@ export function ThemeEditorPanel({
                     aria-label={`Theme: ${activeTheme.name}`}
                     className="flex items-center gap-1.5 px-2 py-1 text-xs font-medium text-fg bg-surface-2 hover:bg-surface-3 rounded border border-border transition-colors cursor-pointer"
                   >
-                    <span className="truncate max-w-[100px]">{activeTheme.name}</span>
+                    <span className="truncate max-w-[6.25rem]">{activeTheme.name}</span>
                     <ChevronDown size={12} className={`transition-transform ${isThemeDropdownOpen ? 'rotate-180' : ''}`} />
                   </Popover.Trigger>
                   <button
@@ -185,7 +185,7 @@ export function ThemeEditorPanel({
                     <Plus size={14} />
                   </button>
                   {themeStatus && (
-                    <span role="status" className="ml-1 text-[10px] text-fg-muted whitespace-nowrap">
+                    <span role="status" className="ml-1 text-[0.625rem] text-fg-muted whitespace-nowrap">
                       {themeStatus}
                     </span>
                   )}
@@ -474,7 +474,7 @@ function ColorRow({ name, label, subtitle, drives, value, placeholder, pickerCol
                 className="w-5 h-5 rounded border border-border-strong flex-shrink-0 cursor-pointer hover:border-focus focus-visible:outline-2 focus-visible:outline-focus transition-colors"
                 style={{
                   backgroundColor: swatch,
-                  backgroundImage: swatch.includes('transparent') ? 'repeating-conic-gradient(var(--surface-3) 0 4px, transparent 0 8px)' : 'none',
+                  backgroundImage: swatch.includes('transparent') ? 'repeating-conic-gradient(var(--surface-3) 0 0.25rem, transparent 0 0.5rem)' : 'none',
                 }}
                 title="Click to open Color System"
                 aria-label={`Pick color for ${name}`}

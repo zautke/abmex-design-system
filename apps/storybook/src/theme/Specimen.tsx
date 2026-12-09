@@ -6,9 +6,9 @@ import type { CSSProperties, ReactNode } from 'react';
 export function Specimen({ title }: { title: ReactNode }) {
   const [view, setView] = useState<'list' | 'grid'>('list');
   return (
-    <div style={{ display: 'grid', gap: 'calc(var(--spacing) * 3)', padding: 'calc(var(--spacing) * 5)', background: 'var(--bg)', color: 'var(--fg)', border: '1px solid var(--border)' }}>
+    <div style={{ display: 'grid', gap: 'calc(var(--spacing) * 3)', padding: 'calc(var(--spacing) * 5)', background: 'var(--bg)', color: 'var(--fg)', border: 'var(--border-width) solid var(--border)' }}>
       <Text options={{ tone: 'strong' }} style={{ fontWeight: 600 }}>{title}</Text>
-      <div style={{ padding: 'calc(var(--spacing) * 3)', background: 'var(--surface)', border: '1px solid var(--border)', display: 'grid', gap: 'calc(var(--spacing) * 2)' }}>
+      <div style={{ padding: 'calc(var(--spacing) * 3)', background: 'var(--surface)', border: 'var(--border-width) solid var(--border)', display: 'grid', gap: 'calc(var(--spacing) * 2)' }}>
         <Text>Deployment finished in 2 min</Text>
         <Text options={{ tone: 'muted' }}>Three checks passed, one skipped</Text>
         <span style={{ display: 'flex', gap: 'calc(var(--spacing) * 3)', alignItems: 'center' }}>

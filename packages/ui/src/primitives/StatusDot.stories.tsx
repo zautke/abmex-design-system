@@ -2,7 +2,7 @@ import preview from '@abmex/storybook/preview';
 import { StatusDot } from './StatusDot';
 
 const meta = preview.meta({
-  title: 'ABMEX/Components/StatusDot',
+  title: 'ABMEX/UI/StatusDot',
   component: StatusDot,
   args: { tone: 'success', label: 'Connected' },
   argTypes: { tone: { control: 'inline-radio', options: ['success', 'warning', 'danger', 'neutral'] } },

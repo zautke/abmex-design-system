@@ -6,7 +6,7 @@ const BODY = (
 );
 
 const meta = preview.meta({
-  title: 'ABMEX/Components/SettingsSection',
+  title: 'ABMEX/UI/SettingsSection',
   component: SettingsSection,
   args: {
     title: 'Web search',

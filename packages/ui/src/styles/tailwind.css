@@ -191,8 +191,8 @@
 .splash-ring {
   width: 2rem;
   height: 2rem;
-  border-radius: 9999px;
-  border: 2px solid var(--border-strong);
+  border-radius: 624.9375rem;
+  border: 0.125rem solid var(--border-strong);
   border-top-color: var(--primary);
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -208,14 +208,14 @@
 
 /* ─── 32×32 icon button (header + input bar toolbar) ─── */
 .icon-btn-32 {
-  width: 32px;
-  height: 32px;
+  width: 2rem;
+  height: 2rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
   border-radius: var(--radius);
-  border: 1px solid transparent;
+  border: var(--border-width) solid transparent;
   background: transparent;
   color: var(--fg-muted);
   transition: background-color var(--duration) var(--ease), color var(--duration) var(--ease);

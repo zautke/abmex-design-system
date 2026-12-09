@@ -28,7 +28,7 @@ function InMemory({ delayMs = 0, ...args }: SecretsListProps & { delayMs?: numbe
 }
 
 const meta = preview.meta({
-  title: 'ABMEX/Components/SecretsList',
+  title: 'ABMEX/UI/SecretsList',
   component: SecretsList,
   args: {
     names: ['EXAMPLE_API_KEY', 'SERVER_A_TOKEN', 'DATABASE_PASSWORD'],
