@@ -2,7 +2,7 @@
   "$schema": "./features.schema.json",
   "version": "1.0.0",
   "ruledFinal": "2026-10-10",
-  "source": "kb: projects/design-system/ssot-component-spec/features/SSoT Component Spec \u2014 Common Feature List",
+  "source": "kb: projects/design-system/ssot-component-spec/features/SSoT Component Spec — Common Feature List",
   "prototype": "Disclosure",
   "features": [
     {
@@ -147,7 +147,8 @@
       "scope": "common",
       "status": "final",
       "check": "checks/cf17-lifecycle.mjs",
-      "landedLayer": null
+      "landedLayer": null,
+      "amended": "2026-12-08 lead order: off-ladder status experimental for upstream-unstable engines (Toast); see SPEC.md"
     },
     {
       "id": "CF-18",
@@ -213,7 +214,8 @@
       "scope": "common",
       "status": "final",
       "check": "checks/cf25-ssr.test.tsx",
-      "landedLayer": 2
+      "landedLayer": 2,
+      "amended": "2026-12-08: RAC upstream id-pair exceptions declared in packages/ui-v2/src/contract/ssr.test.tsx; owner decision open; see SPEC.md"
     },
     {
       "id": "CF-26",

@@ -209,7 +209,7 @@ One commit per layer: `spec(<layer-lead-id>): …`. Each commit contains the lay
 
 ### CF-17 Lifecycle status with gates
 
-**Contract.** `draft → alpha → beta → stable → deprecated`. Alpha already requires CF-06/08/10/16 + VRT + unit tests. Entrypoints segregate `/experimental` and `/deprecated`. Deprecate before remove, with a dev-only `warning()` and at least one minor of deprecation.
+**Contract.** `draft → alpha → beta → stable → deprecated`. Alpha already requires CF-06/08/10/16 + VRT + unit tests. Entrypoints segregate `/experimental` and `/deprecated`. Deprecate before remove, with a dev-only `warning()` and at least one minor of deprecation. *Amended 2026-12-08 (`@abmex/ui-v2`, lead order):* `experimental` is an off-ladder status for a component whose engine upstream is itself unstable (RAC `UNSTABLE_*`); `lifecycle.note` names the upstream status. `Toast` is the first. It keeps its normal entry (`@abmex/ui-v2/Toast`) so its import path does not change when RAC drops the prefix; whether it should move under `/experimental` instead is an owner decision.
 **Scope.** common.
 **Check.** `checks/cf17-lifecycle.mjs` — the transition script is the only path that changes `lifecycle.status` (it verifies the gate list); lint forbids deleting an export that was never `deprecated`.
 **Status on prototype.** pending layer 7.
@@ -271,7 +271,7 @@ One commit per layer: `spec(<layer-lead-id>): …`. Each commit contains the lay
 
 ### CF-25 SSR & id determinism
 
-**Contract.** All generated ids via `useId`; *amended R2:* **static HTML ≡ hydrated DOM before any interaction (full serialisation diff)** including initial `data-*`; aria id pairs (`aria-controls`, `aria-labelledby`, `aria-owns`) resolve in static HTML. The "no client-only effects in first paint" intent is covered by this gate.
+**Contract.** All generated ids via `useId`; *amended R2:* **static HTML ≡ hydrated DOM before any interaction (full serialisation diff)** including initial `data-*`; aria id pairs (`aria-controls`, `aria-labelledby`, `aria-owns`) resolve in static HTML. The "no client-only effects in first paint" intent is covered by this gate. *Amended 2026-12-08 (`@abmex/ui-v2` on RAC):* RAC's own server HTML breaks the id-pair clause in two declared cases: `useSlotId` names a description or error slot that is not rendered (`dangling-idrefs`), and a date segment names a provisional id that becomes its own after mount (`date-segment-self-label`). Both are listed with exact values in `packages/ui-v2/src/contract/ssr.test.tsx`, together with RAC's other post-hydration changes. Whether ABMEX accepts these upstream exceptions or patches them is an owner decision.
 **Scope.** common.
 **Check.** `checks/cf25-ssr.test.tsx` — hydration diff per story; static-HTML aria-pair lint.
 **Status on prototype.** gate landed layer 2; re-run after layer 6 (motion) and at layer 7.

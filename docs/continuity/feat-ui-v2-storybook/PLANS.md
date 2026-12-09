@@ -5,7 +5,7 @@ Source of truth: `docs/superpowers/specs/2026-12-08-ui-v2-and-storybook-design.m
 | Phase | What | Status |
 |---|---|---|
 | C | Contract 1.0 + CCC refinement on RAC; foundation in `packages/ui-v2/src/contract/` | **done**, approved 2026-12-08 (OD-1..7) |
-| D | One `ui-v2` component per RAC component, then generic non-RAC ones | **in progress**: all RAC exports except Toast; generic dependency-free set done; next: gaps, Toast, dependency components |
+| D | One `ui-v2` component per RAC component, then generic non-RAC ones | **in progress**: every RAC 1.23.0 export has a counterpart (Toast experimental); generic dependency-free set done; gaps closed; next: dependency components |
 | A | Storybook docgen controls everywhere, three ABMEX groups, `ui-v2` publish wiring | pending (ui-v2 stories already under ABMEX/UI-v2) |
 | B | rem everywhere (themes tokens, v1 px, kit px at build) | pending |
 | E | `ai` composed components on `ui-v2` | after PR #8 merges |

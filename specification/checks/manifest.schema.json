@@ -40,7 +40,7 @@
     "lifecycle": {
       "type": "object",
       "required": ["status", "a11yReviewed"],
-      "properties": { "status": { "enum": ["draft", "alpha", "beta", "stable", "deprecated"] }, "a11yReviewed": { "type": ["string", "null"] } }
+      "properties": { "status": { "enum": ["draft", "experimental", "alpha", "beta", "stable", "deprecated"] }, "a11yReviewed": { "type": ["string", "null"] }, "note": { "type": "string" } }
     },
     "budget": { "type": "object", "required": ["gzipBytes"], "properties": { "gzipBytes": { "type": "integer", "minimum": 1 } } },
     "tokens": { "type": "array", "items": { "type": "string" } },

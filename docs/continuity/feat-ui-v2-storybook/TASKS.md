@@ -8,8 +8,8 @@
 - [x] Remaining RAC set except Toast (59a4d11, 8d1d20c, 27ca107, e3f4002, f2ba83e, 1caa3d7, 43f2d4f, cc8b3ee, a6cd7aa)
 - [x] Generic dependency-free components (ec6ed5a)
 - [ ] Gaps: LoadMoreItem parts ×5, Calendar Month/Year pickers, Sheet full width
-- [ ] Checks in pnpm check: axe per story both modes (CF-16), SSR = hydrated per component (CF-25), story-index count
-- [ ] Toast (experimental)
+- [x] Checks in pnpm check: axe per story both modes (CF-16), SSR = hydrated per component (CF-25), story-index count (23597d5)
+- [x] Toast (experimental): ToastRegion (.List), Toast (.Content, .Title, .Description, .Close), ToastQueue
 - [ ] CodeBlock, MarkdownRenderer, ThemeEditor, ColorSystem (+ deps, subpaths, PR description note)
 - [ ] Contract: CCC-6 naming rule (done in 058ab69 section 5; mirror into CCC-6 row) and ButtonGroup/SegmentedControl mapping note
 - [ ] kb CCC append (lead writes, text in contract section 15)

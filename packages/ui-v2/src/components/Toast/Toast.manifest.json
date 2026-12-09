@@ -1,0 +1,118 @@
+{
+  "$schema": "../../../../../specification/checks/manifest.schema.json",
+  "name": "Toast",
+  "package": "@abmex/ui-v2",
+  "entry": "@abmex/ui-v2/Toast",
+  "kind": "compound",
+  "composes": [
+    "Text",
+    "Button"
+  ],
+  "engine": {
+    "library": "react-aria-components@1.23.0",
+    "export": "UNSTABLE_ToastRegion, UNSTABLE_ToastList, UNSTABLE_Toast, UNSTABLE_ToastContent, UNSTABLE_ToastQueue",
+    "underlying": "react-aria-components/Toast"
+  },
+  "parts": [
+    "toast-region",
+    "toast-list",
+    "toast",
+    "toast-content",
+    "toast-title",
+    "toast-description",
+    "toast-close"
+  ],
+  "partMap": {
+    "Region": "toast-region",
+    "List": "toast-list",
+    "Root": "toast",
+    "Content": "toast-content",
+    "Title": "toast-title",
+    "Description": "toast-description",
+    "Close": "toast-close"
+  },
+  "options": [
+    {
+      "prop": "unstyled",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "ABMEX-owned, on ToastRegion and Toast; drops token classes only"
+    },
+    {
+      "prop": "queue",
+      "values": "ToastQueue<T>",
+      "default": "required",
+      "part": "Region",
+      "note": "RAC prop; ToastQueue is RAC UNSTABLE_ToastQueue under a stable name"
+    },
+    {
+      "prop": "toast",
+      "values": "QueuedToast<T>",
+      "default": "required",
+      "part": "Root",
+      "note": "RAC prop"
+    },
+    {
+      "prop": "children",
+      "values": "ReactNode | ({ toast }) => ReactElement",
+      "default": "required",
+      "part": "Region",
+      "note": "RAC render function; ABMEX renders it inside ToastRegion.List"
+    }
+  ],
+  "states": {
+    "declared": false,
+    "note": "RAC ToastState from the queue; region data-hovered, data-focused, data-focus-visible"
+  },
+  "formParticipation": false,
+  "field": false,
+  "events": {
+    "declared": false,
+    "note": "RAC ToastQueue.subscribe and the onClose of each queued toast"
+  },
+  "lifecycle": {
+    "status": "experimental",
+    "a11yReviewed": null,
+    "note": "RAC 1.23.0 ships the toast pattern as UNSTABLE_*; ABMEX names are stable, the behaviour underneath may change until RAC drops the prefix"
+  },
+  "budget": {
+    "gzipBytes": 6144
+  },
+  "tokens": [
+    "--fg",
+    "--overlay",
+    "--border",
+    "--layer-toast"
+  ],
+  "stories": [
+    "ABMEX/UI-v2/Toast"
+  ],
+  "native": {
+    "swiftui": "pending"
+  },
+  "coverage": {
+    "exercises": [
+      "CF-01",
+      "CF-02",
+      "CF-05",
+      "CF-07",
+      "CF-08",
+      "CF-12",
+      "CF-15",
+      "CF-27"
+    ],
+    "exempt": {
+      "CF-21": "ui package",
+      "CF-26": "formParticipation=false",
+      "CF-29": "field=false"
+    }
+  },
+  "errors": [
+    {
+      "code": "ABMEX_ORPHAN_PART",
+      "name": "OrphanPartError",
+      "when": "ToastRegion.List outside ToastRegion, or a Toast part outside Toast"
+    }
+  ]
+}

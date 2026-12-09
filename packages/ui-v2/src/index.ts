@@ -75,6 +75,7 @@ export * from './components/TextArea';
 export * from './components/TextField';
 export * from './components/ThemeToggle';
 export * from './components/TimeField';
+export * from './components/Toast';
 export * from './components/ToggleButton';
 export * from './components/ToggleButtonGroup';
 export * from './components/TokenField';
