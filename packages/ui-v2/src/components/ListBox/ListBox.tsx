@@ -1,0 +1,72 @@
+// ListBox: an atom with dot parts on RAC ListBox. RAC owns the collection,
+// selection, keyboard navigation and typeahead. Parts wrap RAC's pattern-only
+// pieces directly (CCC-6): Item (ListBoxItem), Section (ListBoxSection). A
+// section's heading is the standalone ABMEX Header. RAC reuses ListBox inside
+// Select and ComboBox, which configure it through ListBoxContext.
+import type { ReactElement, Ref } from 'react';
+import {
+  ListBox as RACListBox,
+  ListBoxItem as RACListBoxItem,
+  ListBoxSection as RACListBoxSection,
+  type ListBoxItemProps as RACListBoxItemProps,
+  type ListBoxProps as RACListBoxProps,
+  type ListBoxRenderProps,
+  type ListBoxSectionProps as RACListBoxSectionProps,
+  ListBoxLoadMoreItem as RACListBoxLoadMoreItem,
+  type ListBoxLoadMoreItemProps as RACListBoxLoadMoreItemProps,
+} from 'react-aria-components/ListBox';
+import { tv } from 'tailwind-variants';
+import { composeClassName, createCompoundContext, partOf, useDefaults, type StyleContract } from '../../contract/contract';
+
+/** ListBox's look as a recipe, one function per part (OD-1). Menu reuses `item`. */
+export const listBoxVariants = tv({
+  slots: {
+    loadMoreItem: 'flex items-center justify-center py-2 text-sm text-fg-muted',
+    root: 'flex flex-col gap-0.5 p-1 outline-none overflow-auto',
+    item: [
+      'flex items-center gap-2 min-h-8 px-2 rounded-base text-sm text-fg cursor-default select-none outline-none',
+      'data-focused:bg-surface-2 data-hovered:bg-surface-2 data-selected:bg-primary-soft data-selected:text-primary-soft-fg data-disabled:opacity-disabled',
+    ],
+    section: 'flex flex-col gap-0.5',
+  },
+});
+const styles = listBoxVariants();
+
+export type ListBoxOwnProps = StyleContract;
+
+declare module '../../contract/contract' {
+  interface ComponentDefaults { ListBox?: ListBoxOwnProps }
+}
+
+export interface ListBoxProps<T extends object = object> extends RACListBoxProps<T>, ListBoxOwnProps {
+  ref?: Ref<HTMLDivElement>;
+}
+export interface ListBoxItemProps<T extends object = object> extends RACListBoxItemProps<T> {
+  ref?: Ref<HTMLDivElement>;
+}
+export interface ListBoxSectionProps<T extends object = object> extends RACListBoxSectionProps<T> {
+  ref?: Ref<HTMLElement>;
+}
+
+export interface ListBoxLoadMoreItemProps extends RACListBoxLoadMoreItemProps {
+  ref?: Ref<HTMLDivElement>;
+}
+
+const [Scope, usePart] = createCompoundContext<StyleContract>('ListBox');
+
+function Root<T extends object>(input: ListBoxProps<T>) {
+  const { unstyled, className, ...props } = useDefaults('ListBox', input);
+  return (
+    <Scope value={{ unstyled }}>
+      <RACListBox data-slot="list-box" {...props} className={composeClassName<ListBoxRenderProps>(className, unstyled, 'abmex-ListBox', () => styles.root())} />
+    </Scope>
+  );
+}
+
+/** `ListBox` (root) with `.Item` and `.Section`. Collection parts keep RAC's item type parameter. */
+export const ListBox = Object.assign(Root, {
+  Item: partOf<ListBoxItemProps>(usePart, 'ListBox', 'Item', RACListBoxItem, { rac: true, defaults: styles.item() }) as <T extends object>(props: ListBoxItemProps<T>) => ReactElement,
+  Section: partOf<ListBoxSectionProps>(usePart, 'ListBox', 'Section', RACListBoxSection, { rac: true, defaults: styles.section() }) as <T extends object>(props: ListBoxSectionProps<T>) => ReactElement,
+  /** RAC's ListBoxLoadMoreItem: the sentinel that loads more items, showing its children while loading. */
+  LoadMoreItem: partOf<ListBoxLoadMoreItemProps>(usePart, 'ListBox', 'LoadMoreItem', RACListBoxLoadMoreItem, { rac: true, defaults: styles.loadMoreItem() }) as (props: ListBoxLoadMoreItemProps) => ReactElement,
+});

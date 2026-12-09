@@ -43,10 +43,14 @@ export default defineMain({
     { directory: '../src/react-aria/hooks/stories', files: '*.stories.tsx', titlePrefix: 'React Aria/Hooks' },
     '../src/tokens/*.stories.tsx',
     '../src/theme/*.stories.tsx',
+    // Negative fixtures for tests/browser/storybook-controls.test.mjs (tagged !dev: never in the sidebar).
+    '../src/checks/*.stories.tsx',
     '../../../packages/ui/src/**/*.stories.tsx',
     '../../../packages/ui-v2/src/**/*.stories.tsx',
   ],
-  addons: ['@storybook/addon-docs', '@storybook/addon-themes', '@storybook/addon-a11y'],
+  // addon-mcp serves an MCP server (docs-list, docs-show, docs-show-story) on the
+  // dev server at the default endpoint /mcp.
+  addons: ['@storybook/addon-docs', '@storybook/addon-themes', '@storybook/addon-a11y', '@storybook/addon-mcp'],
   core: { disableTelemetry: true },
   // react-docgen-typescript reads each component's props from its TypeScript
   // types, so every component story gets controls. Storybook 11's default
@@ -86,8 +90,8 @@ export default defineMain({
           'Tokens', ['Color', 'Typography', 'Motion', 'Scale', 'Stacking', 'Opacity'],
           'Theme', ['Modes', 'Families', 'Theme controller', 'Theme editor'],
           'UI', ['*', 'Hooks'],
-          'UI-v2',
-          'AI',
+          'UI-v2', ['*', 'Experimental'],
+          'AI', ['Chat', 'Composer', 'Conversations', 'Settings', 'Status', 'Hooks'],
         ],
       ],
     },
@@ -109,6 +113,9 @@ export default defineMain({
         ],
       },
       server: { host: env.ABMEX_STORYBOOK_HOST, port: Number(env.ABMEX_STORYBOOK_PORT), strictPort: true },
+      // The Code panel names each component by its function name; the minifier
+      // would turn <NavigationTree> into <_>. Keep names in the static build.
+      esbuild: { keepNames: true },
     });
   },
 });

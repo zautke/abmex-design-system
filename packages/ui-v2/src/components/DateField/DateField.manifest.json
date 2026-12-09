@@ -1,0 +1,122 @@
+{
+  "$schema": "../../../../../specification/checks/manifest.schema.json",
+  "name": "DateField",
+  "package": "@abmex/ui-v2",
+  "entry": "@abmex/ui-v2/DateField",
+  "kind": "compound",
+  "composes": [
+    "Label",
+    "DateInput",
+    "Text",
+    "FieldError"
+  ],
+  "engine": {
+    "library": "react-aria-components@1.23.0",
+    "export": "DateField",
+    "underlying": "react-aria-components/DateField"
+  },
+  "parts": [
+    "date-field",
+    "date-field-label",
+    "date-field-input",
+    "date-field-description",
+    "date-field-field-error"
+  ],
+  "partMap": {
+    "Root": "date-field",
+    "Label": "date-field-label",
+    "Input": "date-field-input",
+    "Description": "date-field-description",
+    "FieldError": "date-field-field-error"
+  },
+  "focusable": "Input",
+  "options": [
+    {
+      "prop": "unstyled",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "ABMEX-owned; reaches every part"
+    },
+    {
+      "prop": "value / defaultValue / onChange",
+      "values": "DateValue",
+      "default": "null",
+      "part": "Root",
+      "note": "RAC prop"
+    },
+    {
+      "prop": "granularity",
+      "values": "'day' | 'hour' | 'minute' | 'second'",
+      "default": "'day'",
+      "part": "Root",
+      "note": "RAC prop"
+    },
+    {
+      "prop": "minValue / maxValue",
+      "values": "DateValue",
+      "default": "undefined",
+      "part": "Root",
+      "note": "RAC prop"
+    },
+    {
+      "prop": "name",
+      "values": "string",
+      "default": "undefined",
+      "part": "Root",
+      "note": "RAC prop; form participation"
+    }
+  ],
+  "states": {
+    "declared": false,
+    "note": "RAC useDateFieldState"
+  },
+  "formParticipation": true,
+  "field": {
+    "wiring": "rac"
+  },
+  "events": {
+    "declared": false,
+    "note": "RAC events, RAC order (context handler, then local)"
+  },
+  "lifecycle": {
+    "status": "draft",
+    "a11yReviewed": null
+  },
+  "budget": {
+    "gzipBytes": 8192
+  },
+  "tokens": [
+    "--fg-muted"
+  ],
+  "stories": [
+    "ABMEX/UI-v2/DateField"
+  ],
+  "native": {
+    "swiftui": "pending"
+  },
+  "coverage": {
+    "exercises": [
+      "CF-01",
+      "CF-02",
+      "CF-05",
+      "CF-07",
+      "CF-08",
+      "CF-12",
+      "CF-15",
+      "CF-27",
+      "CF-26",
+      "CF-29"
+    ],
+    "exempt": {
+      "CF-21": "ui package"
+    }
+  },
+  "errors": [
+    {
+      "code": "ABMEX_ORPHAN_PART",
+      "name": "OrphanPartError",
+      "when": "any part rendered outside Root"
+    }
+  ]
+}

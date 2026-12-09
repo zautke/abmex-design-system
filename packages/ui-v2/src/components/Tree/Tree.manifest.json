@@ -1,0 +1,135 @@
+{
+  "$schema": "../../../../../specification/checks/manifest.schema.json",
+  "name": "Tree",
+  "package": "@abmex/ui-v2",
+  "entry": "@abmex/ui-v2/Tree",
+  "kind": "compound",
+  "composes": [
+    "Button"
+  ],
+  "engine": {
+    "library": "react-aria-components@1.23.0",
+    "export": "Tree",
+    "underlying": "react-aria-components/Tree"
+  },
+  "parts": [
+    "tree",
+    "tree-item",
+    "tree-chevron",
+    "tree-section",
+    "tree-header",
+    "tree-load-more-item"
+  ],
+  "partMap": {
+    "Root": "tree",
+    "Item": "tree-item",
+    "Chevron": "tree-chevron",
+    "Section": "tree-section",
+    "Header": "tree-header",
+    "LoadMoreItem": "tree-load-more-item"
+  },
+  "focusable": "Item",
+  "options": [
+    {
+      "prop": "unstyled",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "ABMEX-owned; reaches every part"
+    },
+    {
+      "prop": "selectionMode",
+      "values": "'none' | 'single' | 'multiple'",
+      "default": "'none'",
+      "part": "Root",
+      "note": "RAC prop"
+    },
+    {
+      "prop": "expandedKeys / defaultExpandedKeys / onExpandedChange",
+      "values": "Iterable<Key>",
+      "default": "empty",
+      "part": "Root",
+      "note": "RAC prop"
+    },
+    {
+      "prop": "items",
+      "values": "Iterable<T>",
+      "default": "undefined",
+      "part": "Root",
+      "note": "RAC dynamic collection"
+    },
+    {
+      "prop": "onAction",
+      "values": "(key) => void",
+      "default": "undefined",
+      "part": "Root",
+      "note": "RAC prop"
+    },
+    {
+      "prop": "isLoading / onLoadMore",
+      "values": "boolean / () => void",
+      "default": "false / undefined",
+      "part": "LoadMoreItem",
+      "note": "RAC props (infinite loading)"
+    }
+  ],
+  "states": {
+    "declared": false,
+    "note": "RAC useTreeState"
+  },
+  "formParticipation": false,
+  "field": false,
+  "events": {
+    "declared": false,
+    "note": "RAC events, RAC order (context handler, then local)"
+  },
+  "lifecycle": {
+    "status": "draft",
+    "a11yReviewed": null
+  },
+  "budget": {
+    "gzipBytes": 8192
+  },
+  "tokens": [
+    "--fg",
+    "--fg-muted",
+    "--border",
+    "--border-strong",
+    "--surface-2",
+    "--primary",
+    "--primary-soft",
+    "--primary-soft-fg",
+    "--radius",
+    "--opacity-disabled"
+  ],
+  "stories": [
+    "ABMEX/UI-v2/Tree"
+  ],
+  "native": {
+    "swiftui": "pending"
+  },
+  "coverage": {
+    "exercises": [
+      "CF-01",
+      "CF-02",
+      "CF-05",
+      "CF-07",
+      "CF-08",
+      "CF-12",
+      "CF-27",
+      "CF-15"
+    ],
+    "exempt": {
+      "CF-21": "ui package",
+      "CF-26": "formParticipation=false",
+      "CF-29": "field=false"
+    }
+  },
+  "errors": [
+    {
+      "code": "ABMEX_ORPHAN_PART",
+      "name": "OrphanPartError",
+      "when": "any part rendered outside Root"
+    }
+  ]
+}

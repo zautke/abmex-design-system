@@ -1,0 +1,130 @@
+{
+  "$schema": "../../../../../specification/checks/manifest.schema.json",
+  "name": "RadioGroup",
+  "package": "@abmex/ui-v2",
+  "entry": "@abmex/ui-v2/RadioGroup",
+  "kind": "compound",
+  "composes": [
+    "Label",
+    "Text",
+    "FieldError"
+  ],
+  "engine": {
+    "library": "react-aria-components@1.23.0",
+    "export": "RadioGroup",
+    "underlying": "react-aria-components/RadioGroup"
+  },
+  "parts": [
+    "radio-group",
+    "radio-group-label",
+    "radio-group-radio",
+    "radio-group-mark",
+    "radio-group-description",
+    "radio-group-field-error"
+  ],
+  "partMap": {
+    "Root": "radio-group",
+    "Label": "radio-group-label",
+    "Radio": "radio-group-radio",
+    "Mark": "radio-group-mark",
+    "Description": "radio-group-description",
+    "FieldError": "radio-group-field-error"
+  },
+  "focusable": "Radio",
+  "options": [
+    {
+      "prop": "unstyled",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "ABMEX-owned; reaches every part"
+    },
+    {
+      "prop": "value / defaultValue / onChange",
+      "values": "string",
+      "default": "null",
+      "part": "Root",
+      "note": "RAC prop"
+    },
+    {
+      "prop": "orientation",
+      "values": "'horizontal' | 'vertical'",
+      "default": "'vertical'",
+      "part": "Root",
+      "note": "RAC prop"
+    },
+    {
+      "prop": "name",
+      "values": "string",
+      "default": "undefined",
+      "part": "Root",
+      "note": "RAC prop; form participation"
+    },
+    {
+      "prop": "slotProps.mark",
+      "values": "HTMLAttributes | (state) => HTMLAttributes",
+      "default": "undefined",
+      "part": "Radio",
+      "note": "OD-2: internal mark"
+    }
+  ],
+  "states": {
+    "declared": false,
+    "note": "RAC useRadioGroupState"
+  },
+  "formParticipation": true,
+  "field": {
+    "wiring": "rac"
+  },
+  "events": {
+    "declared": false,
+    "note": "RAC events, RAC order (context handler, then local)"
+  },
+  "lifecycle": {
+    "status": "draft",
+    "a11yReviewed": null
+  },
+  "budget": {
+    "gzipBytes": 6144
+  },
+  "tokens": [
+    "--border-strong",
+    "--surface",
+    "--primary",
+    "--danger",
+    "--focus",
+    "--ring-width",
+    "--ring-offset",
+    "--fg"
+  ],
+  "stories": [
+    "ABMEX/UI-v2/RadioGroup"
+  ],
+  "native": {
+    "swiftui": "pending"
+  },
+  "coverage": {
+    "exercises": [
+      "CF-01",
+      "CF-02",
+      "CF-05",
+      "CF-07",
+      "CF-08",
+      "CF-12",
+      "CF-15",
+      "CF-27",
+      "CF-26",
+      "CF-29"
+    ],
+    "exempt": {
+      "CF-21": "ui package"
+    }
+  },
+  "errors": [
+    {
+      "code": "ABMEX_ORPHAN_PART",
+      "name": "OrphanPartError",
+      "when": "any part rendered outside Root"
+    }
+  ]
+}

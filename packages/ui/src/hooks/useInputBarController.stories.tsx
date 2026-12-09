@@ -41,7 +41,8 @@ function Harness({ shiftEnterToSend, historyEnabled, onSend }: { shiftEnterToSen
 }
 
 const meta = preview.meta({
-  title: 'ABMEX/UI/Hooks/useInputBarController',
+  title: 'ABMEX/AI/Hooks/useInputBarController',
+  parameters: { docs: { subtitle: 'v1 (@abmex/ui); rebuild on @abmex/ui-v2 in @abmex/ai pending' } },
   args: { shiftEnterToSend: false, historyEnabled: true, onSend: fn() },
   render: args => <Harness shiftEnterToSend={args.shiftEnterToSend} historyEnabled={args.historyEnabled} onSend={args.onSend} />,
 });

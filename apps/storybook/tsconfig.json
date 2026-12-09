@@ -43,6 +43,7 @@
     "src/tokens/**/*",
     "src/theme/**/*",
     "../../packages/ui/src/**/*.stories.tsx",
+    "../../packages/ui-v2/src/**/*.stories.tsx",
     "../../packages/ui/src/types/*.d.ts"
   ]
 }

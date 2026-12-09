@@ -3,4 +3,6 @@
  * only emits animations a source uses, and no published source uses them all.
  * This file is not part of any package. */
 @import '../../../packages/ui/src/styles/compiled.css';
+/* @abmex/ui-v2 ships no CSS: its token utilities are generated from its source. */
+@source '../../../packages/ui-v2/src';
 @source inline("animate-{fade-in,fade-out,slide-in-up,slide-in-down,slide-in-left,slide-in-right,scale-in,scale-out,shimmer,pulse-subtle,progress-indeterminate,shake}");

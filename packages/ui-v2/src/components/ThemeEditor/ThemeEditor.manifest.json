@@ -1,0 +1,38 @@
+{
+  "$schema": "../../../../../specification/checks/manifest.schema.json",
+  "name": "ThemeEditor",
+  "package": "@abmex/ui-v2",
+  "entry": "@abmex/ui-v2/ThemeEditor",
+  "kind": "compound",
+  "composes": ["Heading", "Icon", "Text", "Button", "IconButton", "Select", "ListBox", "TextField", "SearchField", "Disclosure", "Dialog", "Popover", "ColorSystem"],
+  "parts": ["theme-editor", "theme-editor-header", "theme-editor-body", "theme-editor-row"],
+  "partMap": {
+    "Root": "theme-editor",
+    "Header": "theme-editor-header",
+    "Body": "theme-editor-body",
+    "Row": "theme-editor-row"
+  },
+  "options": [
+    { "prop": "unstyled", "values": "boolean", "default": "false", "part": "Root", "note": "ABMEX-owned; reaches every composed component" },
+    { "prop": "cssText", "values": "string", "default": "required", "part": "Root", "note": "CSS whose --color-* declarations seed the variable list" },
+    { "prop": "colors / setColors / handleFamilyChange", "values": "Record<ColorFamily, ColorLCH> and setters", "default": "required", "part": "Root", "note": "palette families; the host persists" },
+    { "prop": "overrides / setOverrides / handleOverrideChange", "values": "Record<string, string> and setters", "default": "required", "part": "Root", "note": "per-token overrides" },
+    { "prop": "themes / activeTheme / setActiveThemeId / saveNewTheme / renameTheme / deleteTheme", "values": "Theme[] and callbacks", "default": "required", "part": "Root", "note": "theme management; the default theme cannot be renamed or deleted" },
+    { "prop": "onResetAll", "values": "() => void", "default": "undefined", "part": "Root", "note": "single-write reset; falls back to setColors(DEFAULT_LCH) and setOverrides({})" },
+    { "prop": "themeStatus", "values": "string", "default": "undefined", "part": "Root", "note": "short status beside the theme picker" },
+    { "prop": "onClose", "values": "() => void", "default": "required", "part": "Root", "note": "the close button" }
+  ],
+  "states": { "declared": false, "note": "local: filter text, open picker, row drafts; everything else is the host's" },
+  "formParticipation": false,
+  "field": false,
+  "events": { "declared": false, "note": "callbacks only; no persistence inside" },
+  "lifecycle": { "status": "draft", "a11yReviewed": null },
+  "budget": { "gzipBytes": 8192, "note": "own code plus the palette engine; culori and react-colorful are dependencies behind this subpath" },
+  "tokens": ["--surface", "--surface-2", "--surface-3", "--border", "--border-strong", "--fg", "--fg-strong", "--fg-muted", "--font-mono"],
+  "stories": ["ABMEX/UI-v2/ThemeEditor"],
+  "native": { "swiftui": "pending" },
+  "coverage": {
+    "exercises": ["CF-01", "CF-02", "CF-07", "CF-27"],
+    "exempt": { "CF-15": "no dot parts", "CF-21": "ui package", "CF-26": "formParticipation=false", "CF-29": "field=false" }
+  }
+}

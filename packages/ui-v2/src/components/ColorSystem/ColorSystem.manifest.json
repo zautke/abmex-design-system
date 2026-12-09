@@ -1,0 +1,34 @@
+{
+  "$schema": "../../../../../specification/checks/manifest.schema.json",
+  "name": "ColorSystem",
+  "package": "@abmex/ui-v2",
+  "entry": "@abmex/ui-v2/ColorSystem",
+  "kind": "compound",
+  "composes": ["Slider", "TextField"],
+  "parts": ["color-system", "color-system-picker", "color-system-hex", "color-system-group", "color-system-channel"],
+  "partMap": {
+    "Root": "color-system",
+    "Picker": "color-system-picker",
+    "Hex": "color-system-hex",
+    "Group": "color-system-group",
+    "Channel": "color-system-channel"
+  },
+  "options": [
+    { "prop": "unstyled", "values": "boolean", "default": "false", "part": "Root", "note": "ABMEX-owned; reaches Slider and TextField" },
+    { "prop": "color", "values": "CSS colour string", "default": "required", "part": "Root", "note": "anything culori parses; unparseable shows black" },
+    { "prop": "onChange", "values": "(oklch: string) => void", "default": "required", "part": "Root", "note": "emits oklch(L% C H); late echoes of its own emissions are ignored" }
+  ],
+  "states": { "declared": false, "note": "the edited colour, held in OKLCH; echo bookkeeping for asynchronous parents" },
+  "formParticipation": false,
+  "field": false,
+  "events": { "declared": false, "note": "onChange only" },
+  "lifecycle": { "status": "draft", "a11yReviewed": null },
+  "budget": { "gzipBytes": 3072, "note": "own code only; culori and react-colorful are dependencies behind this subpath" },
+  "tokens": ["--overlay", "--border", "--fg", "--fg-muted", "--font-mono"],
+  "stories": ["ABMEX/UI-v2/ColorSystem"],
+  "native": { "swiftui": "pending" },
+  "coverage": {
+    "exercises": ["CF-01", "CF-02", "CF-07", "CF-27"],
+    "exempt": { "CF-15": "no dot parts", "CF-21": "ui package", "CF-26": "formParticipation=false", "CF-29": "field=false" }
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "$schema": "../../../../../specification/checks/manifest.schema.json",
+  "name": "Popover",
+  "package": "@abmex/ui-v2",
+  "entry": "@abmex/ui-v2/Popover",
+  "kind": "atom",
+  "composes": [],
+  "engine": {
+    "library": "react-aria-components@1.23.0",
+    "export": "Popover",
+    "underlying": "react-aria-components/Popover"
+  },
+  "parts": [
+    "popover"
+  ],
+  "partMap": {
+    "Root": "popover"
+  },
+  "options": [
+    {
+      "prop": "unstyled",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "ABMEX-owned; drops token classes only"
+    },
+    {
+      "prop": "placement",
+      "values": "Placement",
+      "default": "'bottom'",
+      "part": "Root",
+      "note": "RAC prop"
+    },
+    {
+      "prop": "offset",
+      "values": "number",
+      "default": "8",
+      "part": "Root",
+      "note": "RAC prop"
+    },
+    {
+      "prop": "isOpen / defaultOpen / onOpenChange",
+      "values": "boolean",
+      "default": "from its trigger",
+      "part": "Root",
+      "note": "RAC props"
+    }
+  ],
+  "states": {
+    "declared": false,
+    "note": "RAC OverlayTriggerState from its trigger"
+  },
+  "formParticipation": false,
+  "field": false,
+  "events": {
+    "declared": false,
+    "note": "RAC events, RAC order (context handler, then local)"
+  },
+  "lifecycle": {
+    "status": "draft",
+    "a11yReviewed": null
+  },
+  "budget": {
+    "gzipBytes": 2048
+  },
+  "tokens": [
+    "--overlay",
+    "--border",
+    "--fg",
+    "--shadow-overlay",
+    "--radius",
+    "--layer-dropdown",
+    "--duration-fast"
+  ],
+  "stories": [
+    "ABMEX/UI-v2/Popover"
+  ],
+  "native": {
+    "swiftui": "pending"
+  },
+  "coverage": {
+    "exercises": [
+      "CF-01",
+      "CF-02",
+      "CF-05",
+      "CF-07",
+      "CF-08",
+      "CF-12",
+      "CF-27",
+      "CF-22"
+    ],
+    "exempt": {
+      "CF-21": "ui package",
+      "CF-26": "formParticipation=false",
+      "CF-29": "field=false",
+      "CF-15": "atom: no parts"
+    }
+  }
+}

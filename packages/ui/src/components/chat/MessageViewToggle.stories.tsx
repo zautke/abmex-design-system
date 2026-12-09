@@ -4,7 +4,8 @@ import { fn } from 'storybook/test';
 import { MessageViewToggle, type MessageViewMode } from './MessageViewToggle';
 
 const meta = preview.meta({
-  title: 'ABMEX/UI/MessageViewToggle',
+  title: 'ABMEX/AI/Chat/MessageViewToggle',
+  parameters: { docs: { subtitle: 'v1 (@abmex/ui); rebuild on @abmex/ui-v2 in @abmex/ai pending' } },
   component: MessageViewToggle,
   args: { mode: 'text', onChange: fn() },
   argTypes: { mode: { control: 'inline-radio', options: ['text', 'json'] } },

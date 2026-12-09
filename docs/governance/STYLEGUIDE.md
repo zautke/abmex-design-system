@@ -46,6 +46,8 @@ packages/ui/src/components/CodeBlock/
 | Props type | `<Name>Props`, `<Name><Part>Props` | `CodeBlockHeaderProps` |
 | Files | match the export they hold | `CodeBlock.tsx` |
 
+Components that wrap a React Aria component keep React Aria's prop names and signatures unchanged (`isDisabled`, `isExpanded`, `onExpandedChange`); the rules above apply to ABMEX-owned props and to components with no React Aria counterpart (Base Component Contract 1.0, OD-4).
+
 Forbidden in any name: `Base`, `Abstract`, `Core`, `Primitive`, `Generic`, `Common`, a rank word, a consumer's or product's name, and `light`/`dark` in a token name. [CCC-4, principle 7]
 
 ## 3. Component shape
@@ -68,7 +70,7 @@ export const CodeBlock = Object.assign(Root, { Header, Title, Actions, Content }
 
 **Refs.** Every part forwards its ref to its own element. An atom's root is its focusable element; a compound's root is its wrapper. [CF-12]
 
-**Element choice, part replacement and unstyled mode** are under decision D1. Until it is ruled: existing foundation components keep `as`, `slots`, `slotProps` and `unstyled`; components wrapping the engine keep the engine's `render` prop; no new mechanism is introduced, and nothing uses `asChild`.
+**Element choice, part replacement and unstyled mode** follow the [Base Component Contract 1.0](../decisions/base-component-contract-1.0.md) section 9 (owner, 2026-12-08) in `@abmex/ui-v2`: RAC `render` for same-element swaps, exported recipes for a component's look on another element, `as` only on structural components with no RAC behaviour, `slots` / `slotProps` only for internally rendered parts, `unstyled` on the root. `@abmex/ui` v1 keeps revision 0.9 until cutover. Nothing uses `asChild`.
 
 **Ids** come from `useId` or the engine, never hand-written, so server and client output match. [CF-25]
 

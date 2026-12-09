@@ -1,0 +1,112 @@
+{
+  "$schema": "../../../../../specification/checks/manifest.schema.json",
+  "name": "CheckboxGroup",
+  "package": "@abmex/ui-v2",
+  "entry": "@abmex/ui-v2/CheckboxGroup",
+  "kind": "compound",
+  "composes": [
+    "Label",
+    "Text",
+    "FieldError"
+  ],
+  "engine": {
+    "library": "react-aria-components@1.23.0",
+    "export": "CheckboxGroup",
+    "underlying": "react-aria-components/CheckboxGroup"
+  },
+  "parts": [
+    "checkbox-group",
+    "checkbox-group-label",
+    "checkbox-group-description",
+    "checkbox-group-field-error"
+  ],
+  "partMap": {
+    "Root": "checkbox-group",
+    "Label": "checkbox-group-label",
+    "Description": "checkbox-group-description",
+    "FieldError": "checkbox-group-field-error"
+  },
+  "focusable": "Root",
+  "options": [
+    {
+      "prop": "unstyled",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "ABMEX-owned; reaches every part"
+    },
+    {
+      "prop": "value / defaultValue / onChange",
+      "values": "string[]",
+      "default": "[]",
+      "part": "Root",
+      "note": "RAC prop"
+    },
+    {
+      "prop": "name",
+      "values": "string",
+      "default": "undefined",
+      "part": "Root",
+      "note": "RAC prop; form participation"
+    },
+    {
+      "prop": "isRequired / isInvalid / isDisabled",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "RAC prop"
+    }
+  ],
+  "states": {
+    "declared": false,
+    "note": "RAC owns the state"
+  },
+  "formParticipation": true,
+  "field": {
+    "wiring": "rac"
+  },
+  "events": {
+    "declared": false,
+    "note": "RAC events, RAC order (context handler, then local)"
+  },
+  "lifecycle": {
+    "status": "draft",
+    "a11yReviewed": null
+  },
+  "budget": {
+    "gzipBytes": 6144
+  },
+  "tokens": [
+    "--fg-muted"
+  ],
+  "stories": [
+    "ABMEX/UI-v2/CheckboxGroup"
+  ],
+  "native": {
+    "swiftui": "pending"
+  },
+  "coverage": {
+    "exercises": [
+      "CF-01",
+      "CF-02",
+      "CF-05",
+      "CF-07",
+      "CF-08",
+      "CF-12",
+      "CF-15",
+      "CF-27",
+      "CF-26",
+      "CF-29"
+    ],
+    "exempt": {
+      "CF-21": "ui package"
+    }
+  },
+  "errors": [
+    {
+      "code": "ABMEX_ORPHAN_PART",
+      "name": "OrphanPartError",
+      "when": "any part rendered outside Root"
+    }
+  ]
+}

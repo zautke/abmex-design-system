@@ -80,7 +80,8 @@ function Harness(props: ConversationsDrawerProps) {
 }
 
 const meta = preview.meta({
-  title: 'ABMEX/UI/ConversationsDrawer',
+  title: 'ABMEX/AI/Conversations/ConversationsDrawer',
+  parameters: { docs: { subtitle: 'v1 (@abmex/ui); rebuild on @abmex/ui-v2 in @abmex/ai pending' } },
   component: ConversationsDrawer,
   args: {
     isOpen: true,
@@ -114,6 +115,11 @@ export const Empty = meta.story({ args: { conversations: [], activeId: null } })
 export const NoMatches = meta.story({ args: { searchQuery: 'quarterly budget' } });
 
 export const ManyConversations = meta.story({
+  // Thirty generated conversations; the snippet shows the shape of one instead of printing all.
+  parameters: { docs: { source: { code: `<ConversationsDrawer
+  conversations={conversations} // 30 of { id, title, updatedAt }
+  activeId="m0"
+/>` } } },
   args: {
     conversations: Array.from({ length: 30 }, (_, i) => ({
       id: `m${i}`,

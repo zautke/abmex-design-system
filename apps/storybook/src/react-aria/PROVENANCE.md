@@ -46,3 +46,12 @@ the new kit fixes them.
 |---|---|---|---|
 | `components/stories/CommandPalette.stories.tsx` | The story passes neither `isOpen` nor `onOpenChange`, which the component requires; its document-level key handler then calls the missing callback, so Escape or Ctrl+J (Cmd+J on macOS) anywhere on the page throws `TypeError` (reproduced: 2 page errors) | The story owns `isOpen` state and passes `isOpen` and `onOpenChange`; the trigger button opens it with `onPress` instead of `DialogTrigger` | 2026-12-07 |
 | `components/src/InputGroup.tsx` | `aria-labelledby` always points at the generated label id, even when no `label` is rendered (dangling reference), and it replaces a caller's `aria-labelledby` (reproduced by server render) | `aria-labelledby={props.label ? id : props['aria-labelledby']}` | 2026-12-07 |
+
+## Code panel (no file edited)
+
+The kit's stories show their code in Storybook's Code panel like every other
+story. React Aria's and React Stately's published builds name their functions
+like `$f2ff…$export$…`, so a snippet would read `<$f2ff…>`; `.storybook/preview.tsx`
+gives every `react-aria-components` and `react-stately` export its public name
+as `displayName`, in Storybook only, and `.storybook/main.ts` keeps function
+names in the static build. No kit file is changed (2026-12-09).
