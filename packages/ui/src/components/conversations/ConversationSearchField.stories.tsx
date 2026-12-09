@@ -21,7 +21,8 @@ function Harness({ value: initial, onChange, ...rest }: ConversationSearchFieldP
 }
 
 const meta = preview.meta({
-  title: 'ABMEX/UI/ConversationSearchField',
+  title: 'ABMEX/AI/Conversations/ConversationSearchField',
+  parameters: { docs: { subtitle: 'v1 (@abmex/ui); rebuild on @abmex/ui-v2 in @abmex/ai pending' } },
   component: ConversationSearchField,
   args: { value: '', onChange: fn() },
   argTypes: { value: { control: 'text' }, placeholder: { control: 'text' }, label: { control: 'text' } },

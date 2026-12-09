@@ -89,7 +89,7 @@ export default defineMain({
           'Theme', ['Modes', 'Families', 'Theme controller', 'Theme editor'],
           'UI', ['*', 'Hooks'],
           'UI-v2', ['*', 'Experimental'],
-          'AI',
+          'AI', ['Chat', 'Composer', 'Conversations', 'Settings', 'Status', 'Hooks'],
         ],
       ],
     },

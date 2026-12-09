@@ -14,7 +14,8 @@ const entries: TransportLogEntry[] = [
 ];
 
 const meta = preview.meta({
-  title: 'ABMEX/UI/TransportLogPanel',
+  title: 'ABMEX/AI/Chat/TransportLogPanel',
+  parameters: { docs: { subtitle: 'v1 (@abmex/ui); rebuild on @abmex/ui-v2 in @abmex/ai pending' } },
   component: TransportLogPanel,
   args: { entries, onClear: fn() },
   argTypes: { title: { control: 'text' } },

@@ -65,6 +65,8 @@ test('every story in the built Storybook has controls and a code snippet', async
   const ids = all.map((e) => e.id).filter((id) => negative.has(id) || id.includes(opts.filter));
   assert.ok(negative.size > 0, 'no story is tagged negative-fixture: the code check is unproven');
   assert.ok(ids.length > 0, 'index.json lists no stories; run pnpm build-storybook');
+  const docsId = Object.values(entries).find((e) => e.type === 'docs')?.id;
+  assert.ok(docsId, 'index.json lists no Docs page to start from');
 
   // Port 0: the OS picks a free port, so the check never collides with a running server.
   const server = createServer(async (req, res) => {
@@ -92,7 +94,9 @@ test('every story in the built Storybook has controls and a code snippet', async
       const page = await browser.newPage();
       // Load the manager once, then move between stories inside it as the sidebar
       // does (history plus popstate), waiting for the preview's render event.
-      await page.goto(`${base}/?path=/story/${ids[0]}`);
+      // Start on a Docs page, never a story in the queue: a page started on that
+      // story gets no new render event when the queue reaches it, and times out.
+      await page.goto(`${base}/?path=/docs/${docsId}`);
       await page.waitForFunction(() => window.__STORYBOOK_ADDONS_CHANNEL__);
       const panel = page.locator('#storybook-panel-root');
       for (let id; (id = queue.shift());) {

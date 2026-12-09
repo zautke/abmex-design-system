@@ -2,7 +2,8 @@ import preview from '@abmex/storybook/preview';
 import { StreamingRate } from './StreamingRate';
 
 const meta = preview.meta({
-  title: 'ABMEX/UI/StreamingRate',
+  title: 'ABMEX/AI/Status/StreamingRate',
+  parameters: { docs: { subtitle: 'v1 (@abmex/ui); rebuild on @abmex/ui-v2 in @abmex/ai pending' } },
   component: StreamingRate,
   args: { value: 42.37, unit: 'tok/s', live: false },
   argTypes: {
