@@ -1,0 +1,204 @@
+// @vitest-environment jsdom
+// CF-25 for every ui-v2 story: the server-rendered HTML hydrates without a
+// warning, and the hydrated DOM equals the static HTML before any interaction,
+// except for the attributes RAC changes in effects after hydration. Each such
+// mutation is declared below with its exact static and hydrated values and a
+// reason; a difference no declaration explains fails the story, and a
+// declaration no story exercises fails the suite (so stale ones are removed).
+import { act } from '@testing-library/react';
+import { useLayoutEffect, useRef, type ReactNode } from 'react';
+import { hydrateRoot } from 'react-dom/client';
+import { renderToString } from 'react-dom/server';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import './__tests__/anatomy';
+import { stories } from './__tests__/stories';
+
+interface Difference {
+  /** The hydrated element. */
+  element: Element;
+  /** Ids present in the static tree, to tell a dangling reference. */
+  staticIds: Set<string>;
+  attribute: string;
+  before: string | null;
+  after: string | null;
+}
+
+interface Mutation {
+  name: string;
+  reason: string;
+  matches(d: Difference): boolean;
+}
+
+const MUTATIONS: Mutation[] = [
+  {
+    name: 'form-input-title',
+    reason: 'react-aria useFormValidation sets title="" on a native input to suppress the browser validation tooltip',
+    matches: (d) => d.attribute === 'title' && d.before === null && d.after === '',
+  },
+  {
+    name: 'selected-tab-tabindex',
+    reason: 'RAC useSelectableItem gives the selected tab tabIndex 0 once the selection manager has its focused key',
+    matches: (d) => d.attribute === 'tabindex' && d.before === '-1' && d.after === '0' && d.element.getAttribute('role') === 'tab',
+  },
+  {
+    name: 'disclosure-panel-size',
+    reason: 'RAC DisclosurePanel measures its content in a layout effect and sets --disclosure-panel-width/height',
+    matches: (d) =>
+      d.attribute === 'style' && d.before === null && /^--disclosure-panel-height: \S+; --disclosure-panel-width: \S+$/.test(d.after ?? ''),
+  },
+  {
+    name: 'disclosure-panel-until-found',
+    reason: 'RAC DisclosurePanel switches a closed panel to hidden="until-found" after mount, so find-in-page can open it',
+    matches: (d) => d.attribute === 'hidden' && d.before === '' && d.after === 'until-found',
+  },
+  {
+    name: 'textarea-type',
+    reason: 'RAC TextField learns after mount that its input is a <textarea> and stops passing type="text"',
+    matches: (d) => d.element.tagName === 'TEXTAREA' && d.attribute === 'type' && d.before === 'text' && d.after === null,
+  },
+  {
+    name: 'table-sort-description',
+    reason: 'react-aria useDescription appends a shared description node to document.body in an effect and references it',
+    matches: (d) => d.attribute === 'aria-describedby' && d.before === '' && /^react-aria-description-\d+$/.test(d.after ?? ''),
+  },
+  {
+    name: 'item-labelledby-without-description',
+    reason:
+      'react-aria labels a GridList row, Tree item or Tag by its own id plus a useSlotId description id; with no description rendered the slot id resolves to null after mount and the attribute is dropped',
+    matches: (d) => {
+      const [self, slot, extra] = (d.before ?? '').split(' ');
+      return d.attribute === 'aria-labelledby' && d.after === null && self === d.element.id && !!slot && !d.staticIds.has(slot) && extra === undefined;
+    },
+  },
+  {
+    name: 'date-segment-self-label',
+    reason:
+      'react-aria useDateSegment labels a segment by its own id plus the field label; the server pass names a provisional id that is replaced by the segment id after mount',
+    matches: (d) => {
+      const [first, ...rest] = (d.before ?? '').split(' ');
+      return (
+        d.attribute === 'aria-labelledby' && d.element.getAttribute('role') === 'spinbutton' && !d.staticIds.has(first!) && d.after === [d.element.id, ...rest].join(' ')
+      );
+    },
+  },
+];
+
+/** Counted by the two id rules below, which need both trees. */
+const ID_RULES = {
+  'dangling-idrefs': 'RAC useSlotId removes ids from aria-labelledby/aria-describedby when the slot they name (Label, Description, FieldError) is not rendered',
+  'regenerated-ids': 'RAC collections rebuild their items on the client, so useId ids and generated keys change; every reference keeps the same structure',
+} as const;
+
+const fired = new Map<string, number>();
+const fire = (name: string) => fired.set(name, (fired.get(name) ?? 0) + 1);
+
+const IDREFS = new Set(['aria-labelledby', 'aria-describedby', 'aria-controls', 'aria-activedescendant', 'aria-owns', 'aria-details', 'aria-errormessage', 'for', 'headers']);
+const GENERATED = /react-aria-[_A-Za-z0-9]+/g;
+
+/** A tree's generated ids, numbered in document order, and the set of ids present. */
+function idIndex(root: Element) {
+  const order = new Map<string, number>();
+  const present = new Set<string>();
+  for (const el of root.querySelectorAll('[id], [data-key]')) {
+    for (const value of [el.id, el.getAttribute('data-key') ?? '']) {
+      if (el.id === value && value) present.add(value);
+      for (const token of value.match(GENERATED) ?? []) if (!order.has(token)) order.set(token, order.size);
+    }
+  }
+  return { present, canon: (value: string) => value.replace(GENERATED, (t) => `#${order.get(t) ?? t}`) };
+}
+
+type Index = ReturnType<typeof idIndex>;
+
+/** Explains an id-valued difference by the two id rules, or returns false. */
+function explainIds(d: Difference, a: Index, b: Index): boolean {
+  if (d.attribute !== 'id' && d.attribute !== 'data-key' && !IDREFS.has(d.attribute)) return false;
+  const refs = (value: string | null, index: Index) => {
+    const all = (value ?? '').split(/\s+/).filter(Boolean);
+    const kept = IDREFS.has(d.attribute) ? all.filter((id) => index.present.has(id)) : all;
+    return { dropped: all.length - kept.length, raw: kept.join(' '), canon: index.canon(kept.join(' ')) };
+  };
+  const x = refs(d.before, a);
+  const y = refs(d.after, b);
+  if (x.canon !== y.canon) return false;
+  if (x.dropped || y.dropped) fire('dangling-idrefs');
+  if (x.raw !== y.raw) fire('regenerated-ids');
+  return true;
+}
+
+/** Inline style as its parsed declarations in a fixed order (serialisation order is not content). */
+function declarations(el: HTMLElement): string {
+  return el.style.cssText.split(';').map((d) => d.trim()).filter(Boolean).sort().join('; ');
+}
+
+/** Attribute and text differences between two trees walked in parallel; style compared as parsed CSS. */
+function differences(a: Element, b: Element, staticIds: Set<string>, out: Difference[] = []): Difference[] {
+  if (a.tagName !== b.tagName) {
+    out.push({ element: b, staticIds, attribute: '<tag>', before: a.tagName, after: b.tagName });
+    return out;
+  }
+  for (const attribute of new Set([...a.getAttributeNames(), ...b.getAttributeNames()])) {
+    const value = (el: Element) => (attribute === 'style' && el.hasAttribute('style') ? declarations(el as HTMLElement) : el.getAttribute(attribute));
+    const before = value(a);
+    const after = value(b);
+    if (before !== after) out.push({ element: b, staticIds, attribute, before, after });
+  }
+  // Comment nodes are React's text separators in server HTML, not content.
+  const text = (el: Element) =>
+    [...el.childNodes].map((n) => (n.nodeType === Node.ELEMENT_NODE ? '<>' : n.nodeType === Node.TEXT_NODE ? n.textContent : '')).join('');
+  if (text(a) !== text(b)) out.push({ element: b, staticIds, attribute: '<children>', before: text(a), after: text(b) });
+  else for (let i = 0; i < a.children.length; i++) differences(a.children[i]!, b.children[i]!, staticIds, out);
+  return out;
+}
+
+afterEach(() => {
+  document.body.innerHTML = '';
+});
+
+/** Server-render a component, hydrate it, and return hydration errors plus the differences no declaration explains. */
+async function hydrate(Component: () => ReactNode) {
+  const html = renderToString(<Component />);
+  const reference = document.createElement('div');
+  reference.innerHTML = html;
+  const container = document.createElement('div');
+  container.innerHTML = html;
+  document.body.append(container);
+  const errors: string[] = [];
+  const spy = vi.spyOn(console, 'error').mockImplementation((...args) => { errors.push(String(args[0]).slice(0, 200)); });
+  await act(async () => {
+    hydrateRoot(container, <Component />);
+  });
+  spy.mockRestore();
+  const a = idIndex(reference);
+  const b = idIndex(container);
+  const unexplained = differences(reference, container, a.present).filter((d) => {
+    const rule = MUTATIONS.find((m) => m.matches(d));
+    if (rule) fire(rule.name);
+    return !rule && !explainIds(d, a, b);
+  });
+  return {
+    errors,
+    unexplained: unexplained.map((d) => `<${d.element.tagName.toLowerCase()} data-slot="${d.element.getAttribute('data-slot') ?? ''}"> ${d.attribute}: ${d.before} → ${d.after}`),
+  };
+}
+
+describe('CF-25: server render equals hydrated DOM for every ui-v2 story', () => {
+  it('negative: an undeclared attribute set after hydration is reported', async () => {
+    function Late() {
+      const ref = useRef<HTMLDivElement>(null);
+      useLayoutEffect(() => ref.current!.setAttribute('data-late', 'yes'), []);
+      return <div ref={ref} data-slot="late" />;
+    }
+    expect(await hydrate(Late)).toEqual({ errors: [], unexplained: ['<div data-slot="late"> data-late: null → yes'] });
+  });
+
+  for (const story of stories) {
+    it(`${story.title} / ${story.name}`, async () => {
+      expect(await hydrate(story.Component as () => ReactNode)).toEqual({ errors: [], unexplained: [] });
+    });
+  }
+
+  it('every declared post-hydration mutation occurs at least once (no stale declarations)', () => {
+    for (const name of [...MUTATIONS.map((m) => m.name), ...Object.keys(ID_RULES)]) expect([name, fired.get(name) ?? 0]).not.toEqual([name, 0]);
+  });
+});

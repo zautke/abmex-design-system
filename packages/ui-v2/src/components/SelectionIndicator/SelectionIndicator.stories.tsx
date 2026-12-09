@@ -15,6 +15,9 @@ const meta = preview.meta({
           <Tabs.Tab key={t} id={t} className="relative data-selected:bg-transparent">{t}<SelectionIndicator {...args} /></Tabs.Tab>
         ))}
       </Tabs.List>
+      <Tabs.Panels>
+        {['Overview', 'Activity', 'Settings'].map((t) => <Tabs.Panel key={t} id={t}>{t} panel</Tabs.Panel>)}
+      </Tabs.Panels>
     </Tabs>
   ),
 });
