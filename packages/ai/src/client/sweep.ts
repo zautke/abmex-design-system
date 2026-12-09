@@ -8,8 +8,15 @@ export const turnLockName = (turnId: string): string => `abmex-ai:turn:${turnId}
  * Hold the turn lock for the whole turn (plan C13). Acquire it BEFORE appending `turn.started`;
  * the sweep can then never close a running turn.
  */
+// ponytail: without Web Locks, turns held in this JS context only; no cross-tab exclusion there (none is possible without locks).
+const heldWithoutLocks = new Set<string>();
+const hasLocks = (): boolean => typeof navigator !== 'undefined' && !!navigator.locks;
+
 export function withTurnLock<T>(turnId: string, run: () => Promise<T>): Promise<T> {
-  if (typeof navigator === 'undefined' || !navigator.locks) return run();
+  if (!hasLocks()) {
+    heldWithoutLocks.add(turnId);
+    return run().finally(() => heldWithoutLocks.delete(turnId));
+  }
   return navigator.locks.request(turnLockName(turnId), run) as Promise<T>;
 }
 
@@ -45,9 +52,9 @@ export async function sweepInterrupted(log: Log, conversationId: string, now = D
       await log.append(events);
       return true;
     };
-    const closed = await (typeof navigator !== 'undefined' && navigator.locks
+    const closed = await (hasLocks()
       ? navigator.locks.request(turnLockName(turn.turnId), { ifAvailable: true }, async (lock) => (lock ? closeIfOpen() : false))
-      : closeIfOpen());
+      : heldWithoutLocks.has(turn.turnId) ? false : closeIfOpen());
     (closed ? result.closed : result.skippedHeld).push(turn.turnId);
   }
   return result;

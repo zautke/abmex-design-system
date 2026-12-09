@@ -227,7 +227,10 @@ export function reduceKv(state: KvView, row: LogEventRow): KvView {
   const p = row.payload as Record<string, unknown>;
   if (!known(row)) {
     // skipped, cursor still advances
-  } else if (row.type === 'kv.set') state.values[String(p.key)] = p.value;
+  } else if (row.type === 'kv.set') {
+    // Own data property, so a key such as `__proto__` is stored rather than invoking the prototype setter.
+    Object.defineProperty(state.values, String(p.key), { value: p.value, enumerable: true, writable: true, configurable: true });
+  }
   else if (row.type === 'kv.deleted') delete state.values[String(p.key)];
   else if (row.type === 'kv.snapshot') state.values = { ...(p.state as Record<string, unknown>) };
   state.throughSeq = row.seq;

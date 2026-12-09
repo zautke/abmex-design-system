@@ -1,8 +1,9 @@
 // @vitest-environment node
 import 'fake-indexeddb/auto';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { ConversationCreated, KvSet, MessageAppended, TurnStarted, aggregateFor, makeEvent } from '../src/index.js';
-import { Broadcast, createClient, foldConversation, foldConversationList, Log, sweepInterrupted } from '../src/client/index.js';
+import { Broadcast, createClient, foldConversation, foldConversationList, Log, sweepInterrupted, withTurnLock } from '../src/client/index.js';
+import { reduceKv } from '../src/client/fold.js';
 import { createApp, createSqliteStore } from '../src/gateway/index.js';
 
 const SECRET = 'test-secret-test-secret';
@@ -143,5 +144,37 @@ describe('client ⇄ gateway', () => {
     expect(view.anomalies).toEqual([{ seq: 3, reason: 'unknown conversation.cleared@2' }]);
     expect(view.throughSeq).toBe(3);
     client.close();
+  });
+  it('stores a kv key named __proto__ as an own setting', () => {
+    const row = (seq: number, type: string, payload: unknown) => ({ seq, type, v: 1, aggregate: 'app:', ts: seq, payload }) as never;
+    const view = reduceKv({ values: {}, throughSeq: 0 }, row(1, 'kv.set', { key: '__proto__', value: 'x' }));
+    expect(Object.getOwnPropertyDescriptor(view.values, '__proto__')?.value).toBe('x');
+    expect(Object.getPrototypeOf(view.values)).toBe(Object.prototype);
+    expect(reduceKv(view, row(2, 'kv.deleted', { key: '__proto__' })).values).toEqual({});
+  });
+
+  it('without Web Locks, the sweep skips a turn held by withTurnLock in this context', async () => {
+    vi.stubGlobal('navigator', { ...globalThis.navigator, locks: undefined });
+    try {
+      const { client } = await harness('t7');
+      const conv = aggregateFor.conversation('c1');
+      await client.append(
+        [
+          makeEvent(ConversationCreated, conv, { conversationId: 'c1', title: 'A' }, 1),
+          makeEvent(MessageAppended, conv, { conversationId: 'c1', messageId: 'a1', role: 'assistant', turnId: 't1' }, 2),
+          makeEvent(TurnStarted, conv, { conversationId: 'c1', turnId: 't1', userMessageId: 'u1', assistantMessageId: 'a1', model: { provider: 'ollama', model: 'x' } }, 3),
+        ],
+        { push: false },
+      );
+      let release!: () => void;
+      const running = withTurnLock('t1', () => new Promise<void>((r) => (release = r)));
+      expect(await sweepInterrupted(client.log, 'c1', 10)).toEqual({ closed: [], skippedHeld: ['t1'] });
+      release();
+      await running;
+      expect((await sweepInterrupted(client.log, 'c1', 11)).closed).toEqual(['t1']);
+      client.close();
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });

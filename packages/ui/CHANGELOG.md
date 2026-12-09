@@ -19,6 +19,7 @@ Ships the `@abmex/ai` work first stamped 0.16.0 on its branch; 0.16.0 was never 
 - `@abmex/ai/react`: every hook (`useConversation`, `useConversationList`, `useKv`, `usePending`) serializes its refolds through one queue, so an older read never overwrites a newer view, and `useConversation` still refolds on appends that arrive after the first fold.
 - `@abmex/ai/client`: `Log.append` aborts its transaction when a row cannot be stored (for example a `DataCloneError`), so no earlier row of the batch commits.
 - `@abmex/ai/client`: `push()` advances the cursor only on an explicit integer `ackedSeq`; a 200 without one (`{}`, an HTML page) is a `decode` error. `Log.append` recomputes every hash and refuses a supplied hash that does not match. Folds skip a `type@v` outside the catalogue (a conversation records it as an anomaly) instead of reading it as v1.
+- `@abmex/ai/client`: a `kv.set` for the key `__proto__` is stored as an own setting instead of changing the folded object's prototype. Without Web Locks, `sweepInterrupted` skips a turn that `withTurnLock` holds in the same context instead of interrupting it mid-stream.
 - `@abmex/ai/gateway`: the `abmex-ai-gateway` bin starts when invoked through the `node_modules/.bin` symlink. The Postgres store binds `x-abmex-ctx` per request, so overlapping requests no longer mislabel each other's rows.
 
 ### Internal
