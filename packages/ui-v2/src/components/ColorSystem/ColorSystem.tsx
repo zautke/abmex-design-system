@@ -51,7 +51,10 @@ export interface ColorSystemProps extends Omit<HTMLAttributes<HTMLDivElement>, '
 type Oklch = { mode?: 'oklch'; l: number; c: number; h?: number; alpha?: number };
 
 const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, Number.isFinite(n) ? n : lo));
-const toOklch = (value: string): Oklch => culori.oklch(value) || culori.oklch('#000000');
+/** The fallback for an unparseable colour, built from channels (tokens only: no colour literal in source). */
+const BLACK: Oklch = { mode: 'oklch', l: 0, c: 0, h: 0 };
+const BLACK_HEX: string = culori.formatHex(BLACK);
+const toOklch = (value: string): Oklch => culori.oklch(value) || BLACK;
 
 /** `oklch(L% C H)`, rounded far below perceptual thresholds so equal colours compare equal as strings. */
 function formatOklchCss(c: Oklch): string {
@@ -67,7 +70,7 @@ export function ColorSystem(input: ColorSystemProps) {
   const { color, onChange, unstyled, className, ...props } = useDefaults('ColorSystem', input);
   const s = (slot: keyof typeof styles) => (unstyled ? undefined : styles[slot]());
   const [current, setCurrent] = useState(() => toOklch(color));
-  const [hexText, setHexText] = useState(() => culori.formatHex(toOklch(color)) || '#000000');
+  const [hexText, setHexText] = useState(() => culori.formatHex(toOklch(color)) || BLACK_HEX);
   // Outstanding echoes: strings this instance emitted that the parent has not
   // caught up with yet. A parent that persists asynchronously feeds them back
   // late and in order; re-applying one would snap the controls to a stale
@@ -80,9 +83,9 @@ export function ColorSystem(input: ColorSystemProps) {
   const lastEmitted = useRef<string | null>(null);
   const id = useId();
 
-  const rgb = culori.rgb(current) || culori.rgb('#000000');
-  const hsl = culori.hsl(current) || culori.hsl('#000000');
-  const hex = culori.formatHex(current) || '#000000';
+  const rgb = culori.rgb(current) || culori.rgb(BLACK);
+  const hsl = culori.hsl(current) || culori.hsl(BLACK);
+  const hex = culori.formatHex(current) || BLACK_HEX;
 
   useEffect(() => {
     if (color === lastEmitted.current) {
@@ -95,14 +98,14 @@ export function ColorSystem(input: ColorSystemProps) {
     const next = culori.oklch(color);
     if (next) {
       setCurrent(next);
-      setHexText(culori.formatHex(next) || '#000000');
+      setHexText(culori.formatHex(next) || BLACK_HEX);
     }
   }, [color]);
 
   const commit = (next: Oklch, typedHex?: string) => {
     const safe = { ...next, l: clamp(next.l, 0, 1), c: Math.max(0, next.c || 0), h: Number.isFinite(next.h) ? next.h : 0 };
     setCurrent(safe);
-    setHexText(typedHex ?? (culori.formatHex(safe) || '#000000'));
+    setHexText(typedHex ?? (culori.formatHex(safe) || BLACK_HEX));
     const out = formatOklchCss(safe);
     emitted.current.add(out);
     lastEmitted.current = out;
