@@ -1,6 +1,7 @@
 // @vitest-environment node
-import { describe, expect, it } from 'vitest';
-import { emptyConversation, reduceConversation, reduceKv, type ConversationView } from '../src/client/fold.js';
+import { describe, expect, it, vi } from 'vitest';
+import { emptyConversation, foldConversationList, reduceConversation, reduceKv, type ConversationListCache, type ConversationView } from '../src/client/fold.js';
+import type { Log } from '../src/client/log.js';
 import type { LogEventRow } from '../src/client/db.js';
 
 const row = (seq: number, type: string, payload: unknown, aggregate = 'conv:c1'): LogEventRow => ({ seq, aggregate, type, v: 1, ts: seq, payload, hash: 'h' }) as LogEventRow;
@@ -58,5 +59,20 @@ describe('folds', () => {
     expect(m.parts[1]).toMatchObject({ state: 'interrupted' });
     expect(view.anomalies.map((a) => a.seq)).toEqual([9, 10, 11]);
     expect(view.anomalies[0]!.reason).toBe('part.delta after terminal for turn t1');
+  });
+});
+
+describe('conversation list', () => {
+  it('reads only rows newer than each cached cursor on later calls', async () => {
+    const rows = [row(1, 'conversation.created', { conversationId: 'c1', title: 'A' }), row(2, 'message.appended', { conversationId: 'c1', messageId: 'm1', role: 'user', text: 'x' })];
+    const readAggregate = vi.fn(async (_aggregate: string, after = 0) => rows.filter((r) => r.seq > after));
+    const log = { aggregates: async () => ['conv:c1'], readAggregate } as unknown as Log;
+    const cache: ConversationListCache = new Map();
+    expect(await foldConversationList(log, cache)).toEqual([{ conversationId: 'c1', title: 'A', updatedAt: 2, deleted: false }]);
+    rows.push(row(3, 'conversation.renamed', { conversationId: 'c1', title: 'B', source: 'manual' }));
+    expect(await foldConversationList(log, cache)).toEqual([{ conversationId: 'c1', title: 'B', updatedAt: 3, deleted: false }]);
+    expect(readAggregate).toHaveBeenLastCalledWith('conv:c1', 2);
+    rows.push(row(4, 'conversation.deleted', { conversationId: 'c1' }));
+    expect(await foldConversationList(log, cache)).toEqual([]);
   });
 });

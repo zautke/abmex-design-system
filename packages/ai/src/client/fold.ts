@@ -244,25 +244,31 @@ export async function foldConversationFrom(log: Log, state: ConversationView): P
   return rows.reduce(reduceConversation, { ...state, messages: [...state.messages], turns: { ...state.turns }, anomalies: [...state.anomalies] });
 }
 
-/** Conversation list: one light fold per conversation aggregate (title/updatedAt/deleted only). */
-export async function foldConversationList(log: Log): Promise<ConversationSummary[]> {
-  const aggregates = await log.aggregates(AGGREGATE_PREFIX.conversation);
+/** Per-aggregate summaries and cursors for `foldConversationList`; keep one per subscriber. */
+export type ConversationListCache = Map<string, ConversationSummary & { throughSeq: number }>;
+
+/**
+ * Conversation list: one light fold per conversation aggregate (title/updatedAt/deleted only). Pass
+ * the same `cache` on every call and each aggregate reads only rows newer than its cached cursor, so a
+ * streamed delta costs one empty range read per other conversation, never a reread of the history.
+ */
+export async function foldConversationList(log: Log, cache: ConversationListCache = new Map()): Promise<ConversationSummary[]> {
   const out: ConversationSummary[] = [];
-  for (const aggregate of aggregates) {
-    const rows = await log.readAggregate(aggregate);
-    let title = 'New Chat';
-    let updatedAt = 0;
-    let deleted = false;
-    for (const r of rows) {
+  for (const aggregate of await log.aggregates(AGGREGATE_PREFIX.conversation)) {
+    const conversationId = aggregate.slice(AGGREGATE_PREFIX.conversation.length);
+    const c = { ...(cache.get(aggregate) ?? { conversationId, title: 'New Chat', updatedAt: 0, deleted: false, throughSeq: 0 }) };
+    for (const r of await log.readAggregate(aggregate, c.throughSeq)) {
+      c.throughSeq = r.seq;
       if (!known(r)) continue;
       const p = r.payload as Record<string, unknown>;
-      if (r.type === 'conversation.created' || r.type === 'conversation.renamed') title = String(p.title ?? title);
-      if (r.type === 'conversation.deleted') deleted = true;
-      updatedAt = Math.max(updatedAt, r.ts);
+      if (r.type === 'conversation.created' || r.type === 'conversation.renamed') c.title = String(p.title ?? c.title);
+      if (r.type === 'conversation.deleted') c.deleted = true;
+      c.updatedAt = Math.max(c.updatedAt, r.ts);
     }
-    out.push({ conversationId: aggregate.slice(AGGREGATE_PREFIX.conversation.length), title, updatedAt, deleted });
+    cache.set(aggregate, c);
+    if (!c.deleted) out.push({ conversationId, title: c.title, updatedAt: c.updatedAt, deleted: false });
   }
-  return out.filter((c) => !c.deleted).sort((a, b) => b.updatedAt - a.updatedAt);
+  return out.sort((a, b) => b.updatedAt - a.updatedAt);
 }
 
 export interface KvView {

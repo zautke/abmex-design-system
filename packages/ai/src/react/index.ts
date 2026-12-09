@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import type { Client } from '../client/client.js';
-import { emptyConversation, foldConversationFrom, foldConversationList, foldKv, type ConversationSummary, type ConversationView, type KvView } from '../client/fold.js';
+import { emptyConversation, foldConversationFrom, foldConversationList, foldKv, type ConversationListCache, type ConversationSummary, type ConversationView, type KvView } from '../client/fold.js';
 import { AGGREGATE_PREFIX } from '../events.js';
 
 /**
@@ -58,8 +58,9 @@ export function useConversationList(client: Client | undefined): ConversationSum
   useEffect(() => {
     if (!client) return;
     let alive = true;
+    const cache: ConversationListCache = new Map();
     const refold = serial(async () => {
-      const l = await foldConversationList(client.log);
+      const l = await foldConversationList(client.log, cache);
       if (alive) setList(l);
     }, () => alive);
     refold();
