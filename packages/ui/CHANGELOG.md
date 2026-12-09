@@ -1,5 +1,20 @@
 # @abmex/ui
 
+## 0.17.0
+
+### Changed
+
+- `@abmex/themes`: every length token is in rem (16px = 1rem): type sizes and line heights, spacing, radius, border and ring widths, tab geometry, shadow offsets and blurs, keyframe distances. Computed values are unchanged at a 16px root (31,054 values compared in headless Chrome); a reader who changes the browser's root font size now scales the system with it. The one px exception is the `--border-width` hairline, recorded in `TOKENS.md` ("Units"). Native Swift output is unchanged.
+- `@abmex/ui`: its arbitrary px values and literal px lengths are rem; the package source carries no px literal.
+
+### Added
+
+- Storybook: controls on every story (react-docgen-typescript; 0 of 457 stories without controls, checked by `pnpm test:storybook`), Docs pages for every component, and the `ABMEX/UI` group for `@abmex/ui` stories beside Tokens and Theme. The vendored React Aria kit's px lengths are rewritten to rem at build time; its files stay unedited.
+
+### Internal
+
+- `tests/package-css.test.mjs` fails on any px length in the built theme CSS except listed exceptions, and on any literal px in `@abmex/ui` source. The governance ratchet's text-below-11px rule counts rem sizes as well as px.
+
 ## 0.15.0
 
 ### Added
