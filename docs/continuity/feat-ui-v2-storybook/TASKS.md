@@ -1,17 +1,13 @@
 # Tasks — feat/ui-v2-storybook
 
-- [x] Design written, builder-checked, owner changes applied (5c4ec24, 50e2642, fe58f08)
-- [x] Draft PR #34 into development
-- [x] Contract 1.0 drafted (b25e5de), owner rulings OD-1..7 recorded and applied (4edaf69, 3145789), phase-D rules recorded (058ab69)
-- [x] ui-v2 scaffold, foundation, Button, Disclosure (d212c5e)
-- [x] First 14 components and their standalone pieces (156c213, fe7396b, 94f557e, 61e3d31, 724f4a3)
-- [x] Remaining RAC set except Toast (59a4d11, 8d1d20c, 27ca107, e3f4002, f2ba83e, 1caa3d7, 43f2d4f, cc8b3ee, a6cd7aa)
-- [x] Generic dependency-free components (ec6ed5a)
-- [x] Gaps: LoadMoreItem parts ×5, Calendar Month/Year pickers, Sheet full width (6d4d023)
-- [x] Checks in pnpm check: axe per story both modes (CF-16), SSR = hydrated per component (CF-25), story-index count (23597d5)
-- [x] Toast (alpha, src/experimental, @abmex/ui-v2/experimental/Toast): ToastRegion (.List), Toast (.Content, .Title, .Description, .Close), ToastQueue
-- [x] CodeBlock, MarkdownRenderer, ThemeEditor, ColorSystem (+ deps, subpaths, PR description note) (4df9eac, 2e3988d, 4aae86f, 3548597, 13da312)
-- [x] Contract: CCC-6 naming rule and ButtonGroup/SegmentedControl mapping note (0bbba70)
-- [ ] kb CCC append (lead writes, text in contract section 15)
-- [ ] Phase A, B; phase E after PR #8
-- [ ] Owner's-Chrome live run per release protocol before merge
+- [x] Design, contract 1.0 (OD-1..7), CCC refinement in kb
+- [x] ui-v2: every RAC 1.23.0 export, generic components, Toast alpha /experimental, gaps closed
+- [x] Checks: axe styled+unstyled, SSR=hydrated, story index, controls, code snippet, 120-line rule, abmex-* className docgen
+- [x] 0.17.0 released (PR #35); 0.18.0 released (PR #8, @abmex/ai)
+- [x] ABMEX/AI group with 32 v1 stories (`039eac9`); Storybook MCP (`3c12a45`, `5c820fa`); className docs fix (`b91228e`)
+- [ ] Merge development 0.18.0 into feat/ui-v2-storybook
+- [ ] Owner: three foundation questions; ABMEX/AI placement of the 15 kept in UI
+- [ ] Phase E: rebuild AI components in @abmex/ai on ui-v2
+- [ ] Owner's-Chrome live run of PR #34; ready for review; merge; release 0.19.0; records; adagio redeploy
+- [ ] Owner approves `storybook-mcp` in Claude Code
+- [ ] Follow-ups: ImageTile badge contrast (dark Phosphor); ToolsPanel key fields light grey in CEV dark (unchecked); Phosphor reset selector so it can nest inside CEV (themes change); inline Dialog `aria-describedby` check in a real browser; flaky-under-load vitest timeouts (ScrollableTabStrip, ComboBox, DateRangePicker at 5 s); `tests/browser/tabs.test.mjs` known failure `140 !== 5000`; optional `pnpm storybook:deploy`; published-Storybook MCP needs `@storybook/mcp` handler (nginx can't serve /mcp)

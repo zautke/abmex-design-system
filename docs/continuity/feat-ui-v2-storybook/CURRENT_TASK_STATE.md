@@ -1,22 +1,25 @@
 # Current task state — feat/ui-v2-storybook
 
-Updated: 2026-12-08 (largo; lead Claude Fable 5.2; implementation agent Claude Opus 5.5 "contract-v1")
+Updated: 2026-12-09 ~23:00 MST (largo; lead Claude Fable 5.2). Written before compaction on the owner's order.
 
 ## Resume here
 
-- **Base Component Contract 1.0 approved** by the owner 2026-12-08 with rulings OD-1 to OD-7 (`docs/decisions/base-component-contract-1.0.md`, section 16). Lead calls since: part naming rule (RAC slot name when RAC routes the part through a slot, else the component's name) and element-less RAC triggers re-exported unchanged; both recorded in contract section 5 / CCC-6.
-- **Phase D in progress** in `packages/ui-v2` (`@abmex/ui-v2` 0.15.0, RAC 1.23.0 exact). 85 component folders plus experimental/Toast; every RAC 1.23.0 export has a counterpart (Toast alpha, only at @abmex/ui-v2/experimental/Toast, tracking UNSTABLE_ upstream); story checks (axe both modes, SSR = hydrated, story index) in pnpm check; CodeBlock, MarkdownRenderer, ColorSystem, ThemeEditor done behind own subpaths (13da312); PR #34 description rewritten. Commits, oldest first: d212c5e, 3145789, 156c213, fe7396b, 94f557e, 61e3d31, 724f4a3, 59a4d11, 8d1d20c, 27ca107, e3f4002, f2ba83e, 1caa3d7, 43f2d4f, cc8b3ee, a6cd7aa, ec6ed5a (contract docs: b25e5de, 4edaf69, 058ab69).
-- **Lead orders (2026-12-08), in this sequence:** (4) close gaps: LoadMoreItem parts (ListBox, GridList, Menu, Table, Tree), CalendarMonthPicker/YearPicker parts, bottom Sheet full width, axe scan over every ui-v2 story in both modes (CF-16), server-render-equals-hydrated per component (CF-25), story-index count check, all wired into `pnpm check`; (3) Toast as ABMEX Toast (stable names, later ruled: lifecycle alpha, exported only under /experimental, lifecycle.note records UNSTABLE_; RAC id exceptions accepted (SPEC CF-25); palette engine stays at ThemeEditor (D3)); (1) CodeBlock, MarkdownRenderer (react-syntax-highlighter 16.1.1, react-markdown 10.1.0, remark-gfm 4.0.1), ThemeEditor, ColorSystem (culori 4.0.2, react-colorful 5.7.0), each heavy dependency behind its own subpath; PR description records that the owner's placement ruling covers this class 2 addition; (2) note in the contract that v1 ButtonGroup/SegmentedControl map to ToggleButtonGroup/Toolbar.
-- Report to the lead every four components.
+- **development** is at `63d45b0` = **0.18.0** (PR #8 `@abmex/ai` 0.1.0 persistence package merged today). 0.17.0 = PR #35 (rem tokens, Storybook controls, ABMEX/UI group). 0.16.0 was never released.
+- **PR #34** `feat/ui-v2-storybook` (this worktree, `/Volumes/FLOUNDER/dev/abmex-ui-v2`), head `b91228e`, **draft**, not merged. Contains: Base Component Contract 1.0 (approved, OD-1..7), `@abmex/ui-v2` (every RAC 1.23.0 export + generic components, 0.17.0 lockstep), Toast alpha under `/experimental`, story checks (axe styled+unstyled, SSR=hydrated, story index, controls, code snippet, 120-line snippet rule, abmex-* className docgen check), code panel on every story, ABMEX/AI group (32 v1 stories moved, `039eac9`), Storybook MCP (`@storybook/addon-mcp` 11.0.3, `3c12a45`), `.mcp.json` project registration (`5c820fa`).
+- **Next steps, in order:**
+  1. Merge `origin/development` (0.18.0, brings `packages/ai`) into this branch; resolve; `pnpm check` + `pnpm test:storybook`.
+  2. Get the owner's answers (below), apply them in the foundation (`packages/ui-v2/src/contract/`).
+  3. **Phase E:** rebuild the AI-domain components in `@abmex/ai` (`packages/ai/src/components/<Name>/`) from `@abmex/ui-v2` parts; each replaces its v1 story under `ABMEX/AI/<Family>`. Implementation by a Claude Opus agent, monitored.
+  4. Owner's-Chrome live run of PR #34, mark ready, review bots, merge, release (next MINOR = 0.19.0), all release record surfaces, redeploy the adagio container.
 
-## Pending owner questions (may change the foundation later; keep that code isolated in `src/contract/contract.tsx`)
+## Open owner questions
 
-1. Defaults: per-component contexts (as S2 does) vs the one `ComponentDefaultsProvider`.
-2. `abmex-*` classes: identity-only hooks (current) vs carrying the look through a shipped stylesheet (HeroUI v3 model).
-3. Styling surface: RAC `className`/`style`/`render` pass-through (current) vs a restricted styles API.
+1. **Foundation (gate PR #34 merge):** (a) defaults: per-component contexts (S2 model, lead recommends) vs the global `ComponentDefaultsProvider`; (b) `abmex-*` classes identity-only (recommended) vs shipped stylesheet; (c) `className`/`style`/`render` pass-through (recommended) vs restricted styles API.
+2. **ABMEX/AI placement:** the lexicon rule kept 15 Merlyn components in ABMEX/UI (CodeBlock, FileList, ImageGallery, ImageTile, JsonInspectorRow, MarkdownRenderer, ScrollResumeButton, SystemNoticeRow, TaskList, ApprovalRequest, CornerRemoveButton, SecretsList, SecretKeyInput, JsonConfigEditor, useReadlineKeys). Lead suggests moving ApprovalRequest, TaskList, SystemNoticeRow to AI; owner has not answered.
 
 ## Running / environment
 
-- Storybook dev server on largo :43188 serves this worktree (`/Volumes/FLOUNDER/dev/abmex-ui-v2`); the owner watches it. Not started by the implementation agent; do not stop it.
-- Browser checks so far: headless isolated Chrome profile (chrome-devtools-isolated), not the owner's Chrome.
-- adagio sshd was unreachable earlier on 2026-12-08; container deploys wait for it.
+- **Storybook dev server on largo :43188** (pid 51210, detached nohup, started by the ai-stories agent from this worktree; log `apps/storybook/.storybook-dev.log`, git-excluded locally). Serves `/mcp` (Storybook MCP). Owner uses it; leave it up.
+- **adagio container** `abmex-storybook` at `http://adagio.local:43189` serves **0.17.0** (redeployed 2026-12-09). adagio sshd works again. Deploy: build on largo, then `docker --context adagio-ssh compose up -d --build` in `apps/storybook` with a temporary `DOCKER_CONFIG` containing only `cli-plugins/docker-compose` and `contexts` (the user's `~/.docker/config.json` names a missing `osxkeychain` helper; `cli-plugins/docker-buildx` is a dangling OrbStack link).
+- No agents running. All other worktrees for this effort removed (`abmex-docgen-rem`, `abmex-pr8`).
+- Claude Code: project MCP `storybook-mcp` → `http://localhost:43188/mcp` is **pending the owner's approval** in Claude Code.

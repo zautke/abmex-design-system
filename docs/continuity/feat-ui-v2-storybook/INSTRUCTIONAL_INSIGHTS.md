@@ -5,3 +5,6 @@
 - **Docs-page preview frames need the story's tokens:** Storybook paints `.sbdocs-preview` white; give it `var(--bg)`/`var(--fg)` from `<html>`'s `data-mode`/`data-theme`.
 - **Ask about the deliverable, not the wording.** "No components in ABMEX" meant "ABMEX should mirror React Aria", not an empty sidebar; checking the live index first avoided chasing a non-bug.
 - **Builder check pays:** a fresh-agent read of the design surfaced publish wiring for a new package that `ai` depends on, vendored px volume (895 values) and proxy write exposure — none were in the first draft.
+- **Agent messages cross:** a subagent's idle report often predates the lead's latest instruction. Before resending, check the worktree (`git log`, `git status`) for whether the instruction landed; resend at most once with a one-line wake.
+- **Regression tests for review fixes:** prove each test fails on the old code by stashing only the source file, running the test, then restoring. Cheap and convincing in the PR reply.
+- **Version stamps on long-lived PRs go stale:** when development moves past a PR's stamped version, merge development into the PR and restamp to the next unclaimed MINOR; say so in the changelog.

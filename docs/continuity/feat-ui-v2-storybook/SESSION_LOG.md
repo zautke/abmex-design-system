@@ -1,5 +1,13 @@
 # Session log — feat/ui-v2-storybook (newest first)
 
+## 2026-12-09 — lead Claude Fable 5.2, largo (session 92688b21, continued)
+
+- Docgen/rem PR #35 → 0.17.0 (`3aeffca`), live run in owner's Chrome; adagio container redeployed to 0.17.0 after sshd returned.
+- Contract agent finished phase D (Toast moved to /experimental as alpha; RAC id exceptions accepted; palette stays in ThemeEditor), merged development 0.17.0 into PR #34 (`89e2dd6`).
+- Owner orders: code block on every story (`e803e79`, `fa785e4` with 120-line rule); ABMEX/AI group with the Merlyn components (`039eac9`: 32 moved, 15 kept in UI by the lexicon rule, owner question open); Storybook MCP (`3c12a45`, `.mcp.json` `5c820fa`); className docs show abmex-* (`b91228e`).
+- Owner: confirm adagio pushed, then merge PR #8 first. adagio `feat/ai-persistence` matched origin; merged development, stamped 0.18.0 (`d8aac0d`); fixed 3 Graphify + 1 Codex findings myself (`74d1a9e`, `d1ddf1f`), pr8-review agent fixed 10 Copilot + 1 Codex (`f6f1a2e`, `757a4fd`, `2273a45`, `b4b9ae1`, `6e5dbdc`); Codex clean; merged `63d45b0` = 0.18.0; all release records written.
+- Research note in kb: `projects/shared-design-system/research/research-how-a-base-component-is-composed-on-react-aria-sota-2026-12-08`.
+
 ## 2026-12-08 — lead Claude Fable 5.2, largo (session 92688b21)
 
 - Owner asked (2026-12-07 night): ABMEX has "no components" (meaning: should mirror React Aria), typography/everything in rem and responsive, docgen controls everywhere, a kb Styleguide via a KbNote component.
