@@ -1,0 +1,30 @@
+{
+  "$schema": "../../../../../specification/checks/manifest.schema.json",
+  "name": "MarkdownRenderer",
+  "package": "@abmex/ui-v2",
+  "entry": "@abmex/ui-v2/MarkdownRenderer",
+  "kind": "compound",
+  "composes": ["CodeBlock", "Heading", "Link"],
+  "parts": ["markdown-renderer"],
+  "partMap": { "Root": "markdown-renderer" },
+  "options": [
+    { "prop": "unstyled", "values": "boolean", "default": "false", "part": "Root", "note": "ABMEX-owned; drops the element styles and reaches CodeBlock, Heading and Link" },
+    { "prop": "content", "values": "string", "default": "required", "part": "Root", "note": "GitHub-flavoured Markdown" },
+    { "prop": "renderLink", "values": "({ href, children }) => ReactNode | null", "default": "undefined", "part": "Root", "note": "seam: a host-owned link scheme; null falls back to the ABMEX Link" },
+    { "prop": "allowedUrlSchemes", "values": "readonly string[]", "default": "[]", "part": "Root", "note": "schemes passed through react-markdown's URL sanitiser" },
+    { "prop": "components", "values": "react-markdown Components", "default": "undefined", "part": "Root", "note": "react-markdown's element renderers, merged over ABMEX's" }
+  ],
+  "states": { "declared": false, "note": "stateless" },
+  "formParticipation": false,
+  "field": false,
+  "events": { "declared": false, "note": "none of its own" },
+  "lifecycle": { "status": "draft", "a11yReviewed": null },
+  "budget": { "gzipBytes": 2048, "note": "own code only; react-markdown and remark-gfm are dependencies behind this subpath" },
+  "tokens": ["--fg", "--fg-muted", "--border", "--border-strong", "--surface-2", "--success-soft-fg", "--font-mono"],
+  "stories": ["ABMEX/UI-v2/MarkdownRenderer"],
+  "native": { "swiftui": "pending" },
+  "coverage": {
+    "exercises": ["CF-01", "CF-02", "CF-07", "CF-10", "CF-27"],
+    "exempt": { "CF-15": "no dot parts", "CF-21": "ui package", "CF-26": "formParticipation=false", "CF-29": "field=false" }
+  }
+}
