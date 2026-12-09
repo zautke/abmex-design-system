@@ -61,6 +61,13 @@ export default definePreview({
   ],
   parameters: {
     controls: { matchers: { color: /(background|color)$/i } },
+    // Code panel snippets over 120 lines fail test:storybook unless the story
+    // names why (`parameters.longSnippet`). Vendored kit stories cannot carry a
+    // parameter, so their reasons are listed here by story id.
+    longSnippets: {
+      'react-aria-components-gridlist--example':
+        "React Aria's own GridList example, vendored unedited: its full JSX (items, drag and drop, selection) is the snippet.",
+    },
     docs: {
       // Owner order 2026-12-08: every story shows its code. The Code panel sits
       // under every story; Docs pages keep "Show code". `auto` gives live JSX

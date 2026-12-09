@@ -32,6 +32,11 @@ export const MinimalEntries = meta.story({
 });
 
 export const ManyEntries = meta.story({
+  // Thirty generated entries; the snippet shows the shape of one instead of printing all.
+  parameters: { docs: { source: { code: `<TransportLogPanel
+  title="Socket log"
+  entries={entries} // 30 of { id, ts, direction: 'in' | 'out', channel: 'socket', sizeBytes, payload }
+/>` } } },
   args: {
     title: 'Socket log',
     entries: Array.from({ length: 30 }, (_, i) => ({ id: `n${i}`, ts: t0 + i * 250, direction: i % 2 ? 'in' : 'out', channel: 'socket', sizeBytes: 40 + i, payload: { seq: i } })),

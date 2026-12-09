@@ -15,7 +15,14 @@ const swatch = (name: string) => (
   <span style={{ display: 'inline-block', inlineSize: '3rem', blockSize: '1.75rem', background: `var(--${name})`, border: 'var(--border-width) solid var(--border-strong)', borderRadius: 'var(--radius)' }} />
 );
 
-const meta = preview.meta({ title: 'ABMEX/Tokens/Color', parameters: { layout: 'fullscreen' } });
+const meta = preview.meta({
+  title: 'ABMEX/Tokens/Color',
+  parameters: {
+    layout: 'fullscreen',
+    // The rendered token tables run to hundreds of lines of generated JSX; the story's own source is the code to read.
+    docs: { source: { type: 'code' } },
+  },
+});
 
 export const Roles = meta.story({
   args: { category: 'All' },

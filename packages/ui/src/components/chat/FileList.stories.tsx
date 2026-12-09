@@ -42,6 +42,11 @@ export const ActionError = meta.story({ args: { actionError: 'export.zip was not
 export const ReadOnly = meta.story({ args: { onDownload: undefined, onDownloadAll: undefined, status: 'Read only' } });
 
 export const ManyFiles = meta.story({
+  // Thirty generated entries; the snippet shows the shape of one instead of printing all.
+  parameters: { docs: { source: { code: `<FileList
+  entries={entries} // 30 of { id, name: 'chapter-1.md', directory: 'book/', sizeLabel: '3 KB', mime: 'text/markdown' }
+  summary="30 files · 1.4 MB"
+/>` } } },
   args: {
     entries: Array.from({ length: 30 }, (_, i) => ({ id: `f${i}`, name: `chapter-${i + 1}.md`, directory: 'book/', sizeLabel: `${(i + 1) * 3} KB`, mime: 'text/markdown' })),
     summary: '30 files · 1.4 MB',

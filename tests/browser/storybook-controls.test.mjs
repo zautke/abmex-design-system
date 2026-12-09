@@ -5,6 +5,9 @@
 // controls", or whose Code panel is missing, empty, a placeholder ("No code
 // available", `<Story />`, an empty fragment) or names a component it cannot
 // resolve (a minified `$…$export$…` name, "No Display Name").
+// A snippet over MAX_LINES lines fails too, unless the story names why in
+// `parameters.longSnippet` (or, for a vendored story it cannot edit,
+// `parameters.longSnippets[storyId]` from the preview).
 // Stories tagged `negative-fixture` must fail the code check (they prove it can).
 // Build first: `pnpm build-storybook`.
 import { test } from 'node:test';
@@ -37,9 +40,13 @@ if (!(opts.jobs > 0)) { Usage(); process.exit(2); }
 const root = resolve('apps/storybook/storybook-static');
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.png': 'image/png' };
 
-/** Why a Code panel snippet is not real code, or null when it is. */
-function codeProblem(text) {
+const MAX_LINES = 120;
+
+/** Why a Code panel snippet is not real code (or too long without a stated reason), or null when it is fine. */
+function codeProblem(text, longReason) {
   const code = (text ?? '').trim();
+  const lines = code.split('\n').length;
+  if (lines > MAX_LINES && !longReason) return `${lines} lines, over ${MAX_LINES}, and no parameters.longSnippet reason`;
   if (!code) return 'empty';
   if (/^No code available/i.test(code)) return 'placeholder "No code available"';
   if (/^<Story\s*\/>$/.test(code)) return 'placeholder <Story />';
@@ -114,6 +121,11 @@ test('every story in the built Storybook has controls and a code snippet', async
         if (!ok && await panel.getByText('This story has no controls').count()) noControls.push(id);
         else if (!ok) unrendered.push(`${id} (no controls table)`);
         // The Code panel: open its tab, wait for the snippet (it arrives on the channel after render), read it.
+        const longReason = await page.evaluate((storyId) => {
+          const render = document.querySelector('#storybook-preview-iframe')?.contentWindow?.__STORYBOOK_PREVIEW__?.currentRender;
+          const p = render?.id === storyId ? render.story?.parameters : undefined;
+          return p?.longSnippet ?? p?.longSnippets?.[storyId] ?? null;
+        }, id);
         const codeTab = panel.getByRole('tab', { name: /^Code$/ });
         let problem = 'no Code panel';
         if (await codeTab.count()) {
@@ -121,7 +133,7 @@ test('every story in the built Storybook has controls and a code snippet', async
           for (let tries = 0; tries < 20; tries++) {
             const pre = panel.locator('pre');
             snippets[id] = await pre.count() ? await pre.first().innerText() : await panel.innerText().then((t) => (/No code available/i.test(t) ? 'No code available' : ''));
-            problem = codeProblem(snippets[id]);
+            problem = codeProblem(snippets[id], longReason);
             if (!problem) break;
             await page.waitForTimeout(150);
           }
