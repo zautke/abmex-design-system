@@ -87,7 +87,7 @@ function Harness(props: HarnessProps) {
 }
 
 const meta = preview.meta({
-  title: 'ABMEX/Components/InputBarKeyboardHandler',
+  title: 'ABMEX/UI/InputBarKeyboardHandler',
   component: InputBarKeyboardHandler,
   args: {
     streaming: false,

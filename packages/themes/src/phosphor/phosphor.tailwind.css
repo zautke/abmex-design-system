@@ -100,7 +100,7 @@
   --ease-anticipate: var(--ease-anticipate);
   --ease-bounce: var(--ease-bounce);
 
-  /* The smallest text step is 11px. */
+  /* The smallest text step is 0.6875rem (11px at a 16px root). */
   --text-2xs: 0.6875rem;
   --text-2xs--line-height: 1rem;
 }
@@ -132,7 +132,7 @@
   @keyframes shimmer { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
   @keyframes pulse-subtle { 0%, 100% { opacity: 1; } 50% { opacity: 0.8; } }
   @keyframes progress-indeterminate { 0% { transform: translateX(-100%); } 100% { transform: translateX(300%); } }
-  @keyframes shake { 0%, 100% { transform: translateX(0); } 10%, 30%, 50%, 70%, 90% { transform: translateX(-4px); } 20%, 40%, 60%, 80% { transform: translateX(4px); } }
+  @keyframes shake { 0%, 100% { transform: translateX(0); } 10%, 30%, 50%, 70%, 90% { transform: translateX(-0.25rem); } 20%, 40%, 60%, 80% { transform: translateX(0.25rem); } }
 }
 
 /* A looping animation with a 1ms duration would flicker, so the loops stop

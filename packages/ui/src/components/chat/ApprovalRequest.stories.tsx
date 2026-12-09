@@ -3,7 +3,7 @@ import { fn } from 'storybook/test';
 import { ApprovalRequest } from './RichContent';
 
 const meta = preview.meta({
-  title: 'ABMEX/Components/ApprovalRequest',
+  title: 'ABMEX/UI/ApprovalRequest',
   component: ApprovalRequest,
   args: {
     heading: 'Run command?',

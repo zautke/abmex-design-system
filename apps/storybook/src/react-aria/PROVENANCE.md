@@ -21,6 +21,15 @@ Their CSS is placed in a cascade layer and its `prefers-color-scheme: dark`
 queries are neutralised by a build-time transform in `.storybook/main.ts`; the
 colours, radii and fonts come from `../abmex-skin.css`.
 
+The same transform rewrites every `px` length in the kit's CSS as `rem`
+(16px = 1rem, so values compute the same at a 16px root and scale with the
+root font size, like the system's tokens; since 2026-12-08). The build fails if
+a `px` length survives. The kit's TypeScript is not rewritten: four inline
+checkerboard sizes (`16px 16px` in `ColorSlider.tsx` and `ColorSwatch.tsx` of
+both kits) and a few story literals (`Tree`, `GridList`, `Sheet` snap points)
+stay as Adobe wrote them, because a text rewrite of vendored JavaScript could
+change values that components read at run time.
+
 Versions resolved here are exact: `react-aria-components` 1.23.0,
 `react-aria` 3.54.0, `react-stately` 3.52.0, `@internationalized/date` 3.12.4,
 `lucide-react` 0.575.0 (the version `@abmex/ui` already uses).

@@ -120,16 +120,16 @@ export function ColorSystem({ color: initialColor, onChange }: ColorSystemProps)
   };
 
   return (
-    <div className="flex flex-col gap-3 bg-overlay p-3 rounded-xl shadow-overlay border border-border w-[320px] max-w-full" onClick={(e) => e.stopPropagation()}>
+    <div className="flex flex-col gap-3 bg-overlay p-3 rounded-xl shadow-overlay border border-border w-[20rem] max-w-full" onClick={(e) => e.stopPropagation()}>
       <div className="flex gap-3 items-start">
         {/* React Colorful Picker — wrapped in a labeled group so the
             saturation/hue draggable surfaces have an accessible name. */}
         <div
           role="group"
           aria-label="Color picker"
-          className="w-[100px] flex-shrink-0"
+          className="w-[6.25rem] flex-shrink-0"
         >
-          <HexColorPicker color={hex} onChange={handleColorPickerChange} style={{ width: '100%', height: '120px' }} />
+          <HexColorPicker color={hex} onChange={handleColorPickerChange} style={{ width: '100%', height: '7.5rem' }} />
         </div>
 
         {/* Controls */}

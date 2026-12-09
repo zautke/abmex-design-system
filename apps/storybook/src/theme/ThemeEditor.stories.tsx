@@ -5,14 +5,16 @@ import tokensCss from '@abmex/themes/phosphor/phosphor.tokens.css?raw';
 import kitCss from '../../../../packages/ui/src/styles/tailwind.css?raw';
 import preview from '../../.storybook/preview';
 import { useThemeKey } from '../tokens/TokenTable';
+import type { PaneMode } from './Pane';
 import { Specimen } from './Specimen';
 
 // The editor's stylesheet is scoped to the preview pane, so edits re-colour the
 // pane and never the page. Nothing is persisted.
 const scoped = (css: string) => css.replaceAll(':root, ', '').replaceAll('[data-mode=', '#sb-theme-preview [data-mode=');
 
-function Editor() {
-  const mode = useThemeKey().split('|')[0] || 'dark';
+function Editor({ previewMode }: { previewMode: PaneMode }) {
+  const toolbar = useThemeKey().split('|')[0] || 'dark';
+  const mode = previewMode === 'toolbar' ? toolbar : previewMode;
   const [theme, setTheme] = useState<Theme>({ ...DEFAULT_THEME, id: 'story', name: 'Story theme', isDefault: false });
   const patch = (next: Partial<Theme>) => setTheme(t => ({ ...t, ...next }));
   return (
@@ -48,13 +50,13 @@ function Editor() {
   );
 }
 
-function ColorPicker() {
-  const [color, setColor] = useState(formatOklch(DEFAULT_LCH.emerald));
+function ColorPicker({ initial }: { initial: string }) {
+  const [color, setColor] = useState(initial);
   return (
     <div style={{ display: 'grid', gap: 'calc(var(--spacing) * 3)', padding: 'calc(var(--spacing) * 6)', inlineSize: '24rem', color: 'var(--fg)' }}>
       <ColorSystem color={color} onChange={setColor} />
       <output style={{ display: 'flex', gap: 'calc(var(--spacing) * 2)', alignItems: 'center', fontFamily: 'var(--font-mono)' }}>
-        <span style={{ inlineSize: '1.5rem', blockSize: '1.5rem', background: color, border: '1px solid var(--border)' }} />{color}
+        <span style={{ inlineSize: '1.5rem', blockSize: '1.5rem', background: color, border: 'var(--border-width) solid var(--border)' }} />{color}
       </output>
     </div>
   );
@@ -62,6 +64,14 @@ function ColorPicker() {
 
 const meta = preview.meta({ title: 'ABMEX/Theme/Theme editor', parameters: { layout: 'fullscreen' } });
 
-export const EditorWithPreview = meta.story({ render: () => <Editor /> });
+export const EditorWithPreview = meta.story({
+  args: { previewMode: 'toolbar' as PaneMode },
+  argTypes: { previewMode: { control: 'inline-radio', options: ['toolbar', 'dark', 'light'], description: 'Mode of the preview pane; "toolbar" follows the toolbar' } },
+  render: ({ previewMode }) => <Editor previewMode={previewMode} />,
+});
 
-export const ColorSystemPicker = meta.story({ render: () => <ColorPicker /> });
+export const ColorSystemPicker = meta.story({
+  args: { initialColor: formatOklch(DEFAULT_LCH.emerald) },
+  argTypes: { initialColor: { control: 'text', description: 'Starting colour (any CSS colour); changing it restarts the picker' } },
+  render: ({ initialColor }) => <ColorPicker key={initialColor} initial={initialColor} />,
+});

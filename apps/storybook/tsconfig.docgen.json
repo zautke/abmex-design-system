@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    ".storybook/**/*",
+    "src/**/*",
+    "../../packages/ui/src/**/*",
+    "../../packages/ui-v2/src/**/*"
+  ]
+}

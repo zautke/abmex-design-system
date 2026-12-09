@@ -43,7 +43,9 @@ const RULES = {
   // Styleguide: no functional text below 11px.
   'text-below-11px': {
     only: (file) => file.startsWith('packages/ui/src/') && file.endsWith('.tsx'),
-    count: (text) => (text.match(/\btext-3xs\b|\btext-\[(?:[0-9]|10)(?:\.\d+)?px\]/g) ?? []).length,
+    // Arbitrary sizes count in px or rem (16px = 1rem), so a px-to-rem rewrite cannot hide one.
+    count: (text) => (text.match(/\btext-3xs\b/g) ?? []).length
+      + [...text.matchAll(/\btext-\[(\d*\.?\d+)(px|rem)\]/g)].filter(([, n, unit]) => Number(n) * (unit === 'rem' ? 16 : 1) < 11).length,
   },
   // Base-library ruling (2026-12-06): HeroUI is a replaceable styled layer.
   // Its imports are counted so the coupling can only shrink.

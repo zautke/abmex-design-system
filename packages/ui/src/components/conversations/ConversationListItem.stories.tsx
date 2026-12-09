@@ -29,7 +29,7 @@ function List({ children }: { children: ReactNode }) {
 }
 
 const meta = preview.meta({
-  title: 'ABMEX/Components/ConversationListItem',
+  title: 'ABMEX/UI/ConversationListItem',
   component: ConversationListItem,
   args: { conversation, isActive: false, onSelect: fn(), onDelete: fn(), onRename: fn() },
   argTypes: { isActive: { control: 'boolean' } },

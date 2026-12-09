@@ -115,7 +115,7 @@ export function Switcher({
   }, [open]);
 
   const activeId = flat[cursor] ? `${listId}-${flat[cursor].value}` : undefined;
-  const kbd = cn('rounded-[var(--radius)] border border-border px-1 font-[family-name:var(--font-mono)] text-[10px]');
+  const kbd = cn('rounded-[var(--radius)] border border-border px-1 font-[family-name:var(--font-mono)] text-[0.625rem]');
 
   return (
     <div ref={root} className={cn('relative inline-flex', className)} {...rest}>

@@ -1,27 +1,55 @@
 import preview from '../../.storybook/preview';
+import { Pane, paneArgTypes } from './Pane';
+import type { PaneFamily, PaneMode } from './Pane';
 import { Specimen } from './Specimen';
 
-const meta = preview.meta({ title: 'ABMEX/Theme/Modes', parameters: { layout: 'fullscreen' } });
+// Each pane is its own data-mode scope and re-resolves every role token,
+// whatever the toolbar says. Panes choose their family, so the toolbar family
+// is pinned to Phosphor (see Pane).
+const meta = preview.meta({ title: 'ABMEX/Theme/Modes', parameters: { layout: 'fullscreen' }, globals: { family: 'phosphor' } });
 
-// Two nested data-mode scopes: each re-resolves every role token, whatever the toolbar says.
+interface SideArgs { leftMode: PaneMode; leftFamily: PaneFamily; rightMode: PaneMode; rightFamily: PaneFamily }
+
 export const SideBySide = meta.story({
-  render: () => (
+  args: { leftMode: 'dark', leftFamily: 'phosphor', rightMode: 'light', rightFamily: 'phosphor' } satisfies SideArgs,
+  argTypes: { ...paneArgTypes('left'), ...paneArgTypes('right') },
+  render: ({ leftMode, leftFamily, rightMode, rightFamily }) => (
     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'calc(var(--spacing) * 4)', padding: 'calc(var(--spacing) * 6)' }}>
-      <div data-mode="dark"><Specimen title="data-mode=&quot;dark&quot;" /></div>
-      <div data-mode="light"><Specimen title="data-mode=&quot;light&quot;" /></div>
+      <Pane mode={leftMode} family={leftFamily}><Specimen title={`data-mode="${leftMode}"`} /></Pane>
+      <Pane mode={rightMode} family={rightFamily}><Specimen title={`data-mode="${rightMode}"`} /></Pane>
     </div>
   ),
 });
 
+interface NestedArgs { outerMode: PaneMode; outerFamily: PaneFamily; innerMode: PaneMode; innerFamily: PaneFamily }
+
+// Phosphor has no family selector of its own, so a Phosphor scope cannot be
+// nested inside a CEV one: CEV's role tokens match every descendant scope.
+// With a CEV outer pane the inner family control is hidden and the inner pane
+// is CEV, with a note saying why.
 export const NestedFlip = meta.story({
-  render: () => (
-    <div style={{ padding: 'calc(var(--spacing) * 6)' }}>
-      <div data-mode="dark" style={{ padding: 'calc(var(--spacing) * 4)', background: 'var(--bg)' }}>
-        <Specimen title="Dark scope" />
-        <div data-mode="light" style={{ marginBlockStart: 'calc(var(--spacing) * 4)' }}>
-          <Specimen title="Light scope nested inside the dark one" />
-        </div>
+  args: { outerMode: 'dark', outerFamily: 'phosphor', innerMode: 'light', innerFamily: 'phosphor' } satisfies NestedArgs,
+  argTypes: {
+    ...paneArgTypes('outer'),
+    ...paneArgTypes('inner'),
+    innerFamily: { ...paneArgTypes('inner').innerFamily, if: { arg: 'outerFamily', eq: 'phosphor' } },
+  },
+  render: ({ outerMode, outerFamily, innerMode, innerFamily }) => {
+    const inner: PaneFamily = outerFamily === 'cev' ? 'cev' : innerFamily;
+    return (
+      <div style={{ padding: 'calc(var(--spacing) * 6)' }}>
+        <Pane mode={outerMode} family={outerFamily} style={{ padding: 'calc(var(--spacing) * 4)', background: 'var(--bg)' }}>
+          <Specimen title={`Outer scope (${outerMode}, ${outerFamily})`} />
+          <Pane mode={innerMode} family={inner} style={{ marginBlockStart: 'calc(var(--spacing) * 4)' }}>
+            <Specimen title={`Inner scope (${innerMode}, ${inner}) nested inside the outer one`} />
+          </Pane>
+          {outerFamily === 'cev' && (
+            <p role="note" style={{ margin: 'calc(var(--spacing) * 4) 0 0', color: 'var(--fg-muted)' }}>
+              The inner pane is CEV too: Phosphor has no family selector of its own, so it cannot be nested inside a CEV scope.
+            </p>
+          )}
+        </Pane>
       </div>
-    </div>
-  ),
+    );
+  },
 });

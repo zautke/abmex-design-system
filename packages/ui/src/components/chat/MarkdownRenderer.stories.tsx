@@ -29,7 +29,7 @@ export const steps = ['read', 'draft', 'check'] as const;
 `;
 
 const meta = preview.meta({
-  title: 'ABMEX/Components/MarkdownRenderer',
+  title: 'ABMEX/UI/MarkdownRenderer',
   component: MarkdownRenderer,
   args: { content: sample },
   argTypes: { content: { control: 'text' } },

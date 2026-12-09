@@ -4,7 +4,7 @@ import { fn } from 'storybook/test';
 import { ThemeToggle } from './ThemeToggle';
 
 const meta = preview.meta({
-  title: 'ABMEX/Components/ThemeToggle',
+  title: 'ABMEX/UI/ThemeToggle',
   component: ThemeToggle,
   args: { theme: 'dark', onToggle: fn(), isTransitioning: false, size: 20, duration: 300 },
   argTypes: {

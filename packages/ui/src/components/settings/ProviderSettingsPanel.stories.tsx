@@ -56,7 +56,7 @@ function Consumer(args: ProviderSettingsPanelProps) {
 }
 
 const meta = preview.meta({
-  title: 'ABMEX/Components/ProviderSettingsPanel',
+  title: 'ABMEX/UI/ProviderSettingsPanel',
   component: ProviderSettingsPanel,
   args: {
     state: CONNECTED,

@@ -4,7 +4,7 @@ import { fn } from 'storybook/test';
 import { ThemeTransitionSlider } from './ThemeTransitionSlider';
 
 const meta = preview.meta({
-  title: 'ABMEX/Components/ThemeTransitionSlider',
+  title: 'ABMEX/UI/ThemeTransitionSlider',
   component: ThemeTransitionSlider,
   args: { value: 550, onValueChange: fn() },
   argTypes: { value: { control: { type: 'range', min: 150, max: 1000, step: 25 } } },

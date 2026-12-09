@@ -91,7 +91,7 @@ function Consumer({ disabled = false }: { disabled?: boolean }) {
 }
 
 const meta = preview.meta({
-  title: 'ABMEX/Components/SettingsFields',
+  title: 'ABMEX/UI/SettingsFields',
   component: SettingsFields,
   args: { sections: sectionsFor(INITIAL, () => {}, false) },
   render: args => (

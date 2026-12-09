@@ -19,7 +19,7 @@ const history = [
 ];
 
 const meta = preview.meta({
-  title: 'ABMEX/Components/MessageList',
+  title: 'ABMEX/UI/MessageList',
   component: MessageList,
   args: {
     scrollKey: history.length,

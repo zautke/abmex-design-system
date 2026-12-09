@@ -14,7 +14,7 @@ const entries: TransportLogEntry[] = [
 ];
 
 const meta = preview.meta({
-  title: 'ABMEX/Components/TransportLogPanel',
+  title: 'ABMEX/UI/TransportLogPanel',
   component: TransportLogPanel,
   args: { entries, onClear: fn() },
   argTypes: { title: { control: 'text' } },

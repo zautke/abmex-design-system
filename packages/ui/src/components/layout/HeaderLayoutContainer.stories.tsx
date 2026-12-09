@@ -3,7 +3,7 @@ import { HeaderLayoutContainer } from './LayoutContainer';
 
 // Fixed-region alias of LayoutContainer: region="header".
 const meta = preview.meta({
-  title: 'ABMEX/Components/HeaderLayoutContainer',
+  title: 'ABMEX/UI/HeaderLayoutContainer',
   component: HeaderLayoutContainer,
   args: { options: { display: 'flex', direction: 'column', gap: 'calc(var(--spacing) * 2)' } },
   render: args => (

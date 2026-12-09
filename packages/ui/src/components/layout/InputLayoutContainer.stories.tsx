@@ -3,7 +3,7 @@ import { InputLayoutContainer } from './LayoutContainer';
 
 // Fixed-region alias of LayoutContainer: region="input-region".
 const meta = preview.meta({
-  title: 'ABMEX/Components/InputLayoutContainer',
+  title: 'ABMEX/UI/InputLayoutContainer',
   component: InputLayoutContainer,
   args: { options: { display: 'flex', direction: 'column', gap: 'calc(var(--spacing) * 2)' } },
   render: args => (

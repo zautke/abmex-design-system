@@ -41,9 +41,11 @@ function rgba(value) {
   if (!match) throw new Error(`Unsupported color: ${value}`);
   return [Number(match[1]) / 255, Number(match[2]) / 255, Number(match[3]) / 255, Number(match[4])];
 }
+// Web lengths are rem (16px = 1rem); Swift keeps points, so 1rem becomes 16.
+const REM_POINTS = 16;
 const dimensions = Object.fromEntries([...palette.spacing.tokens, ...palette.radius.tokens].map(token => {
-  if (!/^\d+(\.\d+)?px$/.test(token.value)) throw new Error(`Unsupported dimension: ${token.name}`);
-  return [token.name, parseFloat(token.value)];
+  if (!/^\d+(\.\d+)?rem$/.test(token.value)) throw new Error(`Unsupported dimension (rem expected): ${token.name}`);
+  return [token.name, parseFloat(token.value) * REM_POINTS];
 }));
 const swiftMap = (values) => Object.entries(values).map(([key, value]) => `        "${key}": ${value}`).join(',\n');
 const colorMaps = ['light', 'dark'].map(mode => `        "${mode}": [\n${palette.color.tokens.map(token => {

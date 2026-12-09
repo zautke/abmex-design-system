@@ -2,7 +2,7 @@ import preview from '@abmex/storybook/preview';
 import { SplashLoader } from './SplashLoader';
 
 const meta = preview.meta({
-  title: 'ABMEX/Components/SplashLoader',
+  title: 'ABMEX/UI/SplashLoader',
   component: SplashLoader,
   args: {},
   argTypes: { label: { control: 'text' } },

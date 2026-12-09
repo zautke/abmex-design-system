@@ -2,7 +2,7 @@ import preview from '@abmex/storybook/preview';
 import { StreamingCursor } from './StreamingCursor';
 
 const meta = preview.meta({
-  title: 'ABMEX/Components/StreamingCursor',
+  title: 'ABMEX/UI/StreamingCursor',
   component: StreamingCursor,
   args: {},
   decorators: [Story => <div style={{ color: 'var(--fg)' }}><Story /></div>],

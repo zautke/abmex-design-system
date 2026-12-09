@@ -21,17 +21,17 @@ There is no pre-commit hook, and none is proposed: CI on every pull request is t
 
 | Gate | Enforces | Scope today |
 |---|---|---|
-| `scripts/check-governance.mjs` (ratchet, new) | No rank-vocabulary folder; no exported `Base*`; no raw colour literal in `packages/ui/src`; no text under 11px; no consumer name in source; HeroUI import count | All of `packages/*/src`. Existing violations are counted in `scripts/governance-baseline.json` and may only decrease. |
+| `scripts/check-governance.mjs` (ratchet, new) | No rank-vocabulary folder; no exported `Base*`; no raw colour literal in `packages/ui/src`; no text under 11px (arbitrary sizes counted in px or rem, since 2026-12-08); no consumer name in source; HeroUI import count | All of `packages/*/src`. Existing violations are counted in `scripts/governance-baseline.json` and may only decrease. |
 | Token generator, `build.py` | One name per colour identity; every role has an identity; identities stable across families; contrast at least 4.5:1 for every audited pair | Phosphor and CEV |
 | Generator suite, `test_build.py` (restored) | Committed token CSS equals generator output; CEV defines every Phosphor role; nested-scope selectors are emitted | Phosphor and CEV |
 | `generate-platforms.mjs` | Motion tokens are valid; spacing and radius formats are valid | Themes |
 | Spec checks `specification/checks/` | CF-01 manifest, CF-02 anatomy, CF-04 vocabulary, CF-05 dot-notation exports, CF-15 orphan-part error, CF-25 server render equals hydrated, CF-27 provider-free, CF-32 entry scaffold | **The `Disclosure` prototype only.** No shipped component is under these checks yet. |
 | Unit tests `tests/components/` | Component behaviour | 25 files, 215 tests passing on 2026-12-03; the destination audit counts about 29 exported components with no test that imports them |
-| `tests/package-css.test.mjs` | Family exports are built; metadata matches the package and contract revision | Packages |
+| `tests/package-css.test.mjs` | Family exports are built; metadata matches the package and contract revision; built theme CSS has no px length except the exceptions listed in [TOKENS.md](TOKENS.md) ("Units"), and `@abmex/ui` source has no literal px length (since 2026-12-08) | Packages |
 | Type tests (`tests/package-types.ts`, `packages/ui/type-tests/foundation.tsx` restored) | Public type surface compiles under strict; Base Component Contract types | Packages |
 | `publish.yml` version checks | Both packages share a version; trunk versions are exactly three numbers | Publish only |
 
-`pnpm typecheck` also type-checks every story file and the Storybook app (`apps/storybook`, since 2026-12-07). Not in `pnpm check`, run by hand: `pnpm build-storybook`, `pnpm test:browser` (Playwright: tab focus and timing; Tailwind `dark:` and `light:` variants across nested scopes, restored), and the Swift theme tests.
+`pnpm typecheck` also type-checks every story file and the Storybook app (`apps/storybook`, since 2026-12-07). Not in `pnpm check`, run by hand: `pnpm build-storybook`, `pnpm test:storybook` (builds the static site, then opens every story in headless Chrome and fails on any whose Controls panel reads "This story has no controls"; since 2026-12-08), `pnpm test:browser` (Playwright: tab focus and timing; Tailwind `dark:` and `light:` variants across nested scopes, restored), and the Swift theme tests.
 
 ### The ratchet baseline on 2026-12-06
 

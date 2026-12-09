@@ -24,7 +24,7 @@ function Harness({ disabled, semantics }: { disabled: boolean; semantics: Button
 }
 
 const meta = preview.meta({
-  title: 'ABMEX/Hooks/useButtonBehavior',
+  title: 'ABMEX/UI/Hooks/useButtonBehavior',
   args: { disabled: false, semantics: 'custom' as ButtonBehaviorInput['semantics'] },
   argTypes: { semantics: { control: 'inline-radio', options: ['custom', 'button', 'link'] } },
   render: args => <Harness disabled={args.disabled} semantics={args.semantics} />,

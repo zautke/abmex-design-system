@@ -3,7 +3,7 @@ import { OverlayLayoutContainer } from './LayoutContainer';
 
 // Fixed-region alias of LayoutContainer: region="overlay".
 const meta = preview.meta({
-  title: 'ABMEX/Components/OverlayLayoutContainer',
+  title: 'ABMEX/UI/OverlayLayoutContainer',
   component: OverlayLayoutContainer,
   args: { options: { display: 'flex', direction: 'column', gap: 'calc(var(--spacing) * 2)' } },
   render: args => (
