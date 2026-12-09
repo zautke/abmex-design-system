@@ -61,9 +61,12 @@ export class Log {
    */
   async append(events: EventEnvelope[]): Promise<AppendResult> {
     if (events.length === 0) throw new Error('append: no events');
+    // Snapshot the whole batch before the first await: a payload the caller mutates while WebCrypto
+    // runs must not be stored under a hash computed over its earlier value (structuredClone is the
+    // same algorithm IndexedDB stores with, so what is hashed is what is stored).
+    const batch = events.map((e) => structuredClone(v.parse(EventEnvelopeSchema, e)));
     const rows: Array<Omit<LogEventRow, 'seq'>> = [];
-    for (const e of events) {
-      const parsed = v.parse(EventEnvelopeSchema, e);
+    for (const parsed of batch) {
       // A supplied hash is checked, not trusted: a wrong one would be stored, then refused by the
       // gateway on every push, blocking replication behind it.
       const hash = await hashEvent(parsed);

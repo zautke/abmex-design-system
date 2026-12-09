@@ -112,6 +112,9 @@ async function drain(source: PushSource, opts: PushOptions): Promise<PushResult>
 type Result<T> = { ok: true; value: T } | { ok: false; error: TransportError };
 
 async function request(f: typeof fetch, url: string, init: { method: string; headers: Record<string, string>; body?: string; timeoutMs: number; signal?: AbortSignal | undefined }): Promise<Result<unknown>> {
+  // An abort listener never fires for a signal that is already aborted: check first, so a cancel
+  // before push() or between batches stops replication instead of sending the next batch.
+  if (init.signal?.aborted) return { ok: false, error: { kind: 'aborted' } };
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(new Error('timeout')), init.timeoutMs);
   const onAbort = () => ctrl.abort(new Error('aborted'));

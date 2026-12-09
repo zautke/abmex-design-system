@@ -1,8 +1,8 @@
 // @vitest-environment node
 import 'fake-indexeddb/auto';
 import { describe, expect, it, vi } from 'vitest';
-import { ConversationCreated, KvSet, MessageAppended, TurnStarted, aggregateFor, makeEvent } from '../src/index.js';
-import { Broadcast, createClient, foldConversation, foldConversationList, Log, sweepInterrupted, withTurnLock } from '../src/client/index.js';
+import { ConversationCreated, KvSet, MessageAppended, TurnStarted, aggregateFor, hashEvent, makeEvent } from '../src/index.js';
+import { Broadcast, createClient, foldConversation, foldConversationList, Log, push, sweepInterrupted, withTurnLock } from '../src/client/index.js';
 import { reduceKv } from '../src/client/fold.js';
 import { createApp, createSqliteStore } from '../src/gateway/index.js';
 
@@ -116,6 +116,41 @@ describe('client ⇄ gateway', () => {
     const e = makeEvent(ConversationCreated, aggregateFor.conversation('c1'), { conversationId: 'c1', title: 'A' }, 1);
     await expect(client.append([{ ...e, hash: '0'.repeat(64) }], { push: false })).rejects.toThrow(/hash mismatch/);
     expect(await client.log.maxSeq()).toBe(0);
+    client.close();
+  });
+
+  it('append stores the payload it hashed even when the caller mutates it mid-batch', async () => {
+    const { client } = await harness('t8');
+    const first = makeEvent(KvSet, aggregateFor.app(), { key: 'a', value: { n: 1 } }, 1);
+    const second = makeEvent(KvSet, aggregateFor.app(), { key: 'b', value: 2 }, 2);
+    const digest = crypto.subtle.digest.bind(crypto.subtle);
+    let calls = 0;
+    const spy = vi.spyOn(crypto.subtle, 'digest').mockImplementation(async (alg, data) => {
+      if (calls++ === 0) (first.payload as { value: { n: number } }).value.n = 99; // caller mutates while hashing runs
+      return digest(alg, data);
+    });
+    try {
+      await client.append([first, second], { push: false });
+    } finally {
+      spy.mockRestore();
+    }
+    const [stored] = await client.log.readAggregate(aggregateFor.app());
+    expect(stored!.payload).toEqual({ key: 'a', value: { n: 1 } });
+    expect(stored!.hash).toBe(await hashEvent(stored!));
+    client.close();
+  });
+
+  it('push with an already-aborted signal sends nothing and leaves the cursor', async () => {
+    const { client } = await harness('t9');
+    await client.append([makeEvent(KvSet, aggregateFor.app(), { key: 'a', value: 1 }, 1)], { push: false });
+    const f = vi.fn(() => Promise.resolve(new Response(JSON.stringify({ ackedSeq: 1 }), { status: 200 })));
+    const ctrl = new AbortController();
+    ctrl.abort();
+    const source = { origin: () => client.origin(), ackedSeq: () => client.log.ackedSeq(), readAfter: (a: number, b: number) => client.log.readAfter(a, b), setAckedSeq: (s: number) => client.log.setAckedSeq(s) };
+    const r = await push(source, { gatewayUrl: 'http://gw', secret: SECRET, ctx: 'test', fetch: f as unknown as typeof fetch, signal: ctrl.signal });
+    expect(r).toMatchObject({ pushed: 0, ackedSeq: 0, error: { kind: 'aborted' } });
+    expect(f).not.toHaveBeenCalled();
+    expect(await client.pendingCount()).toBe(1);
     client.close();
   });
 
