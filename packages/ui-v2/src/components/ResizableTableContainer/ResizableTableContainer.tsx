@@ -15,6 +15,12 @@ declare module '../../contract/contract' {
 }
 
 export interface ResizableTableContainerProps extends RACResizableTableContainerProps, ResizableTableContainerOwnProps {
+  /**
+   * Classes added after the identity class `abmex-ResizableTableContainer` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-ResizableTableContainer'
+   */
+  className?: RACResizableTableContainerProps['className'];
   ref?: Ref<HTMLDivElement>;
 }
 

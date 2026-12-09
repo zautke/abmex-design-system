@@ -43,6 +43,12 @@ declare module '../../contract/contract' {
 }
 
 export interface ButtonProps extends RACButtonProps, ButtonOwnProps {
+  /**
+   * Classes added after the identity class `abmex-Button` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-Button'
+   */
+  className?: RACButtonProps['className'];
   /** Reaches the `<button>` element (an atom's root is its focusable element, CF-12). */
   ref?: Ref<HTMLButtonElement>;
 }

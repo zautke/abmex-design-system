@@ -49,6 +49,12 @@ declare module '../../contract/contract' {
 }
 
 export interface SelectProps<T extends object = object, M extends SelectMode = 'single'> extends RACSelectProps<T, M>, SelectOwnProps {
+  /**
+   * Classes added after the identity class `abmex-Select` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-Select'
+   */
+  className?: RACSelectProps<T, M>['className'];
   ref?: Ref<HTMLDivElement>;
 }
 export type SelectLabelProps = LabelProps;

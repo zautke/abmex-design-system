@@ -38,6 +38,12 @@ declare module '../../contract/contract' {
 }
 
 export interface GridListProps<T extends object = object> extends RACGridListProps<T>, GridListOwnProps {
+  /**
+   * Classes added after the identity class `abmex-GridList` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-GridList'
+   */
+  className?: RACGridListProps<T>['className'];
   ref?: Ref<HTMLDivElement>;
 }
 export interface GridListItemProps<T extends object = object> extends RACGridListItemProps<T> {

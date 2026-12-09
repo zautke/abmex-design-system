@@ -42,6 +42,12 @@ declare module '../../contract/contract' {
 }
 
 export interface WizardProps extends RACWizardProps, WizardOwnProps {
+  /**
+   * Classes added after the identity class `abmex-Wizard` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-Wizard'
+   */
+  className?: RACWizardProps['className'];
   ref?: Ref<HTMLDivElement>;
 }
 export interface WizardStepListProps<T extends object = object> extends RACWizardStepListProps<T> {

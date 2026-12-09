@@ -14,6 +14,12 @@ declare module '../../contract/contract' {
 }
 
 export interface ToggleButtonGroupProps extends RACToggleButtonGroupProps, ToggleButtonGroupOwnProps {
+  /**
+   * Classes added after the identity class `abmex-ToggleButtonGroup` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-ToggleButtonGroup'
+   */
+  className?: RACToggleButtonGroupProps['className'];
   ref?: Ref<HTMLDivElement>;
 }
 

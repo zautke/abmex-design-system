@@ -29,6 +29,12 @@ declare module '../../contract/contract' {
 }
 
 export interface TextFieldProps extends RACTextFieldProps, TextFieldOwnProps {
+  /**
+   * Classes added after the identity class `abmex-TextField` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-TextField'
+   */
+  className?: RACTextFieldProps['className'];
   ref?: Ref<HTMLDivElement>;
 }
 export type TextFieldLabelProps = LabelProps;

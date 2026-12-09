@@ -23,6 +23,12 @@ declare module '../../contract/contract' {
 }
 
 export interface ProgressBarProps extends RACProgressBarProps, ProgressBarOwnProps {
+  /**
+   * Classes added after the identity class `abmex-ProgressBar` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-ProgressBar'
+   */
+  className?: RACProgressBarProps['className'];
   ref?: Ref<HTMLDivElement>;
   /** The internally rendered track and fill: objects or functions of RAC's progress render state. */
   slotProps?: { track?: SlotPropsValue<MeterPartSlotProps, ProgressBarRenderProps>; fill?: SlotPropsValue<MeterPartSlotProps, ProgressBarRenderProps> };

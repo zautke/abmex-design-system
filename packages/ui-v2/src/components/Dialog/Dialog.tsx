@@ -28,6 +28,12 @@ declare module '../../contract/contract' {
 }
 
 export interface DialogProps extends RACDialogProps, DialogOwnProps {
+  /**
+   * Classes added after the identity class `abmex-Dialog` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-Dialog'
+   */
+  className?: RACDialogProps['className'];
   ref?: Ref<HTMLElement>;
 }
 export type DialogTitleProps = Omit<HeadingProps, 'slot'>;

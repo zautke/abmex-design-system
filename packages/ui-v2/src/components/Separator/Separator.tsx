@@ -17,6 +17,12 @@ declare module '../../contract/contract' {
 }
 
 export interface SeparatorProps extends RACSeparatorProps, SeparatorOwnProps {
+  /**
+   * Classes added after the identity class `abmex-Separator` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-Separator'
+   */
+  className?: RACSeparatorProps['className'];
   ref?: Ref<HTMLElement>;
 }
 

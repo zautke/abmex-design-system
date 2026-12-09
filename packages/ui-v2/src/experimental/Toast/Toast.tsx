@@ -66,12 +66,24 @@ declare module '../../contract/contract' {
 }
 
 export interface ToastRegionProps<T> extends RACToastRegionProps<T>, ToastRegionOwnProps {
+  /**
+   * Classes added after the identity class `abmex-Toast-Region` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-Toast-Region'
+   */
+  className?: RACToastRegionProps<T>['className'];
   ref?: Ref<HTMLDivElement>;
 }
 export interface ToastListProps<T> extends RACToastListProps<T> {
   ref?: Ref<HTMLOListElement>;
 }
 export interface ToastProps<T> extends RACToastProps<T>, ToastOwnProps {
+  /**
+   * Classes added after the identity class `abmex-Toast` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-Toast'
+   */
+  className?: RACToastProps<T>['className'];
   ref?: Ref<HTMLDivElement>;
 }
 export interface ToastContentProps {

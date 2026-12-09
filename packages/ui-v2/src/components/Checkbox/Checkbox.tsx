@@ -33,6 +33,12 @@ declare module '../../contract/contract' {
 export type CheckboxBoxSlotProps = HTMLAttributes<HTMLSpanElement>;
 
 export interface CheckboxProps extends RACCheckboxProps, CheckboxOwnProps {
+  /**
+   * Classes added after the identity class `abmex-Checkbox` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-Checkbox'
+   */
+  className?: RACCheckboxProps['className'];
   ref?: Ref<HTMLLabelElement>;
   /** The internally rendered box: an object or a function of RAC's checkbox render state. */
   slotProps?: { box?: SlotPropsValue<CheckboxBoxSlotProps, CheckboxRenderProps> };

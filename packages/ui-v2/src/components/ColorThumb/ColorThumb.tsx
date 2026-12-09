@@ -14,6 +14,12 @@ declare module '../../contract/contract' {
 }
 
 export interface ColorThumbProps extends RACColorThumbProps, ColorThumbOwnProps {
+  /**
+   * Classes added after the identity class `abmex-ColorThumb` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-ColorThumb'
+   */
+  className?: RACColorThumbProps['className'];
   ref?: Ref<HTMLDivElement>;
 }
 

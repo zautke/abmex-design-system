@@ -61,6 +61,12 @@ declare module '../../contract/contract' {
 }
 
 export interface CalendarProps<T extends DateValue = DateValue, M extends CalendarSelectionMode = 'single'> extends RACCalendarProps<T, M>, CalendarOwnProps {
+  /**
+   * Classes added after the identity class `abmex-Calendar` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-Calendar'
+   */
+  className?: RACCalendarProps<T, M>['className'];
   ref?: Ref<HTMLDivElement>;
 }
 export type CalendarHeadingProps = RACCalendarHeadingProps;

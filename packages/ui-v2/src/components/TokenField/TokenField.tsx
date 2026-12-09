@@ -39,6 +39,12 @@ declare module '../../contract/contract' {
 }
 
 export interface TokenFieldProps extends RACTokenFieldProps, TokenFieldOwnProps {
+  /**
+   * Classes added after the identity class `abmex-TokenField` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-TokenField'
+   */
+  className?: RACTokenFieldProps['className'];
   ref?: Ref<HTMLDivElement>;
 }
 export interface TokenFieldInputProps extends RACTokenInputProps {

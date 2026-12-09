@@ -45,6 +45,12 @@ declare module '../../contract/contract' {
 }
 
 export interface TagGroupProps extends RACTagGroupProps, TagGroupOwnProps {
+  /**
+   * Classes added after the identity class `abmex-TagGroup` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-TagGroup'
+   */
+  className?: RACTagGroupProps['className'];
   ref?: Ref<HTMLDivElement>;
 }
 export type TagGroupLabelProps = LabelProps;

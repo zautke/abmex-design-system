@@ -21,6 +21,12 @@ declare module '../../contract/contract' {
 }
 
 export interface RangeCalendarProps<T extends DateValue = DateValue> extends RACRangeCalendarProps<T>, RangeCalendarOwnProps {
+  /**
+   * Classes added after the identity class `abmex-RangeCalendar` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-RangeCalendar'
+   */
+  className?: RACRangeCalendarProps<T>['className'];
   ref?: Ref<HTMLDivElement>;
 }
 

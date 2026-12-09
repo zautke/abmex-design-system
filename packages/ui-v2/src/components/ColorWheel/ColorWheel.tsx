@@ -24,6 +24,12 @@ declare module '../../contract/contract' {
 }
 
 export interface ColorWheelProps extends RACColorWheelProps, ColorWheelOwnProps {
+  /**
+   * Classes added after the identity class `abmex-ColorWheel` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-ColorWheel'
+   */
+  className?: RACColorWheelProps['className'];
   ref?: Ref<HTMLDivElement>;
 }
 export interface ColorWheelTrackProps extends RACColorWheelTrackProps {

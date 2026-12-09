@@ -22,6 +22,12 @@ declare module '../../contract/contract' {
 }
 
 export interface InputProps extends RACInputProps, InputOwnProps {
+  /**
+   * Classes added after the identity class `abmex-Input` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-Input'
+   */
+  className?: RACInputProps['className'];
   ref?: Ref<HTMLInputElement>;
 }
 

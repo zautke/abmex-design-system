@@ -32,6 +32,12 @@ declare module '../../contract/contract' {
 export type SwitchPartSlotProps = HTMLAttributes<HTMLSpanElement>;
 
 export interface SwitchProps extends RACSwitchProps, SwitchOwnProps {
+  /**
+   * Classes added after the identity class `abmex-Switch` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-Switch'
+   */
+  className?: RACSwitchProps['className'];
   ref?: Ref<HTMLLabelElement>;
   /** The internally rendered track and thumb: objects or functions of RAC's switch render state. */
   slotProps?: {

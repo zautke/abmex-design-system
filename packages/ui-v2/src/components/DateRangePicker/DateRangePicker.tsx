@@ -27,6 +27,12 @@ declare module '../../contract/contract' {
 }
 
 export interface DateRangePickerProps<T extends DateValue = DateValue> extends RACDateRangePickerProps<T>, DateRangePickerOwnProps {
+  /**
+   * Classes added after the identity class `abmex-DateRangePicker` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-DateRangePicker'
+   */
+  className?: RACDateRangePickerProps<T>['className'];
   ref?: Ref<HTMLDivElement>;
 }
 export type DateRangePickerInputProps = Omit<DateInputProps, 'slot'>;

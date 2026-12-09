@@ -38,6 +38,12 @@ declare module '../../contract/contract' {
 }
 
 export interface NavigationTreeProps<T = object> extends RACNavigationTreeProps<T>, NavigationTreeOwnProps {
+  /**
+   * Classes added after the identity class `abmex-NavigationTree` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-NavigationTree'
+   */
+  className?: RACNavigationTreeProps<T>['className'];
   ref?: Ref<HTMLDivElement>;
 }
 export interface NavigationTreeItemProps<T extends object = object> extends RACNavigationTreeItemProps<T> {

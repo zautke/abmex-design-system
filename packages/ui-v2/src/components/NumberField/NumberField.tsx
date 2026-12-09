@@ -39,6 +39,12 @@ declare module '../../contract/contract' {
 }
 
 export interface NumberFieldProps extends RACNumberFieldProps, NumberFieldOwnProps {
+  /**
+   * Classes added after the identity class `abmex-NumberField` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-NumberField'
+   */
+  className?: RACNumberFieldProps['className'];
   ref?: Ref<HTMLDivElement>;
 }
 export type NumberFieldLabelProps = LabelProps;

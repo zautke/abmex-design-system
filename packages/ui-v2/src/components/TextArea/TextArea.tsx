@@ -17,6 +17,12 @@ declare module '../../contract/contract' {
 }
 
 export interface TextAreaProps extends RACTextAreaProps, TextAreaOwnProps {
+  /**
+   * Classes added after the identity class `abmex-TextArea` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-TextArea'
+   */
+  className?: RACTextAreaProps['className'];
   ref?: Ref<HTMLTextAreaElement>;
 }
 

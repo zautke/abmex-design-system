@@ -14,6 +14,12 @@ declare module '../../contract/contract' {
 }
 
 export interface ColorSwatchProps extends RACColorSwatchProps, ColorSwatchOwnProps {
+  /**
+   * Classes added after the identity class `abmex-ColorSwatch` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-ColorSwatch'
+   */
+  className?: RACColorSwatchProps['className'];
   ref?: Ref<HTMLDivElement>;
 }
 

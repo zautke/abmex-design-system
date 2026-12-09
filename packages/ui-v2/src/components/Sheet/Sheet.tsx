@@ -55,6 +55,12 @@ export type SheetPartSlotProps = HTMLAttributes<HTMLDivElement>;
 const SHEET_KEYS = ['swipeAnimation', 'swipeAnimationRange', 'stackAnimation', 'overscrollPadding'] as const;
 
 export interface SheetProps extends Omit<RACSheetOverlayProps, 'className' | 'style' | 'children' | 'render'>, Pick<RACSheetProps, (typeof SHEET_KEYS)[number] | 'className' | 'style' | 'children'>, SheetOwnProps {
+  /**
+   * Classes added after the identity class `abmex-Sheet` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-Sheet'
+   */
+  className?: RACSheetProps['className'];
   ref?: Ref<HTMLDivElement>;
   /** The internally rendered overlay and backdrop: objects or functions of RAC's sheet render state. */
   slotProps?: { overlay?: SlotPropsValue<SheetPartSlotProps, SheetRenderProps>; backdrop?: SlotPropsValue<SheetPartSlotProps, SheetRenderProps> };

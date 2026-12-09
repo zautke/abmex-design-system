@@ -23,6 +23,12 @@ declare module '../../contract/contract' {
 }
 
 export interface HeadingProps extends RACHeadingProps, HeadingOwnProps {
+  /**
+   * Classes added after the identity class `abmex-Heading` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-Heading'
+   */
+  className?: RACHeadingProps['className'];
   ref?: Ref<HTMLHeadingElement>;
 }
 

@@ -45,6 +45,12 @@ declare module '../../contract/contract' {
 }
 
 export interface RadioGroupProps extends RACRadioGroupProps, RadioGroupOwnProps {
+  /**
+   * Classes added after the identity class `abmex-RadioGroup` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-RadioGroup'
+   */
+  className?: RACRadioGroupProps['className'];
   ref?: Ref<HTMLDivElement>;
 }
 export type RadioGroupLabelProps = LabelProps;

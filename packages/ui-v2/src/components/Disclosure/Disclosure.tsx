@@ -44,6 +44,12 @@ declare module '../../contract/contract' {
 }
 
 export interface DisclosureProps extends RACDisclosureProps, DisclosureOwnProps {
+  /**
+   * Classes added after the identity class `abmex-Disclosure` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-Disclosure'
+   */
+  className?: RACDisclosureProps['className'];
   /** Reaches the wrapper `<div>` (a compound's root is its wrapper, CF-12). */
   ref?: Ref<HTMLDivElement>;
 }

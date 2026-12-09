@@ -14,6 +14,12 @@ declare module '../../contract/contract' {
 }
 
 export interface SelectionIndicatorProps extends RACSelectionIndicatorProps, SelectionIndicatorOwnProps {
+  /**
+   * Classes added after the identity class `abmex-SelectionIndicator` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-SelectionIndicator'
+   */
+  className?: RACSelectionIndicatorProps['className'];
   ref?: Ref<HTMLDivElement>;
 }
 

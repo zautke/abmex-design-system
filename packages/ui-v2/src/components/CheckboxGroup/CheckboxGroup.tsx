@@ -25,6 +25,12 @@ declare module '../../contract/contract' {
 }
 
 export interface CheckboxGroupProps extends RACCheckboxGroupProps, CheckboxGroupOwnProps {
+  /**
+   * Classes added after the identity class `abmex-CheckboxGroup` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-CheckboxGroup'
+   */
+  className?: RACCheckboxGroupProps['className'];
   ref?: Ref<HTMLDivElement>;
 }
 export type CheckboxGroupLabelProps = LabelProps;

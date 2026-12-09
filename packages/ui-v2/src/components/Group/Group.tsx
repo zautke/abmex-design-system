@@ -14,6 +14,12 @@ declare module '../../contract/contract' {
 }
 
 export interface GroupProps extends RACGroupProps, GroupOwnProps {
+  /**
+   * Classes added after the identity class `abmex-Group` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-Group'
+   */
+  className?: RACGroupProps['className'];
   ref?: Ref<HTMLDivElement>;
 }
 

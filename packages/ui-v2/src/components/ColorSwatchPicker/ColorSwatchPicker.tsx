@@ -29,6 +29,12 @@ declare module '../../contract/contract' {
 }
 
 export interface ColorSwatchPickerProps extends RACColorSwatchPickerProps, ColorSwatchPickerOwnProps {
+  /**
+   * Classes added after the identity class `abmex-ColorSwatchPicker` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-ColorSwatchPicker'
+   */
+  className?: RACColorSwatchPickerProps['className'];
   ref?: Ref<HTMLDivElement>;
 }
 export interface ColorSwatchPickerItemProps extends RACColorSwatchPickerItemProps {

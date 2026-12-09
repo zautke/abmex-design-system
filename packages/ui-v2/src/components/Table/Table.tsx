@@ -52,6 +52,12 @@ declare module '../../contract/contract' {
 }
 
 export interface TableProps extends RACTableProps, TableOwnProps {
+  /**
+   * Classes added after the identity class `abmex-Table` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-Table'
+   */
+  className?: RACTableProps['className'];
   ref?: Ref<HTMLTableElement>;
 }
 export interface TableHeaderProps<T extends object = object> extends RACTableHeaderProps<T> {

@@ -15,6 +15,12 @@ declare module '../../contract/contract' {
 }
 
 export interface FieldErrorProps extends RACFieldErrorProps, FieldErrorOwnProps {
+  /**
+   * Classes added after the identity class `abmex-FieldError` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-FieldError'
+   */
+  className?: RACFieldErrorProps['className'];
   ref?: Ref<HTMLElement>;
 }
 

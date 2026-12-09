@@ -32,6 +32,12 @@ declare module '../../contract/contract' {
 }
 
 export interface DateInputProps extends RACDateInputProps, DateInputOwnProps {
+  /**
+   * Classes added after the identity class `abmex-DateInput` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-DateInput'
+   */
+  className?: RACDateInputProps['className'];
   ref?: Ref<HTMLDivElement>;
 }
 export interface DateInputSegmentProps extends RACDateSegmentProps {

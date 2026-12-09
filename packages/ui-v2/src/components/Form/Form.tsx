@@ -14,6 +14,12 @@ declare module '../../contract/contract' {
 }
 
 export interface FormProps extends RACFormProps, FormOwnProps {
+  /**
+   * Classes added after the identity class `abmex-Form` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-Form'
+   */
+  className?: RACFormProps['className'];
   ref?: Ref<HTMLFormElement>;
 }
 

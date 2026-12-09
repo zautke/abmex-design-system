@@ -30,6 +30,12 @@ declare module '../../contract/contract' {
 }
 
 export interface ProgressListProps<T = object> extends RACProgressListProps<T>, ProgressListOwnProps {
+  /**
+   * Classes added after the identity class `abmex-ProgressList` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-ProgressList'
+   */
+  className?: RACProgressListProps<T>['className'];
   ref?: Ref<HTMLOListElement>;
 }
 export interface ProgressListItemProps extends RACProgressListItemProps {

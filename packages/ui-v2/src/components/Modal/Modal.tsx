@@ -29,6 +29,12 @@ declare module '../../contract/contract' {
 export type ModalOverlaySlotProps = HTMLAttributes<HTMLDivElement>;
 
 export interface ModalProps extends Omit<RACModalOverlayProps, 'render'>, ModalOwnProps {
+  /**
+   * Classes added after the identity class `abmex-Modal` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-Modal'
+   */
+  className?: RACModalOverlayProps['className'];
   ref?: Ref<HTMLDivElement>;
   /** The internally rendered backdrop (RAC ModalOverlay): an object or a function of RAC's modal render state. */
   slotProps?: { overlay?: SlotPropsValue<ModalOverlaySlotProps, ModalRenderProps> };

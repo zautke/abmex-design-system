@@ -50,6 +50,12 @@ declare module '../../contract/contract' {
 type ComboBoxMode = 'single' | 'multiple';
 
 export interface ComboBoxProps<T extends object = object, M extends ComboBoxMode = 'single'> extends RACComboBoxProps<T, M>, ComboBoxOwnProps {
+  /**
+   * Classes added after the identity class `abmex-ComboBox` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-ComboBox'
+   */
+  className?: RACComboBoxProps<T, M>['className'];
   ref?: Ref<HTMLDivElement>;
 }
 export type ComboBoxLabelProps = LabelProps;

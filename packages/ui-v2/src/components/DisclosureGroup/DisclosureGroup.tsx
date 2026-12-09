@@ -16,6 +16,12 @@ declare module '../../contract/contract' {
 }
 
 export interface DisclosureGroupProps extends RACDisclosureGroupProps, DisclosureGroupOwnProps {
+  /**
+   * Classes added after the identity class `abmex-DisclosureGroup` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-DisclosureGroup'
+   */
+  className?: RACDisclosureGroupProps['className'];
   ref?: Ref<HTMLDivElement>;
 }
 

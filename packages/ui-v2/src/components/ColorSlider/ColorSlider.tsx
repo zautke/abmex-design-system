@@ -30,6 +30,12 @@ declare module '../../contract/contract' {
 }
 
 export interface ColorSliderProps extends RACColorSliderProps, ColorSliderOwnProps {
+  /**
+   * Classes added after the identity class `abmex-ColorSlider` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-ColorSlider'
+   */
+  className?: RACColorSliderProps['className'];
   ref?: Ref<HTMLDivElement>;
 }
 export type ColorSliderLabelProps = LabelProps;

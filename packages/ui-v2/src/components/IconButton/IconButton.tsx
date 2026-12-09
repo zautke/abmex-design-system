@@ -21,6 +21,12 @@ declare module '../../contract/contract' {
 }
 
 export interface IconButtonProps extends Omit<ButtonProps, 'children' | 'aria-label'> {
+  /**
+   * Classes added after the identity class `abmex-IconButton` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-IconButton'
+   */
+  className?: ButtonProps['className'];
   /** The accessible name. */
   label: string;
   /** The icon (an SVG element). */

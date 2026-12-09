@@ -33,6 +33,12 @@ declare module '../../contract/contract' {
 export type MeterPartSlotProps = HTMLAttributes<HTMLSpanElement>;
 
 export interface MeterProps extends RACMeterProps, MeterOwnProps {
+  /**
+   * Classes added after the identity class `abmex-Meter` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-Meter'
+   */
+  className?: RACMeterProps['className'];
   ref?: Ref<HTMLDivElement>;
   /** The internally rendered track and fill: objects or functions of RAC's meter render state. */
   slotProps?: { track?: SlotPropsValue<MeterPartSlotProps, MeterRenderProps>; fill?: SlotPropsValue<MeterPartSlotProps, MeterRenderProps> };

@@ -27,6 +27,12 @@ declare module '../../contract/contract' {
 }
 
 export interface SearchFieldProps extends RACSearchFieldProps, SearchFieldOwnProps {
+  /**
+   * Classes added after the identity class `abmex-SearchField` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-SearchField'
+   */
+  className?: RACSearchFieldProps['className'];
   ref?: Ref<HTMLDivElement>;
 }
 export type SearchFieldLabelProps = LabelProps;

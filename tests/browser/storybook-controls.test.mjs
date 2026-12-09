@@ -9,6 +9,9 @@
 // `parameters.longSnippet` (or, for a vendored story it cannot edit,
 // `parameters.longSnippets[storyId]` from the preview).
 // Stories tagged `negative-fixture` must fail the code check (they prove it can).
+// A second test reads the components manifest (the source of the Docs tables and
+// the MCP docs tools): no @abmex/ui-v2 component documents a `react-aria-*`
+// default, and a documented `className` default is an `abmex-*` identity class.
 // Build first: `pnpm build-storybook`.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -159,4 +162,37 @@ test('every story in the built Storybook has controls and a code snippet', async
   assert.deepEqual(noCode, [], 'stories whose Code panel shows no real snippet (or a negative fixture the check missed)');
   assert.equal(caught.length, negative.size, 'every negative fixture fails the code check');
   assert.deepEqual(unrendered, [], 'stories that did not render (or rendered no controls panel) within 30 s');
+});
+
+/**
+ * Why a `@abmex/ui-v2` component's documented defaults are wrong, or null. RAC's
+ * types document `react-aria-*` class defaults, but ABMEX replaces them with
+ * `abmex-*` identity classes (OD-6): a ui-v2 component that documents a
+ * `className` default documents its `abmex-*` identity, and no prop documents a
+ * `react-aria-*` default.
+ */
+function docgenDefaultProblem(entry) {
+  const props = entry.reactDocgenTypescript?.props ?? {};
+  for (const [name, prop] of Object.entries(props)) {
+    const value = prop?.defaultValue?.value;
+    if (typeof value === 'string' && /react-aria-/.test(value)) return `${name} documents RAC's default ${value}`;
+  }
+  const className = props.className?.defaultValue?.value;
+  if (className !== undefined && !/^'abmex-[\w-]+'$/.test(className)) return `className documents ${className}, not an abmex-* identity class`;
+  return null;
+}
+
+test('no @abmex/ui-v2 component documents a react-aria-* default (docgen, MCP manifest)', async () => {
+  const { components } = JSON.parse(await readFile(join(root, 'manifests', 'components.json'), 'utf8'));
+  const v2 = Object.values(components).filter((c) => c.path?.includes('packages/ui-v2/src/'));
+  assert.ok(v2.length > 0, 'the components manifest lists no @abmex/ui-v2 component; run pnpm build-storybook');
+  // Negative fixtures: the check must catch RAC's default and a non-identity default.
+  const fixture = (value) => ({ reactDocgenTypescript: { props: { className: { defaultValue: { value } } } } });
+  assert.ok(docgenDefaultProblem(fixture("'react-aria-Button'")), 'negative fixture: a react-aria-* default passed');
+  assert.ok(docgenDefaultProblem(fixture("'button'")), 'negative fixture: a non-identity default passed');
+  assert.equal(docgenDefaultProblem(fixture("'abmex-Button'")), null);
+  const problems = v2.map((c) => [c.id, docgenDefaultProblem(c)]).filter(([, p]) => p).map(([id, p]) => `${id}: ${p}`);
+  const documented = v2.filter((c) => c.reactDocgenTypescript?.props?.className?.defaultValue).length;
+  console.log(`ui-v2 components: ${v2.length}; documenting a className default: ${documented}; wrong defaults: ${problems.length}`);
+  assert.deepEqual(problems, [], 'ui-v2 components that document a react-aria-* or non-identity default');
 });

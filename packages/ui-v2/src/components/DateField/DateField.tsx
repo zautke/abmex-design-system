@@ -24,6 +24,12 @@ declare module '../../contract/contract' {
 }
 
 export interface DateFieldProps<T extends DateValue = DateValue> extends RACDateFieldProps<T>, DateFieldOwnProps {
+  /**
+   * Classes added after the identity class `abmex-DateField` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-DateField'
+   */
+  className?: RACDateFieldProps<T>['className'];
   ref?: Ref<HTMLDivElement>;
 }
 export type DateFieldLabelProps = LabelProps;

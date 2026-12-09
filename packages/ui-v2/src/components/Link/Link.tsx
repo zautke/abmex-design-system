@@ -14,6 +14,12 @@ declare module '../../contract/contract' {
 }
 
 export interface LinkProps extends RACLinkProps, LinkOwnProps {
+  /**
+   * Classes added after the identity class `abmex-Link` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-Link'
+   */
+  className?: RACLinkProps['className'];
   ref?: Ref<HTMLAnchorElement>;
 }
 

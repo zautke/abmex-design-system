@@ -43,6 +43,12 @@ declare module '../../contract/contract' {
 }
 
 export interface TabsProps extends RACTabsProps, TabsOwnProps {
+  /**
+   * Classes added after the identity class `abmex-Tabs` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-Tabs'
+   */
+  className?: RACTabsProps['className'];
   ref?: Ref<HTMLDivElement>;
 }
 export interface TabsListProps<T extends object = object> extends RACTabListProps<T> {

@@ -14,6 +14,12 @@ declare module '../../contract/contract' {
 }
 
 export interface DropZoneProps extends RACDropZoneProps, DropZoneOwnProps {
+  /**
+   * Classes added after the identity class `abmex-DropZone` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-DropZone'
+   */
+  className?: RACDropZoneProps['className'];
   ref?: Ref<HTMLDivElement>;
 }
 

@@ -39,6 +39,12 @@ declare module '../../contract/contract' {
 }
 
 export interface ListBoxProps<T extends object = object> extends RACListBoxProps<T>, ListBoxOwnProps {
+  /**
+   * Classes added after the identity class `abmex-ListBox` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-ListBox'
+   */
+  className?: RACListBoxProps<T>['className'];
   ref?: Ref<HTMLDivElement>;
 }
 export interface ListBoxItemProps<T extends object = object> extends RACListBoxItemProps<T> {

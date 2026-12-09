@@ -14,6 +14,12 @@ declare module '../../contract/contract' {
 }
 
 export interface ColorAreaProps extends RACColorAreaProps, ColorAreaOwnProps {
+  /**
+   * Classes added after the identity class `abmex-ColorArea` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-ColorArea'
+   */
+  className?: RACColorAreaProps['className'];
   ref?: Ref<HTMLDivElement>;
 }
 

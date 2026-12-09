@@ -16,6 +16,12 @@ declare module '../../contract/contract' {
 }
 
 export interface ThemeToggleProps extends Omit<ToggleButtonGroupProps, 'selectionMode' | 'selectedKeys' | 'defaultSelectedKeys' | 'onSelectionChange' | 'children'> {
+  /**
+   * Classes added after the identity class `abmex-ThemeToggle` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-ThemeToggle'
+   */
+  className?: ToggleButtonGroupProps['className'];
   value?: ThemePreference;
   defaultValue?: ThemePreference;
   onChange?: (value: ThemePreference) => void;

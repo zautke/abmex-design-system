@@ -20,6 +20,12 @@ declare module '../../contract/contract' {
 }
 
 export interface TimeFieldProps<T extends TimeValue = TimeValue> extends RACTimeFieldProps<T>, TimeFieldOwnProps {
+  /**
+   * Classes added after the identity class `abmex-TimeField` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-TimeField'
+   */
+  className?: RACTimeFieldProps<T>['className'];
   ref?: Ref<HTMLDivElement>;
 }
 

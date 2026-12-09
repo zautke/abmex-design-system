@@ -38,6 +38,12 @@ declare module '../../contract/contract' {
 }
 
 export interface MenuProps<T extends object = object> extends RACMenuProps<T>, MenuOwnProps {
+  /**
+   * Classes added after the identity class `abmex-Menu` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-Menu'
+   */
+  className?: RACMenuProps<T>['className'];
   ref?: Ref<HTMLDivElement>;
 }
 export interface MenuItemProps<T extends object = object> extends RACMenuItemProps<T> {

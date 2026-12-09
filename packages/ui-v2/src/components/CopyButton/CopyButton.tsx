@@ -13,6 +13,12 @@ declare module '../../contract/contract' {
 }
 
 export interface CopyButtonProps extends Omit<ButtonProps, 'children' | 'onPress'> {
+  /**
+   * Classes added after the identity class `abmex-CopyButton` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-CopyButton'
+   */
+  className?: ButtonProps['className'];
   /** The text to copy. */
   value: string;
   /** @default 'Copy' */

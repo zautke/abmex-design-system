@@ -22,6 +22,12 @@ declare module '../../contract/contract' {
 }
 
 export interface PopoverProps extends RACPopoverProps, PopoverOwnProps {
+  /**
+   * Classes added after the identity class `abmex-Popover` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-Popover'
+   */
+  className?: RACPopoverProps['className'];
   ref?: Ref<HTMLElement>;
 }
 

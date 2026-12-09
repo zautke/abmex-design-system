@@ -44,6 +44,12 @@ declare module '../../contract/contract' {
 }
 
 export interface TreeProps<T extends object = object> extends RACTreeProps<T>, TreeOwnProps {
+  /**
+   * Classes added after the identity class `abmex-Tree` and the ABMEX default
+   * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
+   * @default 'abmex-Tree'
+   */
+  className?: RACTreeProps<T>['className'];
   ref?: Ref<HTMLDivElement>;
 }
 export interface TreeItemProps<T extends object = object> extends RACTreeItemProps<T> {
