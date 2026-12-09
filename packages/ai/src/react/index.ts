@@ -36,8 +36,10 @@ export function useConversation(client: Client | undefined, conversationId: stri
     let cur = emptyConversation(conversationId);
     let alive = true;
     const refold = serial(async () => {
+      // foldConversationFrom never mutates `cur`: each new view is a new object whose changed
+      // messages and parts are new too, so earlier views stay intact and memoized children update.
       cur = await foldConversationFrom(client.log, cur);
-      if (alive) setView({ ...cur });
+      if (alive) setView(cur);
     }, () => alive);
     refold();
     const off = client.subscribe((c) => {

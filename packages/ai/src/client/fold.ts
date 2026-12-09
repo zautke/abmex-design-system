@@ -1,3 +1,4 @@
+import * as v from 'valibot';
 import { AGGREGATE_PREFIX, lookupEvent, type ToolState, type Usage } from '../events.js';
 import type { LogEventRow } from './db.js';
 import type { Log } from './log.js';
@@ -57,21 +58,59 @@ export interface ConversationView {
   throughSeq: number;
 }
 
-/** True when the row's `type@v` is in the catalogue; every fold skips the rest (events.ts). */
-const known = (row: LogEventRow): boolean => lookupEvent(row.type, row.v) !== undefined;
+/**
+ * Why a row is skipped, or `undefined` when it folds: its `type@v` is outside the catalogue, or its
+ * payload fails that entry's schema. `Log.append` checks only the envelope, so a stored row of a known
+ * type can still carry a bad payload; it must never reach a reducer that dereferences it.
+ */
+function skipReason(row: LogEventRow): string | undefined {
+  const defn = lookupEvent(row.type, row.v);
+  if (!defn) return `unknown ${row.type}@${row.v}`;
+  const parsed = v.safeParse(defn.payload, row.payload);
+  return parsed.success ? undefined : `invalid ${row.type}@${row.v} payload: ${v.summarize(parsed.issues)}`;
+}
+
+/** True when the row folds; every fold skips the rest, and its cursor still advances. */
+const known = (row: LogEventRow): boolean => skipReason(row) === undefined;
 
 export function emptyConversation(conversationId: string): ConversationView {
   return { conversationId, title: 'New Chat', titleSource: 'default', createdAt: 0, updatedAt: 0, deleted: false, messages: [], turns: {}, anomalies: [], throughSeq: 0 };
 }
 
+/**
+ * Applies one row. Writes `state`'s top-level fields and its `messages`, `turns` and `anomalies`
+ * containers in place, but never mutates a message, part or turn object: one it changes is replaced
+ * by a copy, so a view published earlier that shares those objects never changes under its reader.
+ */
 export function reduceConversation(state: ConversationView, row: LogEventRow): ConversationView {
-  const s = state; // mutated in place; callers clone when they need immutability
+  const s = state;
   const p = row.payload as Record<string, unknown>;
-  const msg = (id: unknown) => s.messages.find((m) => m.messageId === id);
   const turnOf = (id: unknown) => s.turns[String(id)];
-  // A `type@v` outside the catalogue (e.g. a newer client's v2) is never read with v1 semantics:
-  // it falls to `default` and stays visible as an anomaly.
-  switch (known(row) ? row.type : undefined) {
+  /** Replace message `id` with a copy (parts array copied too) and return the copy. */
+  const editMessage = (id: unknown): MessageView | undefined => {
+    const i = s.messages.findIndex((m) => m.messageId === id);
+    if (i < 0) return undefined;
+    const m = { ...s.messages[i]!, parts: [...s.messages[i]!.parts] };
+    s.messages[i] = m;
+    return m;
+  };
+  /** Replace part `partId` of message `messageId` (and that message) with copies; return the part copy. */
+  const editPart = (messageId: unknown, partId: unknown): PartView | undefined => {
+    if (!s.messages.find((m) => m.messageId === messageId)?.parts.some((x) => x.partId === partId)) return undefined;
+    const m = editMessage(messageId)!;
+    const j = m.parts.findIndex((x) => x.partId === partId);
+    return (m.parts[j] = { ...m.parts[j]! });
+  };
+  /** A stream update for a message whose turn already ended is recorded, never applied. */
+  const late = (messageId: unknown): boolean => {
+    const t = Object.values(s.turns).find((x) => x.assistantMessageId === messageId && x.status !== 'open');
+    if (t) s.anomalies.push({ seq: row.seq, reason: `${row.type} after terminal for turn ${t.turnId}` });
+    return t !== undefined;
+  };
+  // A `type@v` outside the catalogue (e.g. a newer client's v2), or a payload that fails its schema,
+  // is never read: it falls to `default` and stays visible as an anomaly.
+  const skip = skipReason(row);
+  switch (skip === undefined ? row.type : undefined) {
     case 'conversation.created':
       s.title = String(p.title ?? s.title);
       s.createdAt ||= row.ts;
@@ -88,8 +127,10 @@ export function reduceConversation(state: ConversationView, row: LogEventRow): C
       s.turns = {};
       break;
     case 'conversation.snapshot': {
+      // The snapshot covers `seq <= throughSeq`. State already folded past that point holds rows the
+      // snapshot lacks (written between capture and append); adopting it would erase them.
       const snap = p.state as ConversationView | undefined;
-      if (snap && typeof snap === 'object') Object.assign(s, structuredClone(snap), { throughSeq: row.seq });
+      if (snap && typeof snap === 'object' && Number(p.throughSeq) >= s.throughSeq) Object.assign(s, structuredClone(snap));
       break;
     }
     case 'turn.started': {
@@ -99,19 +140,19 @@ export function reduceConversation(state: ConversationView, row: LogEventRow): C
     }
     case 'turn.finished':
     case 'turn.interrupted': {
-      const t = turnOf(p.turnId);
-      if (!t) break;
-      if (t.status !== 'open') {
-        s.anomalies.push({ seq: row.seq, reason: `${row.type} after terminal for turn ${t.turnId}` });
+      const open = turnOf(p.turnId);
+      if (!open) break;
+      if (open.status !== 'open') {
+        s.anomalies.push({ seq: row.seq, reason: `${row.type} after terminal for turn ${open.turnId}` });
         break;
       }
-      t.status = row.type === 'turn.finished' ? 'finished' : 'interrupted';
-      t.finishedAt = row.ts;
+      const t: TurnView = { ...open, status: row.type === 'turn.finished' ? 'finished' : 'interrupted', finishedAt: row.ts };
       if (row.type === 'turn.finished') {
         t.reason = String(p.reason);
         t.usage = p.usage as Usage | undefined;
       }
-      const m = msg(t.assistantMessageId);
+      s.turns[t.turnId] = t;
+      const m = editMessage(t.assistantMessageId);
       if (m) {
         m.status = row.type === 'turn.interrupted' ? 'interrupted' : p.reason === 'error' ? 'error' : p.reason === 'abort' ? 'interrupted' : 'complete';
         if (t.usage) m.usage = t.usage;
@@ -134,24 +175,25 @@ export function reduceConversation(state: ConversationView, row: LogEventRow): C
       break;
     }
     case 'part.appended': {
-      const m = msg(p.messageId);
-      if (!m) break;
-      m.parts.push({ partId: String(p.partId), kind: p.kind as PartView['kind'], text: '', toolCallId: p.toolCallId as string | undefined, toolName: p.toolName as string | undefined });
+      if (late(p.messageId)) break;
+      editMessage(p.messageId)?.parts.push({ partId: String(p.partId), kind: p.kind as PartView['kind'], text: '', toolCallId: p.toolCallId as string | undefined, toolName: p.toolName as string | undefined });
       break;
     }
     case 'part.delta': {
-      const part = msg(p.messageId)?.parts.find((x) => x.partId === p.partId);
-      if (!part) break;
+      if (late(p.messageId)) break;
+      const current = s.messages.find((m) => m.messageId === p.messageId)?.parts.find((x) => x.partId === p.partId);
+      if (!current) break;
       const offset = Number(p.offset);
       // Idempotent by offset (C13): a replayed or out-of-order delta never duplicates text.
-      if (offset === part.text.length) part.text += String(p.text);
-      else if (offset < part.text.length) {
+      if (offset === current.text.length) editPart(p.messageId, p.partId)!.text += String(p.text);
+      else if (offset < current.text.length) {
         /* already applied */
-      } else s.anomalies.push({ seq: row.seq, reason: `delta gap on ${part.partId}: have ${part.text.length}, got offset ${offset}` });
+      } else s.anomalies.push({ seq: row.seq, reason: `delta gap on ${current.partId}: have ${current.text.length}, got offset ${offset}` });
       break;
     }
     case 'part.state': {
-      const part = msg(p.messageId)?.parts.find((x) => x.partId === p.partId);
+      if (late(p.messageId)) break;
+      const part = editPart(p.messageId, p.partId);
       if (!part) break;
       part.state = p.state as ToolState;
       if ('input' in p) part.input = p.input;
@@ -160,7 +202,7 @@ export function reduceConversation(state: ConversationView, row: LogEventRow): C
       break;
     }
     case 'part.excluded': {
-      const part = msg(p.messageId)?.parts.find((x) => x.partId === p.partId);
+      const part = editPart(p.messageId, p.partId);
       if (part) part.excluded = Boolean(p.excluded);
       break;
     }
@@ -169,7 +211,7 @@ export function reduceConversation(state: ConversationView, row: LogEventRow): C
     case 'imported.row':
       break; // the consumer's importer folds its own rows (plan S3); the package only stores them
     default:
-      s.anomalies.push({ seq: row.seq, reason: `unknown ${row.type}@${row.v}` });
+      s.anomalies.push({ seq: row.seq, reason: skip ?? `unknown ${row.type}@${row.v}` });
   }
   s.updatedAt = Math.max(s.updatedAt, row.ts);
   s.throughSeq = row.seq;
@@ -190,11 +232,16 @@ export async function foldConversation(log: Log, conversationId: string, after =
   return rows.reduce(reduceConversation, emptyConversation(conversationId));
 }
 
-/** Incremental fold (C14): applies only rows newer than `state.throughSeq`. */
+/**
+ * Incremental fold (C14): applies only rows newer than `state.throughSeq` and never mutates `state`.
+ * With new rows it returns a new view; messages, parts and turns the rows do not touch keep their
+ * identity, so memoized consumers re-render only what changed. With none it returns `state` itself.
+ */
 export async function foldConversationFrom(log: Log, state: ConversationView): Promise<ConversationView> {
   const aggregate = `${AGGREGATE_PREFIX.conversation}${state.conversationId}`;
   const rows = await log.readAggregate(aggregate, state.throughSeq);
-  return rows.reduce(reduceConversation, state);
+  if (rows.length === 0) return state;
+  return rows.reduce(reduceConversation, { ...state, messages: [...state.messages], turns: { ...state.turns }, anomalies: [...state.anomalies] });
 }
 
 /** Conversation list: one light fold per conversation aggregate (title/updatedAt/deleted only). */
@@ -232,7 +279,8 @@ export function reduceKv(state: KvView, row: LogEventRow): KvView {
     Object.defineProperty(state.values, String(p.key), { value: p.value, enumerable: true, writable: true, configurable: true });
   }
   else if (row.type === 'kv.deleted') delete state.values[String(p.key)];
-  else if (row.type === 'kv.snapshot') state.values = { ...(p.state as Record<string, unknown>) };
+  // Same rule as `conversation.snapshot`: never adopt a snapshot older than the folded state.
+  else if (row.type === 'kv.snapshot' && Number(p.throughSeq) >= state.throughSeq) state.values = { ...(p.state as Record<string, unknown>) };
   state.throughSeq = row.seq;
   return state;
 }

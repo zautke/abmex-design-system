@@ -43,6 +43,41 @@ describe('React projections', () => {
     await act(async () => releases.shift()?.());
   });
 
+  it('publishes a new conversation view per update and never mutates an earlier one', async () => {
+    const r = (seq: number, type: string, payload: Record<string, unknown>) => ({ seq, aggregate: 'conv:c1', type, v: 1, ts: seq, payload: { conversationId: 'c1', ...payload }, hash: 'h' });
+    const all = [
+      r(1, 'message.appended', { messageId: 'u1', role: 'user', text: 'q' }),
+      r(2, 'message.appended', { messageId: 'a1', role: 'assistant', turnId: 't1' }),
+      r(3, 'part.appended', { messageId: 'a1', partId: 'p1', kind: 'text' }),
+      r(4, 'part.delta', { messageId: 'a1', partId: 'p1', offset: 0, text: 'a' }),
+      r(5, 'part.delta', { messageId: 'a1', partId: 'p1', offset: 1, text: 'b' }),
+    ];
+    let visible = 4;
+    const readAggregate = vi.fn(async (_aggregate: string, after = 0) => all.slice(0, visible).filter((x) => x.seq > after));
+    let notify: ((change: { kind: 'append'; aggregate: string; seq: number }) => void) | undefined;
+    const client = {
+      log: { readAggregate },
+      subscribe(cb: typeof notify) {
+        notify = cb;
+        return () => undefined;
+      },
+    } as unknown as Client;
+    const { result } = renderHook(() => useConversation(client, 'c1'));
+    await waitFor(() => expect(result.current?.messages[1]?.parts[0]?.text).toBe('a'));
+    const first = result.current!;
+    const [user1, assistant1] = first.messages;
+    visible = 5;
+    act(() => notify?.({ kind: 'append', aggregate: 'conv:c1', seq: 5 }));
+    await waitFor(() => expect(result.current?.messages[1]?.parts[0]?.text).toBe('ab'));
+    const second = result.current!;
+    expect(second).not.toBe(first);
+    expect(second.messages).not.toBe(first.messages);
+    expect(second.messages[1]).not.toBe(assistant1);
+    expect(second.messages[0]).toBe(user1); // untouched message keeps its identity
+    expect(assistant1!.parts[0]!.text).toBe('a'); // the earlier view is unchanged
+    expect(first.throughSeq).toBe(4);
+  });
+
   it('serializes overlapping key/value refolds so settings never move backwards', async () => {
     const batches = [
       [{ seq: 1, aggregate: 'app', type: 'kv.set', v: 1, ts: 1, payload: { key: 'model', value: 'old' }, hash: 'h' }],
