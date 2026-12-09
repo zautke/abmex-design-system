@@ -1,5 +1,7 @@
 import { Hono } from 'hono';
 import { statfsSync } from 'node:fs';
+import * as v from 'valibot';
+import { EventEnvelopeSchema } from '../events.js';
 import { canonical, sha256Hex } from '../hash.js';
 import { DivergedError, type Store, type WireEvent } from './store.js';
 
@@ -13,6 +15,17 @@ export interface AppOptions {
   forwarder?: (() => { upstream: string; cursors: Record<string, number>; lag: Record<string, number>; lastError?: string | undefined; lastOkAt?: number | undefined }) | undefined;
   log?: ((line: string, data?: Record<string, unknown>) => void) | undefined;
 }
+
+/**
+ * A stored row's envelope: the client envelope plus a positive integer `seq` and a required hash. A
+ * matching hash proves integrity, not shape (a hash-valid row with seq -1 would be stored and never
+ * read back). The payload stays `unknown`: a `type@v` this gateway does not know is still accepted.
+ */
+const WireEventSchema = v.object({
+  ...EventEnvelopeSchema.entries,
+  seq: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(Number.MAX_SAFE_INTEGER)),
+  hash: v.pipe(v.string(), v.regex(/^[0-9a-f]{64}$/)),
+});
 
 const LOG_BYTES_BANDS = { moderate: 1e9, high: 5e9, critical: 10e9 } as const;
 
@@ -53,7 +66,7 @@ export function createApp(opts: AppOptions): Hono {
     if (!origin || !events || events.length === 0) return c.json({ error: 'origin and non-empty events[] required' }, 400);
     // Recompute every hash over the wire form: a corrupted or tampered row never enters the log.
     for (const e of events) {
-      if (typeof e.seq !== 'number' || typeof e.aggregate !== 'string' || typeof e.type !== 'string' || typeof e.hash !== 'string') return c.json({ error: 'malformed event', seq: e?.seq }, 400);
+      if (!v.is(WireEventSchema, e)) return c.json({ error: 'malformed event', seq: (e as { seq?: unknown } | null)?.seq ?? null }, 400);
       const h = await sha256Hex(canonical({ aggregate: e.aggregate, type: e.type, v: e.v, ts: e.ts, payload: e.payload }));
       if (h !== e.hash) return c.json({ error: 'hash mismatch', seq: e.seq }, 400);
     }

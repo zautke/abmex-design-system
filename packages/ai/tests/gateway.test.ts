@@ -1,11 +1,11 @@
 // @vitest-environment node
-import { describe, expect, it } from 'vitest';
-import { createApp, createSqliteStore, DivergedError } from '../src/gateway/index.js';
+import { describe, expect, it, vi } from 'vitest';
+import { createApp, createSqliteStore, DivergedError, startForwarder } from '../src/gateway/index.js';
 import { canonical, sha256Hex } from '../src/hash.js';
 
-async function wire(seq: number, aggregate: string, type: string, payload: unknown, ts = 1000 + seq) {
-  const e = { seq, aggregate, type, v: 1, ts, payload };
-  return { ...e, hash: await sha256Hex(canonical({ aggregate, type, v: 1, ts, payload })) };
+async function wire(seq: number, aggregate: string, type: string, payload: unknown, ts = 1000 + seq, version = 1) {
+  const e = { seq, aggregate, type, v: version, ts, payload };
+  return { ...e, hash: await sha256Hex(canonical({ aggregate, type, v: version, ts, payload })) };
 }
 
 describe('sqlite store', () => {
@@ -68,4 +68,45 @@ describe('gateway app', () => {
     expect(health).toMatchObject({ status: 'ok', store: 'sqlite', diverged: ['o'], logBytes: { band: 'ok' } });
     await store.close();
   });
+
+  it('refuses a hash-valid row whose envelope is malformed, and still accepts an unknown type@v', async () => {
+    const store = await createSqliteStore({ file: ':memory:' });
+    const app = createApp({ store, secret: 's3cret-s3cret-s3cret', log: () => undefined });
+    const post = (events: unknown[]) =>
+      app.request('/v1/events', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer s3cret-s3cret-s3cret' }, body: JSON.stringify({ origin: 'o', events }) });
+    const payload = { key: 'k', value: 1 };
+    for (const bad of [await wire(-1, 'app', 'kv.set', payload), await wire(0, 'app', 'kv.set', payload), await wire(1.5, 'app', 'kv.set', payload), await wire(1, 'app', 'kv.set', payload, -5), await wire(1, 'app', 'kv.set', payload, 1.5), await wire(1, 'app', 'kv.set', payload, 1, 0), await wire(1, 'app', 'kv.set', payload, 1, 1.5)]) {
+      expect((await post([bad])).status).toBe(400);
+    }
+    expect(await store.maxSeq('o')).toBe(0);
+    const future = await wire(1, 'app', 'kv.set', { anything: true }, 1, 2);
+    expect((await post([future])).status).toBe(200);
+    await store.close();
+  });
 });
+
+describe('upstream forwarder', () => {
+  it('sends byte-bounded batches, one oversized row at a time', async () => {
+    const local = await createSqliteStore({ file: ':memory:' });
+    const upstream = await createSqliteStore({ file: ':memory:' });
+    const app = createApp({ store: upstream, secret: 'up-secret-up-secret', log: () => undefined });
+    const big = 'x'.repeat(600_000);
+    await local.append('o', [await wire(1, 'app', 'kv.set', { key: 'a', value: big }), await wire(2, 'app', 'kv.set', { key: 'b', value: big }), await wire(3, 'app', 'kv.set', { key: 'c', value: 1 })]);
+    const sizes: number[] = [];
+    const fetchImpl = (async (input: RequestInfo | URL, init?: RequestInit) => {
+      sizes.push((JSON.parse(String(init?.body)) as { events: unknown[] }).events.length);
+      return app.request(String(input).replace(/^http:\/\/up/, ''), init);
+    }) as typeof fetch;
+    const fwd = startForwarder({ store: local, upstreamUrl: 'http://up', upstreamSecret: 'up-secret-up-secret', intervalMs: 3_600_000, fetch: fetchImpl, log: () => undefined });
+    try {
+      await vi.waitFor(async () => expect(await local.getCursor('upstream', 'o')).toBe(3));
+    } finally {
+      fwd.stop();
+    }
+    expect(await upstream.maxSeq('o')).toBe(3);
+    expect(sizes).toEqual([1, 2]);
+    await local.close();
+    await upstream.close();
+  });
+});
+

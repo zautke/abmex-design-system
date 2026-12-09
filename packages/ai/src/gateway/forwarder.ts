@@ -32,7 +32,19 @@ export function startForwarder(opts: ForwarderOptions): { status(): ForwarderSta
   const sourceFor = (origin: string): PushSource => ({
     origin: async () => origin,
     ackedSeq: () => opts.store.getCursor(CURSOR, origin),
-    readAfter: async (after, _maxBytes) => opts.store.readAfter(origin, after, 500),
+    readAfter: async (after, maxBytes) => {
+      // Same byte budget as the IndexedDB source: a prefix that fits, or one oversized row alone,
+      // so an upstream body limit can never reject the same multi-blob batch on every retry.
+      const out = [];
+      let bytes = 0;
+      for (const row of await opts.store.readAfter(origin, after, 500)) {
+        const size = JSON.stringify(row).length;
+        if (out.length > 0 && bytes + size > maxBytes) break;
+        out.push(row);
+        bytes += size;
+      }
+      return out;
+    },
     setAckedSeq: (seq) => opts.store.setCursor(CURSOR, origin, seq),
     onDiverged: async (seq) => {
       status.lastError = `diverged at (${origin}, ${seq})`;

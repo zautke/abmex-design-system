@@ -25,6 +25,7 @@ Ships the `@abmex/ai` work first stamped 0.16.0 on its branch; 0.16.0 was never 
 - `@abmex/ai/react`: `useConversation` publishes a new view per update and never mutates an earlier one; `foldConversationFrom` no longer mutates its input, and a message or part it changes is replaced, so `React.memo` and `[view.messages]` dependencies see updates while untouched messages keep their identity.
 - `@abmex/ai/client`: `foldConversationList` takes an optional `ConversationListCache` and reads only rows newer than each conversation's cached cursor; `useConversationList` keeps one, so a streamed delta no longer rereads every conversation's history.
 - `@abmex/ai/client`: `Log.append` clones the whole batch before its first await, so a payload the caller mutates while hashing runs is stored as hashed instead of under a stale hash that the gateway would refuse on every push. `push()` checks for an already-aborted `signal` before each request, so a cancel before the call or between batches stops replication.
+- `@abmex/ai/gateway`: `POST /v1/events` validates each row's envelope (positive integer `seq`, integer `v >= 1`, non-negative integer `ts`, non-empty `aggregate` and `type`, hex `hash`) before the store, so a hash-valid row with a negative or fractional `seq` is refused with 400 instead of being stored where no read returns it; an unknown `type@v` payload is still accepted. The upstream forwarder honours `push()`'s byte budget (a prefix that fits, or one oversized row alone) instead of sending up to 500 rows of blob chunks in one request.
 
 ### Internal
 
