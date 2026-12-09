@@ -2,7 +2,7 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import type { Client } from '../src/client/client.js';
-import { useConversation, useKv } from '../src/react/index.js';
+import { useConversation, useConversationList, useKv, usePending } from '../src/react/index.js';
 
 describe('React projections', () => {
   it('serializes overlapping conversation refolds', async () => {
@@ -106,5 +106,29 @@ describe('React projections', () => {
     await waitFor(() => expect(readAggregate).toHaveBeenCalledTimes(2));
     await act(async () => releases.shift()?.());
     await waitFor(() => expect(result.current).toEqual({ values: { model: 'new' }, throughSeq: 2 }));
+  });
+
+  it('every hook drops the previous client data when the client becomes undefined', async () => {
+    const kvRow = { seq: 1, aggregate: 'app', type: 'kv.set', v: 1, ts: 1, payload: { key: 'model', value: 'x' }, hash: 'h' };
+    const convRow = { seq: 2, aggregate: 'conv:c1', type: 'conversation.created', v: 1, ts: 2, payload: { conversationId: 'c1', title: 'A' }, hash: 'h' };
+    const client = {
+      log: {
+        readAggregate: async (aggregate: string, after = 0) => [kvRow, convRow].filter((r) => r.aggregate === aggregate && r.seq > after),
+        aggregates: async () => ['conv:c1'],
+        meta: async () => ({ diverged: { seq: 1, at: 1 } }),
+      },
+      pendingCount: async () => 3,
+      subscribe: () => () => undefined,
+    } as unknown as Client;
+    const { result, rerender } = renderHook(({ c }: { c: Client | undefined }) => ({ kv: useKv(c), list: useConversationList(c), pending: usePending(c) }), { initialProps: { c: client as Client | undefined } });
+    await waitFor(() => {
+      expect(result.current.kv.values).toEqual({ model: 'x' });
+      expect(result.current.list).toHaveLength(1);
+      expect(result.current.pending).toEqual({ pending: 3, diverged: true });
+    });
+    rerender({ c: undefined });
+    expect(result.current.kv).toEqual({ values: {}, throughSeq: 0 });
+    expect(result.current.list).toEqual([]);
+    expect(result.current.pending).toEqual({ pending: 0, diverged: false });
   });
 });

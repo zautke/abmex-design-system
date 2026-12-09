@@ -56,7 +56,7 @@ export function useConversation(client: Client | undefined, conversationId: stri
 export function useConversationList(client: Client | undefined): ConversationSummary[] {
   const [list, setList] = useState<ConversationSummary[]>([]);
   useEffect(() => {
-    if (!client) return;
+    if (!client) return setList([]); // never keep rendering a previous client's data
     let alive = true;
     const cache: ConversationListCache = new Map();
     const refold = serial(async () => {
@@ -79,7 +79,7 @@ export function useConversationList(client: Client | undefined): ConversationSum
 export function useKv(client: Client | undefined): KvView {
   const [kv, setKv] = useState<KvView>({ values: {}, throughSeq: 0 });
   useEffect(() => {
-    if (!client) return;
+    if (!client) return setKv({ values: {}, throughSeq: 0 });
     let cur: KvView = { values: {}, throughSeq: 0 };
     let alive = true;
     const refold = serial(async () => {
@@ -102,7 +102,7 @@ export function useKv(client: Client | undefined): KvView {
 export function usePending(client: Client | undefined, aggregate?: string): { pending: number; diverged: boolean } {
   const [state, setState] = useState({ pending: 0, diverged: false });
   useEffect(() => {
-    if (!client) return;
+    if (!client) return setState({ pending: 0, diverged: false });
     let alive = true;
     const refresh = serial(async () => {
       const [pending, meta] = await Promise.all([client.pendingCount(aggregate), client.log.meta()]);
