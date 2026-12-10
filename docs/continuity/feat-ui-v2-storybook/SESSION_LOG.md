@@ -16,3 +16,5 @@
 - Design `docs/superpowers/specs/2026-12-08-ui-v2-and-storybook-design.md`; builder check raised 6 questions, 5 settled as lead calls, 1 asked (placement).
 - Owner 2026-12-08: three ABMEX groups (UI, UI-v2, AI); drop kb Styleguide, KbNote and kb proxy; next task after compaction = refine CCC + Base Component Contract on RAC, then rewrite base ui-v2 components.
 - Earlier the same session (2026-12-07): Storybook demo site shipped as 0.15.0 (PR #33, merge `2c83443`), container on adagio:43189, screenshot gallery artifact https://claude.ai/artifact/4HAx5xgQ6tHPYkuv32joyV.
+
+- 2026-12-10: React Aria MCP (`pnpm --silent dlx @react-aria/mcp@1.2.1`) at user scope and in `.mcp.json`; Storybook 11.0.3 skills (6) and React Aria skill installed in `.claude/skills` + `.agents/skills` (`f25e640`). Both MCP servers connected; tools reach a session only after a Claude Code restart. Storybook docs say skills and addon-mcp duplicate each other; owner asked for both.
