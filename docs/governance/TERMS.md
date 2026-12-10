@@ -32,6 +32,7 @@ Using a listed term in another sense, or needing a term that is ambiguous and no
 | engine | HeroUI v3 with React Aria | |
 | adapter | The HeroUI rename table (`adapters/heroui.css`): generated aliases from the system's role names to the variable names HeroUI's CSS reads | The type-only injection points in `ui/src/adapters/*.ts`: say "runtime interface" |
 | Tailwind theme file | The `@theme inline` file that maps tokens to Tailwind utilities (`phosphor.tailwind.css`) | "bridge" |
+| React Aria layer | The Tailwind entry that adds React Aria's state variants and tw-animate-css (`react-aria.tailwind.css`); imported after the Tailwind theme file by `@abmex/ui-v2` builds | "plugin file" |
 | ruling | An owner decision recorded in the knowledge base | An open question: say "decision D*n*" |
 | onboarding | Following [ONBOARDING.md](ONBOARDING.md) at the start of a session | "sign-in", "check-in" |
 

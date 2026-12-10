@@ -3,7 +3,13 @@
  * only emits animations a source uses, and no published source uses them all.
  * This file is not part of any package. */
 @import '../../../packages/ui/src/styles/compiled.css';
-/* @abmex/ui-v2 ships no CSS: its token utilities are generated from its source. */
+/* @abmex/ui-v2 ships no CSS: its token utilities are generated from its source,
+ * with React Aria's state variants (hover:, selected:, orientation-vertical: …)
+ * and tw-animate-css from the React Aria layer. @abmex/ui's own build never
+ * imports this layer, so its published styles.css is unchanged; in this one
+ * Storybook compile its native-named variants (hover:, disabled: …) still match
+ * the pseudo-class on every element that is not a RAC element. */
+@import '../../../packages/themes/src/phosphor/react-aria.tailwind.css';
 @source '../../../packages/ui-v2/src';
 @source inline("animate-{fade-in,fade-out,slide-in-up,slide-in-down,slide-in-left,slide-in-right,scale-in,scale-out,shimmer,pulse-subtle,progress-indeterminate,shake}");
 
