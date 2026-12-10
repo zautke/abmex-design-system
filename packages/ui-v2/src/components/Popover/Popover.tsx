@@ -11,7 +11,9 @@ import { composeClassName, useDefaults, type StyleContract } from '../../contrac
 export const popoverVariants = tv({
   base: [
     'rounded-base border border-border bg-overlay text-fg shadow-overlay z-layer-dropdown outline-none',
-    'data-entering:animate-fade-in data-exiting:animate-fade-out',
+    // tw-animate-css: fade, plus a short slide away from the trigger; timed by motion tokens.
+    'entering:animate-in entering:fade-in exiting:animate-out exiting:fade-out entering:animation-duration-fast exiting:animation-duration-fast entering:ease-base exiting:ease-base',
+    'entering:placement-bottom:slide-in-from-top-1 entering:placement-top:slide-in-from-bottom-1 entering:placement-left:slide-in-from-right-1 entering:placement-right:slide-in-from-left-1',
   ],
 });
 

@@ -30,13 +30,17 @@ export const sheetVariants = tv({
     // RAC positions the overlay and the sheet with inline styles (a flex column that centres its
     // child); ABMEX only sizes the sheet along its edge and draws it.
     overlay: 'z-layer-modal',
-    backdrop: 'fixed inset-0 bg-backdrop data-entering:animate-fade-in data-exiting:animate-fade-out',
+    backdrop: 'fixed inset-0 bg-backdrop entering:animate-in entering:fade-in exiting:animate-out exiting:fade-out entering:animation-duration-fast exiting:animation-duration-fast entering:ease-base exiting:ease-base',
     root: [
       'bg-overlay text-fg shadow-overlay border-border outline-none',
       'data-[position=bottom]:w-full data-[position=bottom]:rounded-t-base data-[position=bottom]:border-t',
       'data-[position=top]:w-full data-[position=top]:rounded-b-base data-[position=top]:border-b',
       'data-[position=left]:h-full data-[position=left]:w-80 data-[position=left]:border-e',
       'data-[position=right]:h-full data-[position=right]:w-80 data-[position=right]:border-s',
+      // Slides in from its edge (tw-animate-css). The plugin has no variant for data-position.
+      'entering:animate-in exiting:animate-out entering:animation-duration-base exiting:animation-duration-base entering:ease-base exiting:ease-base',
+      'data-[position=bottom]:entering:slide-in-from-bottom data-[position=bottom]:exiting:slide-out-to-bottom data-[position=top]:entering:slide-in-from-top data-[position=top]:exiting:slide-out-to-top',
+      'data-[position=left]:entering:slide-in-from-left data-[position=left]:exiting:slide-out-to-left data-[position=right]:entering:slide-in-from-right data-[position=right]:exiting:slide-out-to-right',
     ],
     content: 'flex flex-col gap-3 p-4 outline-none',
   },
