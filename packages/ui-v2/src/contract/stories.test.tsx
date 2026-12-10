@@ -35,6 +35,31 @@ describe('ui-v2 story index', () => {
   }
 });
 
+// Hooks (src/hooks/<hookName>) carry no manifest: every hook folder has a story
+// module titled ABMEX/UI-v2/Hooks/<hookName> with at least one story.
+function hookIndexProblems(folders: string[], modules: { area: string; folder: string; title: string }[], count: (folder: string) => number) {
+  return folders.flatMap((folder) => {
+    const title = modules.find((m) => m.area === 'hooks' && m.folder === folder)?.title;
+    if (title !== `ABMEX/UI-v2/Hooks/${folder}`) return [`${folder}: story title ${title ?? '(none)'}`];
+    return count(folder) > 0 ? [] : [`${folder}: no story`];
+  });
+}
+
+describe('ui-v2 hook story index', () => {
+  const hookFolders = existsSync(resolve(SRC, 'hooks'))
+    ? readdirSync(resolve(SRC, 'hooks'), { withFileTypes: true }).filter((d) => d.isDirectory() && !d.name.startsWith('_')).map((d) => d.name)
+    : [];
+  it('negative: a hook story titled outside ABMEX/UI-v2/Hooks, or a hook without a story, is caught', () => {
+    expect(hookIndexProblems(['useThing', 'useOther'], [{ area: 'hooks', folder: 'useThing', title: 'ABMEX/UI-v2/useThing' }], () => 1)).toEqual([
+      'useThing: story title ABMEX/UI-v2/useThing',
+      'useOther: story title (none)',
+    ]);
+  });
+  it('every hook folder has stories under ABMEX/UI-v2/Hooks/<hookName>', () => {
+    expect(hookIndexProblems(hookFolders, storyModules, (folder) => stories.filter((s) => s.area === 'hooks' && s.folder === folder).length)).toEqual([]);
+  });
+});
+
 describe('CF-16: axe over every ui-v2 story, styled and unstyled', () => {
   it('negative: the scan reports an unnamed button (the check can fail)', async () => {
     render(<button type="button" />);

@@ -9,16 +9,16 @@ interface CsfStory {
 type StoryModule = Record<string, CsfStory | undefined>;
 
 export interface LoadedStory {
-  /** Component folder, e.g. `Button`. */
+  /** Component or hook folder, e.g. `Button`, `useButton`. */
   folder: string;
-  /** `components` or `experimental` (alpha components, GOVERNANCE.md lifecycle). */
+  /** `components`, `experimental` (alpha components, GOVERNANCE.md lifecycle) or `hooks` (one folder per hook). */
   area: string;
   title: string;
   name: string;
   Component: ComponentType<Record<string, unknown>>;
 }
 
-const modules = import.meta.glob<StoryModule>(['../../components/*/*.stories.tsx', '../../experimental/*/*.stories.tsx'], { eager: true });
+const modules = import.meta.glob<StoryModule>(['../../components/*/*.stories.tsx', '../../experimental/*/*.stories.tsx', '../../hooks/*/*.stories.tsx'], { eager: true });
 
 // CSF factory story files export only stories; the title lives on each story's meta.
 export const storyModules = Object.entries(modules).map(([path, module]) => ({
