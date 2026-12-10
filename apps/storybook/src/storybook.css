@@ -6,3 +6,9 @@
 /* @abmex/ui-v2 ships no CSS: its token utilities are generated from its source. */
 @source '../../../packages/ui-v2/src';
 @source inline("animate-{fade-in,fade-out,slide-in-up,slide-in-down,slide-in-left,slide-in-right,scale-in,scale-out,shimmer,pulse-subtle,progress-indeterminate,shake}");
+
+/* Governance doc pages (src/docs): code blocks take the light scope's own text token. */
+.abmex-governance-doc pre,
+.abmex-governance-doc pre code {
+  color: var(--fg);
+}

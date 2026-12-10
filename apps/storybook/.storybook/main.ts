@@ -39,6 +39,8 @@ const kitLayer: Plugin = {
 export default defineMain({
   framework: '@storybook/react-vite',
   stories: [
+    // The repo's governance and decision documents, as root-level doc pages above every group.
+    '../src/docs/*.mdx',
     { directory: '../src/react-aria/components/stories', files: '*.stories.tsx', titlePrefix: 'React Aria/Components' },
     { directory: '../src/react-aria/hooks/stories', files: '*.stories.tsx', titlePrefix: 'React Aria/Hooks' },
     '../src/tokens/*.stories.tsx',
@@ -85,6 +87,7 @@ export default defineMain({
     {
       method: 'alphabetical',
       order: [
+        'Design System', 'Onboarding', 'Terms', 'Principles', 'Governance', 'Styleguide', 'Tokens', 'Enforcement', 'Intake', 'Base Component Contract', 'Base Library',
         'React Aria', ['Components', 'Hooks'],
         'ABMEX', [
           'Tokens', ['Color', 'Typography', 'Motion', 'Scale', 'Stacking', 'Opacity'],
