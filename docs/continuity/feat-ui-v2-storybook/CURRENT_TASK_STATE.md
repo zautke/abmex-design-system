@@ -12,10 +12,16 @@ Updated: 2026-12-09 ~23:00 MST (largo; lead Claude Fable 5.2). Written before co
   3. **Phase E:** rebuild the AI-domain components in `@abmex/ai` (`packages/ai/src/components/<Name>/`) from `@abmex/ui-v2` parts; each replaces its v1 story under `ABMEX/AI/<Family>`. Implementation by a Claude Opus agent, monitored.
   4. Owner's-Chrome live run of PR #34, mark ready, review bots, merge, release (next MINOR = 0.19.0), all release record surfaces, redeploy the adagio container.
 
+## Owner answers 2026-12-10
+
+- Chat*LayoutContainer stay in ABMEX/AI; phase E first writes their decomposed generic base components to `ui-v2` (the current head); the AI versions compose them. ABMEX/UI (v1) is frozen, kept only for current consumers until cutover.
+- Storybook MCP registered at **user scope** (`storybook-mcp` → `http://localhost:43188/mcp`, connected); sessions and agents get the tools after the owner restarts Claude Code.
+- Governance and decision documents are root-level Storybook doc pages at the top of the sidebar (`b0797b6`, `apps/storybook/src/docs/`).
+
 ## Open owner questions
 
 1. **Foundation (gate PR #34 merge):** (a) defaults: per-component contexts (S2 model, lead recommends) vs the global `ComponentDefaultsProvider`; (b) `abmex-*` classes identity-only (recommended) vs shipped stylesheet; (c) `className`/`style`/`render` pass-through (recommended) vs restricted styles API.
-2. **ABMEX/AI placement:** the lexicon rule kept 15 Merlyn components in ABMEX/UI (CodeBlock, FileList, ImageGallery, ImageTile, JsonInspectorRow, MarkdownRenderer, ScrollResumeButton, SystemNoticeRow, TaskList, ApprovalRequest, CornerRemoveButton, SecretsList, SecretKeyInput, JsonConfigEditor, useReadlineKeys). Lead suggests moving ApprovalRequest, TaskList, SystemNoticeRow to AI; owner has not answered.
+2. **ABMEX/AI placement (partly answered: layout containers stay in AI):** the lexicon rule kept 15 Merlyn components in ABMEX/UI (CodeBlock, FileList, ImageGallery, ImageTile, JsonInspectorRow, MarkdownRenderer, ScrollResumeButton, SystemNoticeRow, TaskList, ApprovalRequest, CornerRemoveButton, SecretsList, SecretKeyInput, JsonConfigEditor, useReadlineKeys). Lead suggests moving ApprovalRequest, TaskList, SystemNoticeRow to AI; owner has not answered.
 
 ## Running / environment
 
