@@ -1,6 +1,6 @@
 // React Aria's hooks examples for Button, ToggleButton and ToggleButtonGroup,
 // styled with ABMEX tokens (story support, not exported).
-import { createContext, useContext, useRef, type ReactNode } from 'react';
+import { createContext, useContext, useRef, type ReactNode, type RefObject } from 'react';
 import { mergeProps } from 'react-aria/mergeProps';
 import { useButton, type AriaButtonProps } from 'react-aria/useButton';
 import { useFocusRing } from 'react-aria/useFocusRing';
@@ -18,8 +18,14 @@ import { look, useMark } from './shared';
 
 const selected = 'data-selected:bg-primary data-selected:text-primary-fg data-selected:border-primary';
 
-export function Button(props: AriaButtonProps) {
-  const ref = useRef<HTMLButtonElement>(null);
+export interface ButtonProps extends AriaButtonProps {
+  /** Set when another hook needs the button element (a select or combo box trigger). */
+  buttonRef?: RefObject<HTMLButtonElement | null>;
+}
+
+export function Button({ buttonRef, ...props }: ButtonProps) {
+  const ownRef = useRef<HTMLButtonElement>(null);
+  const ref = buttonRef ?? ownRef;
   const { buttonProps, isPressed } = useButton(props, ref);
   const { hoverProps, isHovered } = useHover(props);
   const { focusProps, isFocusVisible } = useFocusRing();
