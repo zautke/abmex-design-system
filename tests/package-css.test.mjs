@@ -125,6 +125,39 @@ test('non-colour token categories compile to utilities and collapse under reduce
   assert.match(motion, /--pop-duration: var\(--duration-pop\)/);
 });
 
+test('the React Aria layer adds the plugin variants, tw-animate-css and the full token map; v1 never imports it', async () => {
+  const { compile } = await import('tailwindcss');
+  const { createRequire } = await import('node:module');
+  const themes = resolve('packages/themes/dist');
+  const need = createRequire(resolve('packages/themes/package.json'));
+  const loadStylesheet = async (id, base) => {
+    const style = async (pkg) => resolve('packages/themes/node_modules', pkg, JSON.parse(await readFile(resolve('packages/themes/node_modules', pkg, 'package.json'), 'utf8')).main);
+    const path = id === 'tailwindcss' ? resolve('node_modules/tailwindcss/index.css') : id.startsWith('.') ? resolve(base, id) : await style(id);
+    return { path, base: dirname(path), content: await readFile(path, 'utf8') };
+  };
+  const loadModule = async (id) => ({ path: need.resolve(id), base: themes, module: need(id) });
+  const input = '@import "tailwindcss";\n@import "./phosphor/phosphor.tailwind.css";\n@import "./phosphor/react-aria.tailwind.css";';
+  const { build } = await compile(input, { base: themes, loadStylesheet, loadModule });
+  const css = build(['selected:bg-primary', 'hover:bg-surface-2', 'orientation-vertical:flex-col', 'placement-top:mb-2', 'entering:animate-in', 'entering:fade-in',
+    'entering:animation-duration-fast', 'w-(--trigger-width)', 'text-display-xl', 'ease-tab-enter', 'ease-pop-in', 'duration-pop', 'rounded-tab-flare', 'border-hairline',
+    'outline-focus-ring', 'font-display-weight', 'tracking-display']);
+  assert.match(css, /\.selected\\:bg-primary\s*\{\s*&\[data-selected\]/);
+  assert.match(css, /\.hover\\:bg-surface-2\s*\{\s*@media \(hover: hover\)\s*\{\s*&:is\(:where\(\[data-rac\]\)\[data-hovered\], :where\(:not\(\[data-rac\]\)\):hover\)/);
+  assert.match(css, /\.orientation-vertical\\:flex-col\s*\{\s*&\[data-orientation="vertical"\]/);
+  assert.match(css, /\.placement-top\\:mb-2\s*\{\s*&\[data-placement="top"\]/);
+  assert.match(css, /\.entering\\:animate-in\s*\{\s*&\[data-entering\]\s*\{\s*animation: enter /);
+  assert.match(css, /--tw-animation-duration: var\(--duration-fast\)/);
+  assert.match(css, /width: var\(--trigger-width\)/);
+  assert.match(css, /\.text-display-xl\s*\{[^}]*font-size: 2\.5rem/);
+  assert.match(css, /\.ease-pop-in\s*\{[^}]*var\(--pop-in-ease\)/);
+  assert.match(css, /\.duration-pop\s*\{[^}]*transition-duration: var\(--duration-pop\)/);
+  for (const name of ['rounded-tab-flare', 'border-hairline', 'outline-focus-ring', 'font-display-weight', 'tracking-display', 'ease-tab-enter']) assert.match(css, new RegExp(`\\.${name}\\s*\\{`), name);
+  // N: without the layer the plugin variants do not exist (v1's compile, which imports only the theme file)
+  const bare = await compile('@import "tailwindcss";\n@import "./phosphor/phosphor.tailwind.css";', { base: themes, loadStylesheet, loadModule });
+  assert.doesNotMatch(bare.build(['selected:bg-primary', 'entering:animate-in']), /data-selected|data-entering/);
+  assert.doesNotMatch(await readFile('packages/ui/src/styles/tailwind.css', 'utf8'), /react-aria\.tailwind\.css/);
+});
+
 // Lengths are rem (16px = 1rem); a px length is allowed only as a listed
 // exception, each recorded in docs/governance/TOKENS.md ("px exceptions").
 const PX_LENGTH = /(?<![\w.#-])-?(?:\d*\.)?\d+px\b/g;

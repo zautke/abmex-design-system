@@ -220,6 +220,34 @@ tokens_css = tokens_css.replace(_scope, ROLES_MARKER + '\n' + _scope, 1) + '/* t
 open(f'{OUT}/{FAMILY}.tokens.css','w',encoding='utf-8',newline=chr(10)).write(tokens_css)
 
 # ---------------------------------------------------------------- tailwind layer
+# Every motion token reaches a utility (TOKENS.md, Motion): duration-<name> per
+# duration (the unnamed --duration is duration-default) and ease-<name> per
+# easing (--ease is ease-base; --x-ease and --ease-x are ease-x).
+MOTION = json.load(open(os.path.join(HERE, '..', '..', 'motion.tokens.json'), encoding='utf-8'))
+DURATIONS = [('default' if n == 'duration' else n, 'duration' if n == 'duration' else f'duration-{n}') for n, t in MOTION.items() if t['$type'] == 'duration']
+# @abmex/ui declares --ease-pop-in / --ease-pop-out in its own @theme; the same keys here
+# would reorder its compiled output, so they live in the React Aria layer instead.
+V1_EASES = ('pop-in', 'pop-out')
+EASES = [('base' if n == 'ease' else n.removeprefix('ease-').removesuffix('-ease'), n) for n, t in MOTION.items() if t['$type'] == 'cubicBezier']
+# The type scale (tokens.json type.groups), one text-<name> utility per style.
+TYPE_GROUPS = [
+     {'name':'Display','family':'display','styles':[
+       {'name':'display-xl','fontSize':'2.5rem','lineHeight':'2.75rem','fontWeight':600,'letterSpacing':'-0.025em','usage':'Page and hero titles, one per view.','sample':'Conversation initiation'},
+       {'name':'display-lg','fontSize':'1.75rem','lineHeight':'2.125rem','fontWeight':600,'letterSpacing':'-0.02em','usage':'Section titles.'},
+       {'name':'display-md','fontSize':'1.25rem','lineHeight':'1.625rem','fontWeight':600,'letterSpacing':'-0.015em','usage':'Panel and dialog titles.'}]},
+     {'name':'Text','family':'sans','styles':[
+       {'name':'title','fontSize':'1rem','lineHeight':'1.5rem','fontWeight':600,'usage':'Card titles, table headers in prose layouts.'},
+       {'name':'body','fontSize':'0.9375rem','lineHeight':'1.375rem','fontWeight':400,'usage':'Default UI and prose text in `fg`.'},
+       {'name':'body-sm','fontSize':'0.8125rem','lineHeight':'1.25rem','fontWeight':400,'usage':'Dense UI, helper text in `fg-muted`.'},
+       {'name':'label','fontSize':'0.75rem','lineHeight':'1rem','fontWeight':500,'letterSpacing':'0.01em','usage':'Form labels, badges, button text at sm size.'}]},
+     {'name':'Data','family':'mono','styles':[
+       {'name':'mono','fontSize':'0.8125rem','lineHeight':'1.25rem','fontWeight':400,'usage':'Code, terminal output, token counts, hex values, IDs.','sample':'158,029 tokens · 15% used'},
+       {'name':'mono-sm','fontSize':'0.75rem','lineHeight':'1.125rem','fontWeight':400,'usage':'Status lines, key hints (ctrl+p), table numerics.'},
+       {'name':'mono-emphasis','fontSize':'0.8125rem','lineHeight':'1.25rem','fontWeight':400,'fontStyle':'italic','usage':'Victor Mono cursive italic in `emphasis-soft-fg` for emphasis inside data.'}]}]
+TYPE_SCALE = [l for g in TYPE_GROUPS for t in g['styles'] for l in
+              [f"  --text-{t['name']}: {t['fontSize']};", f"  --text-{t['name']}--line-height: {t['lineHeight']};",
+               f"  --text-{t['name']}--font-weight: {t['fontWeight']};"]
+              + ([f"  --text-{t['name']}--letter-spacing: {t['letterSpacing']};"] if 'letterSpacing' in t else [])]
 SEL = ':root,\n[data-theme],\n[data-mode]'
 colors = ORDER + ['backdrop']
 _D, _L = ', '.join(PHOS_DARK.split(',\n')[1:]), ', '.join(PHOS_LIGHT.split(',\n'))  # :root is the default, not a scope
@@ -267,14 +295,29 @@ tw = HEADER.format(title='Tailwind v4 layer') + '''
 
   --radius-base: var(--radius);
   --radius-field: calc(var(--radius) * 1.5);
-  --ease-base: var(--ease);
-  --ease-overshoot: var(--ease-overshoot);
-  --ease-anticipate: var(--ease-anticipate);
-  --ease-bounce: var(--ease-bounce);
+  --radius-tab-flare: var(--tab-flare);
+''' + '\n'.join(f'  --ease-{n}: var(--{t});' for n, t in EASES if n not in V1_EASES) + '''
+
+  /* Shape: hairline borders and the focus ring, under names no colour role uses
+   * (`outline-focus` stays the focus colour). */
+  --border-width-hairline: var(--border-width);
+  --outline-width-focus-ring: var(--ring-width);
+  --outline-offset-focus-ring: var(--ring-offset);
+  --ring-width-focus-ring: var(--ring-width);
+  --ring-offset-width-focus-ring: var(--ring-offset);
+
+  /* Display type: font-display-weight, tracking-display. */
+  --font-weight-display-weight: var(--display-weight);
+  --tracking-display: var(--display-tracking);
 
   /* The smallest text step is 0.6875rem (11px at a 16px root). */
   --text-2xs: 0.6875rem;
   --text-2xs--line-height: 1rem;
+
+  /* The type scale (tokens.json type.groups): text-display-xl … text-mono-sm,
+   * each with its line height, weight and tracking. Font family stays a
+   * separate utility (font-display, font-sans, font-mono). */
+''' + '\n'.join(TYPE_SCALE) + '''
 }
 
 /* Named animations, usable as animate-<name>. Durations and easings are tokens,
@@ -313,9 +356,10 @@ tw = HEADER.format(title='Tailwind v4 layer') + '''
   .animate-shimmer, .animate-pulse-subtle, .animate-progress-indeterminate { animation: none; }
 }
 
-/* Categories Tailwind has no theme namespace for: one utility per token. */
+/* Durations, stacking layers and opacities: one utility per token. A duration
+ * utility sets both the transition and the animation duration. */
 ''' + '\n'.join(
-    [f'@utility duration-{n} {{ transition-duration: var(--duration-{n}); animation-duration: var(--duration-{n}); }}' for n in ('instant', 'fast', 'base', 'slow', 'slower')]
+    [f'@utility duration-{n} {{ transition-duration: var(--{t}); animation-duration: var(--{t}); }}' for n, t in DURATIONS]
     + [f'@utility z-layer-{n} {{ z-index: var(--layer-{n}); }}' for n in ('base', 'sticky', 'dropdown', 'overlay', 'modal', 'toast', 'tooltip')]
     + [f'@utility opacity-{n} {{ opacity: var(--opacity-{n}); }}' for n in ('disabled', 'muted', 'scrim')]) + '''
 
@@ -346,6 +390,41 @@ tw = HEADER.format(title='Tailwind v4 layer') + '''
 }
 '''
 emit(f'{OUT}/phosphor.tailwind.css', tw)
+
+# ---------------------------------------------------------------- React Aria layer
+# A separate entry so @abmex/ui (v1), which imports phosphor.tailwind.css, keeps
+# its compiled output: the plugin redefines hover:, disabled:, focus-visible: …
+rac = HEADER.format(title='React Aria layer (Tailwind v4)') + '''
+/* React Aria Components' Tailwind scheme (react-aria.adobe.com/styling, checked
+ * 2026-12-10), for @abmex/ui-v2 and any app styling RAC components:
+ *   @import "tailwindcss";
+ *   @import "@abmex/themes/phosphor/phosphor.tailwind.css";
+ *   @import "@abmex/themes/phosphor/react-aria.tailwind.css";
+ *   @source "../node_modules/@abmex/ui-v2/dist";
+ *
+ * - tailwindcss-react-aria-components, unprefixed: one variant per RAC state
+ *   attribute (selected:, pressed:, entering:, orientation-vertical:,
+ *   placement-top: …). Where a name is also a native Tailwind variant (hover:,
+ *   focus-visible:, disabled:, invalid:, open: …) the variant matches RAC's
+ *   data attribute on an element marked [data-rac] and the native pseudo-class
+ *   anywhere else. A part that mirrors RAC state onto its own element carries
+ *   data-rac too.
+ * - tw-animate-css: entering:animate-in / exiting:animate-out with fade-, zoom-
+ *   and slide- steps. Its timing reads --tw-animation-duration and --tw-ease,
+ *   so overlays take animation-duration-<name> and ease-<name> from the motion
+ *   tokens below and collapse under reduced motion with every other duration.
+ * - CSS variables RAC sets (--trigger-width, --trigger-anchor-point …) are
+ *   used with the variable shorthand: w-(--trigger-width).
+ */
+@import "tw-animate-css";
+@plugin "tailwindcss-react-aria-components";
+
+@theme inline {
+''' + '\n'.join(f'  --animation-duration-{n}: var(--{t});' for n, t in DURATIONS) + '''
+''' + '\n'.join(f'  --ease-{n}: var(--{t});' for n, t in EASES if n in V1_EASES) + '''
+}
+'''
+emit(f'{OUT}/react-aria.tailwind.css', rac)
 
 # ---------------------------------------------------------------- adapters
 def adapter(name, desc, mapping, theme_inline=None, extra_root=''):
@@ -511,20 +590,7 @@ tokens = {
    'families': {'sans': '"Rethink Sans", ui-sans-serif, system-ui, sans-serif',
                 'display': '"Rethink Sans", ui-sans-serif, system-ui, sans-serif',
                 'mono': '"Victor Mono", ui-monospace, SFMono-Regular, Menlo, monospace'},
-   'groups': [
-     {'name':'Display','family':'display','styles':[
-       {'name':'display-xl','fontSize':'2.5rem','lineHeight':'2.75rem','fontWeight':600,'letterSpacing':'-0.025em','usage':'Page and hero titles, one per view.','sample':'Conversation initiation'},
-       {'name':'display-lg','fontSize':'1.75rem','lineHeight':'2.125rem','fontWeight':600,'letterSpacing':'-0.02em','usage':'Section titles.'},
-       {'name':'display-md','fontSize':'1.25rem','lineHeight':'1.625rem','fontWeight':600,'letterSpacing':'-0.015em','usage':'Panel and dialog titles.'}]},
-     {'name':'Text','family':'sans','styles':[
-       {'name':'title','fontSize':'1rem','lineHeight':'1.5rem','fontWeight':600,'usage':'Card titles, table headers in prose layouts.'},
-       {'name':'body','fontSize':'0.9375rem','lineHeight':'1.375rem','fontWeight':400,'usage':'Default UI and prose text in `fg`.'},
-       {'name':'body-sm','fontSize':'0.8125rem','lineHeight':'1.25rem','fontWeight':400,'usage':'Dense UI, helper text in `fg-muted`.'},
-       {'name':'label','fontSize':'0.75rem','lineHeight':'1rem','fontWeight':500,'letterSpacing':'0.01em','usage':'Form labels, badges, button text at sm size.'}]},
-     {'name':'Data','family':'mono','styles':[
-       {'name':'mono','fontSize':'0.8125rem','lineHeight':'1.25rem','fontWeight':400,'usage':'Code, terminal output, token counts, hex values, IDs.','sample':'158,029 tokens · 15% used'},
-       {'name':'mono-sm','fontSize':'0.75rem','lineHeight':'1.125rem','fontWeight':400,'usage':'Status lines, key hints (ctrl+p), table numerics.'},
-       {'name':'mono-emphasis','fontSize':'0.8125rem','lineHeight':'1.25rem','fontWeight':400,'fontStyle':'italic','usage':'Victor Mono cursive italic in `emphasis-soft-fg` for emphasis inside data.'}]}]},
+   'groups': TYPE_GROUPS},
  'spacing': {'tokens': [{'name': f'space-{n}', 'value': f'{n/4:g}rem', 'usage': u} for n,u in
    ((1,'Icon-to-label gap, badge padding-y.'),(2,'Control padding-y, tight stacks.'),(3,'Control padding-x, table cell padding.'),
     (4,'Card padding (dense), form row gap.'),(6,'Card padding, section gap inside panels.'),(8,'Panel gutters.'),(12,'Page section spacing.'))]},
