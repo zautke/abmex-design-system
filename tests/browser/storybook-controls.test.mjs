@@ -8,7 +8,14 @@
 // A snippet over MAX_LINES lines fails too, unless the story names why in
 // `parameters.longSnippet` (or, for a vendored story it cannot edit,
 // `parameters.longSnippets[storyId]` from the preview).
+// A snippet must read as formatted code: JSX attributes separated by whitespace,
+// and no line past MAX_WIDTH characters that a formatter would wrap (one holding
+// two or more attributes or elements).
 // Stories tagged `negative-fixture` must fail the code check (they prove it can).
+// Every Docs page is opened too, with every "Show code" expanded: a highlighted
+// code block whose rendered text differs from its source text (a stylesheet
+// collapsed its newlines and indents) fails, and so does an unformatted JSX
+// block. Docs pages tagged `negative-fixture-docs` must fail that check.
 // A second test reads the components manifest (the source of the Docs tables and
 // the MCP docs tools): no @abmex/ui-v2 component documents a `react-aria-*`
 // default, and a documented `className` default is an `abmex-*` identity class.
@@ -44,6 +51,20 @@ const root = resolve('apps/storybook/storybook-static');
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.png': 'image/png' };
 
 const MAX_LINES = 120;
+const MAX_WIDTH = 100;
+
+/** Why a snippet is not formatted like hand-written code, or null. */
+function formatProblem(code) {
+  const runTogether = code.match(/["'}][A-Za-z_][\w-]*=["'{]/);
+  if (runTogether) return `JSX attributes not separated by whitespace (${runTogether[0]})`;
+  for (const line of code.split('\n')) {
+    if (line.length <= MAX_WIDTH) continue;
+    const attributes = line.match(/\s[A-Za-z_][\w-]*=["'{]/g)?.length ?? 0;
+    const elements = line.match(/<[A-Za-z]/g)?.length ?? 0;
+    if (attributes > 1 || elements > 1) return `a ${line.length}-character line a formatter would wrap: ${line.slice(0, 60)}…`;
+  }
+  return null;
+}
 
 /** Why a Code panel snippet is not real code (or too long without a stated reason), or null when it is fine. */
 function codeProblem(text, longReason) {
@@ -58,7 +79,17 @@ function codeProblem(text, longReason) {
   if (/\[object Object\]/.test(code)) return 'unprintable prop value ([object Object])';
   if (/function\s*[\w$]*\s*\(\)\s*\{\s*\}/.test(code)) return 'minified function placeholder';
   if (/\$[0-9a-f]{6,}\$(export|var)\$/.test(code)) return 'unresolved component name (bundler-mangled)';
-  return null;
+  return formatProblem(code);
+}
+
+/**
+ * Why a highlighted code block on a Docs page does not read as formatted code,
+ * or null. `rendered` is its innerText (what the reader sees), `source` its
+ * textContent: they differ when a stylesheet collapses the block's whitespace.
+ */
+function blockProblem({ rendered, source, jsx }) {
+  if (rendered.trim() !== source.trim()) return `renders as "${rendered.trim().slice(0, 60)}…", not as its source text (whitespace collapsed)`;
+  return jsx ? formatProblem(source.trim()) : null;
 }
 
 test('every story in the built Storybook has controls and a code snippet', async () => {
@@ -70,6 +101,10 @@ test('every story in the built Storybook has controls and a code snippet', async
   assert.ok(ids.length > 0, 'index.json lists no stories; run pnpm build-storybook');
   const docsId = Object.values(entries).find((e) => e.type === 'docs')?.id;
   assert.ok(docsId, 'index.json lists no Docs page to start from');
+  const allDocs = Object.values(entries).filter((e) => e.type === 'docs');
+  const negativeDocs = new Set(allDocs.filter((e) => e.tags?.includes('negative-fixture-docs')).map((e) => e.id));
+  const docsIds = allDocs.map((e) => e.id).filter((id) => negativeDocs.has(id) || id.includes(opts.filter));
+  assert.ok(negativeDocs.size > 0, 'no Docs page is tagged negative-fixture-docs: the code-block check is unproven');
 
   // Port 0: the OS picks a free port, so the check never collides with a running server.
   const server = createServer(async (req, res) => {
@@ -91,8 +126,12 @@ test('every story in the built Storybook has controls and a code snippet', async
   const noCode = [];
   const snippets = {};
   const caught = [];
+  const badBlocks = [];
+  const caughtDocs = [];
+  let blocksChecked = 0;
   try {
     const queue = [...ids];
+    const docsQueue = [...docsIds];
     await Promise.all(Array.from({ length: opts.jobs }, async () => {
       const page = await browser.newPage();
       // Load the manager once, then move between stories inside it as the sidebar
@@ -149,6 +188,45 @@ test('every story in the built Storybook has controls and a code snippet', async
         if (negative.has(id)) { if (problem) caught.push(id); else noCode.push(`${id} (negative fixture passed the code check)`); }
         else if (problem) noCode.push(`${id} (${problem})`);
       }
+      // Docs pages: expand every "Show code", then compare each highlighted
+      // block's rendered text with its source text.
+      for (let id; (id = docsQueue.shift());) {
+        const event = await page.evaluate((docsPageId) => new Promise((done) => {
+          const channel = window.__STORYBOOK_ADDONS_CHANNEL__;
+          const timer = setTimeout(() => { channel.off('docsRendered', finish); done('timeout'); }, 30_000);
+          function finish() { clearTimeout(timer); channel.off('docsRendered', finish); done('docsRendered'); }
+          channel.on('docsRendered', finish);
+          history.pushState(null, '', `?path=/docs/${docsPageId}`);
+          window.dispatchEvent(new PopStateEvent('popstate', { state: null }));
+        }), id);
+        if (event !== 'docsRendered') { unrendered.push(`${id} (docs ${event})`); continue; }
+        const blocks = await page.evaluate(async () => {
+          const doc = document.querySelector('#storybook-preview-iframe').contentDocument;
+          const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
+          // Stories render after the page; click each "Show code" as it appears,
+          // until two polls in a row find none left.
+          for (let tries = 0, quiet = 0; tries < 40 && quiet < 2; tries++) {
+            await sleep(250);
+            const buttons = [...doc.querySelectorAll('button')].filter((b) => b.textContent.trim() === 'Show code');
+            buttons.forEach((b) => b.click());
+            quiet = buttons.length ? 0 : quiet + 1;
+          }
+          // A source block can arrive on the channel after it opens: wait for text.
+          for (let tries = 0; tries < 20; tries++) {
+            if ([...doc.querySelectorAll('pre.prismjs')].every((pre) => pre.textContent.trim())) break;
+            await sleep(150);
+          }
+          return [...doc.querySelectorAll('pre.prismjs')].map((pre) => ({
+            rendered: pre.innerText,
+            source: pre.textContent,
+            jsx: !!pre.querySelector('.language-jsx, .language-tsx'),
+          }));
+        });
+        blocksChecked += blocks.length;
+        const problem = blocks.map(blockProblem).find(Boolean);
+        if (negativeDocs.has(id)) { if (problem) caughtDocs.push(id); else badBlocks.push(`${id} (negative fixture passed the code-block check)`); }
+        else if (problem) badBlocks.push(`${id} (${problem})`);
+      }
       await page.close();
     }));
   } finally {
@@ -157,10 +235,15 @@ test('every story in the built Storybook has controls and a code snippet', async
   }
   if (opts.dump) await writeFile(opts.dump, JSON.stringify(snippets, null, 2));
   console.log(`stories: ${ids.length - negative.size}; without controls: ${noControls.length}; not rendered: ${unrendered.length}; without a code snippet: ${noCode.length}; negative fixtures caught: ${caught.length} of ${negative.size}`);
+  console.log(`docs pages: ${docsIds.length - negativeDocs.size}; code blocks checked: ${blocksChecked}; badly rendered or unformatted: ${badBlocks.length}; negative fixtures caught: ${caughtDocs.length} of ${negativeDocs.size}`);
   for (const line of noCode) console.log(`  no code: ${line}`);
+  for (const line of badBlocks) console.log(`  code block: ${line}`);
+  for (const line of unrendered) console.log(`  not rendered: ${line}`);
   assert.deepEqual(noControls, [], 'stories whose Controls panel reads "This story has no controls"');
   assert.deepEqual(noCode, [], 'stories whose Code panel shows no real snippet (or a negative fixture the check missed)');
   assert.equal(caught.length, negative.size, 'every negative fixture fails the code check');
+  assert.deepEqual(badBlocks, [], 'Docs pages whose code blocks render collapsed or are unformatted (or a negative fixture the check missed)');
+  assert.equal(caughtDocs.length, negativeDocs.size, 'every negative Docs fixture fails the code-block check');
   assert.deepEqual(unrendered, [], 'stories that did not render (or rendered no controls panel) within 30 s');
 });
 

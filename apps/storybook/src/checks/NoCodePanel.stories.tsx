@@ -1,6 +1,7 @@
 // Negative fixtures for tests/browser/storybook-controls.test.mjs: each story
-// must fail the code-snippet check (Code panel off; snippet too long). Hidden from the
-// sidebar and docs (`!dev`, `!autodocs`); the built index still lists them.
+// must fail the code-snippet check (Code panel off; snippet too long; snippet
+// not formatted). Hidden from the sidebar and docs (`!dev`, `!autodocs`); the
+// built index still lists them.
 import preview from '../../.storybook/preview';
 
 function Fixture({ label }: { label: string }) {
@@ -24,6 +25,21 @@ export const LongSnippetWithoutReason = meta.story({
     docs: {
       codePanel: true,
       source: { code: Array.from({ length: 130 }, (_, i) => `<Fixture label="row ${i + 1}" />`).join('\n') },
+    },
+  },
+});
+
+/**
+ * Has a Code panel, but its snippet is the collapsed one-liner a broken
+ * highlighter showed (attributes run together, one line far past the width).
+ */
+export const UnformattedSnippet = meta.story({
+  parameters: {
+    docs: {
+      codePanel: true,
+      source: {
+        code: `<Fixturearia-label="People"className="max-w-64 border border-border rounded-base"items={[{id:'ada',name:'Ada Lovelace'},{id:'grace',name:'Grace Hopper'}]}onAction={()=>{}}label="row"/>`,
+      },
     },
   },
 });
