@@ -13,13 +13,13 @@ export const buttonVariants = tv({
   base: [
     'inline-flex items-center justify-center gap-2 rounded-base font-medium select-none cursor-default',
     'transition-colors duration-fast',
-    'data-disabled:opacity-disabled data-pending:opacity-muted',
+    'disabled:opacity-disabled pending:opacity-muted',
   ],
   variants: {
     variant: {
-      solid: 'bg-primary text-primary-fg data-hovered:bg-primary-hover data-pressed:bg-primary-hover',
-      outline: 'border border-border text-fg data-hovered:bg-surface-2 data-pressed:bg-surface-3',
-      ghost: 'text-fg data-hovered:bg-surface-2 data-pressed:bg-surface-3',
+      solid: 'bg-primary text-primary-fg hover:bg-primary-hover pressed:bg-primary-hover',
+      outline: 'border border-border text-fg hover:bg-surface-2 pressed:bg-surface-3',
+      ghost: 'text-fg hover:bg-surface-2 pressed:bg-surface-3',
     },
     size: {
       sm: 'h-7 px-2 text-sm',

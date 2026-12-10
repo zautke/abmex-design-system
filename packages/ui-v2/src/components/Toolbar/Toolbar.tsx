@@ -5,7 +5,7 @@ import { tv } from 'tailwind-variants';
 import { atomOf, type StyleContract } from '../../contract/contract';
 
 /** Toolbar's look as a recipe (OD-1). */
-export const toolbarVariants = tv({ base: "flex items-center gap-1 data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch" });
+export const toolbarVariants = tv({ base: "flex items-center gap-1 orientation-vertical:flex-col orientation-vertical:items-stretch" });
 
 export type ToolbarOwnProps = StyleContract;
 

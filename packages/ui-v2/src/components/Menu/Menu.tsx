@@ -27,7 +27,7 @@ export type { MenuTriggerProps, SubmenuTriggerProps } from 'react-aria-component
 export const menuVariants = tv({
   extend: listBoxVariants,
   slots: {
-    loadMoreItem: 'flex items-center justify-center py-2 text-sm text-fg-muted', root: 'min-w-40', item: 'data-open:bg-surface-2' },
+    loadMoreItem: 'flex items-center justify-center py-2 text-sm text-fg-muted', root: 'min-w-40', item: 'open:bg-surface-2' },
 });
 const styles = menuVariants();
 

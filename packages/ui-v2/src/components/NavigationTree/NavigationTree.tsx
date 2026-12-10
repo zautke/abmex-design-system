@@ -24,7 +24,7 @@ import { composeClassName, createCompoundContext, partOf, useDefaults, type Styl
 export const navigationTreeVariants = tv({
   slots: {
     root: 'flex flex-col gap-0.5 text-sm outline-none',
-    item: 'rounded-base ps-[calc((var(--tree-item-level,1)-1)*1rem)] outline-none data-focus-visible:outline-solid data-focus-visible:outline-focus',
+    item: 'rounded-base ps-[calc((var(--tree-item-level,1)-1)*1rem)] outline-none focus-visible:outline-solid focus-visible:outline-focus',
     section: 'flex flex-col gap-0.5',
     header: 'px-2 pt-2 pb-1 font-medium text-fg-muted',
   },

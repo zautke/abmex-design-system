@@ -24,11 +24,11 @@ import { composeClassName, createCompoundContext, partOf, useDefaults, type Styl
 /** Tabs' look as a recipe, one function per part (OD-1). */
 export const tabsVariants = tv({
   slots: {
-    root: 'flex gap-2 data-[orientation=horizontal]:flex-col',
-    list: 'flex gap-1 border-border data-[orientation=horizontal]:border-b data-[orientation=vertical]:flex-col data-[orientation=vertical]:border-e',
+    root: 'flex gap-2 orientation-horizontal:flex-col',
+    list: 'flex gap-1 border-border orientation-horizontal:border-b orientation-vertical:flex-col orientation-vertical:border-e',
     tab: [
       'inline-flex h-8 items-center px-3 text-sm text-fg-muted cursor-default rounded-base select-none',
-      'transition-colors duration-fast data-hovered:text-fg data-selected:text-fg data-selected:bg-surface-2 data-disabled:opacity-disabled',
+      'transition-colors duration-fast hover:text-fg selected:text-fg selected:bg-surface-2 disabled:opacity-disabled',
     ],
     panels: 'flex-1',
     panel: 'text-fg',

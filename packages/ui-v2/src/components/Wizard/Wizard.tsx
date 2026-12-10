@@ -26,7 +26,7 @@ export const wizardVariants = tv({
   slots: {
     root: 'flex flex-col gap-3 text-fg',
     stepList: 'flex gap-2 text-sm',
-    step: 'flex items-center gap-1 text-fg-muted data-current:text-fg data-current:font-medium data-completed:text-fg',
+    step: 'flex items-center gap-1 text-fg-muted current:text-fg current:font-medium data-completed:text-fg',
     panels: '',
     panel: 'outline-none',
     previous: '',
