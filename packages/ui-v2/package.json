@@ -41,6 +41,7 @@
     "@abmex/themes": "workspace:^",
     "clsx": "2.1.1",
     "culori": "4.0.2",
+    "react-aria": "3.54.0",
     "react-aria-components": "1.23.0",
     "react-colorful": "5.7.0",
     "react-markdown": "10.1.0",
@@ -59,6 +60,7 @@
     "axe-core": "4.14.1",
     "react": "19.2.6",
     "react-dom": "19.2.6",
+    "react-stately": "3.52.0",
     "typescript": "5.9.3",
     "vite": "7.3.3",
     "vite-plugin-dts": "4.5.4"

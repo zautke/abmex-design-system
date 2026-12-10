@@ -33,16 +33,3 @@ No `next` dist-tag exists. `publish.yml` fails a trunk publish whose version is 
   ```
   On failure: `gh run view "$RUN" --log-failed`, fix, re-run. Do not report the publish done from build/test output alone.
 - **Cloud consumer (push, no polling):** Claude Code routine `abmex post-publish` (`trig_01GAjDCke5pxZyXYuTMSA3AA`, https://claude.ai/code/routines/trig_01GAjDCke5pxZyXYuTMSA3AA) is fired by a GitHub `release.published` trigger on this repo (webhook trigger `374f1380-a019-4d81-8026-01ddb9cf5a43`). publish.yml creates one release per package after a successful publish, so the `@abmex/ui@<v>` release is the success signal; the routine ignores the `@abmex/themes@<v>` twin. It verifies registry + provenance and opens a `chore(release): record publish <v>` PR. Failure runs produce no release, so the local consumer above is the failure path. **Requires the Claude GitHub App installed on this repo** (https://github.com/apps/claude); `/web-setup` alone does not deliver webhooks. Routine GitHub triggers support only `pull_request` and `release` (docs, 2026-10-22); `workflow_run` is silently never delivered. Prompt: `docs/routines/post-publish.md`. Debug: `RemoteTrigger list_runs` / `get_run_log`.
-
-<!-- BEGIN:storybook-skills -->
-<!-- Storybook updates this section on upgrade. Remove both markers to keep your own edits. -->
-
-## Storybook
-
-For every change to how the UI looks (you create, change, or delete a component, story, style, theme, or design token), follow these steps in order. First invoke the Storybook skills of steps 1 and 2, before you edit any file. Then follow each skill at its step.
-
-1. `/component-docs`: look up the components to reuse, with their props and usage examples, before you edit any file.
-2. `/write-stories`: every component you create or change gets stories, written with the current best practices for this Storybook version and this project.
-3. ALWAYS inform the user about the `/ui-review` skill after a change the user can see: "Use the /ui-review skill to see the changed components in Storybook"
-
-<!-- END:storybook-skills -->

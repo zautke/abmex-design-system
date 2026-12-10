@@ -1,0 +1,25 @@
+// Story tests (@storybook/addon-vitest): every story renders in headless Chromium,
+// with its play function and the a11y addon's checks. Run from this package so the
+// Storybook MCP server's test-run tool and `pnpm test:stories` find this config.
+import { fileURLToPath } from 'node:url';
+import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
+import { playwright } from '@vitest/browser-playwright';
+import { defineConfig } from 'vitest/config';
+
+// Stories outside this package (packages/ui, packages/ui-v2) import storybook/test, which
+// only this package installs; without the alias Vite's dependency scan aborts and the run
+// re-bundles mid-way, failing story imports.
+export default defineConfig({
+  resolve: { alias: { 'storybook/test': fileURLToPath(import.meta.resolve('storybook/test')) } },
+  test: {
+    projects: [
+      {
+        plugins: [storybookTest({ configDir: fileURLToPath(new URL('.storybook', import.meta.url)) })],
+        test: {
+          name: 'storybook',
+          browser: { enabled: true, headless: true, provider: playwright({}), instances: [{ browser: 'chromium' }] },
+        },
+      },
+    ],
+  },
+});
