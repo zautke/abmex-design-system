@@ -1,4 +1,5 @@
 import { defineMain } from '@storybook/react-vite/node';
+import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { loadEnv, type Plugin } from 'vite';
 
@@ -35,6 +36,17 @@ const kitLayer: Plugin = {
     return { code: `@layer react-aria-kit {\n${sized}\n}`, map: null };
   },
 };
+
+// Each ui-v2 root lists its subcomponents (ABMEX/UI-v2/<Root>/<Part>) after its own
+// docs and stories, in composition order, from the list the story-index test checks.
+// The sort needs every root named to order one root's children, so the roots are
+// listed by name, in the alphabetical order the sort gives unnamed entries.
+const v2 = `${repo}packages/ui-v2/src`;
+const v2Parts = JSON.parse(readFileSync(`${v2}/contract/__tests__/parts/parts.json`, 'utf8')) as Record<string, Record<string, string> | string>;
+const v2Order = (roots: string[]) => roots.sort((a, b) => a.localeCompare(b)).flatMap((root) => {
+  const parts = v2Parts[root];
+  return typeof parts === 'object' ? [root, ['*', ...Object.keys(parts)]] : [root];
+});
 
 export default defineMain({
   framework: '@storybook/react-vite',
@@ -93,7 +105,7 @@ export default defineMain({
           'Tokens', ['Color', 'Typography', 'Motion', 'Scale', 'Stacking', 'Opacity'],
           'Theme', ['Modes', 'Families', 'Theme controller', 'Theme editor'],
           'UI', ['*', 'Hooks'],
-          'UI-v2', ['*', 'Experimental'],
+          'UI-v2', [...v2Order(readdirSync(`${v2}/components`)), '*', 'Experimental', v2Order(readdirSync(`${v2}/experimental`))],
           'AI', ['Chat', 'Composer', 'Conversations', 'Settings', 'Status', 'Hooks'],
         ],
       ],
