@@ -24,14 +24,14 @@ import { Label, type LabelProps } from '../Label/Label';
 /** Slider's look as a recipe, one function per part (OD-1). */
 export const sliderVariants = tv({
   slots: {
-    root: 'grid grid-cols-[1fr_auto] items-center gap-x-2 gap-y-1 data-[orientation=vertical]:grid-cols-1',
+    root: 'grid grid-cols-[1fr_auto] items-center gap-x-2 gap-y-1 orientation-vertical:grid-cols-1',
     label: '',
     output: 'text-sm text-fg-muted tabular-nums',
-    track: 'col-span-2 relative h-5 w-full data-[orientation=vertical]:h-40 data-[orientation=vertical]:w-5 before:absolute before:inset-x-0 before:top-1/2 before:h-1 before:-translate-y-1/2 before:rounded-base before:bg-surface-3 data-disabled:opacity-disabled',
+    track: 'col-span-2 relative h-5 w-full orientation-vertical:h-40 orientation-vertical:w-5 before:absolute before:inset-x-0 before:top-1/2 before:h-1 before:-translate-y-1/2 before:rounded-base before:bg-surface-3 disabled:opacity-disabled',
     fill: 'absolute top-1/2 h-1 -translate-y-1/2 rounded-base bg-primary',
     thumb: [
       'top-1/2 size-4 rounded-base border border-primary bg-surface shadow-overlay transition-colors duration-fast',
-      'data-dragging:bg-primary data-focus-visible:outline-solid data-focus-visible:outline-focus data-focus-visible:outline-(length:--ring-width) data-focus-visible:outline-offset-(--ring-offset)',
+      'dragging:bg-primary focus-visible:outline-solid focus-visible:outline-focus focus-visible:outline-(length:--ring-width) focus-visible:outline-offset-(--ring-offset)',
     ],
   },
 });

@@ -23,7 +23,7 @@ export const numberFieldVariants = tv({
     root: 'flex flex-col gap-1',
     label: '',
     group: 'w-full',
-    input: 'border-0 bg-transparent data-focused:border-0',
+    input: 'border-0 bg-transparent focus:border-0',
     increment: 'rounded-none',
     decrement: 'rounded-none',
     description: 'text-sm',

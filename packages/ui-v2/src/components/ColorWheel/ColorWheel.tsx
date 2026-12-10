@@ -14,7 +14,7 @@ import { tv } from 'tailwind-variants';
 import { composeClassName, createCompoundContext, partOf, useDefaults, type StyleContract } from '../../contract/contract';
 
 /** ColorWheel's look as a recipe, one function per part (OD-1). */
-export const colorWheelVariants = tv({ slots: { root: 'shrink-0 data-disabled:opacity-disabled', track: '' } });
+export const colorWheelVariants = tv({ slots: { root: 'shrink-0 disabled:opacity-disabled', track: '' } });
 const styles = colorWheelVariants();
 
 export type ColorWheelOwnProps = StyleContract;

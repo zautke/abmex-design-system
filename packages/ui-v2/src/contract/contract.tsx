@@ -197,9 +197,12 @@ export function partOf<P extends { className?: unknown; unstyled?: boolean }>(
  * RAC render state as RAC's own data attributes (`isSelected` → `data-selected`),
  * for an element ABMEX renders inside a RAC component (a checkbox box, a switch
  * thumb), so it can be styled by state without a `group` selector (CF-08).
+ * It also carries RAC's `data-rac` marker: the React Aria Tailwind variants that
+ * share a native name (`hover:`, `disabled:`, `focus-visible:`, `invalid:` …)
+ * read the attribute only on a marked element.
  */
 export function mirrorState(state: object, names: readonly string[]): Record<`data-${string}`, true | undefined> {
-  const out: Record<`data-${string}`, true | undefined> = {};
+  const out: Record<`data-${string}`, true | undefined> = { 'data-rac': true };
   for (const name of names) {
     out[`data-${kebab(name.replace(/^is/, ''))}`] = (state as Record<string, unknown>)[name] ? true : undefined;
   }

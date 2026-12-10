@@ -48,8 +48,8 @@ export const calendarVariants = tv({
     picker: 'w-fit',
     cell: [
       'flex size-8 items-center justify-center rounded-base cursor-default outline-none transition-colors duration-fast',
-      'data-hovered:bg-surface-2 data-selected:bg-primary data-selected:text-primary-fg data-outside-month:hidden',
-      'data-disabled:opacity-disabled data-unavailable:line-through data-unavailable:text-fg-muted data-invalid:bg-danger data-invalid:text-danger-fg',
+      'hover:bg-surface-2 selected:bg-primary selected:not-unavailable:text-primary-fg outside-month:hidden',
+      'disabled:opacity-disabled unavailable:line-through unavailable:text-fg-muted invalid:bg-danger invalid:text-danger-fg',
     ],
   },
 });

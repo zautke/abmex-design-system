@@ -15,10 +15,10 @@ import { Label, type LabelProps } from '../Label/Label';
 /** ColorSlider's look as a recipe, one function per part (OD-1). */
 export const colorSliderVariants = tv({
   slots: {
-    root: 'grid grid-cols-[1fr_auto] items-center gap-x-2 gap-y-1 text-sm text-fg data-[orientation=vertical]:grid-cols-1',
+    root: 'grid grid-cols-[1fr_auto] items-center gap-x-2 gap-y-1 text-sm text-fg orientation-vertical:grid-cols-1',
     label: '',
     output: 'text-fg-muted tabular-nums',
-    track: 'col-span-2 h-6 w-full rounded-base data-[orientation=vertical]:h-40 data-[orientation=vertical]:w-6 data-disabled:opacity-disabled',
+    track: 'col-span-2 h-6 w-full rounded-base orientation-vertical:h-40 orientation-vertical:w-6 disabled:opacity-disabled',
   },
 });
 const styles = colorSliderVariants();

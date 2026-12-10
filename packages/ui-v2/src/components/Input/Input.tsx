@@ -11,7 +11,7 @@ export const inputVariants = tv({
   base: [
     'h-8 w-full min-w-0 rounded-field border border-border bg-surface px-2 text-sm text-fg',
     'placeholder:text-fg-muted transition-colors duration-fast',
-    'data-hovered:border-border-strong data-focused:border-focus data-invalid:border-danger data-disabled:opacity-disabled',
+    'hover:not-invalid:border-border-strong focus:not-hover:not-invalid:border-focus invalid:border-danger disabled:opacity-disabled',
   ],
 });
 
