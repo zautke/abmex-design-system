@@ -81,6 +81,11 @@ const MUTATIONS: Mutation[] = [
       );
     },
   },
+  {
+    name: 'overflow-edges',
+    reason: 'useOverflowEdges measures its scroll container when it mounts and writes data-overflow-start/-end (x) or -top/-bottom (y) on it',
+    matches: (d) => /^data-overflow-(start|end|top|bottom)$/.test(d.attribute) && d.before === null && /^(true|false)$/.test(d.after ?? ''),
+  },
 ];
 
 /** Counted by the two id rules below, which need both trees. */

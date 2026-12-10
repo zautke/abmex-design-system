@@ -26,7 +26,7 @@ packages/ui/src/components/CodeBlock/
 ```
 
 - No grouping folders. Not by rank (`primitives`, `core`), and not by the screen of one app (`chat`, `settings`, `status`). A reader finds a component by its name. [CF-04]
-- Hooks that are public on their own go in `src/hooks/`, one file per hook. Pure helpers go in `src/utils/`.
+- Hooks that are public on their own go in `src/hooks/`, one file per hook. Pure helpers go in `src/utils/`. In `@abmex/ui-v2`, one folder per hook: `src/hooks/<hookName>/index.ts` (the export, re-exported through one aggregate file `src/hooks/<group>.ts` that `src/index.ts` re-exports) and `<hookName>.stories.tsx` titled `ABMEX/UI-v2/Hooks/<hookName>`; React Aria hooks keep their React Aria names (OD-4).
 - Each component is importable as `@abmex/ui/<Name>`. [CF-32]
 
 **Atom or compound?** If it renders any other component of the system, it is a compound. Otherwise it is an atom. A wrapper around one engine (HeroUI) component with no system component inside is an atom. Nothing else is recorded about its "level". [CCC-1, CCC-2]

@@ -11,6 +11,10 @@ if (typeof Element !== 'undefined' && !Element.prototype.getAnimations) Element.
 if (typeof window !== 'undefined' && !window.matchMedia) {
   window.matchMedia = (query: string) => ({ matches: false, media: query, onchange: null, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, dispatchEvent: () => false }) as MediaQueryList;
 }
+// jsdom lacks ResizeObserver, which useOverflowEdges calls.
+if (typeof globalThis.ResizeObserver === 'undefined') {
+  Object.assign(globalThis, { ResizeObserver: class { observe() {} unobserve() {} disconnect() {} } });
+}
 if (typeof globalThis.IntersectionObserver === 'undefined') {
   Object.assign(globalThis, { IntersectionObserver: class { observe() {} unobserve() {} disconnect() {} takeRecords() { return []; } } });
 }

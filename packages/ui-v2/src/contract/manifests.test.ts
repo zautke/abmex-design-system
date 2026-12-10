@@ -11,6 +11,23 @@ const SRC = resolve(ROOT, 'packages/ui-v2/src');
 const schema = JSON.parse(readFileSync(resolve(ROOT, 'specification/checks/manifest.schema.json'), 'utf8'));
 const validate = new Ajv({ strict: false }).compile(schema);
 
+// An element-less folder re-exports RAC and nothing else. A hook it keeps for compatibility
+// (Autocomplete's useFilter) comes from that hook's folder, which must itself re-export React Aria.
+function reExportsRAC(source: string, from = /from 'react-aria-components\//): boolean {
+  return source.match(/^export .* from '([^']+)';$/gm)?.every((line) => {
+    const hook = /from '\.\.\/\.\.\/hooks\/(\w+)'/.exec(line)?.[1];
+    return hook ? reExportsRAC(readFileSync(resolve(SRC, 'hooks', hook, 'index.ts'), 'utf8'), /from 'react-aria(-components)?\//) : from.test(line);
+  }) ?? false;
+}
+
+describe('element-less re-export check', () => {
+  it('negative: a local module or a hook folder that is not React Aria fails', () => {
+    expect(reExportsRAC("export { Autocomplete } from './Autocomplete';")).toBe(false);
+    expect(reExportsRAC("export { useOverflowEdges } from '../../hooks/useOverflowEdges';")).toBe(false);
+    expect(reExportsRAC("export { useFilter } from '../../hooks/useFilter';")).toBe(true);
+  });
+});
+
 // GOVERNANCE.md lifecycle: alpha means "exported under /experimental", so an alpha
 // component lives in src/experimental (entry @abmex/ui-v2/experimental/<Name>) and
 // nothing else does.
@@ -23,8 +40,7 @@ describe('ui-v2 manifests', () => {
     if (files.length === 1 && files[0] === 'index.ts') {
       // Element-less RAC component (contract section 5): re-exported unchanged, no manifest.
       it(`${name} is an unchanged RAC re-export`, () => {
-        const source = readFileSync(resolve(COMPONENTS, name, 'index.ts'), 'utf8');
-        expect(source.match(/^export .* from '([^']+)';$/gm)?.every((line) => line.includes("from 'react-aria-components/"))).toBe(true);
+        expect(reExportsRAC(readFileSync(resolve(COMPONENTS, name, 'index.ts'), 'utf8'))).toBe(true);
       });
       continue;
     }
