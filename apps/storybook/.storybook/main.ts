@@ -93,7 +93,8 @@ export default defineMain({
           'Tokens', ['Color', 'Typography', 'Motion', 'Scale', 'Stacking', 'Opacity'],
           'Theme', ['Modes', 'Families', 'Theme controller', 'Theme editor'],
           'UI', ['*', 'Hooks'],
-          'UI-v2', ['*', 'Experimental'],
+          // Hooks (one story per hook, ABMEX/UI-v2/Hooks/<hookName>) sit below the components.
+          'UI-v2', ['*', 'Hooks', 'Experimental'],
           'AI', ['Chat', 'Composer', 'Conversations', 'Settings', 'Status', 'Hooks'],
         ],
       ],
