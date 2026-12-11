@@ -40,12 +40,13 @@ export function useOverflowEdges<T extends HTMLElement = HTMLDivElement>(axis: O
       measure.current = run;
       run();
       el.addEventListener('scroll', run, { passive: true });
-      const observer = new ResizeObserver(run);
-      observer.observe(el);
-      if (el.firstElementChild) observer.observe(el.firstElementChild);
+      // Without ResizeObserver (jsdom, old engines) it still measures on scroll and render.
+      const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(run);
+      observer?.observe(el);
+      if (el.firstElementChild) observer?.observe(el.firstElementChild);
       return () => {
         el.removeEventListener('scroll', run);
-        observer.disconnect();
+        observer?.disconnect();
         measure.current = () => {};
       };
     },
