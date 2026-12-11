@@ -8,7 +8,7 @@ const meta = preview.meta({
   title: 'ABMEX/UI-v2/Hooks/useTreeItem',
   component: Tree,
   args: { 'aria-label': 'Files', selectionMode: 'multiple', onSelectionChange: fn(), onExpandedChange: fn() },
-  argTypes: { selectionMode: { control: 'inline-radio', options: ['none', 'single', 'multiple'] }, selectionBehavior: { control: 'inline-radio', options: ['toggle', 'replace'] } },
+  argTypes: { selectionMode: { control: 'inline-radio', options: ['none', 'single', 'multiple'] } },
   render: (args) => <HookExample hook="useTreeItem"><Tree {...args} /></HookExample>,
   parameters: hookParameters(
     "`useTreeItem` builds one row of a tree: `aria-level`, `aria-expanded`, position in its set, and the props for its expand button. [React Aria docs](https://react-aria.adobe.com/Tree)",
