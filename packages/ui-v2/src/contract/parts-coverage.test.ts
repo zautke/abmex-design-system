@@ -1,0 +1,65 @@
+// Evidence check for docs/verification/parts.md: every component that the installed
+// react-aria-components exports is in the ABMEX/UI-v2 sidebar under its own RAC name,
+// as a root (ABMEX/UI-v2/<Name>) or nested under the root it is a part of
+// (ABMEX/UI-v2/<Root>/<Name>), or is declined with its governing rule in
+// __tests__/parts/rac-declined.json. The export list is read from the package at
+// test time, so a RAC upgrade that adds a part fails here until it has a story or a reason.
+import { readdirSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import * as RAC from 'react-aria-components';
+import { describe, expect, it } from 'vitest';
+import declinedJson from './__tests__/parts/rac-declined.json';
+
+const SRC = resolve(process.cwd(), 'packages/ui-v2/src');
+const DECLINED = Object.fromEntries(Object.entries(declinedJson).filter(([key]) => !key.startsWith('$'))) as Record<string, string>;
+
+const isComponent = (value: unknown) => typeof value === 'function' || (typeof value === 'object' && value !== null && '$$typeof' in value);
+/** Every capitalised component (or class) export of RAC; contexts are not components. */
+const racExports = Object.entries(RAC).filter(([name, value]) => /^[A-Z]/.test(name) && !name.endsWith('Context') && isComponent(value)).map(([name]) => name);
+
+/** Sidebar paths under ABMEX/UI-v2 (`Root` or `Root/Part`), read from each story module's title. */
+const storyPaths = (['components', 'experimental'] as const).flatMap((area) =>
+  readdirSync(resolve(SRC, area)).flatMap((folder) =>
+    readdirSync(resolve(SRC, area, folder)).filter((file) => file.endsWith('.stories.tsx')).flatMap((file) => {
+      const title = /title: '(ABMEX\/UI-v2\/[^']+)'/.exec(readFileSync(resolve(SRC, area, folder, file), 'utf8'))?.[1];
+      return title ? [title.replace(/^ABMEX\/UI-v2\/(Experimental\/)?/, '')] : [];
+    }),
+  ),
+);
+
+/** Sidebar paths that document a RAC export: named for it, without RAC's UNSTABLE_ prefix. */
+const storiesOf = (name: string, paths: string[]) => paths.filter((path) => path.split('/').at(-1) === name.replace(/^UNSTABLE_/, ''));
+
+/** What is wrong with the coverage of `exports`, or []. */
+function coverageProblems(exports: string[], paths: string[], declined: Record<string, string>): string[] {
+  const problems: string[] = [];
+  for (const name of exports) {
+    const covered = storiesOf(name, paths).length > 0;
+    if (!covered && !declined[name]?.trim()) problems.push(`${name} has no story and no recorded reason`);
+    if (covered && name in declined) problems.push(`${name} is declined but has a story`);
+  }
+  for (const name of Object.keys(declined)) if (!exports.includes(name)) problems.push(`${name} is declined but is not a react-aria-components export`);
+  return problems;
+}
+
+describe('RAC parts coverage (docs/verification/parts.md)', () => {
+  it('reads the component exports from the installed react-aria-components', () => {
+    expect(racExports.length).toBeGreaterThan(150);
+    for (const name of ['ListBoxItem', 'SelectValue', 'CalendarCell', 'TabPanel', 'OverlayArrow']) expect(racExports).toContain(name);
+    expect(storyPaths).toContain('ListBox/ListBoxItem');
+  });
+
+  it('every RAC component export has a root or child story, or a recorded reason', () => {
+    expect(coverageProblems(racExports, storyPaths, DECLINED)).toEqual([]);
+  });
+
+  it('negative: an uncovered export, a stale reason and a reason for a covered export are reported', () => {
+    expect(coverageProblems(['ListBoxItem', 'BrandNewPart'], ['ListBox/ListBoxItem'], {})).toEqual(['BrandNewPart has no story and no recorded reason']);
+    expect(coverageProblems(['ListBoxItem'], [], { ListBoxItem: ' ' })).toEqual(['ListBoxItem has no story and no recorded reason']);
+    expect(coverageProblems(['ListBoxItem'], ['ListBox/ListBoxItem'], { ListBoxItem: 'reason' })).toEqual(['ListBoxItem is declined but has a story']);
+    expect(coverageProblems(['ListBoxItem'], ['ListBox/ListBoxItem'], { Gone: 'reason' })).toEqual(['Gone is declined but is not a react-aria-components export']);
+    // Without its reason, a real uncovered export fails the real check.
+    const { OverlayArrow: _dropped, ...rest } = DECLINED;
+    expect(coverageProblems(racExports, storyPaths, rest)).toEqual(['OverlayArrow has no story and no recorded reason']);
+  });
+});
