@@ -34,7 +34,7 @@ export function pluginVariants(): Variant[] {
   plugin.handler({
     addVariant(name: string, selector: unknown) {
       const m = /\[data-(?!rac\])([a-z-]+)(?:=\\?"([^"\\]+)\\?")?\]/.exec(JSON.stringify(selector));
-      if (m) out.push({ name, attr: m[1], value: m[2] });
+      if (m) out.push({ name, attr: m[1]!, value: m[2] });
     },
   });
   return out;
@@ -47,9 +47,9 @@ export function extenders(): Map<string, Set<string>> {
   const out = new Map<string, Set<string>>();
   for (const file of readdirSync(RAC_TYPES).filter((f) => f.endsWith('.d.ts'))) {
     for (const m of readFileSync(resolve(RAC_TYPES, file), 'utf8').matchAll(/export interface \w+ extends ([^{]+)\{/g)) {
-      for (const base of m[1].matchAll(/\b(\w+RenderProps)\b/g)) {
-        if (!out.has(base[1])) out.set(base[1], new Set());
-        out.get(base[1])!.add(file.replace(/\.d\.ts$/, ''));
+      for (const base of m[1]!.matchAll(/\b(\w+RenderProps)\b/g)) {
+        if (!out.has(base[1]!)) out.set(base[1]!, new Set());
+        out.get(base[1]!)!.add(file.replace(/\.d\.ts$/, ''));
       }
     }
   }
@@ -60,9 +60,9 @@ export function racStates(): State[] {
   for (const file of readdirSync(RAC_TYPES).filter((f) => f.endsWith('.d.ts')).sort()) {
     const text = readFileSync(resolve(RAC_TYPES, file), 'utf8');
     for (const m of text.matchAll(/export interface (\w+RenderProps)\b[^{]*\{([\s\S]*?)\n\}/g)) {
-      for (const s of m[2].matchAll(/@selector (\[data-([a-z-]+)(?:="([^"]*)")?\])/g)) {
+      for (const s of m[2]!.matchAll(/@selector (\[data-([a-z-]+)(?:="([^"]*)")?\])/g)) {
         const values = s[3] && !s[3].includes('...') ? s[3].split('|').map((v) => v.trim()) : [];
-        out.push({ module: file.replace(/\.d\.ts$/, ''), iface: m[1], attr: s[2], values, selector: s[1] });
+        out.push({ module: file.replace(/\.d\.ts$/, ''), iface: m[1]!, attr: s[2]!, values, selector: s[1]! });
       }
     }
   }
@@ -196,33 +196,33 @@ export function rows(): Row[] {
     out.push({
       section: 'a', item: `${s.iface} \`${s.selector.replace(/\|/g, '\\|')}\``,
       source: `react-aria-components@${racVer} dist/types/src/${s.module}.d.ts (${s.iface}); react-aria.adobe.com/${s.module}.md, API`,
-      impl: use ?? (files.length ? `${rel(files[0].path)} (no state class)` : 'no ui-v2 wrapper of this module'),
-      story: files.length ? storyId(rel(files[0].path)) : '—',
+      impl: use ?? (files.length ? `${rel(files[0]!.path)} (no state class)` : 'no ui-v2 wrapper of this module'),
+      story: files.length ? storyId(rel(files[0]!.path)) : '—',
       status: classify(use, decline, use ? `covered: ${names.length ? names.join(', ') : forms[1]}` : `declined: ${decline}${names.length ? ` (variant ${names.join(', ')})` : ''}`),
     });
   }
   for (const v of variants) {
     const use = findUse(sources, [v.name]);
     out.push({ section: 'b', item: `\`${v.name}:\``, source: `tailwindcss-react-aria-components@${version(PLUGIN_DIR)} src/index.js → [data-${v.attr}${v.value ? `="${v.value}"` : ''}]`,
-      impl: use ?? '—', story: use ? storyId(use.split(':')[0]) : '—', status: use ? 'covered' : VARIANT_DECLINED[v.name] ? `declined: ${VARIANT_DECLINED[v.name]}` : 'MISSING' });
+      impl: use ?? '—', story: use ? storyId(use.split(":")[0]!) : '—', status: use ? 'covered' : VARIANT_DECLINED[v.name] ? `declined: ${VARIANT_DECLINED[v.name]}` : 'MISSING' });
   }
   const tw = ['phosphor.tailwind.css', 'react-aria.tailwind.css'].map((f) => ({ f, lines: readFileSync(resolve(THEMES, f), 'utf8').split('\n') }));
   for (const file of ['phosphor.tokens.css', '../cev/cev.tokens.css', 'motion.css', 'scale.css']) {
     const css = readFileSync(resolve(THEMES, file), 'utf8');
-    const ids = new Set([...(css.split('theme-editor: identities')[1]?.split('identities-end')[0] ?? '').matchAll(/^\s*(--[a-z0-9-]+):/gm)].map((m) => m[1]));
-    for (const name of [...new Set([...css.matchAll(/^\s*(--[a-z0-9-]+):/gm)].map((m) => m[1]))]) {
-      const declined = tokenDeclined(name, file, ids);
+    const ids = new Set([...(css.split('theme-editor: identities')[1]?.split('identities-end')[0] ?? '').matchAll(/^\s*(--[a-z0-9-]+):/gm)].map((m) => m[1]!));
+    for (const name of [...new Set([...css.matchAll(/^\s*(--[a-z0-9-]+):/gm)].map((m) => m[1]!))]) {
+      const declined = tokenDeclined(name!, file, ids);
       let where: string | null = null, utility = '';
       if (name === '--font-sans' || name === '--font-mono') {
         // Tailwind's own theme keys: the unlayered token wins over Tailwind's layered default.
-        const lines = tw[0].lines, i = lines.findIndex((l) => l.includes('--font-sans / --font-mono'));
+        const lines = tw[0]!.lines, i = lines.findIndex((l) => l.includes('--font-sans / --font-mono'));
         where = `packages/themes/src/phosphor/phosphor.tailwind.css:${i + 1}`; utility = name.replace('--', '');
       }
       for (const { f, lines } of where ? [] : tw) {
         const i = lines.findIndex((l) => l.includes(`var(${name})`) && /^\s*(--|@utility)/.test(l));
         if (i < 0) continue;
-        const key = /^\s*(--[a-z0-9-]+):/.exec(lines[i])?.[1] ?? '';
-        utility = /@utility ([\w-]+)/.exec(lines[i])?.[1] ?? utilityOf(key);
+        const key = /^\s*(--[a-z0-9-]+):/.exec(lines[i]!)?.[1] ?? '';
+        utility = /@utility ([\w-]+)/.exec(lines[i]!)?.[1] ?? utilityOf(key);
         where = `packages/themes/src/phosphor/${f}:${i + 1}`;
         break;
       }
@@ -285,7 +285,7 @@ describe('Tailwind coverage', () => {
     expect(findUse([fake], ['selected'])).toBeNull();
     expect(findUse([fake], ['hover'])).toBe('packages/ui-v2/src/x.tsx:1');
     expect(classify(null, STATE_DECLINED['made-up-state'] ?? null, 'declined')).toBe('MISSING');
-    expect(classify(null, STATE_DECLINED.required, 'declined')).toBe('declined');
+    expect(classify(null, STATE_DECLINED.required ?? null, "declined")).toBe('declined');
   });
   it('docs/verification/tailwind.md is current', () => {
     const text = matrix(all);
