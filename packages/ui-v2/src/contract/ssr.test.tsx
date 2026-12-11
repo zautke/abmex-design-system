@@ -81,6 +81,18 @@ const MUTATIONS: Mutation[] = [
       );
     },
   },
+  {
+    name: 'autocomplete-input-controls',
+    reason:
+      'react-aria useAutocomplete learns the wrapped collection id from the collection after mount and only then points the input aria-controls at it (react-aria 3.54.0 useAutocomplete; hook story ABMEX/UI-v2/Hooks/useAutocomplete)',
+    matches: (d) => d.attribute === 'aria-controls' && d.element.tagName === 'INPUT' && d.before === null && d.after !== null,
+  },
+  {
+    name: 'toast-content-shown-after-mount',
+    reason:
+      'react-aria useToast keeps a toast\'s role="alert" content aria-hidden until a layout effect after mount so NVDA announces it (react-aria 3.54.0 dist/private/toast/useToast.mjs:44-66; hook stories useToast, useToastRegion)',
+    matches: (d) => d.attribute === 'aria-hidden' && d.before === 'true' && d.after === null && d.element.getAttribute('role') === 'alert',
+  },
 ];
 
 /** Counted by the two id rules below, which need both trees. */

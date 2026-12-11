@@ -31,6 +31,8 @@ export interface TabsProps extends AriaTabListOptions<object>, Omit<TabListState
 
 export function Tabs(props: TabsProps) {
   const state = useTabListState<object>({
+    // A default key makes the server render the selected tab and its panel, as the client does.
+    defaultSelectedKey: 'founding',
     ...props,
     children: [
       <Item key="founding" title="Founding of Rome">Arma virumque cano, Troiae qui primus ab oris.</Item>,
