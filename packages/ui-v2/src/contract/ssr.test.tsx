@@ -82,6 +82,19 @@ const MUTATIONS: Mutation[] = [
     },
   },
   {
+    name: 'draggable-collection-ids',
+    reason:
+      'A RAC collection with useDragAndDrop (items carry data-allows-dragging) renders its items again on the client: their ids take a new list id with the same item key, the drag-handle button gets a client id, and the item label drops the unrendered description slot. Observed with RAC 1.23.0 GridList, story ABMEX/UI-v2/Hooks/useDragAndDrop; the item keys and roles are unchanged',
+    matches: (d) => {
+      const item = d.element.closest('[data-allows-dragging]');
+      if (!item) return false;
+      const key = (id: string | null) => /^react-aria-_R_\w+_-(.+)$/.exec(id ?? '')?.[1];
+      if (d.element === item && d.attribute === 'id') return !!key(d.before) && key(d.before) === key(d.after);
+      if (d.element === item && d.attribute === 'aria-labelledby') return d.after === null && (d.before ?? '').split(' ').length === 2;
+      return d.element.tagName === 'BUTTON' && d.attribute === 'id' && /^react-aria-_R_\w+_$/.test(d.before ?? '') && /^react-aria-_r_\w+_$/.test(d.after ?? '');
+    },
+  },
+  {
     name: 'overflow-edges',
     reason: 'useOverflowEdges measures its scroll container when it mounts and writes data-overflow-start/-end (x) or -top/-bottom (y) on it',
     matches: (d) => /^data-overflow-(start|end|top|bottom)$/.test(d.attribute) && d.before === null && /^(true|false)$/.test(d.after ?? ''),
