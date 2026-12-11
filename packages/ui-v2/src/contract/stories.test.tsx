@@ -3,6 +3,9 @@
 // - story index: every component folder with a manifest has a story module titled
 //   ABMEX/UI-v2/<Name> with at least one story, and its manifest lists that title;
 //   every hook folder has a story module titled ABMEX/UI-v2/Hooks/<hookName>;
+// - subcomponents: every part the folder's module exports (dot parts, and its other
+//   exported components) has its own story module titled ABMEX/UI-v2/<Name>/<Part>,
+//   whose component is that part, as listed in __tests__/parts/parts.json;
 // - CF-16 floor: axe finds no violation in any story, styled and unstyled.
 //   Color contrast is not computed in jsdom; it is a build gate of the token
 //   generator for both modes of every family (TOKENS.md, section 3).
@@ -13,6 +16,7 @@ import { act, cleanup, render } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import './__tests__/anatomy';
 import * as root from '../index';
+import parts from './__tests__/parts/parts.json';
 import { storyModules, stories } from './__tests__/stories';
 
 const rootExports: Record<string, unknown> = root;
@@ -23,20 +27,85 @@ const SRC = resolve(process.cwd(), 'packages/ui-v2/src');
 // Alpha components (src/experimental) are titled under Experimental, matching their entry path.
 const AREAS = { components: 'ABMEX/UI-v2/', experimental: 'ABMEX/UI-v2/Experimental/' } as const;
 
+type Module = Record<string, unknown>;
+const entries = import.meta.glob<Module>(['../components/*/index.ts', '../experimental/*/index.ts'], { eager: true });
+const entryOf = (area: string, folder: string) => entries[`../${area}/${folder}/index.ts`] ?? {};
+/** Root folder -> { sidebar label -> the export it documents (`Root.Part` or a named export) }. */
+const PARTS = Object.fromEntries(Object.entries(parts).filter(([key]) => !key.startsWith('$'))) as Record<string, Record<string, string>>;
+// Exports that are not components: a toast queue object.
+const NOT_PARTS: Record<string, string[]> = { Toast: ['ToastQueue'] };
+
+const isComponent = (value: unknown) => typeof value === 'function' || (typeof value === 'object' && value !== null && '$$typeof' in value);
+
+/** Every subcomponent a folder's module exports: the dot parts of each exported component, and its exported components besides the root. */
+function exportedParts(folder: string, entry: Module): string[] {
+  const out: string[] = [];
+  for (const [name, value] of Object.entries(entry)) {
+    if (!/^[A-Z]/.test(name) || !isComponent(value) || NOT_PARTS[folder]?.includes(name)) continue;
+    if (name !== folder) out.push(name);
+    for (const [key, member] of Object.entries(value as object)) if (/^[A-Z]/.test(key) && isComponent(member)) out.push(`${name}.${key}`);
+  }
+  return out.sort();
+}
+
+interface StoryModuleInfo { title: string; component?: unknown }
+/** What is wrong with a root's subcomponent stories, or [] (the shared check of every root, and of the negative cases). */
+function partStoryProblems(title: string, entry: Module, expected: Record<string, string>, modules: StoryModuleInfo[], exported: string[]): string[] {
+  const problems: string[] = [];
+  const listed = Object.values(expected).sort();
+  if (JSON.stringify(exported) !== JSON.stringify(listed)) problems.push(`exports ${exported.join(', ') || 'no parts'}; parts.json lists ${listed.join(', ') || 'none'}`);
+  for (const module of modules) {
+    if (module.title === title) continue;
+    const label = module.title.startsWith(`${title}/`) ? module.title.slice(title.length + 1) : '';
+    if (!/^[A-Z]\w*$/.test(label)) problems.push(`${module.title} is not one level under ${title}`);
+    else if (!(label in expected)) problems.push(`${module.title} documents no listed part`);
+  }
+  for (const [label, path] of Object.entries(expected)) {
+    const module = modules.find((m) => m.title === `${title}/${label}`);
+    const part = path.split('.').reduce<unknown>((value, key) => (value as Module | undefined)?.[key], entry);
+    if (!module) problems.push(`${path} has no story module titled ${title}/${label}`);
+    else if (!part || module.component !== part) problems.push(`${title}/${label} documents a component other than ${path}`);
+  }
+  return problems;
+}
+
 describe('ui-v2 story index', () => {
   for (const [area, prefix] of Object.entries(AREAS)) {
     for (const folder of readdirSync(resolve(SRC, area))) {
       const manifestPath = resolve(SRC, area, folder, `${folder}.manifest.json`);
       if (!existsSync(manifestPath)) continue;
       const title = `${prefix}${folder}`;
+      const modules = storyModules.filter((m) => m.area === area && m.folder === folder);
       it(`${folder} has stories under ${title}`, () => {
-        const module = storyModules.find((m) => m.area === area && m.folder === folder);
+        const module = modules.find((m) => m.title === title);
         expect(module?.title).toBe(title);
-        expect(stories.filter((s) => s.area === area && s.folder === folder).length).toBeGreaterThan(0);
+        expect(stories.filter((s) => s.area === area && s.title === title).length).toBeGreaterThan(0);
         expect(JSON.parse(readFileSync(manifestPath, 'utf8')).stories).toEqual([title]);
+      });
+      it(`${folder}: every subcomponent has a story under ${title}/`, () => {
+        const entry = entryOf(area, folder);
+        expect(partStoryProblems(title, entry, PARTS[folder] ?? {}, modules, exportedParts(folder, entry))).toEqual([]);
       });
     }
   }
+
+  it('parts.json names only roots that have stories', () => {
+    const roots = new Set(storyModules.filter((m) => m.title === `${AREAS[m.area as keyof typeof AREAS]}${m.folder}`).map((m) => m.folder));
+    expect(Object.keys(PARTS).filter((root) => !roots.has(root))).toEqual([]);
+  });
+
+  it('negative: the subcomponent check reports a missing, a misdirected and a mis-titled part story', () => {
+    const Item = () => null;
+    const Root = Object.assign(() => null, { Item });
+    const entry = { Root };
+    const expected = { RootItem: 'Root.Item' };
+    const exported = exportedParts('Root', entry);
+    expect(exported).toEqual(['Root.Item']);
+    expect(partStoryProblems('X/Root', entry, expected, [{ title: 'X/Root' }], exported)).toEqual(['Root.Item has no story module titled X/Root/RootItem']);
+    expect(partStoryProblems('X/Root', entry, expected, [{ title: 'X/Root/RootItem', component: Root }], exported)).toEqual(['X/Root/RootItem documents a component other than Root.Item']);
+    expect(partStoryProblems('X/Root', entry, expected, [{ title: 'X/Root/RootItem', component: Item }, { title: 'X/Root/RootItem/Deep' }], exported)).toEqual(['X/Root/RootItem/Deep is not one level under X/Root']);
+    expect(partStoryProblems('X/Root', entry, {}, [], exported)).toEqual(['exports Root.Item; parts.json lists none']);
+  });
 });
 
 // Hooks: one folder per hook (`hooks/<hookName>/index.ts` exporting `<hookName>`), one story
