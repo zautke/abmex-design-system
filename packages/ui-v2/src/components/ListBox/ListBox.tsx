@@ -25,7 +25,7 @@ export const listBoxVariants = tv({
     root: 'flex flex-col gap-0.5 p-1 outline-none overflow-auto',
     item: [
       'flex items-center gap-2 min-h-8 px-2 rounded-base text-sm text-fg cursor-default select-none outline-none',
-      'data-focused:bg-surface-2 data-hovered:bg-surface-2 data-selected:bg-primary-soft data-selected:text-primary-soft-fg data-disabled:opacity-disabled',
+      'focus:bg-surface-2 hover:bg-surface-2 selected:bg-primary-soft selected:text-primary-soft-fg disabled:opacity-disabled',
     ],
     section: 'flex flex-col gap-0.5',
   },

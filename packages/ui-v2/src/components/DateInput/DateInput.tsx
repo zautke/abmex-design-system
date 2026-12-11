@@ -18,9 +18,9 @@ export const dateInputVariants = tv({
   slots: {
     root: [
       'flex h-8 min-w-0 items-center rounded-field border border-border bg-surface px-2 text-sm text-fg',
-      'transition-colors duration-fast data-hovered:border-border-strong data-focus-within:border-focus data-invalid:border-danger data-disabled:opacity-disabled',
+      'transition-colors duration-fast hover:not-invalid:border-border-strong focus-within:not-invalid:border-focus invalid:border-danger disabled:opacity-disabled',
     ],
-    segment: 'rounded-base px-0.5 tabular-nums outline-none data-placeholder:text-fg-muted data-[type=literal]:px-0 data-focused:bg-primary data-focused:text-primary-fg',
+    segment: 'rounded-base px-0.5 tabular-nums outline-none placeholder-shown:text-fg-muted type-literal:px-0 focus:bg-primary focus:not-placeholder-shown:text-primary-fg',
   },
 });
 const styles = dateInputVariants();

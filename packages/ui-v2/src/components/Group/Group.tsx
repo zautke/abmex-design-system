@@ -5,7 +5,7 @@ import { tv } from 'tailwind-variants';
 import { atomOf, type StyleContract } from '../../contract/contract';
 
 /** Group's look as a recipe (OD-1). */
-export const groupVariants = tv({ base: "inline-flex items-center rounded-field border border-border bg-surface transition-colors duration-fast data-hovered:border-border-strong data-focus-within:border-focus data-invalid:border-danger data-disabled:opacity-disabled" });
+export const groupVariants = tv({ base: "inline-flex items-center rounded-field border border-border bg-surface transition-colors duration-fast hover:not-invalid:border-border-strong focus-within:not-invalid:border-focus invalid:border-danger disabled:opacity-disabled" });
 
 export type GroupOwnProps = StyleContract;
 

@@ -32,8 +32,8 @@ export const selectVariants = tv({
     root: 'flex flex-col gap-1',
     label: '',
     trigger: 'w-full justify-between font-normal',
-    value: 'truncate data-placeholder:text-fg-muted',
-    indicator: 'inline-flex size-4 shrink-0 transition-transform duration-fast data-open:rotate-180',
+    value: 'truncate placeholder-shown:text-fg-muted',
+    indicator: 'inline-flex size-4 shrink-0 transition-transform duration-fast open:rotate-180',
     popover: 'min-w-(--trigger-width) max-h-72 overflow-auto',
     listBox: '',
     description: 'text-sm',
@@ -91,6 +91,7 @@ function Indicator({ className, children, ...props }: SelectIndicatorProps) {
     <span
       aria-hidden="true"
       data-slot="select-indicator"
+      data-rac=""
       data-open={state?.isOpen || undefined}
       {...props}
       className={mergeClassName(className, unstyled, 'abmex-Select-Indicator', styles.indicator())}

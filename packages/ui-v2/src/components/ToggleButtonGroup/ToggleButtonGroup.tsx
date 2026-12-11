@@ -5,7 +5,7 @@ import { tv } from 'tailwind-variants';
 import { atomOf, type StyleContract } from '../../contract/contract';
 
 /** ToggleButtonGroup's look as a recipe (OD-1). */
-export const toggleButtonGroupVariants = tv({ base: "inline-flex gap-1 data-[orientation=vertical]:flex-col" });
+export const toggleButtonGroupVariants = tv({ base: "inline-flex gap-1 orientation-vertical:flex-col" });
 
 export type ToggleButtonGroupOwnProps = StyleContract;
 

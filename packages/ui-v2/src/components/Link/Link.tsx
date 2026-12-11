@@ -5,7 +5,7 @@ import { tv } from 'tailwind-variants';
 import { atomOf, type StyleContract } from '../../contract/contract';
 
 /** Link's look as a recipe (OD-1). */
-export const linkVariants = tv({ base: "text-link underline-offset-2 cursor-pointer transition-colors duration-fast data-hovered:underline data-disabled:opacity-disabled data-disabled:cursor-default data-current:text-fg data-current:no-underline" });
+export const linkVariants = tv({ base: "text-link underline-offset-2 cursor-pointer transition-colors duration-fast hover:underline disabled:opacity-disabled disabled:cursor-default current:text-fg current:not-hover:no-underline" });
 
 export type LinkOwnProps = StyleContract;
 

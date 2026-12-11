@@ -44,7 +44,7 @@ describe('ListBox (atom with parts on RAC ListBox)', () => {
     await user.keyboard(' ');
     expect(onSelectionChange).toHaveBeenCalledTimes(1);
     expect([...onSelectionChange.mock.calls[0]![0]]).toEqual(['lime']);
-    expect(screen.getByRole('option', { name: 'Lime' }).classList).toContain('data-selected:bg-primary-soft');
+    expect(screen.getByRole('option', { name: 'Lime' }).classList).toContain('selected:bg-primary-soft');
     await user.tab();
     expect(document.activeElement).toBe(screen.getByRole('button', { name: 'After' }));
   });

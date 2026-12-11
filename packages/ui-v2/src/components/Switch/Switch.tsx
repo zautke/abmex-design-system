@@ -11,13 +11,13 @@ import { cn, composeClassName, mergeSlotProps, mirrorState, useDefaults, type Sl
 /** Switch's look as a recipe: `root` the label, `track` and `thumb` (OD-1). */
 export const switchVariants = tv({
   slots: {
-    root: 'inline-flex items-center gap-2 text-sm text-fg cursor-default select-none data-disabled:opacity-disabled',
+    root: 'inline-flex items-center gap-2 text-sm text-fg cursor-default select-none disabled:opacity-disabled',
     track: [
       'inline-flex h-5 w-9 shrink-0 items-center rounded-base border border-border-strong bg-surface-3 px-0.5',
-      'transition-colors duration-fast data-selected:border-primary data-selected:bg-primary',
-      'data-focus-visible:outline-solid data-focus-visible:outline-focus data-focus-visible:outline-(length:--ring-width) data-focus-visible:outline-offset-(--ring-offset)',
+      'transition-colors duration-fast selected:border-primary selected:bg-primary',
+      'focus-visible:outline-solid focus-visible:outline-focus focus-visible:outline-(length:--ring-width) focus-visible:outline-offset-(--ring-offset)',
     ],
-    thumb: 'size-3.5 rounded-base bg-fg transition-transform duration-fast data-selected:translate-x-4 data-selected:bg-primary-fg rtl:data-selected:-translate-x-4',
+    thumb: 'size-3.5 rounded-base bg-fg transition-transform duration-fast selected:translate-x-4 selected:bg-primary-fg rtl:selected:-translate-x-4',
   },
 });
 const styles = switchVariants();

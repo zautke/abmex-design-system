@@ -12,12 +12,12 @@ import { cn, composeClassName, mergeSlotProps, mirrorState, useDefaults, type Sl
 /** Checkbox's look as a recipe: `root` the label, `box` the visible box (OD-1). */
 export const checkboxVariants = tv({
   slots: {
-    root: 'inline-flex items-center gap-2 text-sm text-fg cursor-default select-none data-disabled:opacity-disabled',
+    root: 'inline-flex items-center gap-2 text-sm text-fg cursor-default select-none disabled:opacity-disabled',
     box: [
       'inline-flex size-4 shrink-0 items-center justify-center rounded-base border border-border-strong bg-surface text-primary-fg',
       'transition-colors duration-fast',
-      'data-selected:border-primary data-selected:bg-primary data-indeterminate:border-primary data-indeterminate:bg-primary data-invalid:border-danger',
-      'data-focus-visible:outline-solid data-focus-visible:outline-focus data-focus-visible:outline-(length:--ring-width) data-focus-visible:outline-offset-(--ring-offset)',
+      'selected:border-primary selected:bg-primary indeterminate:border-primary indeterminate:bg-primary invalid:border-danger',
+      'focus-visible:outline-solid focus-visible:outline-focus focus-visible:outline-(length:--ring-width) focus-visible:outline-offset-(--ring-offset)',
     ],
   },
 });

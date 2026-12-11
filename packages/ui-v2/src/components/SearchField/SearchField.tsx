@@ -16,7 +16,7 @@ import { Text, type TextProps } from '../Text/Text';
 
 /** SearchField's look as a recipe, one function per part (OD-1). */
 export const searchFieldVariants = tv({
-  slots: { root: 'group flex flex-col gap-1', label: '', input: '[&::-webkit-search-cancel-button]:hidden', button: 'group-data-empty:hidden', description: 'text-sm', fieldError: '' },
+  slots: { root: 'group flex flex-col gap-1', label: '', input: '[&::-webkit-search-cancel-button]:hidden', button: 'group-empty:hidden', description: 'text-sm', fieldError: '' },
 });
 const styles = searchFieldVariants();
 

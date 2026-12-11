@@ -10,7 +10,7 @@ import { calendarParts, calendarVariants } from '../Calendar/Calendar';
 /** RangeCalendar's look as a recipe (OD-1): Calendar's, with the range band. */
 export const rangeCalendarVariants = tv({
   extend: calendarVariants,
-  slots: { cell: 'data-selected:rounded-none data-selection-start:rounded-s-base data-selection-end:rounded-e-base data-selected:bg-primary-soft data-selected:text-primary-soft-fg data-selection-start:bg-primary data-selection-start:text-primary-fg data-selection-end:bg-primary data-selection-end:text-primary-fg' },
+  slots: { cell: 'selected:rounded-none selection-start:rounded-s-base selection-end:rounded-e-base selected:bg-primary-soft selected:not-unavailable:text-primary-soft-fg selection-start:bg-primary selection-start:not-unavailable:text-primary-fg selection-end:bg-primary selection-end:not-unavailable:text-primary-fg' },
 });
 const styles = rangeCalendarVariants();
 

@@ -24,13 +24,13 @@ import { Text, type TextProps } from '../Text/Text';
 /** RadioGroup's look as a recipe, one function per part (OD-1). */
 export const radioGroupVariants = tv({
   slots: {
-    root: 'flex flex-col gap-2 data-[orientation=horizontal]:flex-row data-[orientation=horizontal]:flex-wrap',
+    root: 'flex flex-col gap-2 orientation-horizontal:flex-row orientation-horizontal:flex-wrap',
     label: '',
-    radio: 'inline-flex items-center gap-2 text-sm text-fg cursor-default select-none data-disabled:opacity-disabled',
+    radio: 'inline-flex items-center gap-2 text-sm text-fg cursor-default select-none disabled:opacity-disabled',
     mark: [
       'inline-flex size-4 shrink-0 rounded-full border border-border-strong bg-surface transition-[border-width,border-color] duration-fast',
-      'data-selected:border-primary data-selected:border-4 data-invalid:border-danger',
-      'data-focus-visible:outline-solid data-focus-visible:outline-focus data-focus-visible:outline-(length:--ring-width) data-focus-visible:outline-offset-(--ring-offset)',
+      'selected:border-primary selected:border-4 invalid:border-danger',
+      'focus-visible:outline-solid focus-visible:outline-focus focus-visible:outline-(length:--ring-width) focus-visible:outline-offset-(--ring-offset)',
     ],
     description: 'text-sm',
     fieldError: '',

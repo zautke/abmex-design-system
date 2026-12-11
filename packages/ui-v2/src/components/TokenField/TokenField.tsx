@@ -25,7 +25,7 @@ import { Text, type TextProps } from '../Text/Text';
 export const tokenFieldVariants = tv({
   slots: {
     root: 'flex flex-col gap-1',
-    input: `${inputVariants()} h-auto min-h-8 py-1 whitespace-pre-wrap data-focused:border-focus`,
+    input: `${inputVariants()} h-auto min-h-8 py-1 whitespace-pre-wrap focus:not-hover:not-invalid:border-focus`,
     token: 'inline-flex items-center rounded-base bg-primary-soft px-1 text-primary-soft-fg',
     description: 'text-sm',
   },

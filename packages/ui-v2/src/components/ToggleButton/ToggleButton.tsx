@@ -6,7 +6,7 @@ import { atomOf, type StyleContract } from '../../contract/contract';
 import { buttonVariants } from '../Button/Button';
 
 /** ToggleButton's look as a recipe (OD-1). */
-export const toggleButtonVariants = tv({ extend: buttonVariants, base: 'data-selected:bg-primary-soft data-selected:text-primary-soft-fg', defaultVariants: { variant: 'outline', size: 'md' } });
+export const toggleButtonVariants = tv({ extend: buttonVariants, base: 'selected:bg-primary-soft selected:text-primary-soft-fg', defaultVariants: { variant: 'outline', size: 'md' } });
 
 export interface ToggleButtonOwnProps extends StyleContract {
   /** @default 'outline' */

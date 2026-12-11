@@ -17,7 +17,7 @@ import { createCompoundContext, mergeClassName, partOf, useDefaults, type StyleC
 export const progressListVariants = tv({
   slots: {
     root: 'm-0 flex list-none flex-col gap-2 p-0 text-sm text-fg',
-    item: 'flex items-center gap-2 text-fg-muted data-current:text-fg data-current:font-medium data-completed:text-fg',
+    item: 'flex items-center gap-2 text-fg-muted current:text-fg current:font-medium data-completed:text-fg',
     itemContent: 'flex items-center gap-2',
   },
 });

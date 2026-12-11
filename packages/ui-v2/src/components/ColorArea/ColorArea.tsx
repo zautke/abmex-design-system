@@ -5,7 +5,7 @@ import { tv } from 'tailwind-variants';
 import { atomOf, type StyleContract } from '../../contract/contract';
 
 /** ColorArea's look as a recipe (OD-1). */
-export const colorAreaVariants = tv({ base: "size-48 shrink-0 rounded-base data-disabled:opacity-disabled" });
+export const colorAreaVariants = tv({ base: "size-48 shrink-0 rounded-base disabled:opacity-disabled" });
 
 export type ColorAreaOwnProps = StyleContract;
 

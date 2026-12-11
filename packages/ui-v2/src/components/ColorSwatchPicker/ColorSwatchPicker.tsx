@@ -17,7 +17,7 @@ import { composeClassName, createCompoundContext, partOf, useDefaults, type Styl
 export const colorSwatchPickerVariants = tv({
   slots: {
     root: 'flex flex-wrap gap-1',
-    item: 'rounded-base p-0.5 outline-none data-selected:ring-(length:--ring-width) data-selected:ring-primary data-focus-visible:outline-solid data-focus-visible:outline-focus',
+    item: 'rounded-base p-0.5 outline-none selected:ring-(length:--ring-width) selected:ring-primary focus-visible:outline-solid focus-visible:outline-focus',
   },
 });
 const styles = colorSwatchPickerVariants();

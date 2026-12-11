@@ -31,7 +31,7 @@ export const disclosureVariants = tv({
     heading: '',
     trigger: 'w-full justify-between',
     panel: 'px-3 pb-3 text-fg',
-    indicator: 'inline-flex size-4 shrink-0 transition-transform duration-fast data-expanded:rotate-90',
+    indicator: 'inline-flex size-4 shrink-0 transition-transform duration-fast expanded:rotate-90',
   },
 });
 const styles = disclosureVariants();
@@ -104,6 +104,7 @@ function Indicator({ className, children, ...props }: DisclosureIndicatorProps) 
     <span
       aria-hidden="true"
       data-slot="disclosure-indicator"
+      data-rac=""
       data-expanded={state?.isExpanded || undefined}
       {...props}
       className={mergeClassName(className, unstyled, 'abmex-Disclosure-Indicator', styles.indicator())}

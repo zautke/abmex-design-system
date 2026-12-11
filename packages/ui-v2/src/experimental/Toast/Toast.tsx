@@ -45,7 +45,10 @@ export const toastVariants = tv({
     list: 'm-0 flex list-none flex-col gap-2 p-0',
     toast: [
       'flex w-80 items-start gap-3 rounded-base border border-border bg-overlay p-3 text-fg shadow-overlay outline-none',
-      'data-focus-visible:outline-solid data-focus-visible:outline-focus data-focus-visible:outline-(length:--ring-width) data-focus-visible:outline-offset-(--ring-offset)',
+      // RAC's Toast has no entering/exiting state (it animates with view transitions), so the
+      // toast animates in on mount with tw-animate-css, timed by motion tokens.
+      'animate-in fade-in slide-in-from-bottom-2 animation-duration-base ease-base',
+      'focus-visible:outline-solid focus-visible:outline-focus focus-visible:outline-(length:--ring-width) focus-visible:outline-offset-(--ring-offset)',
     ],
     content: 'flex min-w-0 flex-1 flex-col gap-1',
     title: 'text-sm font-medium',

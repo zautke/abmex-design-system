@@ -32,7 +32,7 @@ export const treeVariants = tv({
     loadMoreItem: 'flex items-center justify-center py-2 text-sm text-fg-muted',
     item: 'ps-[calc(var(--tree-item-level,1)*1rem)]',
     header: 'px-2 pt-2 pb-1 text-sm font-medium text-fg-muted',
-    chevron: 'h-6 w-6 px-0 transition-transform duration-fast [[data-expanded]_&]:rotate-90',
+    chevron: 'h-6 w-6 px-0 transition-transform duration-fast in-expanded:rotate-90',
   },
 });
 const styles = treeVariants();

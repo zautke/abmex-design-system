@@ -29,7 +29,7 @@ export const tagGroupVariants = tv({
     list: 'flex flex-wrap gap-1',
     tag: [
       'inline-flex items-center gap-1 h-7 px-2 rounded-base border border-border bg-surface-2 text-sm text-fg cursor-default outline-none',
-      'transition-colors duration-fast data-hovered:border-border-strong data-selected:bg-primary-soft data-selected:text-primary-soft-fg data-disabled:opacity-disabled',
+      'transition-colors duration-fast hover:border-border-strong selected:bg-primary-soft selected:text-primary-soft-fg disabled:opacity-disabled',
     ],
     remove: 'h-5 px-1',
     description: 'text-sm',

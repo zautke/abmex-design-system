@@ -13,8 +13,8 @@ import { cn, composeClassName, mergeSlotProps, useDefaults, type SlotPropsValue,
 /** Modal's look as a recipe: `overlay` is the backdrop, `modal` the box (OD-1). */
 export const modalVariants = tv({
   slots: {
-    overlay: 'fixed inset-0 z-layer-modal flex items-center justify-center p-4 bg-backdrop data-entering:animate-fade-in data-exiting:animate-fade-out',
-    modal: 'max-h-full w-full max-w-lg overflow-auto rounded-base border border-border bg-overlay text-fg shadow-overlay outline-none data-entering:animate-scale-in data-exiting:animate-scale-out',
+    overlay: 'fixed inset-0 z-layer-modal flex items-center justify-center p-4 bg-backdrop entering:animate-in entering:fade-in exiting:animate-out exiting:fade-out entering:animation-duration-fast exiting:animation-duration-fast entering:ease-base exiting:ease-base',
+    modal: 'max-h-full w-full max-w-lg overflow-auto rounded-base border border-border bg-overlay text-fg shadow-overlay outline-none entering:animate-in entering:fade-in exiting:animate-out exiting:fade-out entering:zoom-in-90 exiting:zoom-out-90 entering:animation-duration-fast exiting:animation-duration-fast entering:ease-base exiting:ease-base',
   },
 });
 const styles = modalVariants();

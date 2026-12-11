@@ -13,7 +13,7 @@ import { Label, type LabelProps } from '../Label/Label';
 import { meterVariants, renderBar, type MeterPartSlotProps } from '../Meter/Meter';
 
 /** ProgressBar's look as a recipe (OD-1): Meter's, plus the indeterminate state. */
-export const progressBarVariants = tv({ extend: meterVariants, slots: { root: 'data-[indeterminate]:[&_[data-slot=progress-bar-fill]]:w-1/3 data-[indeterminate]:[&_[data-slot=progress-bar-fill]]:animate-progress-indeterminate' } });
+export const progressBarVariants = tv({ extend: meterVariants, slots: { root: 'indeterminate:[&_[data-slot=progress-bar-fill]]:w-1/3 indeterminate:[&_[data-slot=progress-bar-fill]]:animate-progress-indeterminate' } });
 const styles = progressBarVariants();
 
 export type ProgressBarOwnProps = StyleContract;

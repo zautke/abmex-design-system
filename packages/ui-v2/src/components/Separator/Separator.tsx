@@ -7,7 +7,7 @@ import { mergeClassName, useDefaults, type StyleContract } from '../../contract/
 
 /** Separator's look as a recipe (OD-1). */
 export const separatorVariants = tv({
-  base: 'shrink-0 border-0 bg-border data-[orientation=horizontal]:h-(--border-width) data-[orientation=horizontal]:w-full data-[orientation=vertical]:w-(--border-width) data-[orientation=vertical]:self-stretch',
+  base: 'shrink-0 border-0 bg-border orientation-horizontal:h-(--border-width) orientation-horizontal:w-full orientation-vertical:w-(--border-width) orientation-vertical:self-stretch',
 });
 
 export type SeparatorOwnProps = StyleContract;

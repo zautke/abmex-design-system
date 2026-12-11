@@ -27,7 +27,7 @@ import { listBoxVariants } from '../ListBox/ListBox';
 export const gridListVariants = tv({
   extend: listBoxVariants,
   slots: {
-    loadMoreItem: 'flex items-center justify-center py-2 text-sm text-fg-muted', header: 'px-2 pt-2 pb-1 text-sm font-medium text-fg-muted', item: 'data-dragging:opacity-muted' },
+    loadMoreItem: 'flex items-center justify-center py-2 text-sm text-fg-muted', header: 'px-2 pt-2 pb-1 text-sm font-medium text-fg-muted', item: 'dragging:opacity-muted' },
 });
 const styles = gridListVariants();
 

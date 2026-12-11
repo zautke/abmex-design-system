@@ -115,6 +115,8 @@ graph TD
 
 `aria-*` is the semantic truth; RAC's `data-*` attributes are the styling mirror (CF-08). ABMEX adds none of its own except `data-slot`, and a decorative part that mirrors state uses RAC's attribute name for it (`data-expanded`). Style with Tailwind's `data-*:` variants (`data-hovered:bg-surface-2`); ABMEX does not depend on the `tailwindcss-react-aria-components` plugin.
 
+*Amended by owner ruling 2026-12-10:* recipes use the plugin's unprefixed variants (`hover:bg-surface-2`, `selected:`, `orientation-vertical:`) through the React Aria layer of `@abmex/themes` (`react-aria.tailwind.css`), which a ui-v2 consumer's Tailwind build imports after the Tailwind theme file. A decorative part that mirrors state also sets RAC's `data-rac` marker, so the variants Tailwind shares (`hover:`, `disabled:`, `expanded:` …) read the attribute.
+
 ## 9. Element, look and part replacement
 
 Each kind of replacement has exactly one mechanism (principle 6), RAC's wherever RAC has one. Ruled 2026-12-08 (OD-1, OD-2).

@@ -5,7 +5,7 @@ import { tv } from 'tailwind-variants';
 import { atomOf, type StyleContract } from '../../contract/contract';
 
 /** ColorThumb's look as a recipe (OD-1). */
-export const colorThumbVariants = tv({ base: "size-5 rounded-full border-(length:--ring-width) border-bg shadow-overlay transition-[width,height] duration-fast data-dragging:size-6 data-focus-visible:size-6" });
+export const colorThumbVariants = tv({ base: "size-5 rounded-full border-(length:--ring-width) border-bg shadow-overlay transition-[width,height] duration-fast dragging:size-6 focus-visible:size-6" });
 
 export type ColorThumbOwnProps = StyleContract;
 

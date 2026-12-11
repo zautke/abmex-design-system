@@ -20,18 +20,20 @@ def color_roles(css):
 class GeneratorTest(unittest.TestCase):
     def test_contrast_gate(self):
         with tempfile.TemporaryDirectory() as directory:
-            build = pathlib.Path(directory) / 'build'
-            build.mkdir()
+            build = pathlib.Path(directory) / 'phosphor' / 'build'
+            build.mkdir(parents=True)
             for name in ('build.py', 'palette.py', 'palette_cev.py', 'color.py'):  # palette_cev: the bridge lists every family's default scope
                 shutil.copyfile(pathlib.Path(__file__).with_name(name), build / name)
+            shutil.copyfile(SRC / 'motion.tokens.json', pathlib.Path(directory) / 'motion.tokens.json')  # motion utilities
             command = [sys.executable, str(build / 'build.py')]
             passed = subprocess.run(command, cwd=directory, capture_output=True, text=True)
             self.assertEqual(passed.returncode, 0, passed.stdout + passed.stderr)
             self.assertIn('200 pairs checked, 0 failing', passed.stdout)
             css = (build.parent / 'phosphor.tokens.css').read_text()
             # committed outputs are the generator's outputs: a generator edit that moves them shows in review
-            for name in ('phosphor.tokens.css', 'phosphor.tailwind.css'):
+            for name in ('phosphor.tokens.css', 'phosphor.tailwind.css', 'react-aria.tailwind.css'):
                 self.assertEqual((build.parent / name).read_text(), (SRC / 'phosphor' / name).read_text(), name)
+            self.assert_tailwind_coverage(build.parent)
             self.assertIn('--folder:', css)
             self.assertIn('--tab-flare:', css)
             self.assertNotIn('--ph-', css)
@@ -56,12 +58,53 @@ class GeneratorTest(unittest.TestCase):
             self.assertNotEqual(failed.returncode, 0)
             self.assertIn('200 pairs checked, 200 failing', failed.stdout, failed.stderr)
 
+    def assert_tailwind_coverage(self, out):
+        """Every token a component can use reaches a utility in the Tailwind theme file or the React Aria layer."""
+        tw = (out / 'phosphor.tailwind.css').read_text()
+        rac = (out / 'react-aria.tailwind.css').read_text()
+        both = tw + rac
+        # colour roles of both families (cev overlays phosphor's role names; data-theme selects the family)
+        for family in ('phosphor/phosphor.tokens.css', 'cev/cev.tokens.css'):
+            for role in color_roles((SRC / family).read_text()):
+                if role.startswith(('--shadow-', '--font-', '--radius')):  # cev's own non-colour overrides
+                    self.assertIn(f'var({role})', tw, f'{family} {role}')
+                else:
+                    self.assertIn(f'--color-{role[2:]}: var({role});', tw, f'{family} {role}')
+        # every motion and scale token
+        for css in ('motion.css', 'scale.css'):
+            names = set(re.findall(r'^\s*(--[a-z0-9-]+):', (SRC / 'phosphor' / css).read_text(), re.M))
+            names = {n for n in names if not n.endswith('-duration')}  # deprecated --<name>-duration aliases
+            for name in names:
+                self.assertIn(f'var({name})', both, f'{css} {name}')
+        for name in ('--radius', '--tab-flare', '--border-width', '--ring-width', '--ring-offset', '--display-weight', '--display-tracking'):
+            self.assertIn(f'var({name})', tw, name)
+        for step in ('display-xl', 'title', 'body', 'label', 'mono-sm'):
+            self.assertIn(f'--text-{step}: ', tw, step)
+        # the React Aria layer: plugin and animations, and only there (v1 imports the theme file)
+        self.assertIn('@plugin "tailwindcss-react-aria-components";', rac)
+        self.assertIn('@import "tw-animate-css";', rac)
+        self.assertIn('--animation-duration-fast: var(--duration-fast);', rac)
+        self.assertNotIn('@plugin', tw)
+        self.assertNotIn('tw-animate', tw.split('*/', 1)[1])
+
+    def test_tailwind_coverage_negative(self):
+        """N: a token without a utility fails the coverage check."""
+        with tempfile.TemporaryDirectory() as directory:
+            out = pathlib.Path(directory)
+            for name in ('phosphor.tailwind.css', 'react-aria.tailwind.css'):
+                shutil.copyfile(SRC / 'phosphor' / name, out / name)
+            tw = out / 'phosphor.tailwind.css'
+            tw.write_text(tw.read_text().replace('  --ease-tab-enter: var(--tab-enter-ease);\n', ''))
+            with self.assertRaises(AssertionError):
+                self.assert_tailwind_coverage(out)
+
     def test_cev_family(self):
         with tempfile.TemporaryDirectory() as directory:
             build = pathlib.Path(directory) / 'phosphor' / 'build'
             build.mkdir(parents=True)
             for name in ('build.py', 'palette.py', 'palette_cev.py', 'color.py'):
                 shutil.copyfile(pathlib.Path(__file__).with_name(name), build / name)
+            shutil.copyfile(SRC / 'motion.tokens.json', pathlib.Path(directory) / 'motion.tokens.json')
             command = [sys.executable, '-B', str(build / 'build.py'), '-f', 'cev']  # -B: same-size palette edits must not hit a stale .pyc
             run = lambda: subprocess.run(command, cwd=directory, capture_output=True, text=True)
             passed = run()
