@@ -12,7 +12,7 @@ const meta = preview.meta({
     <Tabs>
       <Tabs.List aria-label="Sections">
         {['Overview', 'Activity', 'Settings'].map((t) => (
-          <Tabs.Tab key={t} id={t} className="relative data-selected:bg-transparent">{t}<SelectionIndicator {...args} /></Tabs.Tab>
+          <Tabs.Tab key={t} id={t} className="relative selected:bg-transparent">{t}<SelectionIndicator {...args} /></Tabs.Tab>
         ))}
       </Tabs.List>
       <Tabs.Panels>

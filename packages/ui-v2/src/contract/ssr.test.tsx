@@ -100,6 +100,20 @@ const MUTATIONS: Mutation[] = [
     matches: (d) => /^data-overflow-(start|end|top|bottom)$/.test(d.attribute) && d.before === null && /^(true|false)$/.test(d.after ?? ''),
   },
   {
+    name: 'hook-demo-collection-ids',
+    reason:
+      'A react-aria collection hook demo (useListBox with useDraggableCollection or useDroppableCollection, hook stories ABMEX/UI-v2/Hooks/use*) renders again on the client, and its option ids take a new list id with the same item key',
+    matches: (d) => {
+      const key = (id: string | null) => /^react-aria-_R_\w+_-(option-.+)$/.exec(id ?? '')?.[1];
+      return d.attribute === 'id' && d.element.getAttribute('role') === 'option' && !!key(d.before) && key(d.before) === key(d.after);
+    },
+  },
+  {
+    name: 'is-ssr-readout',
+    reason: 'useIsSSR is true during the server render and hydration, then false: the ABMEX/UI-v2/Hooks/useIsSSR demo prints that value, so its text changes after hydration by design',
+    matches: (d) => d.attribute === '<children>' && /^isSSR: true\b/.test(d.before ?? '') && /^isSSR: false\b/.test(d.after ?? ''),
+  },
+  {
     name: 'autocomplete-input-controls',
     reason:
       'react-aria useAutocomplete learns the wrapped collection id from the collection after mount and only then points the input aria-controls at it (react-aria 3.54.0 useAutocomplete; hook story ABMEX/UI-v2/Hooks/useAutocomplete)',
@@ -196,8 +210,9 @@ async function hydrate(Component: () => ReactNode) {
   document.body.append(container);
   const errors: string[] = [];
   const spy = vi.spyOn(console, 'error').mockImplementation((...args) => { errors.push(String(args[0]).slice(0, 200)); });
+  let root!: ReturnType<typeof hydrateRoot>;
   await act(async () => {
-    hydrateRoot(container, <Component />);
+    root = hydrateRoot(container, <Component />);
   });
   spy.mockRestore();
   const a = idIndex(reference);
@@ -207,10 +222,11 @@ async function hydrate(Component: () => ReactNode) {
     if (rule) fire(rule.name);
     return !rule && !explainIds(d, a, b);
   });
-  return {
-    errors,
-    unexplained: unexplained.map((d) => `<${d.element.tagName.toLowerCase()} data-slot="${d.element.getAttribute('data-slot') ?? ''}"> ${d.attribute}: ${d.before} → ${d.after}`),
-  };
+  const result = unexplained.map((d) => `<${d.element.tagName.toLowerCase()} data-slot="${d.element.getAttribute('data-slot') ?? ''}"> ${d.attribute}: ${d.before} → ${d.after}`);
+  // Unmount before the next story: a tree left mounted (an overlay's portal, a pending effect) fails a later story's hydration.
+  await act(async () => { root.unmount(); });
+  container.remove();
+  return { errors, unexplained: result };
 }
 
 describe('CF-25: server render equals hydrated DOM for every ui-v2 story', () => {
@@ -225,7 +241,7 @@ describe('CF-25: server render equals hydrated DOM for every ui-v2 story', () =>
 
   // CF-25 is a component contract. Hook stories (area `hooks`) are demo harnesses whose readouts
   // may show browser-only state by design (useIsSSR is true on the server, false once hydrated).
-  for (const story of stories.filter((s) => s.area !== 'hooks')) {
+  for (const story of stories) {
     it(`${story.title} / ${story.name}`, async () => {
       expect(await hydrate(story.Component as () => ReactNode)).toEqual({ errors: [], unexplained: [] });
     });
