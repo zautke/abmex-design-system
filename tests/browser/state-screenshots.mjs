@@ -51,8 +51,9 @@ for (const [family, mode] of THEMES) {
   await open('listbox--default', family, mode);
   [x, y] = await center('[role=option]', 1);
   await page.mouse.move(x, y); await shot(`listbox-${t}-hover`);
-  await page.mouse.down(); await shot(`listbox-${t}-pressed`); await page.mouse.up(); await shot(`listbox-${t}-selected`);
+  await page.mouse.down(); await shot(`listbox-${t}-pressed`); await page.mouse.up();
   await page.mouse.move(700, 410); await page.keyboard.press('ArrowDown'); await shot(`listbox-${t}-focus-visible`);
+  await page.keyboard.press('Space'); await page.keyboard.press('ArrowDown'); await shot(`listbox-${t}-selected`);
   // Select: the popover's entering animation, slowed 40x, then open
   await open('select--default', family, mode);
   [x, y] = await center('.abmex-Select button');
@@ -74,7 +75,7 @@ for (const [family, mode] of THEMES) {
   await page.mouse.move(x, y); await shot(`checkbox-${t}-hover`);
   await page.mouse.down(); await shot(`checkbox-${t}-pressed`); await page.mouse.up();
   await page.mouse.move(700, 410); await shot(`checkbox-${t}-selected`);
-  await page.keyboard.press('Tab'); await page.keyboard.press('Shift+Tab'); await shot(`checkbox-${t}-focus-visible`);
+  await open('checkbox--default', family, mode); await page.keyboard.press('Tab'); await shot(`checkbox-${t}-focus-visible`);
   await open('checkbox--disabled', family, mode); await shot(`checkbox-${t}-disabled`);
   await open('checkbox--indeterminate', family, mode); await shot(`checkbox-${t}-indeterminate`);
   // Slider
