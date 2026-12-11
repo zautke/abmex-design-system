@@ -86,3 +86,4 @@ export * from './components/VisuallyHidden';
 export * from './components/Wizard';
 export * from './hooks/rac';
 export * from './hooks/generic';
+export * from './hooks/react-aria-behavior';
