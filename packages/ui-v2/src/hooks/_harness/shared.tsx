@@ -40,9 +40,13 @@ export function partSource(raw: string, name: string): string {
   return raw.slice(start, end + 2);
 }
 
-/** Story parameters for a hook: the docs description and the harness part that calls the hook as the Code panel snippet. */
+/**
+ * Story parameters for a hook: the docs description and the harness part that calls the hook as the Code panel
+ * snippet, shown verbatim. It is highlighted as TypeScript: the JSX grammar of the Code panel's highlighter drops
+ * the line breaks between attributes of a multi-line tag (`<button{...a}{...b}ref={ref}`).
+ */
 export function hookParameters(description: string, code: string) {
-  return { docs: { description: { component: description }, source: { code, language: 'tsx' as const } } };
+  return { docs: { description: { component: description }, source: { code, language: 'typescript' as const, format: false } } };
 }
 
 const focusRing =
