@@ -30,6 +30,7 @@
     "clsx": "2.1.1",
     "lucide-react": "0.575.0",
     "playwright": "1.65.2",
+    "prettier": "3.10.2",
     "react": "19.2.6",
     "react-aria": "3.54.0",
     "react-aria-components": "1.23.0",

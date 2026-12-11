@@ -12,10 +12,11 @@
 // and no line past MAX_WIDTH characters that a formatter would wrap (one holding
 // two or more attributes or elements).
 // Stories tagged `negative-fixture` must fail the code check (they prove it can).
-// Every Docs page is opened too, with every "Show code" expanded: a highlighted
-// code block whose rendered text differs from its source text (a stylesheet
-// collapsed its newlines and indents) fails, and so does an unformatted JSX
-// block. Docs pages tagged `negative-fixture-docs` must fail that check.
+// Every Docs page is opened too, with every "Show code" expanded: its code must
+// be the ABMEX CodeBlock (`.abmex-CodeBlock`; Storybook's own highlighter outside
+// a story fails), each block must render the same text as its source (no
+// stylesheet collapsed its newlines and indents), and docs JSX must be
+// formatted. Docs pages tagged `negative-fixture-docs` must fail that check.
 // A second test reads the components manifest (the source of the Docs tables and
 // the MCP docs tools): no @abmex/ui-v2 component documents a `react-aria-*`
 // default, and a documented `className` default is an `abmex-*` identity class.
@@ -55,7 +56,8 @@ const MAX_WIDTH = 100;
 
 /** Why a snippet is not formatted like hand-written code, or null. */
 function formatProblem(code) {
-  const runTogether = code.match(/["'}][A-Za-z_][\w-]*=["'{]/);
+  // A closing quote or brace straight after a value character, then `name=`: `"People"className="`.
+  const runTogether = code.match(/[\w)\]}]["'}][A-Za-z_][\w-]*=["'{]/);
   if (runTogether) return `JSX attributes not separated by whitespace (${runTogether[0]})`;
   for (const line of code.split('\n')) {
     if (line.length <= MAX_WIDTH) continue;
@@ -200,7 +202,7 @@ test('every story in the built Storybook has controls and a code snippet', async
           window.dispatchEvent(new PopStateEvent('popstate', { state: null }));
         }), id);
         if (event !== 'docsRendered') { unrendered.push(`${id} (docs ${event})`); continue; }
-        const blocks = await page.evaluate(async () => {
+        const { blocks, storybookBlocks } = await page.evaluate(async () => {
           const doc = document.querySelector('#storybook-preview-iframe').contentDocument;
           const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
           // Stories render after the page; click each "Show code" as it appears,
@@ -211,19 +213,25 @@ test('every story in the built Storybook has controls and a code snippet', async
             buttons.forEach((b) => b.click());
             quiet = buttons.length ? 0 : quiet + 1;
           }
-          // A source block can arrive on the channel after it opens: wait for text.
-          for (let tries = 0; tries < 20; tries++) {
-            if ([...doc.querySelectorAll('pre.prismjs')].every((pre) => pre.textContent.trim())) break;
-            await sleep(150);
+          // A snippet is formatted (and can arrive on the channel) after its block opens: wait for text.
+          const bodies = () => [...doc.querySelectorAll('.abmex-CodeBlock')].map((block) => block.querySelector('.abmex-CodeBlock-Body') ?? block);
+          for (let tries = 0; tries < 40; tries++) {
+            if (bodies().every((body) => body.textContent.trim())) break;
+            await sleep(250);
           }
-          return [...doc.querySelectorAll('pre.prismjs')].map((pre) => ({
-            rendered: pre.innerText,
-            source: pre.textContent,
-            jsx: !!pre.querySelector('.language-jsx, .language-tsx'),
-          }));
+          return {
+            blocks: [...doc.querySelectorAll('.abmex-CodeBlock')].map((block) => {
+              const body = block.querySelector('.abmex-CodeBlock-Body') ?? block;
+              const language = block.querySelector('.abmex-CodeBlock-Language')?.textContent.trim() ?? '';
+              // Code a story renders itself is the story's content; docs code (outside stories) must also be formatted JSX.
+              return { rendered: body.innerText, source: body.textContent, jsx: /^(jsx|tsx)$/.test(language) && !block.closest('.sb-story') };
+            }),
+            // Storybook's own highlighter outside a story: docs code must be the ABMEX CodeBlock.
+            storybookBlocks: [...doc.querySelectorAll('pre.prismjs')].filter((pre) => !pre.closest('.sb-story, .abmex-CodeBlock')).length,
+          };
         });
         blocksChecked += blocks.length;
-        const problem = blocks.map(blockProblem).find(Boolean);
+        const problem = (storybookBlocks ? `${storybookBlocks} code block(s) in Storybook's highlighter, not the ABMEX CodeBlock` : null) ?? blocks.map(blockProblem).find(Boolean);
         if (negativeDocs.has(id)) { if (problem) caughtDocs.push(id); else badBlocks.push(`${id} (negative fixture passed the code-block check)`); }
         else if (problem) badBlocks.push(`${id} (${problem})`);
       }
