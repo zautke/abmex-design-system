@@ -1,7 +1,7 @@
 // React Aria's hooks examples for Tabs, TagGroup, GridList and Tree, styled with
 // ABMEX tokens (story support, not exported). Collections are built from React
 // Stately's Item and Section elements.
-import { useRef, useState, type ReactNode } from 'react';
+import { useMemo, useRef, useState, type ReactNode } from 'react';
 import { mergeProps } from 'react-aria/mergeProps';
 import { useFocusRing } from 'react-aria/useFocusRing';
 import {
@@ -156,7 +156,7 @@ export function GridListSection({ section, state }: { section: Node<object>; sta
       <div {...rowProps}>
         <div {...rowHeaderProps} className={look.sectionHeading}>{section['aria-label']}</div>
       </div>
-      {[...state.collection.getChildren!(section.key)].map((node) => <GridListItem key={node.key} node={node} state={state} />)}
+      {[...section.childNodes].map((node) => <GridListItem key={node.key} node={node} state={state} />)}
     </div>
   );
 }
@@ -211,14 +211,20 @@ export function Tree(props: TreeExampleProps) {
       <Item key="readme">Readme</Item>,
     ],
   });
+  // useTreeItem reads a row's siblings through collection.getChildren, which the
+  // Item-built tree collection lacks: give it one over each node's childNodes.
+  const tree = useMemo<TreeState<object>>(() => {
+    const collection = Object.assign(Object.create(state.collection), { getChildren: (key: unknown) => state.collection.getItem(key as never)?.childNodes ?? [] });
+    return { ...state, collection };
+  }, [state]);
   const ref = useRef<HTMLDivElement>(null);
-  const { gridProps } = useTree(props, state, ref);
+  const { gridProps } = useTree(props, tree, ref);
   // A treegrid lists its visible rows flat; aria-level, aria-expanded and aria-posinset give the hierarchy.
   const rows: ReactNode[] = [];
   const visit = (nodes: Iterable<Node<object>>) => {
     for (const node of nodes) {
-      rows.push(<TreeItem key={node.key} node={node} state={state} />);
-      if (node.hasChildNodes && state.expandedKeys.has(node.key)) visit(state.collection.getChildren!(node.key));
+      rows.push(<TreeItem key={node.key} node={node} state={tree} />);
+      if (node.hasChildNodes && state.expandedKeys.has(node.key)) visit(node.childNodes);
     }
   };
   visit(state.collection);
@@ -231,7 +237,7 @@ export function Tree(props: TreeExampleProps) {
 
 export function TreeItem({ node, state }: { node: Node<object>; state: TreeState<object> }) {
   const ref = useRef<HTMLDivElement>(null);
-  const { rowProps, gridCellProps, expandButtonProps, isSelected, isDisabled } = useTreeItem({ node }, state, ref);
+  const { rowProps, gridCellProps, expandButtonProps, isSelected, isDisabled } = useTreeItem({ node, hasChildItems: node.hasChildNodes }, state, ref);
   const { focusProps, isFocusVisible } = useFocusRing();
   const expanded = state.expandedKeys.has(node.key);
   return (

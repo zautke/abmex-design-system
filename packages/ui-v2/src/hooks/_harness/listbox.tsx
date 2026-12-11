@@ -54,7 +54,7 @@ export function ListBoxSection<T>({ section, state }: { section: Node<T>; state:
     <li {...itemProps} {...useMark('useListBoxSection')} className={`rounded-base ${look.mark}`}>
       {section.rendered && <span {...headingProps} className={`block ${look.sectionHeading}`}>{section.rendered}</span>}
       <ul {...groupProps} className="m-0 flex list-none flex-col gap-0.5 p-0">
-        {[...state.collection.getChildren!(section.key)].map((node) => <Option key={node.key} item={node} state={state} />)}
+        {[...section.childNodes].map((node) => <Option key={node.key} item={node} state={state} />)}
       </ul>
     </li>
   );

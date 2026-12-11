@@ -95,7 +95,7 @@ export function MonthPicker({ state }: { state: AnyCalendarState }) {
   const { items, value, onChange, 'aria-label': ariaLabel } = useCalendarMonthPicker({ format: 'long' }, state);
   return (
     <span {...useMark('useCalendarMonthPicker')} className={`rounded-base ${look.mark}`}>
-      <Select aria-label={ariaLabel} items={items} selectedKey={value} onSelectionChange={onChange}>
+      <Select aria-label={ariaLabel} items={items} selectedKey={String(value)} onSelectionChange={(key) => onChange(key === null ? null : Number(key))}>
         {(item) => <Item key={(item as { id: number }).id}>{(item as { formatted: string }).formatted}</Item>}
       </Select>
     </span>
@@ -106,7 +106,7 @@ export function YearPicker({ state }: { state: AnyCalendarState }) {
   const { items, value, onChange, 'aria-label': ariaLabel } = useCalendarYearPicker({ visibleYears: 11 }, state);
   return (
     <span {...useMark('useCalendarYearPicker')} className={`rounded-base ${look.mark}`}>
-      <Select aria-label={ariaLabel} items={items} selectedKey={value} onSelectionChange={onChange}>
+      <Select aria-label={ariaLabel} items={items} selectedKey={String(value)} onSelectionChange={(key) => onChange(key === null ? null : Number(key))}>
         {(item) => <Item key={(item as { id: number }).id}>{(item as { formatted: string }).formatted}</Item>}
       </Select>
     </span>

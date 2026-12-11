@@ -53,7 +53,7 @@ export function MenuSection<T>({ section, state, menuRef }: { section: Node<T>; 
     <li {...itemProps} {...useMark('useMenuSection')} className={`rounded-base ${look.mark}`}>
       {section.rendered && <span {...headingProps} className={`block ${look.sectionHeading}`}>{section.rendered}</span>}
       <ul {...groupProps} className="m-0 flex list-none flex-col gap-0.5 p-0">
-        {[...state.collection.getChildren!(section.key)].map((node) => <MenuEntry key={node.key} item={node} state={state} menuRef={menuRef} />)}
+        {[...section.childNodes].map((node) => <MenuEntry key={node.key} item={node} state={state} menuRef={menuRef} />)}
       </ul>
     </li>
   );
