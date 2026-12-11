@@ -9,6 +9,8 @@ import './preview.css';
 import '../src/storybook.css';
 import '@abmex/themes/cev/cev.tokens.css';
 import '../src/abmex-skin.css';
+import { docsComponents } from '../src/docs/AbmexDocsBlocks';
+import { formatSnippet } from '../src/docs/formatSnippet';
 
 // The Code panel names a component by its displayName or function name. React
 // Aria's and React Stately's published builds name their functions like
@@ -20,6 +22,11 @@ for (const [name, value] of [...Object.entries(RAC), ...Object.entries(Stately)]
   const isComponent = typeof value === 'function' || (typeof component === 'object' && component !== null && typeof component.$$typeof === 'symbol');
   if (/^[A-Z]/.test(name) && isComponent && !component!.displayName) component!.displayName = name;
 }
+
+// `docs.components` is read at runtime (addon-docs 11.0.3 DocsRenderer merges it
+// into the MDX components) but is missing from its parameter type; a spread
+// passes it without the excess-property error.
+const docsOverrides = { components: docsComponents };
 
 // Family is the second theme axis: no data-theme means Phosphor, `cev` selects CEV.
 // It is written on <html>, the same element the mode toolbar writes data-mode on,
@@ -73,10 +80,12 @@ export default definePreview({
       // under every story; Docs pages keep "Show code". `auto` gives live JSX
       // for a story whose render takes args, otherwise the story's static source.
       codePanel: true,
+      // Docs pages show code in the ABMEX CodeBlock, not Storybook's highlighter:
+      // story canvases, Source blocks, MDX fences and Markdown fences (see AbmexDocsBlocks).
+      ...docsOverrides,
       source: {
         type: 'auto',
-        // A function prop prints as Storybook's minified no-op (`function xft(){}`); show an arrow.
-        transform: (code: string) => code.replace(/function\s*[\w$]*\s*\(\)\s*\{\s*\}/g, '() => {}'),
+        transform: formatSnippet,
       },
     },
   },
