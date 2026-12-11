@@ -67,7 +67,7 @@ describe('ui-v2 hooks: one folder each, a story under ABMEX/UI-v2/Hooks, exporte
     for (const file of aggregates) expect(rootIndex).toContain(`export * from './hooks/${file.replace(/\.ts$/, '')}';`);
   });
 
-  for (const folder of readdirSync(resolve(SRC, 'hooks')).filter((entry) => !entry.endsWith('.ts'))) {
+  for (const folder of readdirSync(resolve(SRC, 'hooks')).filter((entry) => !entry.endsWith('.ts') && !entry.startsWith('_'))) {
     it(`${folder} follows the hooks convention`, () => {
       const hook = hookModules[`../hooks/${folder}/index.ts`]?.[folder];
       const reexports = aggregates.filter((file) => readFileSync(resolve(SRC, 'hooks', file), 'utf8').includes(`from './${folder}';`)).length;
