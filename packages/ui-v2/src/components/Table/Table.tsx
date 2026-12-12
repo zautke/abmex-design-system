@@ -35,7 +35,7 @@ export const tableVariants = tv({
   slots: {
     loadMoreItem: 'text-center text-sm text-fg-muted',
     // RAC renders it between rows while a drag is over the table; it has no height of its own.
-    dropIndicator: 'outline-1 outline-primary drop-target:outline-solid',
+    dropIndicator: 'drop-target:outline-1 drop-target:outline-offset-0 drop-target:outline-primary',
     root: 'w-full border-collapse text-sm text-fg outline-none',
     header: 'border-b border-border',
     column: 'relative h-8 px-2 text-start font-medium text-fg-muted outline-none allows-sorting:cursor-default',

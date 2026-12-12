@@ -82,14 +82,14 @@ describe('Table (atom with parts on RAC Table)', () => {
     for (const indicator of indicators) {
       expect(indicator.tagName).toBe('TR');
       expect(indicator.classList).toContain('abmex-Table-DropIndicator');
-      expect(indicator.classList).toContain('drop-target:outline-solid');
+      expect(indicator.classList).toContain('drop-target:outline-primary');
       expect(indicator.classList).toContain('mine');
     }
     await waitFor(() => expect(indicators.filter((indicator) => indicator.hasAttribute('data-drop-target'))).toHaveLength(1));
     expect(container.querySelectorAll('[class*="react-aria-"]')).toHaveLength(0);
     expect(new Set([...expectAnatomy(container, manifest), ...STATIC_PARTS])).toEqual(new Set(manifest.parts));
     // A consumer's own `render` still gets the part's data-slot.
-    rerender(<Droppable render={(dom) => <tr {...dom} title="custom" />} />);
+    rerender(<Droppable render={(dom) => <tr {...(dom as object)} title="custom" />} />);
     await waitFor(() => expect(container.querySelector('[data-slot="table-drop-indicator"][title="custom"]')).toBeTruthy());
     await user.keyboard('{Escape}');
   });

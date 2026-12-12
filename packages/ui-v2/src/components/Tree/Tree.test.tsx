@@ -77,7 +77,7 @@ describe('Tree (compound on RAC Tree)', () => {
     for (const indicator of indicators) {
       expect(indicator.tagName).toBe('DIV');
       expect(indicator.classList).toContain('abmex-Tree-DropIndicator');
-      expect(indicator.classList).toContain('drop-target:outline-solid');
+      expect(indicator.classList).toContain('drop-target:outline-primary');
       expect(indicator.classList).toContain('mine');
     }
     await waitFor(() => expect(indicators.filter((indicator) => indicator.hasAttribute('data-drop-target'))).toHaveLength(1));

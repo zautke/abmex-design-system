@@ -30,7 +30,7 @@ export const listBoxVariants = tv({
     ],
     section: 'flex flex-col gap-0.5',
     // RAC renders it between items while a drag is over the list; it has no height of its own.
-    dropIndicator: 'outline-1 outline-primary drop-target:outline-solid',
+    dropIndicator: 'drop-target:outline-1 drop-target:outline-offset-0 drop-target:outline-primary',
   },
 });
 const styles = listBoxVariants();
