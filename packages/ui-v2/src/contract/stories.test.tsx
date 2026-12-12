@@ -11,6 +11,7 @@
 //   generator for both modes of every family (TOKENS.md, section 3).
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { createContext } from 'react';
 import axe from 'axe-core';
 import { act, cleanup, render } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -32,8 +33,9 @@ const entries = import.meta.glob<Module>(['../components/*/index.ts', '../experi
 const entryOf = (area: string, folder: string) => entries[`../${area}/${folder}/index.ts`] ?? {};
 /** Root folder -> { sidebar label -> the export it documents (`Root.Part` or a named export) }. */
 const PARTS = Object.fromEntries(Object.entries(parts).filter(([key]) => !key.startsWith('$'))) as Record<string, Record<string, string>>;
-// Exports that are not components: a toast queue object.
-const NOT_PARTS: Record<string, string[]> = { Toast: ['ToastQueue'] };
+// Exports that are not components: a toast queue object and the TokenField value class. RAC's
+// contexts (`*Context`, exports-coverage.test.ts) are not parts either.
+const NOT_PARTS: Record<string, string[]> = { Toast: ['ToastQueue'], TokenField: ['TokenFieldValue'] };
 
 const isComponent = (value: unknown) => typeof value === 'function' || (typeof value === 'object' && value !== null && '$$typeof' in value);
 
@@ -48,7 +50,7 @@ function exportedParts(folder: string, entry: Module): string[] {
   const out: string[] = [];
   const aliased = new Set(Object.values(entry).flatMap((value) => dotParts(value).map(([, member]) => member)));
   for (const [name, value] of Object.entries(entry)) {
-    if (!/^[A-Z]/.test(name) || !isComponent(value) || NOT_PARTS[folder]?.includes(name)) continue;
+    if (!/^[A-Z]/.test(name) || name.endsWith('Context') || !isComponent(value) || NOT_PARTS[folder]?.includes(name)) continue;
     if (name !== folder && !aliased.has(value)) out.push(name);
     for (const [key] of dotParts(value)) out.push(`${name}.${key}`);
   }
@@ -115,6 +117,8 @@ describe('ui-v2 story index', () => {
     // A named export that is a dot part is that part; one that is not still needs its own story.
     expect(exportedParts('Root', { Root, RootItem: Item })).toEqual(['Root.Item']);
     expect(exportedParts('Root', { Root, Other: () => null })).toEqual(['Other', 'Root.Item']);
+    // A context the folder re-exports from RAC is not a part.
+    expect(exportedParts('Root', { Root, RootContext: createContext(null) })).toEqual(['Root.Item']);
   });
 });
 

@@ -1,5 +1,5 @@
 import preview from '@abmex/storybook/preview';
-import { TokenFieldValue } from 'react-aria-components/TokenField';
+import { TokenFieldValue } from './index';
 import { TokenFieldDescription } from '../../contract/__tests__/parts/TokenField';
 import { TokenField } from './TokenField';
 

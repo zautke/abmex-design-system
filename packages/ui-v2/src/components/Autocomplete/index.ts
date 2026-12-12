@@ -6,3 +6,6 @@
 export { Autocomplete } from 'react-aria-components/Autocomplete';
 export type { AutocompleteProps } from 'react-aria-components/Autocomplete';
 export { useFilter } from '../../hooks/useFilter';
+// RAC's contexts for Autocomplete, re-exported unchanged (OD-4): the objects the RAC components inside read, so
+// `<XContext.Provider>`, useContextProps and useSlottedContext work with the ABMEX components.
+export { AutocompleteContext, AutocompleteStateContext, FieldInputContext, SelectableCollectionContext } from 'react-aria-components/Autocomplete';

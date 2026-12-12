@@ -11,9 +11,9 @@ const SRC = resolve(ROOT, 'packages/ui-v2/src');
 const schema = JSON.parse(readFileSync(resolve(ROOT, 'specification/checks/manifest.schema.json'), 'utf8'));
 const validate = new Ajv({ strict: false }).compile(schema);
 
-// An element-less folder re-exports RAC and nothing else. A hook it keeps for compatibility
+// An element-less folder re-exports RAC (a subpath, or the main entry for a value no subpath has) and nothing else. A hook it keeps for compatibility
 // (Autocomplete's useFilter) comes from that hook's folder, which must itself re-export React Aria.
-function reExportsRAC(source: string, from = /from 'react-aria-components\//): boolean {
+function reExportsRAC(source: string, from = /from 'react-aria-components['/]/): boolean {
   return source.match(/^export .* from '([^']+)';$/gm)?.every((line) => {
     const hook = /from '\.\.\/\.\.\/hooks\/(\w+)'/.exec(line)?.[1];
     return hook ? reExportsRAC(readFileSync(resolve(SRC, 'hooks', hook, 'index.ts'), 'utf8'), /from 'react-aria(-components)?\//) : from.test(line);

@@ -1,0 +1,293 @@
+{
+  "$comment": "Read by contract/exports-coverage.test.ts. Every value export of the installed react-aria-components must be exported by @abmex/ui-v2 as the identical object, unless it is listed here: `wrappers` are exported under the same name as the ABMEX component that wraps the RAC one (contract section 5); `parts` are offered as dot parts of a root (CF-05), each verified to exist; `declined` cannot exist in ui-v2 and carries the governing rule. `reactAriaClashes` records a react-aria name whose react-aria-components export is a different object (none in react-aria 3.54.0 / react-aria-components 1.23.0).",
+  "wrappers": [
+    "Breadcrumbs",
+    "Button",
+    "Calendar",
+    "Checkbox",
+    "CheckboxButton",
+    "CheckboxField",
+    "CheckboxGroup",
+    "ColorArea",
+    "ColorField",
+    "ColorSlider",
+    "ColorSwatch",
+    "ColorSwatchPicker",
+    "ColorThumb",
+    "ColorWheel",
+    "ComboBox",
+    "DateField",
+    "DateInput",
+    "DatePicker",
+    "DateRangePicker",
+    "Dialog",
+    "Disclosure",
+    "DisclosureGroup",
+    "DropZone",
+    "FieldError",
+    "Form",
+    "GridList",
+    "Group",
+    "Header",
+    "Heading",
+    "Input",
+    "Keyboard",
+    "Label",
+    "Link",
+    "ListBox",
+    "Menu",
+    "Meter",
+    "Modal",
+    "NavigationTree",
+    "NumberField",
+    "Popover",
+    "ProgressBar",
+    "ProgressList",
+    "RadioButton",
+    "RadioField",
+    "RadioGroup",
+    "RangeCalendar",
+    "ResizableTableContainer",
+    "SearchField",
+    "Select",
+    "SelectionIndicator",
+    "Separator",
+    "Sheet",
+    "Slider",
+    "Switch",
+    "SwitchButton",
+    "SwitchField",
+    "Table",
+    "Tabs",
+    "TagGroup",
+    "Text",
+    "TextArea",
+    "TextField",
+    "TimeField",
+    "ToggleButton",
+    "ToggleButtonGroup",
+    "TokenField",
+    "Toolbar",
+    "Tooltip",
+    "Tree",
+    "UNSTABLE_Toast",
+    "UNSTABLE_ToastContent",
+    "UNSTABLE_ToastList",
+    "UNSTABLE_ToastRegion",
+    "Wizard"
+  ],
+  "parts": {
+    "Breadcrumb": [
+      "Breadcrumbs.Item"
+    ],
+    "CalendarCell": [
+      "Calendar.Cell",
+      "RangeCalendar.Cell"
+    ],
+    "CalendarGrid": [
+      "Calendar.Grid",
+      "RangeCalendar.Grid"
+    ],
+    "CalendarGridBody": [
+      "Calendar.GridBody",
+      "RangeCalendar.GridBody"
+    ],
+    "CalendarGridHeader": [
+      "Calendar.GridHeader",
+      "RangeCalendar.GridHeader"
+    ],
+    "CalendarHeaderCell": [
+      "Calendar.HeaderCell",
+      "RangeCalendar.HeaderCell"
+    ],
+    "CalendarHeading": [
+      "Calendar.Heading",
+      "RangeCalendar.Heading"
+    ],
+    "CalendarMonthPicker": [
+      "Calendar.MonthPicker",
+      "RangeCalendar.MonthPicker"
+    ],
+    "CalendarYearPicker": [
+      "Calendar.YearPicker",
+      "RangeCalendar.YearPicker"
+    ],
+    "Cell": [
+      "Table.Cell"
+    ],
+    "ColorSwatchPickerItem": [
+      "ColorSwatchPicker.Item"
+    ],
+    "ColorWheelTrack": [
+      "ColorWheel.Track"
+    ],
+    "Column": [
+      "Table.Column"
+    ],
+    "ColumnResizer": [
+      "Table.ColumnResizer"
+    ],
+    "ComboBoxValue": [
+      "ComboBox.Value"
+    ],
+    "DateSegment": [
+      "DateInput.Segment"
+    ],
+    "DisclosurePanel": [
+      "Disclosure.Panel"
+    ],
+    "DropIndicator": [
+      "GridList.DropIndicator",
+      "ListBox.DropIndicator",
+      "Table.DropIndicator",
+      "Tree.DropIndicator"
+    ],
+    "GridListHeader": [
+      "GridList.Header"
+    ],
+    "GridListItem": [
+      "GridList.Item"
+    ],
+    "GridListLoadMoreItem": [
+      "GridList.LoadMoreItem"
+    ],
+    "GridListSection": [
+      "GridList.Section"
+    ],
+    "ListBoxItem": [
+      "ListBox.Item"
+    ],
+    "ListBoxLoadMoreItem": [
+      "ListBox.LoadMoreItem"
+    ],
+    "ListBoxSection": [
+      "ListBox.Section"
+    ],
+    "MenuItem": [
+      "Menu.Item"
+    ],
+    "MenuLoadMoreItem": [
+      "Menu.LoadMoreItem"
+    ],
+    "MenuSection": [
+      "Menu.Section"
+    ],
+    "NavigationTreeHeader": [
+      "NavigationTree.Header"
+    ],
+    "NavigationTreeItem": [
+      "NavigationTree.Item"
+    ],
+    "NavigationTreeItemContent": [
+      "NavigationTree.ItemContent"
+    ],
+    "NavigationTreeSection": [
+      "NavigationTree.Section"
+    ],
+    "OverlayArrow": [
+      "Popover.Arrow",
+      "Tooltip.Arrow"
+    ],
+    "ProgressListItem": [
+      "ProgressList.Item"
+    ],
+    "ProgressListItemContent": [
+      "ProgressList.ItemContent"
+    ],
+    "Radio": [
+      "RadioGroup.Radio"
+    ],
+    "Row": [
+      "Table.Row"
+    ],
+    "SelectValue": [
+      "Select.Value"
+    ],
+    "SheetContent": [
+      "Sheet.Content"
+    ],
+    "SliderFill": [
+      "Slider.Fill"
+    ],
+    "SliderOutput": [
+      "ColorSlider.Output",
+      "Slider.Output"
+    ],
+    "SliderThumb": [
+      "Slider.Thumb"
+    ],
+    "SliderTrack": [
+      "ColorSlider.Track",
+      "Slider.Track"
+    ],
+    "Tab": [
+      "Tabs.Tab"
+    ],
+    "TabList": [
+      "Tabs.List"
+    ],
+    "TabPanel": [
+      "Tabs.Panel"
+    ],
+    "TabPanels": [
+      "Tabs.Panels"
+    ],
+    "TableBody": [
+      "Table.Body"
+    ],
+    "TableFooter": [
+      "Table.Footer"
+    ],
+    "TableHeader": [
+      "Table.Header"
+    ],
+    "TableLoadMoreItem": [
+      "Table.LoadMoreItem"
+    ],
+    "Tag": [
+      "TagGroup.Tag"
+    ],
+    "TagList": [
+      "TagGroup.List"
+    ],
+    "Token": [
+      "TokenField.Token"
+    ],
+    "TokenInput": [
+      "TokenField.Input"
+    ],
+    "TreeHeader": [
+      "Tree.Header"
+    ],
+    "TreeItem": [
+      "Tree.Item"
+    ],
+    "TreeItemContent": [
+      "Tree.ItemContent"
+    ],
+    "TreeLoadMoreItem": [
+      "Tree.LoadMoreItem"
+    ],
+    "TreeSection": [
+      "Tree.Section"
+    ],
+    "WizardPanel": [
+      "Wizard.Panel"
+    ],
+    "WizardPanels": [
+      "Wizard.Panels"
+    ],
+    "WizardStep": [
+      "Wizard.Step"
+    ],
+    "WizardStepList": [
+      "Wizard.StepList"
+    ]
+  },
+  "declined": {
+    "ModalOverlay": "OD-2 (base-component-contract-1.0): the ABMEX Modal renders RAC's ModalOverlay itself and takes its props through slotProps.overlay, so a second public ModalOverlay would build a Modal without its overlay class. Open as independent audit G3 (types scope); remove this entry when Modal gains the part.",
+    "SheetOverlay": "OD-2: the ABMEX Sheet renders RAC's SheetOverlay itself (class abmex-Sheet-Overlay) and takes its props on Sheet. Open as independent audit G3 (types scope); remove this entry when Sheet gains the part.",
+    "SheetBackdrop": "OD-2: the ABMEX Sheet renders RAC's SheetBackdrop itself (class abmex-Sheet-Backdrop, slotProps.backdrop). Open as independent audit G3 (types scope); remove this entry when Sheet gains the part."
+  },
+  "reactAriaClashes": {}
+}
