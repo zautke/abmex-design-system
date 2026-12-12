@@ -23,7 +23,14 @@ const ROLE: Record<string, string> = {
   'Toast.Title': 'Text',
 };
 /** Labels with no RAC counterpart (ABMEX-drawn icons), with the reason. */
-const NOT_RAC: Record<string, string> = { Indicator: 'an ABMEX Icon, not a RAC component' };
+const LAYOUT_CLASS = 'a Virtualizer layout class (RAC\'s object, held identical by exports-coverage.test.ts), not a component with props';
+const NOT_RAC: Record<string, string> = {
+  Indicator: 'an ABMEX Icon, not a RAC component',
+  ListLayout: LAYOUT_CLASS,
+  GridLayout: LAYOUT_CLASS,
+  TableLayout: LAYOUT_CLASS,
+  WaterfallLayout: LAYOUT_CLASS,
+};
 /** Roots that live under src/experimental and are not in the package root. */
 const EXPERIMENTAL = new Set(['Toast']);
 

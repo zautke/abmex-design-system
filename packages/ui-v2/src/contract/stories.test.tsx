@@ -36,7 +36,14 @@ const entryOf = (area: string, folder: string) => entries[`../${area}/${folder}/
 const PARTS = Object.fromEntries(Object.entries(parts).filter(([key]) => !key.startsWith('$'))) as Record<string, Record<string, string>>;
 // Exports that are not components: a toast queue object and the TokenField value class. RAC's
 // contexts (`*Context`, exports-coverage.test.ts) are not parts either.
-const NOT_PARTS: Record<string, string[]> = { Toast: ['ToastQueue'], TokenField: ['TokenFieldValue'] };
+// Classes, builders and deprecated re-exports with nothing of their own to render: shown on the docs page
+// ABMEX/UI-v2/Contexts and utilities (parts-coverage.test.ts holds each to that page).
+const NOT_PARTS: Record<string, string[]> = {
+  Toast: ['ToastQueue'],
+  TokenField: ['TokenFieldValue'],
+  Collection: ['CollectionBuilder', 'Section'],
+  Virtualizer: ['Layout', 'LayoutInfo', 'Point', 'Rect', 'Size'],
+};
 
 const isComponent = (value: unknown) => typeof value === 'function' || (typeof value === 'object' && value !== null && '$$typeof' in value);
 
@@ -154,6 +161,9 @@ const NOT_IN_STATIC_DOM: Record<string, string> = {
   'ABMEX/UI-v2/Popover/OverlayArrow': 'inside a Popover that is closed until its trigger is pressed',
   'ABMEX/UI-v2/Tooltip/OverlayArrow': 'inside a Tooltip that is closed until its trigger is hovered or focused',
   'ABMEX/UI-v2/Sheet/SheetContent': 'inside a Sheet that is closed until its trigger is pressed',
+  'ABMEX/UI-v2/Sheet/SheetOverlay': 'the overlay mounts only while the Sheet is open (verified in a browser, audit G3)',
+  'ABMEX/UI-v2/Sheet/SheetBackdrop': 'inside a Sheet.Overlay that mounts only while the Sheet is open (verified in a browser, audit G3)',
+  'ABMEX/UI-v2/Modal/ModalOverlay': 'the overlay mounts only while the Modal is open (verified in a browser, audit G3)',
   'ABMEX/UI-v2/ListBox/DropIndicator': 'RAC renders a drop indicator only during a drag',
   'ABMEX/UI-v2/GridList/DropIndicator': 'RAC renders a drop indicator only during a drag',
   'ABMEX/UI-v2/Table/DropIndicator': 'RAC renders a drop indicator only during a drag',

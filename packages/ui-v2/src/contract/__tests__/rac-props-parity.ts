@@ -250,6 +250,7 @@ export type Pairs = [
   Same<Gaps<typeof RAC.ListBox, typeof UI.Select.ListBox>>,
   Same<Gaps<typeof RAC.Text, typeof UI.Select.Description>>,
   Same<Gaps<typeof RAC.FieldError, typeof UI.Select.FieldError>>,
+  Same<Gaps<typeof RAC.SharedElement, typeof UI.SharedElement>>,
   Same<Gaps<typeof RAC.SheetTrigger, typeof UI.SheetTrigger>>,
   Same<Gaps<typeof RAC.SheetOverlay, typeof UI.Sheet.Overlay>>,
   Same<Gaps<typeof RAC.SheetBackdrop, typeof UI.Sheet.Backdrop>>,

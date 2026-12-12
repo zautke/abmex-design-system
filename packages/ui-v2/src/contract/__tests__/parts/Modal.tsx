@@ -7,4 +7,11 @@ import type { Part } from './docs';
  * overlay behaviour (`isDismissable`, `isKeyboardDismissDisabled`) and the open state; `className`
  * and `style` may be functions of RAC's render state. A Modal written alone renders this part itself.
  */
-export const ModalOverlay = Modal.Overlay as Part<ModalOverlayProps>;
+export const ModalOverlay = Modal.Overlay as Part<ModalOverlayProps, {
+  /**
+   * Classes added after the identity class `abmex-Modal-Overlay` and the ABMEX default
+   * classes (dropped by `unstyled`).
+   * @default 'abmex-Modal-Overlay'
+   */
+  className?: ModalOverlayProps['className'];
+}>;
