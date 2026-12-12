@@ -14,6 +14,8 @@ export default defineConfig({
   test: {
     projects: [
       {
+        // Inherit the alias above: the dependency scan runs per project.
+        extends: true,
         plugins: [storybookTest({ configDir: fileURLToPath(new URL('.storybook', import.meta.url)) })],
         test: {
           name: 'storybook',
