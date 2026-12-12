@@ -4,7 +4,7 @@ Checked 2026-12-10 against react-aria 3.54.0, react-aria-components 1.23.0, reac
 
 Scope is derived from the installed packages, not from a list: every `use*` function in react-aria's export maps
 (`dist/types/exports/*.d.ts`) whose source directory is a component directory (the directory, or one of its hooks
-without `use`, is a react-aria-components export). Behaviour and utility directories are declined below. The same
+without `use`, is a react-aria-components export). Behaviour and utility directories are outside this matrix; they are listed last with the matrix that covers them. The same
 derivation runs in `packages/ui-v2/src/contract/hooks-components-coverage.test.ts` (in `pnpm test`), which fails
 when an in-scope hook has no folder, re-export, story or React Aria docs link, and has a negative case.
 
@@ -12,7 +12,8 @@ Evidence columns: the export map file and source module; the React Aria MCP page
 1.2.1) the story links, and whether that page names the hook; the ABMEX file:line that re-exports it; the Storybook MCP
 `docs-list` ids (dev server on port 43196).
 
-Counts: 112 scanned, 82 covered, 30 declined, 0 missing.
+Counts: 112 scanned, 82 covered here, 30 covered by another matrix (`hooks-behavior.md` or `hooks-rac.md`), 0 missing.
+None of the 30 is declined: each is exported by ui-v2 and has a story (wording corrected 2026-12-12, independent audit D9).
 
 | item | primary-source evidence | ABMEX implementation | Storybook evidence | status |
 |---|---|---|---|---|
@@ -99,37 +100,37 @@ Counts: 112 scanned, 82 covered, 30 declined, 0 missing.
 | `useTree` | `react-aria/dist/types/exports/useTree.d.ts` (src/tree/useTree); React Aria MCP page Tree (pattern page); https://react-aria.adobe.com/Tree | `packages/ui-v2/src/hooks/useTree/index.ts:1`, `hooks/react-aria-components.ts:54`, `src/index.ts:87` | `abmex-ui-v2-hooks-usetree--docs`, `abmex-ui-v2-hooks-usetree--example` | covered |
 | `useTreeItem` | `react-aria/dist/types/exports/useTree.d.ts` (src/tree/useTreeItem); React Aria MCP page Tree (pattern page); https://react-aria.adobe.com/Tree | `packages/ui-v2/src/hooks/useTreeItem/index.ts:1`, `hooks/react-aria-components.ts:55`, `src/index.ts:87` | `abmex-ui-v2-hooks-usetreeitem--docs`, `abmex-ui-v2-hooks-usetreeitem--example` | covered |
 
-## Declined (other agents' scope)
+## Outside this matrix: covered by hooks-behavior.md or hooks-rac.md
 
 | item | export | status |
 |---|---|---|
-| `useClipboard` | `react-aria/dist/types/exports/useClipboard.d.ts` (src/dnd/useClipboard) | declined: drag and drop behaviour (hooks-rac / hooks-behavior) |
-| `useContextMenu` | `react-aria/dist/types/exports/useContextMenu.d.ts` (src/interactions/useContextMenu) | declined: interaction behaviour (hooks-behavior) |
-| `useDrag` | `react-aria/dist/types/exports/useDrag.d.ts` (src/dnd/useDrag) | declined: drag and drop behaviour (hooks-rac / hooks-behavior) |
-| `useDraggableCollection` | `react-aria/dist/types/exports/useDraggableCollection.d.ts` (src/dnd/useDraggableCollection) | declined: drag and drop behaviour (hooks-rac / hooks-behavior) |
-| `useDraggableItem` | `react-aria/dist/types/exports/useDraggableCollection.d.ts` (src/dnd/useDraggableItem) | declined: drag and drop behaviour (hooks-rac / hooks-behavior) |
-| `useDrop` | `react-aria/dist/types/exports/useDrop.d.ts` (src/dnd/useDrop) | declined: drag and drop behaviour (hooks-rac / hooks-behavior) |
-| `useDropIndicator` | `react-aria/dist/types/exports/useDroppableCollection.d.ts` (src/dnd/useDropIndicator) | declined: drag and drop behaviour (hooks-rac / hooks-behavior) |
-| `useDroppableCollection` | `react-aria/dist/types/exports/useDroppableCollection.d.ts` (src/dnd/useDroppableCollection) | declined: drag and drop behaviour (hooks-rac / hooks-behavior) |
-| `useDroppableItem` | `react-aria/dist/types/exports/useDroppableCollection.d.ts` (src/dnd/useDroppableItem) | declined: drag and drop behaviour (hooks-rac / hooks-behavior) |
-| `useField` | `react-aria/dist/types/exports/useField.d.ts` (src/label/useField) | declined: field labelling behaviour (hooks-behavior) |
-| `useFocus` | `react-aria/dist/types/exports/useFocus.d.ts` (src/interactions/useFocus) | declined: interaction behaviour (hooks-behavior) |
-| `useFocusable` | `react-aria/dist/types/exports/useFocusable.d.ts` (src/interactions/useFocusable) | declined: interaction behaviour (hooks-behavior) |
-| `useFocusVisible` | `react-aria/dist/types/exports/useFocusVisible.d.ts` (src/interactions/useFocusVisible) | declined: interaction behaviour (hooks-behavior) |
-| `useFocusWithin` | `react-aria/dist/types/exports/useFocusWithin.d.ts` (src/interactions/useFocusWithin) | declined: interaction behaviour (hooks-behavior) |
-| `useHover` | `react-aria/dist/types/exports/useHover.d.ts` (src/interactions/useHover) | declined: interaction behaviour (hooks-behavior) |
-| `useInteractOutside` | `react-aria/dist/types/exports/useInteractOutside.d.ts` (src/interactions/useInteractOutside) | declined: interaction behaviour (hooks-behavior) |
-| `useKeyboard` | `react-aria/dist/types/exports/useKeyboard.d.ts` (src/interactions/useKeyboard) | declined: interaction behaviour (hooks-behavior) |
-| `useLabel` | `react-aria/dist/types/exports/useLabel.d.ts` (src/label/useLabel) | declined: field labelling behaviour (hooks-behavior) |
-| `useLongPress` | `react-aria/dist/types/exports/useLongPress.d.ts` (src/interactions/useLongPress) | declined: interaction behaviour (hooks-behavior) |
-| `useModal` | `react-aria/dist/types/exports/index.d.ts` (src/overlays/useModal) | declined: overlay behaviour (hooks-behavior) |
-| `useModalOverlay` | `react-aria/dist/types/exports/useModalOverlay.d.ts` (src/overlays/useModalOverlay) | declined: overlay behaviour (hooks-behavior) |
-| `useModalProvider` | `react-aria/dist/types/exports/index.d.ts` (src/overlays/useModal) | declined: overlay behaviour (hooks-behavior) |
-| `useMove` | `react-aria/dist/types/exports/useMove.d.ts` (src/interactions/useMove) | declined: interaction behaviour (hooks-behavior) |
-| `useOverlay` | `react-aria/dist/types/exports/useOverlay.d.ts` (src/overlays/useOverlay) | declined: overlay behaviour (hooks-behavior) |
-| `useOverlayPosition` | `react-aria/dist/types/exports/useOverlayPosition.d.ts` (src/overlays/useOverlayPosition) | declined: overlay behaviour (hooks-behavior) |
-| `useOverlayTrigger` | `react-aria/dist/types/exports/useOverlayTrigger.d.ts` (src/overlays/useOverlayTrigger) | declined: overlay behaviour (hooks-behavior) |
-| `usePress` | `react-aria/dist/types/exports/usePress.d.ts` (src/interactions/usePress) | declined: interaction behaviour (hooks-behavior) |
-| `usePreventScroll` | `react-aria/dist/types/exports/usePreventScroll.d.ts` (src/overlays/usePreventScroll) | declined: overlay behaviour (hooks-behavior) |
-| `useUNSAFE_PortalContext` | `react-aria/dist/types/exports/PortalProvider.d.ts` (src/overlays/PortalProvider) | declined: internal portal context, UNSAFE |
-| `useVisuallyHidden` | `react-aria/dist/types/exports/VisuallyHidden.d.ts` (src/visually-hidden/VisuallyHidden) | declined: utility (hooks-behavior) |
+| `useClipboard` | `react-aria/dist/types/exports/useClipboard.d.ts` (src/dnd/useClipboard) | other matrix: drag and drop behaviour (hooks-rac / hooks-behavior) |
+| `useContextMenu` | `react-aria/dist/types/exports/useContextMenu.d.ts` (src/interactions/useContextMenu) | other matrix: interaction behaviour (hooks-behavior) |
+| `useDrag` | `react-aria/dist/types/exports/useDrag.d.ts` (src/dnd/useDrag) | other matrix: drag and drop behaviour (hooks-rac / hooks-behavior) |
+| `useDraggableCollection` | `react-aria/dist/types/exports/useDraggableCollection.d.ts` (src/dnd/useDraggableCollection) | other matrix: drag and drop behaviour (hooks-rac / hooks-behavior) |
+| `useDraggableItem` | `react-aria/dist/types/exports/useDraggableCollection.d.ts` (src/dnd/useDraggableItem) | other matrix: drag and drop behaviour (hooks-rac / hooks-behavior) |
+| `useDrop` | `react-aria/dist/types/exports/useDrop.d.ts` (src/dnd/useDrop) | other matrix: drag and drop behaviour (hooks-rac / hooks-behavior) |
+| `useDropIndicator` | `react-aria/dist/types/exports/useDroppableCollection.d.ts` (src/dnd/useDropIndicator) | other matrix: drag and drop behaviour (hooks-rac / hooks-behavior) |
+| `useDroppableCollection` | `react-aria/dist/types/exports/useDroppableCollection.d.ts` (src/dnd/useDroppableCollection) | other matrix: drag and drop behaviour (hooks-rac / hooks-behavior) |
+| `useDroppableItem` | `react-aria/dist/types/exports/useDroppableCollection.d.ts` (src/dnd/useDroppableItem) | other matrix: drag and drop behaviour (hooks-rac / hooks-behavior) |
+| `useField` | `react-aria/dist/types/exports/useField.d.ts` (src/label/useField) | other matrix: field labelling behaviour (hooks-behavior) |
+| `useFocus` | `react-aria/dist/types/exports/useFocus.d.ts` (src/interactions/useFocus) | other matrix: interaction behaviour (hooks-behavior) |
+| `useFocusable` | `react-aria/dist/types/exports/useFocusable.d.ts` (src/interactions/useFocusable) | other matrix: interaction behaviour (hooks-behavior) |
+| `useFocusVisible` | `react-aria/dist/types/exports/useFocusVisible.d.ts` (src/interactions/useFocusVisible) | other matrix: interaction behaviour (hooks-behavior) |
+| `useFocusWithin` | `react-aria/dist/types/exports/useFocusWithin.d.ts` (src/interactions/useFocusWithin) | other matrix: interaction behaviour (hooks-behavior) |
+| `useHover` | `react-aria/dist/types/exports/useHover.d.ts` (src/interactions/useHover) | other matrix: interaction behaviour (hooks-behavior) |
+| `useInteractOutside` | `react-aria/dist/types/exports/useInteractOutside.d.ts` (src/interactions/useInteractOutside) | other matrix: interaction behaviour (hooks-behavior) |
+| `useKeyboard` | `react-aria/dist/types/exports/useKeyboard.d.ts` (src/interactions/useKeyboard) | other matrix: interaction behaviour (hooks-behavior) |
+| `useLabel` | `react-aria/dist/types/exports/useLabel.d.ts` (src/label/useLabel) | other matrix: field labelling behaviour (hooks-behavior) |
+| `useLongPress` | `react-aria/dist/types/exports/useLongPress.d.ts` (src/interactions/useLongPress) | other matrix: interaction behaviour (hooks-behavior) |
+| `useModal` | `react-aria/dist/types/exports/index.d.ts` (src/overlays/useModal) | other matrix: overlay behaviour (hooks-behavior) |
+| `useModalOverlay` | `react-aria/dist/types/exports/useModalOverlay.d.ts` (src/overlays/useModalOverlay) | other matrix: overlay behaviour (hooks-behavior) |
+| `useModalProvider` | `react-aria/dist/types/exports/index.d.ts` (src/overlays/useModal) | other matrix: overlay behaviour (hooks-behavior) |
+| `useMove` | `react-aria/dist/types/exports/useMove.d.ts` (src/interactions/useMove) | other matrix: interaction behaviour (hooks-behavior) |
+| `useOverlay` | `react-aria/dist/types/exports/useOverlay.d.ts` (src/overlays/useOverlay) | other matrix: overlay behaviour (hooks-behavior) |
+| `useOverlayPosition` | `react-aria/dist/types/exports/useOverlayPosition.d.ts` (src/overlays/useOverlayPosition) | other matrix: overlay behaviour (hooks-behavior) |
+| `useOverlayTrigger` | `react-aria/dist/types/exports/useOverlayTrigger.d.ts` (src/overlays/useOverlayTrigger) | other matrix: overlay behaviour (hooks-behavior) |
+| `usePress` | `react-aria/dist/types/exports/usePress.d.ts` (src/interactions/usePress) | other matrix: interaction behaviour (hooks-behavior) |
+| `usePreventScroll` | `react-aria/dist/types/exports/usePreventScroll.d.ts` (src/overlays/usePreventScroll) | other matrix: overlay behaviour (hooks-behavior) |
+| `useUNSAFE_PortalContext` | `react-aria/dist/types/exports/PortalProvider.d.ts` (src/overlays/PortalProvider) | other matrix: internal portal context, UNSAFE (hooks-behavior) |
+| `useVisuallyHidden` | `react-aria/dist/types/exports/VisuallyHidden.d.ts` (src/visually-hidden/VisuallyHidden) | other matrix: utility (hooks-behavior) |

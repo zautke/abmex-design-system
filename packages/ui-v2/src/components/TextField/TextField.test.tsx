@@ -22,7 +22,8 @@ const Single = (props: Parameters<typeof TextField>[0]) => (
 
 describe('TextField (compound on RAC TextField)', () => {
   it('exports the compound and its recipe (CF-05)', () => {
-    expect(Object.keys(entry).sort()).toEqual(['TextField', 'textFieldVariants']);
+    // RAC's contexts for the folder are re-exported beside the compound (OD-4); they are not parts.
+    expect(Object.keys(entry).filter((name) => !name.endsWith('Context')).sort()).toEqual(['TextField', 'textFieldVariants']);
   });
 
   it('renders every part with no provider; union across Input and TextArea fixtures equals the manifest (CF-02, CF-27)', () => {
