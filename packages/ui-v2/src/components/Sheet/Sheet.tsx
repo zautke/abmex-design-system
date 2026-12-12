@@ -89,6 +89,10 @@ export interface SheetOverlayProps extends RACSheetOverlayProps, SheetOwnProps {
   className?: RACSheetOverlayProps['className'];
   ref?: Ref<HTMLDivElement>;
 }
+/**
+ * RAC SheetBackdrop's props, passed through. RAC 1.23.0 types `render` here but does not apply it:
+ * it sets the function on its `<div>` (seen in the browser, 2026-12-12). ui-v2 forwards it unchanged.
+ */
 export interface SheetBackdropProps extends RACSheetBackdropProps {
   ref?: Ref<HTMLDivElement>;
 }
