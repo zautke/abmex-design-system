@@ -12,7 +12,7 @@ function Positioned({ targetRef, ...props }: UseOverlayPositionDemoProps & { tar
   const { overlayProps, placement } = useOverlayPosition({ ...props, targetRef, overlayRef });
   return (
     <Overlay>
-      <div {...overlayProps} ref={overlayRef} className={`${popoverVariants()} px-3 py-2 font-mono text-sm`}>
+      <div {...overlayProps} ref={overlayRef} className={`${popoverVariants().root()} px-3 py-2 font-mono text-sm`}>
         placement: {placement ?? 'measuring'}
       </div>
     </Overlay>

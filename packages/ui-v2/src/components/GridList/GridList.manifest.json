@@ -15,14 +15,16 @@
     "grid-list-item",
     "grid-list-section",
     "grid-list-header",
-    "grid-list-load-more-item"
+    "grid-list-load-more-item",
+    "grid-list-drop-indicator"
   ],
   "partMap": {
     "Root": "grid-list",
     "Item": "grid-list-item",
     "Section": "grid-list-section",
     "Header": "grid-list-header",
-    "LoadMoreItem": "grid-list-load-more-item"
+    "LoadMoreItem": "grid-list-load-more-item",
+    "DropIndicator": "grid-list-drop-indicator"
   },
   "focusable": "Item",
   "options": [
@@ -101,7 +103,8 @@
     "--primary-soft-fg",
     "--radius",
     "--opacity-disabled",
-    "--opacity-muted"
+    "--opacity-muted",
+    "--primary"
   ],
   "stories": [
     "ABMEX/UI-v2/GridList"

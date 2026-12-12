@@ -37,13 +37,20 @@ const NOT_PARTS: Record<string, string[]> = { Toast: ['ToastQueue'] };
 
 const isComponent = (value: unknown) => typeof value === 'function' || (typeof value === 'object' && value !== null && '$$typeof' in value);
 
-/** Every subcomponent a folder's module exports: the dot parts of each exported component, and its exported components besides the root. */
+const dotParts = (value: unknown) => (isComponent(value) ? Object.entries(value as object).filter(([key, member]) => /^[A-Z]/.test(key) && isComponent(member)) : []);
+
+/**
+ * Every subcomponent a folder's module exports: the dot parts of each exported component, and its exported
+ * components besides the root. A named export that is a dot part itself (`CheckboxField`, which is
+ * `Checkbox.Field` under RAC's name) is that part, counted once.
+ */
 function exportedParts(folder: string, entry: Module): string[] {
   const out: string[] = [];
+  const aliased = new Set(Object.values(entry).flatMap((value) => dotParts(value).map(([, member]) => member)));
   for (const [name, value] of Object.entries(entry)) {
     if (!/^[A-Z]/.test(name) || !isComponent(value) || NOT_PARTS[folder]?.includes(name)) continue;
-    if (name !== folder) out.push(name);
-    for (const [key, member] of Object.entries(value as object)) if (/^[A-Z]/.test(key) && isComponent(member)) out.push(`${name}.${key}`);
+    if (name !== folder && !aliased.has(value)) out.push(name);
+    for (const [key] of dotParts(value)) out.push(`${name}.${key}`);
   }
   return out.sort();
 }
@@ -105,6 +112,9 @@ describe('ui-v2 story index', () => {
     expect(partStoryProblems('X/Root', entry, expected, [{ title: 'X/Root/RootItem', component: Root }], exported)).toEqual(['X/Root/RootItem documents a component other than Root.Item']);
     expect(partStoryProblems('X/Root', entry, expected, [{ title: 'X/Root/RootItem', component: Item }, { title: 'X/Root/RootItem/Deep' }], exported)).toEqual(['X/Root/RootItem/Deep is not one level under X/Root']);
     expect(partStoryProblems('X/Root', entry, {}, [], exported)).toEqual(['exports Root.Item; parts.json lists none']);
+    // A named export that is a dot part is that part; one that is not still needs its own story.
+    expect(exportedParts('Root', { Root, RootItem: Item })).toEqual(['Root.Item']);
+    expect(exportedParts('Root', { Root, Other: () => null })).toEqual(['Other', 'Root.Item']);
   });
 });
 

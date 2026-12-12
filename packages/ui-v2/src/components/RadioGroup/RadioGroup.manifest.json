@@ -20,7 +20,9 @@
     "radio-group-radio",
     "radio-group-mark",
     "radio-group-description",
-    "radio-group-field-error"
+    "radio-group-field-error",
+    "radio-group-radio-field",
+    "radio-group-radio-button"
   ],
   "partMap": {
     "Root": "radio-group",
@@ -28,7 +30,9 @@
     "Radio": "radio-group-radio",
     "Mark": "radio-group-mark",
     "Description": "radio-group-description",
-    "FieldError": "radio-group-field-error"
+    "FieldError": "radio-group-field-error",
+    "RadioField": "radio-group-radio-field",
+    "RadioButton": "radio-group-radio-button"
   },
   "focusable": "Radio",
   "options": [
@@ -66,6 +70,13 @@
       "default": "undefined",
       "part": "Radio",
       "note": "OD-2: internal mark"
+    },
+    {
+      "prop": "slotProps.mark",
+      "values": "HTMLAttributes | (state) => HTMLAttributes",
+      "default": "undefined",
+      "part": "RadioButton",
+      "note": "OD-2: internal mark, as on Radio"
     }
   ],
   "states": {

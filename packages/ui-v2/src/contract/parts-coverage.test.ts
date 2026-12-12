@@ -59,7 +59,7 @@ describe('RAC parts coverage (docs/verification/parts.md)', () => {
     expect(coverageProblems(['ListBoxItem'], ['ListBox/ListBoxItem'], { ListBoxItem: 'reason' })).toEqual(['ListBoxItem is declined but has a story']);
     expect(coverageProblems(['ListBoxItem'], ['ListBox/ListBoxItem'], { Gone: 'reason' })).toEqual(['Gone is declined but is not a react-aria-components export']);
     // Without its reason, a real uncovered export fails the real check.
-    const { OverlayArrow: _dropped, ...rest } = DECLINED;
-    expect(coverageProblems(racExports, storyPaths, rest)).toEqual(['OverlayArrow has no story and no recorded reason']);
+    const { ModalOverlay: _dropped, ...rest } = DECLINED;
+    expect(coverageProblems(racExports, storyPaths, rest)).toEqual(['ModalOverlay has no story and no recorded reason']);
   });
 });

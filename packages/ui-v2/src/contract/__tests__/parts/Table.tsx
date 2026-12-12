@@ -1,6 +1,7 @@
 // Docgen for Table's parts (see ./docs.ts).
 import {
   Table,
+  type TableDropIndicatorProps,
   type TableBodyProps,
   type TableCellProps,
   type TableColumnProps,
@@ -31,3 +32,9 @@ export const TableCell = Table.Cell as Part<TableCellProps>;
 export const TableFooter = Table.Footer as Part<TableFooterProps>;
 /** `Table.LoadMoreItem` (RAC TableLoadMoreItem): the sentinel row at the end of `Table.Body` that calls `onLoadMore` as it scrolls into view, showing its children while `isLoading`. */
 export const TableLoadMoreItem = Table.LoadMoreItem as Part<TableLoadMoreItemProps>;
+/**
+ * `Table.DropIndicator` (RAC DropIndicator): the line between rows that shows where dragged data will
+ * land. Return it from useDragAndDrop's `renderDropIndicator`, passing the `target` it is called with.
+ * RAC renders it only for the current drop target, or for every position during a keyboard drag.
+ */
+export const DropIndicator = Table.DropIndicator as Part<TableDropIndicatorProps>;
