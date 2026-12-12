@@ -148,6 +148,7 @@ export const WaterfallLayout = WaterfallLayoutExport as unknown as Documented<Wa
 /**
  * `VisuallyHidden` (React Aria VisuallyHidden, re-exported unchanged): hides its children from
  * sight and keeps them for assistive technology, for the text label of an icon-only control or a
- * skip link (`isFocusable` shows it while focused).
+ * skip link (`isFocusable` shows it while focused). The element is React Aria's: there is no
+ * `abmex-*` identity class.
  */
 export const VisuallyHidden = VisuallyHiddenExport as Documented<VisuallyHiddenProps>;

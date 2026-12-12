@@ -5,6 +5,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import Ajv from 'ajv/dist/2020';
 import { describe, expect, it } from 'vitest';
+import { onUtilitiesPage } from './__tests__/utilities-page';
 
 const ROOT = process.cwd();
 const SRC = resolve(ROOT, 'packages/ui-v2/src');
@@ -21,21 +22,30 @@ function reExportsRAC(source: string, from = /from 'react-aria-components\//): b
 }
 
 /**
- * What makes a folder without a manifest more than an unchanged RAC re-export with its Storybook
- * entries, or []. Such a folder holds `index.ts` (which re-exports React Aria and nothing else) and
- * story modules, one of them the root's (`<Name>.stories.tsx`, titled ABMEX/UI-v2/<Name>): owner
- * ruling 2026-12-12, everything ui-v2 exports is visible in Storybook. Anything else in the folder
- * is a component of ui-v2's own and needs a manifest.
+ * What makes a folder without a manifest more than an unchanged RAC re-export that is visible in
+ * Storybook, or []. Such a folder holds `index.ts` (which re-exports React Aria and nothing else)
+ * and story modules, one of them the root's (`<Name>.stories.tsx`, titled ABMEX/UI-v2/<Name>):
+ * owner ruling 2026-12-12, everything ui-v2 exports is visible in Storybook. A folder whose
+ * exports have nothing to render (contexts, classes, providers) may have no story when the docs
+ * page ABMEX/UI-v2/Contexts and utilities shows every value it exports (`shown`). Anything else
+ * in the folder is a component of ui-v2's own and needs a manifest.
  */
-function reExportFolderProblems(name: string, files: string[], read: (file: string) => string): string[] {
+function reExportFolderProblems(name: string, files: string[], read: (file: string) => string, shown: (exported: string) => boolean = () => false): string[] {
   const problems: string[] = [];
   for (const file of files) {
     if (file !== 'index.ts' && !file.endsWith('.stories.tsx')) problems.push(`${file} is neither index.ts nor a story module`);
   }
-  if (!files.includes('index.ts') || !reExportsRAC(read('index.ts'))) problems.push('index.ts does not re-export React Aria unchanged');
+  const index = files.includes('index.ts') ? read('index.ts') : '';
+  if (!index || !reExportsRAC(index)) problems.push('index.ts does not re-export React Aria unchanged');
   const story = `${name}.stories.tsx`;
-  if (!files.includes(story)) problems.push(`no story module ${story}`);
-  else if (!read(story).includes(`title: 'ABMEX/UI-v2/${name}'`)) problems.push(`${story} is not titled ABMEX/UI-v2/${name}`);
+  if (files.includes(story)) {
+    if (!read(story).includes(`title: 'ABMEX/UI-v2/${name}'`)) problems.push(`${story} is not titled ABMEX/UI-v2/${name}`);
+    return problems;
+  }
+  // The value exports of index.ts (`export { A, B as C } from`), by the name they are exported under.
+  const values = [...index.matchAll(/^export \{([^}]*)\} from/gm)].flatMap((match) => match[1]!.split(',').map((part) => part.trim()).filter((part) => part && !part.startsWith('type ')).map((part) => part.split(' as ').at(-1)!));
+  const hidden = values.filter((exported) => !shown(exported));
+  if (!values.length || hidden.length) problems.push(`no story module ${story}${hidden.length ? `, and the Contexts and utilities page does not show ${hidden.join(', ')}` : ''}`);
   return problems;
 }
 
@@ -55,7 +65,13 @@ describe('element-less re-export check', () => {
     expect(reExportFolderProblems('Focusable', ['index.ts', 'Focusable.stories.tsx', 'Child.stories.tsx'], read({ 'index.ts': index, 'Focusable.stories.tsx': story }))).toEqual([]);
     expect(reExportFolderProblems('Focusable', ['index.ts', 'Focusable.stories.tsx', 'Focusable.tsx'], read({ 'index.ts': index, 'Focusable.stories.tsx': story }))).toEqual(['Focusable.tsx is neither index.ts nor a story module']);
     expect(reExportFolderProblems('Focusable', ['index.ts', 'Focusable.stories.tsx', 'Focusable.test.tsx'], read({ 'index.ts': index, 'Focusable.stories.tsx': story }))).toEqual(['Focusable.test.tsx is neither index.ts nor a story module']);
-    expect(reExportFolderProblems('Focusable', ['index.ts'], read({ 'index.ts': index }))).toEqual(['no story module Focusable.stories.tsx']);
+    expect(reExportFolderProblems('Focusable', ['index.ts'], read({ 'index.ts': index }))).toEqual(['no story module Focusable.stories.tsx, and the Contexts and utilities page does not show Focusable']);
+    // Exports with nothing to render need no story when the Contexts and utilities page shows each of them.
+    const utilities = "export { Provider, DEFAULT_SLOT, ButtonContext } from 'react-aria-components/slots';\nexport type { ContextValue } from 'react-aria-components/slots';";
+    const shown = (exported: string) => exported.endsWith('Context') || ['Provider', 'DEFAULT_SLOT'].includes(exported);
+    expect(reExportFolderProblems('slots', ['index.ts'], read({ 'index.ts': utilities }), shown)).toEqual([]);
+    expect(reExportFolderProblems('slots', ['index.ts'], read({ 'index.ts': utilities }), (exported) => exported !== 'DEFAULT_SLOT')).toEqual(['no story module slots.stories.tsx, and the Contexts and utilities page does not show DEFAULT_SLOT']);
+    expect(onUtilitiesPage('ButtonContext') && onUtilitiesPage('Provider') && !onUtilitiesPage('Focusable')).toBe(true);
     expect(reExportFolderProblems('Focusable', ['index.ts', 'Focusable.stories.tsx'], read({ 'index.ts': index, 'Focusable.stories.tsx': "title: 'ABMEX/UI-v2/Other'," }))).toEqual(['Focusable.stories.tsx is not titled ABMEX/UI-v2/Focusable']);
     expect(reExportFolderProblems('Focusable', ['index.ts', 'Focusable.stories.tsx'], read({ 'index.ts': "export { Focusable } from './Focusable';", 'Focusable.stories.tsx': story }))).toEqual(['index.ts does not re-export React Aria unchanged']);
   });
@@ -74,7 +90,7 @@ describe('ui-v2 manifests', () => {
       // Element-less RAC component (contract section 5): re-exported unchanged, no manifest;
       // the folder holds index.ts and the story modules that show it in Storybook.
       it(`${name} is an unchanged RAC re-export with its stories`, () => {
-        expect(reExportFolderProblems(name, files, (file) => readFileSync(resolve(COMPONENTS, name, file), 'utf8'))).toEqual([]);
+        expect(reExportFolderProblems(name, files, (file) => readFileSync(resolve(COMPONENTS, name, file), 'utf8'), onUtilitiesPage)).toEqual([]);
       });
       continue;
     }

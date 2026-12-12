@@ -14,6 +14,7 @@ import * as RAC from 'react-aria-components';
 import { describe, expect, it } from 'vitest';
 import * as root from '../index';
 import declinedJson from './__tests__/parts/rac-declined.json';
+import { documentedUtilities as documented, utilitiesListed } from './__tests__/utilities-page';
 
 const SRC = resolve(process.cwd(), 'packages/ui-v2/src');
 const DECLINED = Object.fromEntries(Object.entries(declinedJson).filter(([key]) => !key.startsWith('$'))) as Record<string, string>;
@@ -34,12 +35,6 @@ const storyPaths = (['components', 'experimental'] as const).flatMap((area) =>
 
 /** Sidebar paths that document a RAC export: named for it, without RAC's UNSTABLE_ prefix. */
 const storiesOf = (name: string, paths: string[]) => paths.filter((path) => path.split('/').at(-1) === name.replace(/^UNSTABLE_/, ''));
-
-/** Names the docs page ABMEX/UI-v2/Contexts and utilities lists: the head of each item of its Utilities list. */
-const UTILITIES_PAGE = resolve(process.cwd(), 'apps/storybook/src/docs/ContextsAndUtilities.mdx');
-const utilitiesListed = (page: string) =>
-  (page.split('\n## Utilities\n')[1] ?? '').split('\n').filter((line) => line.startsWith('- `')).flatMap((line) => [...line.slice(0, line.indexOf(': ')).matchAll(/`(\w+)`/g)].map((match) => match[1]!));
-const documented = utilitiesListed(readFileSync(UTILITIES_PAGE, 'utf8'));
 
 /**
  * What is wrong with the coverage of `exports`, or []. `exported` are the names the ui-v2 package

@@ -11,6 +11,10 @@ import { defineConfig } from 'vitest/config';
 // re-bundles mid-way, failing story imports.
 export default defineConfig({
   resolve: { alias: { 'storybook/test': fileURLToPath(import.meta.resolve('storybook/test')) } },
+  // React Aria's Virtualizer reads process.env.VIRT_ON (under NODE_ENV "test" it lays out every item
+  // unless that is set). A browser has no `process`, so the read throws there; and these tests run in
+  // a real browser with real layout, so the Virtualizer stories virtualize as they do for a reader.
+  define: { 'process.env.VIRT_ON': JSON.stringify('1') },
   test: {
     projects: [
       {

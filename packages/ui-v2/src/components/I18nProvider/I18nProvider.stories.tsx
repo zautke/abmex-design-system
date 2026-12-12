@@ -37,5 +37,3 @@ export const Default = meta.story({
     </I18nProvider>
   ),
 });
-
-export const German = meta.story({ args: { locale: 'de-DE' }, render: Default.input.render });
