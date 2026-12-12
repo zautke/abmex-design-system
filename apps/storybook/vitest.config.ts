@@ -11,6 +11,11 @@ import { defineConfig } from 'vitest/config';
 // re-bundles mid-way, failing story imports.
 export default defineConfig({
   resolve: { alias: { 'storybook/test': fileURLToPath(import.meta.resolve('storybook/test')) } },
+  // Pre-bundle every dependency before the first test: the scan starts from the stories and the two
+  // package roots, so a dependency first met mid-run cannot trigger a re-bundle and a test reload.
+  optimizeDeps: {
+    entries: ['src/**/*.stories.tsx', '../../packages/ui/src/**/*.stories.tsx', '../../packages/ui-v2/src/**/*.stories.tsx', '../../packages/ui-v2/src/index.ts', '../../packages/ui/src/index.ts'],
+  },
   // React Aria's Virtualizer reads process.env.VIRT_ON (under NODE_ENV "test" it lays out every item
   // unless that is set). A browser has no `process`, so the read throws there; and these tests run in
   // a real browser with real layout, so the Virtualizer stories virtualize as they do for a reader.
