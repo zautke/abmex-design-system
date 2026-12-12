@@ -16,6 +16,12 @@ declare module '../../contract/contract' {
 }
 
 export interface LabelProps extends RACLabelProps, LabelOwnProps {
+  /**
+   * Classes added after the identity class `abmex-Label` and the ABMEX default
+   * classes (dropped by `unstyled`).
+   * @default 'abmex-Label'
+   */
+  className?: RACLabelProps['className'];
   ref?: Ref<HTMLLabelElement>;
 }
 

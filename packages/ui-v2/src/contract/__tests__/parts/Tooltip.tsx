@@ -12,4 +12,11 @@ export const TooltipTrigger = TooltipTriggerExport as Part<TooltipTriggerProps>;
  * the Tooltip's first child and give the Tooltip an `offset`. RAC positions it and sets
  * `data-placement` to the resolved side, which the default look follows.
  */
-export const OverlayArrow = Tooltip.Arrow as Part<TooltipArrowProps>;
+export const OverlayArrow = Tooltip.Arrow as Part<TooltipArrowProps, {
+  /**
+   * Classes added after the identity class `abmex-Tooltip-Arrow` and the ABMEX default
+   * classes (dropped by `unstyled`).
+   * @default 'abmex-Tooltip-Arrow'
+   */
+  className?: TooltipArrowProps['className'];
+}>;

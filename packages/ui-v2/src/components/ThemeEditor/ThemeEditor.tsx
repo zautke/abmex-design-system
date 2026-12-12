@@ -66,6 +66,12 @@ declare module '../../contract/contract' {
 }
 
 export interface ThemeEditorProps extends Omit<HTMLAttributes<HTMLElement>, 'children'>, ThemeEditorOwnProps {
+  /**
+   * Classes added after the identity class `abmex-ThemeEditor` and the ABMEX default
+   * classes (dropped by `unstyled`).
+   * @default 'abmex-ThemeEditor'
+   */
+  className?: string;
   ref?: Ref<HTMLElement>;
   onClose: () => void;
   /** CSS whose `--color-*` declarations seed the semantic-variable list (`import css from '@abmex/themes/…css?raw'`). */

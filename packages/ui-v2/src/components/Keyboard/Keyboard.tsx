@@ -18,6 +18,12 @@ declare module '../../contract/contract' {
 }
 
 export interface KeyboardProps extends RACKeyboardProps, KeyboardOwnProps {
+  /**
+   * Classes added after the identity class `abmex-Keyboard` and the ABMEX default
+   * classes (dropped by `unstyled`).
+   * @default 'abmex-Keyboard'
+   */
+  className?: RACKeyboardProps['className'];
   ref?: Ref<HTMLElement>;
 }
 

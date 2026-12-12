@@ -1,0 +1,89 @@
+import { Meta, Source } from '@storybook/addon-docs/blocks';
+import raw from './ContextsAndUtilitiesExamples.tsx?raw';
+import { partSource } from '../../../../packages/ui-v2/src/hooks/_harness/shared';
+import {
+  ContextList,
+  ContextPropsExample,
+  ProviderExample,
+  SlotsExample,
+  StateContextExample,
+} from './ContextsAndUtilitiesExamples';
+
+<Meta title="ABMEX/UI-v2/Contexts and utilities" />
+
+# Contexts and utilities
+
+`@abmex/ui-v2` mirrors React Aria Components 1.23.0 one to one, under React Aria's names (owner ruling OD-4). Besides components and hooks, React Aria exports a **context** for almost every component and a small set of **utilities**. None of them renders anything of its own, so none has a story: this page is where they are visible in Storybook.
+
+They reach the package root on branch `feat/ui-v2-audit-exports`. Until that branch is merged, the examples below import them from `react-aria-components`; each such line is marked, and the import becomes `@abmex/ui-v2` at merge:
+
+```tsx
+import { ButtonContext, DEFAULT_SLOT, Provider } from 'react-aria-components'; // AUDIT-MERGE: import from @abmex/ui-v2
+import { Button } from '@abmex/ui-v2';
+```
+
+An ABMEX component is React Aria's component with ABMEX's look, so it reads and provides the same contexts: everything on this page works with the ABMEX components as it does with React Aria's.
+
+## Contexts
+
+React Aria components talk to each other through React contexts. There are two kinds:
+
+- A **props context** (`ButtonContext`, `LabelContext`, `PopoverContext`) carries props to a component from above. A parent provides it, and the component merges the value with its own props, which win. This is how a `TextField` gives its `Label` an `id` and `htmlFor`, and how you can configure every `Button` in a region at once.
+- A **state context** (`SelectStateContext`, `OverlayTriggerStateContext`) carries the state object of a component to the parts inside it, so a part you write yourself can read the value or call `open()`, `close()` and the like.
+
+The list is read from the installed package when this page renders:
+
+<ContextList />
+
+## Provider
+
+Provide one context with its own `.Provider`. `Provider` provides several at once, without nesting: `values` is a list of `[Context, value]` pairs.
+
+<div data-mode="light" className="sb-unstyled"><ProviderExample /></div>
+
+<Source code={partSource(raw, 'ProviderExample')} language="tsx" />
+
+## Slots
+
+When a parent holds several components of one kind, it tells them apart by **slot**. The context value is `{ slots: { name: props } }`, and a child picks its props with the `slot` prop. `DEFAULT_SLOT` is the key for children that name no slot; without it, a child with no `slot` inside a slotted context throws. `slot={null}` opts a child out of the context altogether.
+
+<div data-mode="light" className="sb-unstyled"><SlotsExample /></div>
+
+<Source code={partSource(raw, 'SlotsExample')} language="tsx" />
+
+`useSlottedContext(Context, slot)` reads the same value from inside a component of your own. It has a story: ABMEX/UI-v2/Hooks/useSlottedContext.
+
+## Reading state from a context
+
+A component written inside a React Aria component can read that component's state context. Here a button inside a `Popover` closes it through `OverlayTriggerStateContext`:
+
+<div data-mode="light" className="sb-unstyled"><StateContextExample /></div>
+
+<Source code={`${partSource(raw, 'PopoverCloseButton')}\n\n${partSource(raw, 'StateContextExample')}`} language="tsx" />
+
+## Taking props from a context in a part of your own
+
+`useContextProps(props, ref, Context)` merges the context's value into a component's own props and ref. A part of your own that calls it can stand in for the React Aria part: here a custom label takes its `id` and `htmlFor` from the `TextField` around it, so the input is still named by it. The hook has a story: ABMEX/UI-v2/Hooks/useContextProps.
+
+<div data-mode="light" className="sb-unstyled"><ContextPropsExample /></div>
+
+<Source code={`${partSource(raw, 'CaptionLabel')}\n\n${partSource(raw, 'ContextPropsExample')}`} language="tsx" />
+
+## Utilities
+
+| Export | What it is for |
+|---|---|
+| `Provider` | Provides several contexts at once (above). |
+| `DEFAULT_SLOT` | The key of the unnamed slot in a slotted context value (above). |
+| `composeRenderProps` | Merges a `className`, `style` or `children` value that may be a function of render state with your own: `composeRenderProps(className, (className, state) => ...)`. |
+| `RouterProvider` | Gives every link-like component inside it (`Link`, `Tabs`, `Menu`, `Breadcrumbs`, `ListBox` items) client-side navigation: `navigate` and `useHref` from your router. |
+| `SSRProvider` | Keeps generated ids stable between server and client on React 17. On React 18 and later (ui-v2 needs 19) it does nothing. |
+| `TokenFieldValue` | The class that holds the value of a `TokenField`: its text and tokens. `value`, `defaultValue` and `onChange` use it. |
+| `DIRECTORY_DRAG_TYPE` | The drag type of a dropped directory, for `acceptedDragTypes` and `getDropOperation`. |
+| `isFileDropItem`, `isDirectoryDropItem`, `isTextDropItem` | Type guards for the items an `onDrop` handler receives (`DropZone`, `useDrop`, `useDragAndDrop`). |
+| `getColorChannels` | The channel names of a color space (`rgb`, `hsl`, `hsb`), next to `parseColor`. |
+| `setInteractionModality` | Sets the current input modality (`keyboard`, `pointer`, `virtual`), for focusing an element from code as if by keyboard. |
+| `Section` | React Aria's generic collection section, deprecated there. Use the section of the collection: `ListBox.Section`, `Menu.Section`, `GridList.Section`, `Tree.Section`. |
+| `CollectionBuilder`, `createLeafComponent`, `createBranchComponent` | The building blocks of a collection component of your own: they turn JSX children into a collection of nodes. |
+| `DefaultCollectionRenderer` | The renderer a collection uses when it is not in a `Virtualizer`; pair it with `CollectionRendererContext` to write a renderer of your own. |
+| `Layout`, `LayoutInfo`, `Rect`, `Size`, `Point` | The base class and geometry classes for a `Virtualizer` layout of your own. `Size` is also how `GridLayout` and `WaterfallLayout` take item sizes (see ABMEX/UI-v2/Virtualizer). |

@@ -4,10 +4,15 @@
 // (ABMEX/UI-v2/<Root>/<Name>), or is declined with its governing rule in
 // __tests__/parts/rac-declined.json. The export list is read from the package at
 // test time, so a RAC upgrade that adds a part fails here until it has a story or a reason.
+// Owner ruling 2026-12-12: everything ui-v2 exports is visible in Storybook, so "declined"
+// is only for what ui-v2 does not export: a declined name that the package root exports
+// fails. A class or provider with nothing to render is visible on the docs page
+// ABMEX/UI-v2/Contexts and utilities, which counts for an exported name it lists.
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import * as RAC from 'react-aria-components';
 import { describe, expect, it } from 'vitest';
+import * as root from '../index';
 import declinedJson from './__tests__/parts/rac-declined.json';
 
 const SRC = resolve(process.cwd(), 'packages/ui-v2/src');
@@ -30,13 +35,24 @@ const storyPaths = (['components', 'experimental'] as const).flatMap((area) =>
 /** Sidebar paths that document a RAC export: named for it, without RAC's UNSTABLE_ prefix. */
 const storiesOf = (name: string, paths: string[]) => paths.filter((path) => path.split('/').at(-1) === name.replace(/^UNSTABLE_/, ''));
 
-/** What is wrong with the coverage of `exports`, or []. */
-function coverageProblems(exports: string[], paths: string[], declined: Record<string, string>): string[] {
+/** Names the docs page ABMEX/UI-v2/Contexts and utilities lists (each in backticks in its source). */
+const UTILITIES_PAGE = resolve(process.cwd(), 'apps/storybook/src/docs/ContextsAndUtilities.mdx');
+const documented = new Set([...readFileSync(UTILITIES_PAGE, 'utf8').matchAll(/`([A-Za-z_]\w*)`/g)].map((match) => match[1]!));
+
+/**
+ * What is wrong with the coverage of `exports`, or []. `exported` are the names the ui-v2 package
+ * root exports; `listed` the names on the Contexts and utilities page.
+ */
+function coverageProblems(exports: string[], paths: string[], declined: Record<string, string>, exported: Iterable<string> = [], listed: Iterable<string> = []): string[] {
   const problems: string[] = [];
+  const inRoot = new Set(exported);
+  const onPage = new Set(listed);
   for (const name of exports) {
-    const covered = storiesOf(name, paths).length > 0;
+    const hasStory = storiesOf(name, paths).length > 0;
+    const covered = hasStory || (inRoot.has(name) && onPage.has(name));
     if (!covered && !declined[name]?.trim()) problems.push(`${name} has no story and no recorded reason`);
-    if (covered && name in declined) problems.push(`${name} is declined but has a story`);
+    if (hasStory && name in declined) problems.push(`${name} is declined but has a story`);
+    else if (inRoot.has(name) && name in declined) problems.push(`${name} is declined but ui-v2 exports it`);
   }
   for (const name of Object.keys(declined)) if (!exports.includes(name)) problems.push(`${name} is declined but is not a react-aria-components export`);
   return problems;
@@ -50,7 +66,7 @@ describe('RAC parts coverage (docs/verification/parts.md)', () => {
   });
 
   it('every RAC component export has a root or child story, or a recorded reason', () => {
-    expect(coverageProblems(racExports, storyPaths, DECLINED)).toEqual([]);
+    expect(coverageProblems(racExports, storyPaths, DECLINED, Object.keys(root), documented)).toEqual([]);
   });
 
   it('negative: an uncovered export, a stale reason and a reason for a covered export are reported', () => {
@@ -58,6 +74,16 @@ describe('RAC parts coverage (docs/verification/parts.md)', () => {
     expect(coverageProblems(['ListBoxItem'], [], { ListBoxItem: ' ' })).toEqual(['ListBoxItem has no story and no recorded reason']);
     expect(coverageProblems(['ListBoxItem'], ['ListBox/ListBoxItem'], { ListBoxItem: 'reason' })).toEqual(['ListBoxItem is declined but has a story']);
     expect(coverageProblems(['ListBoxItem'], ['ListBox/ListBoxItem'], { Gone: 'reason' })).toEqual(['Gone is declined but is not a react-aria-components export']);
+    // An export of ui-v2 cannot be declined; without a story it must be on the Contexts and utilities page.
+    expect(coverageProblems(['Size'], [], { Size: 'reason' }, ['Size'])).toEqual(['Size is declined but ui-v2 exports it']);
+    expect(coverageProblems(['Size'], [], {}, ['Size'])).toEqual(['Size has no story and no recorded reason']);
+    expect(coverageProblems(['Size'], [], {}, ['Size'], ['Size'])).toEqual([]);
+    expect(coverageProblems(['Size'], [], {}, [], ['Size'])).toEqual(['Size has no story and no recorded reason']);
+    // The 15 exports the 2026-12-12 audit found declined yet exported (G2, D2) now have stories.
+    for (const name of ['Autocomplete', 'Collection', 'ColorPicker', 'FileTrigger', 'Focusable', 'I18nProvider', 'Pressable', 'SharedElementTransition', 'SharedElement', 'Virtualizer', 'VisuallyHidden', 'GridLayout', 'ListLayout', 'TableLayout', 'WaterfallLayout']) {
+      expect(storiesOf(name, storyPaths), name).toHaveLength(1);
+      expect(DECLINED, name).not.toHaveProperty(name);
+    }
     // Without its reason, a real uncovered export fails the real check.
     const { ModalOverlay: _dropped, ...rest } = DECLINED;
     expect(coverageProblems(racExports, storyPaths, rest)).toEqual(['ModalOverlay has no story and no recorded reason']);

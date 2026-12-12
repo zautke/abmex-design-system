@@ -15,6 +15,12 @@ declare module '../../contract/contract' {
 }
 
 export interface HeaderProps extends RACHeaderProps, HeaderOwnProps {
+  /**
+   * Classes added after the identity class `abmex-Header` and the ABMEX default
+   * classes (dropped by `unstyled`).
+   * @default 'abmex-Header'
+   */
+  className?: RACHeaderProps['className'];
   ref?: Ref<HTMLElement>;
 }
 

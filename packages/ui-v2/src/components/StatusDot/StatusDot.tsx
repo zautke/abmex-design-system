@@ -27,6 +27,12 @@ declare module '../../contract/contract' {
 }
 
 export interface StatusDotProps extends HTMLAttributes<HTMLSpanElement>, StatusDotOwnProps {
+  /**
+   * Classes added after the identity class `abmex-StatusDot` and the ABMEX default
+   * classes (dropped by `unstyled`).
+   * @default 'abmex-StatusDot'
+   */
+  className?: string;
   /** Accessible name; omit only when an adjacent label names the state. */
   label?: string;
   ref?: Ref<HTMLSpanElement>;

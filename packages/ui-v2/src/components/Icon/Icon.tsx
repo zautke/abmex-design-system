@@ -22,6 +22,12 @@ declare module '../../contract/contract' {
 }
 
 export interface IconProps extends HTMLAttributes<HTMLSpanElement>, IconOwnProps {
+  /**
+   * Classes added after the identity class `abmex-Icon` and the ABMEX default
+   * classes (dropped by `unstyled`).
+   * @default 'abmex-Icon'
+   */
+  className?: string;
   /** Accessible name; without it the icon is decorative. */
   label?: string;
   ref?: Ref<HTMLSpanElement>;

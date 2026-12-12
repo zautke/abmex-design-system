@@ -28,6 +28,12 @@ declare module '../../contract/contract' {
 }
 
 export interface TextProps extends RACTextProps, TextOwnProps {
+  /**
+   * Classes added after the identity class `abmex-Text` and the ABMEX default
+   * classes (dropped by `unstyled`).
+   * @default 'abmex-Text'
+   */
+  className?: RACTextProps['className'];
   /** The element to render (structural components only, OD-1). Passed to RAC as `elementType`; wins over it. @default 'span' */
   as?: string;
   ref?: Ref<HTMLElement>;

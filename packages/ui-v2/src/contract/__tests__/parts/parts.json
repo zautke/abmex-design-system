@@ -28,6 +28,7 @@
   "RangeCalendar": { "Previous": "RangeCalendar.Previous", "CalendarHeading": "RangeCalendar.Heading", "Next": "RangeCalendar.Next", "CalendarMonthPicker": "RangeCalendar.MonthPicker", "CalendarYearPicker": "RangeCalendar.YearPicker", "CalendarGrid": "RangeCalendar.Grid", "CalendarGridHeader": "RangeCalendar.GridHeader", "CalendarHeaderCell": "RangeCalendar.HeaderCell", "CalendarGridBody": "RangeCalendar.GridBody", "CalendarCell": "RangeCalendar.Cell" },
   "SearchField": { "Label": "SearchField.Label", "Input": "SearchField.Input", "Button": "SearchField.Button", "Description": "SearchField.Description", "FieldError": "SearchField.FieldError" },
   "Select": { "Label": "Select.Label", "Button": "Select.Trigger", "SelectValue": "Select.Value", "Indicator": "Select.Indicator", "Popover": "Select.Popover", "ListBox": "Select.ListBox", "Description": "Select.Description", "FieldError": "Select.FieldError" },
+  "SharedElementTransition": { "SharedElement": "SharedElement" },
   "Sheet": { "SheetTrigger": "SheetTrigger", "SheetContent": "Sheet.Content" },
   "Slider": { "Label": "Slider.Label", "SliderOutput": "Slider.Output", "SliderTrack": "Slider.Track", "SliderFill": "Slider.Fill", "SliderThumb": "Slider.Thumb" },
   "Switch": { "SwitchField": "Switch.Field", "SwitchButton": "Switch.Button" },
@@ -40,5 +41,6 @@
   "Tooltip": { "TooltipTrigger": "TooltipTrigger", "OverlayArrow": "Tooltip.Arrow" },
   "Tree": { "TreeItem": "Tree.Item", "TreeItemContent": "Tree.ItemContent", "Chevron": "Tree.Chevron", "TreeSection": "Tree.Section", "TreeHeader": "Tree.Header", "TreeLoadMoreItem": "Tree.LoadMoreItem", "DropIndicator": "Tree.DropIndicator" },
   "Wizard": { "WizardStepList": "Wizard.StepList", "WizardStep": "Wizard.Step", "WizardPanels": "Wizard.Panels", "WizardPanel": "Wizard.Panel", "Previous": "Wizard.Previous", "Next": "Wizard.Next" },
-  "Toast": { "ToastRegion": "ToastRegion", "ToastList": "ToastRegion.List", "ToastContent": "Toast.Content", "Title": "Toast.Title", "Description": "Toast.Description", "Close": "Toast.Close" }
+  "Toast": { "ToastRegion": "ToastRegion", "ToastList": "ToastRegion.List", "ToastContent": "Toast.Content", "Title": "Toast.Title", "Description": "Toast.Description", "Close": "Toast.Close" },
+  "Virtualizer": { "ListLayout": "ListLayout", "GridLayout": "GridLayout", "TableLayout": "TableLayout", "WaterfallLayout": "WaterfallLayout" }
 }

@@ -20,11 +20,44 @@ function reExportsRAC(source: string, from = /from 'react-aria-components\//): b
   }) ?? false;
 }
 
+/**
+ * What makes a folder without a manifest more than an unchanged RAC re-export with its Storybook
+ * entries, or []. Such a folder holds `index.ts` (which re-exports React Aria and nothing else) and
+ * story modules, one of them the root's (`<Name>.stories.tsx`, titled ABMEX/UI-v2/<Name>): owner
+ * ruling 2026-12-12, everything ui-v2 exports is visible in Storybook. Anything else in the folder
+ * is a component of ui-v2's own and needs a manifest.
+ */
+function reExportFolderProblems(name: string, files: string[], read: (file: string) => string): string[] {
+  const problems: string[] = [];
+  for (const file of files) {
+    if (file !== 'index.ts' && !file.endsWith('.stories.tsx')) problems.push(`${file} is neither index.ts nor a story module`);
+  }
+  if (!files.includes('index.ts') || !reExportsRAC(read('index.ts'))) problems.push('index.ts does not re-export React Aria unchanged');
+  const story = `${name}.stories.tsx`;
+  if (!files.includes(story)) problems.push(`no story module ${story}`);
+  else if (!read(story).includes(`title: 'ABMEX/UI-v2/${name}'`)) problems.push(`${story} is not titled ABMEX/UI-v2/${name}`);
+  return problems;
+}
+
 describe('element-less re-export check', () => {
   it('negative: a local module or a hook folder that is not React Aria fails', () => {
     expect(reExportsRAC("export { Autocomplete } from './Autocomplete';")).toBe(false);
     expect(reExportsRAC("export { useOverflowEdges } from '../../hooks/useOverflowEdges';")).toBe(false);
     expect(reExportsRAC("export { useFilter } from '../../hooks/useFilter';")).toBe(true);
+  });
+
+  it('negative: a folder with a module of its own, without its root story, or with a mis-titled one fails', () => {
+    const index = "export { Focusable } from 'react-aria-components/Focusable';";
+    const story = "title: 'ABMEX/UI-v2/Focusable',";
+    const read = (files: Record<string, string>) => (file: string) => files[file] ?? '';
+    expect(reExportFolderProblems('Focusable', ['index.ts', 'Focusable.stories.tsx'], read({ 'index.ts': index, 'Focusable.stories.tsx': story }))).toEqual([]);
+    // A child entry (ABMEX/UI-v2/<Name>/<Child>) is a story module too.
+    expect(reExportFolderProblems('Focusable', ['index.ts', 'Focusable.stories.tsx', 'Child.stories.tsx'], read({ 'index.ts': index, 'Focusable.stories.tsx': story }))).toEqual([]);
+    expect(reExportFolderProblems('Focusable', ['index.ts', 'Focusable.stories.tsx', 'Focusable.tsx'], read({ 'index.ts': index, 'Focusable.stories.tsx': story }))).toEqual(['Focusable.tsx is neither index.ts nor a story module']);
+    expect(reExportFolderProblems('Focusable', ['index.ts', 'Focusable.stories.tsx', 'Focusable.test.tsx'], read({ 'index.ts': index, 'Focusable.stories.tsx': story }))).toEqual(['Focusable.test.tsx is neither index.ts nor a story module']);
+    expect(reExportFolderProblems('Focusable', ['index.ts'], read({ 'index.ts': index }))).toEqual(['no story module Focusable.stories.tsx']);
+    expect(reExportFolderProblems('Focusable', ['index.ts', 'Focusable.stories.tsx'], read({ 'index.ts': index, 'Focusable.stories.tsx': "title: 'ABMEX/UI-v2/Other'," }))).toEqual(['Focusable.stories.tsx is not titled ABMEX/UI-v2/Focusable']);
+    expect(reExportFolderProblems('Focusable', ['index.ts', 'Focusable.stories.tsx'], read({ 'index.ts': "export { Focusable } from './Focusable';", 'Focusable.stories.tsx': story }))).toEqual(['index.ts does not re-export React Aria unchanged']);
   });
 });
 
@@ -37,10 +70,11 @@ describe('ui-v2 manifests', () => {
     ['experimental', resolve(SRC, 'experimental'), '@abmex/ui-v2/experimental/'],
   ] as const) for (const name of readdirSync(COMPONENTS)) {
     const files = readdirSync(resolve(COMPONENTS, name));
-    if (files.length === 1 && files[0] === 'index.ts') {
-      // Element-less RAC component (contract section 5): re-exported unchanged, no manifest.
-      it(`${name} is an unchanged RAC re-export`, () => {
-        expect(reExportsRAC(readFileSync(resolve(COMPONENTS, name, 'index.ts'), 'utf8'))).toBe(true);
+    if (!files.includes(`${name}.manifest.json`)) {
+      // Element-less RAC component (contract section 5): re-exported unchanged, no manifest;
+      // the folder holds index.ts and the story modules that show it in Storybook.
+      it(`${name} is an unchanged RAC re-export with its stories`, () => {
+        expect(reExportFolderProblems(name, files, (file) => readFileSync(resolve(COMPONENTS, name, file), 'utf8'))).toEqual([]);
       });
       continue;
     }

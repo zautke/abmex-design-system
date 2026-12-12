@@ -16,6 +16,11 @@ export interface ErrorBoundaryProps {
   fallback?: ReactNode | ((error: Error, reset: () => void) => ReactNode);
   /** Called once per caught error (report it to your logging here). */
   onError?: (error: Error, info: ErrorInfo) => void;
+  /**
+   * Classes added after the identity class `abmex-ErrorBoundary` and the ABMEX default
+   * classes (dropped by `unstyled`), on the default fallback's element.
+   * @default 'abmex-ErrorBoundary'
+   */
   className?: string;
   unstyled?: boolean;
 }

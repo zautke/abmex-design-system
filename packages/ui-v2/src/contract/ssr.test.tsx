@@ -134,6 +134,26 @@ const MUTATIONS: Mutation[] = [
       return (d.attribute === 'id' || d.attribute === 'data-key' || d.attribute === 'aria-labelledby') && !!d.element.closest('table')?.querySelector('[draggable]') && shape(d.before) === shape(d.after);
     },
   },
+  {
+    name: 'shared-element-entering',
+    reason:
+      'RAC SharedElement that mounts with no previous instance of its name enters: it sets data-entering in a microtask after mount and removes it on the next animation frame. It is a bare <div> (no role, no data-slot: ui-v2 re-exports it unchanged), which is how the rule tells it from an overlay\'s entering state (react-aria-components 1.23.0 SharedElementTransition; stories ABMEX/UI-v2/SharedElementTransition)',
+    matches: (d) =>
+      d.attribute === 'data-entering' && d.before === null && d.after === 'true' && d.element.tagName === 'DIV' && !d.element.hasAttribute('role') && !d.element.hasAttribute('data-slot'),
+  },
+  {
+    name: 'virtualizer-layout',
+    reason:
+      'RAC Virtualizer lays its collection out on the client, from the measured size of the scroll element. The server pass has no size, so after mount the content box (role="presentation", position: relative) is resized and filled with the visible items, and each item wrapper (role="presentation", contain: size layout style) is moved and resized; nothing else of them changes (react-aria-components 1.23.0 Virtualizer; stories ABMEX/UI-v2/Virtualizer and its layouts)',
+    matches: (d) => {
+      if (d.element.getAttribute('role') !== 'presentation') return false;
+      const style = (d.element as HTMLElement).style;
+      const box = style.position === 'relative' && style.pointerEvents === 'auto';
+      if (d.attribute === '<children>') return box && d.before === '' && /^(<>)+$/.test(d.after ?? '');
+      const fixed = (value: string | null) => (value ?? '').split('; ').filter((declaration) => !/^(height|left|top|width): /.test(declaration)).join('; ');
+      return d.attribute === 'style' && (box || style.contain === 'size layout style') && fixed(d.before) === fixed(d.after);
+    },
+  },
 ];
 
 /** Counted by the two id rules below, which need both trees. */

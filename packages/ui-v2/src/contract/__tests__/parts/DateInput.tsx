@@ -7,4 +7,11 @@ import type { Part } from './docs';
  * hour, …) or a literal separator. DateInput's child function renders one per segment RAC hands it;
  * it renders only inside a DateInput.
  */
-export const DateInputSegment = DateInput.Segment as Part<DateInputSegmentProps>;
+export const DateInputSegment = DateInput.Segment as Part<DateInputSegmentProps, {
+  /**
+   * Classes added after the identity class `abmex-DateInput-Segment` and the ABMEX default
+   * classes (dropped by `unstyled`).
+   * @default 'abmex-DateInput-Segment'
+   */
+  className?: DateInputSegmentProps['className'];
+}>;

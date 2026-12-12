@@ -41,6 +41,12 @@ declare module '../../contract/contract' {
 }
 
 export interface ColorSystemProps extends Omit<HTMLAttributes<HTMLDivElement>, 'color' | 'onChange'>, ColorSystemOwnProps {
+  /**
+   * Classes added after the identity class `abmex-ColorSystem` and the ABMEX default
+   * classes (dropped by `unstyled`).
+   * @default 'abmex-ColorSystem'
+   */
+  className?: string;
   /** The colour, in any CSS colour syntax culori parses (hex, rgb(), hsl(), oklch(), names). An unparseable value shows black. */
   color: string;
   /** Called with `oklch(L% C H)` on every change. */

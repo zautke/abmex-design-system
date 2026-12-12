@@ -12,14 +12,35 @@ export const DialogTrigger = DialogTriggerExport as Part<DialogTriggerProps>;
  * `Dialog.Title` (the ABMEX Heading in RAC's `title` slot): the dialog's heading. It renders
  * inside a Dialog, which labels itself by it (`aria-labelledby`).
  */
-export const DialogTitle = Dialog.Title as Part<DialogTitleProps>;
+export const DialogTitle = Dialog.Title as Part<DialogTitleProps, {
+  /**
+   * Classes added after the identity class `abmex-Dialog-Title` and the ABMEX default
+   * classes (dropped by `unstyled`).
+   * @default 'abmex-Dialog-Title'
+   */
+  className?: DialogTitleProps['className'];
+}>;
 /**
  * `Dialog.Description` (the ABMEX Text, muted): the explanation under the title. It renders
  * inside a Dialog.
  */
-export const DialogDescription = Dialog.Description as Part<DialogDescriptionProps>;
+export const DialogDescription = Dialog.Description as Part<DialogDescriptionProps, {
+  /**
+   * Classes added after the identity class `abmex-Dialog-Description` and the ABMEX default
+   * classes (dropped by `unstyled`).
+   * @default 'abmex-Dialog-Description'
+   */
+  className?: DialogDescriptionProps['className'];
+}>;
 /**
  * `Dialog.Close` (the ABMEX Button in RAC's `close` slot): closes the Dialog's overlay when
  * pressed. It renders inside a Dialog; outline by default, any Button variant applies.
  */
-export const DialogClose = Dialog.Close as Part<DialogCloseProps>;
+export const DialogClose = Dialog.Close as Part<DialogCloseProps, {
+  /**
+   * Classes added after the identity class `abmex-Dialog-Close` and the ABMEX default
+   * classes (dropped by `unstyled`).
+   * @default 'abmex-Dialog-Close'
+   */
+  className?: DialogCloseProps['className'];
+}>;

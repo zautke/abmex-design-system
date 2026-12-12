@@ -15,8 +15,10 @@ const meta = preview.meta({
     style: { control: false },
     children: { control: false },
   },
-  render: (args) => (
-    <DialogTrigger>
+  // The trigger owns the open state, so onOpenChange goes on DialogTrigger: RAC warns when a
+  // Modal inside a trigger is given it.
+  render: ({ onOpenChange, ...args }) => (
+    <DialogTrigger onOpenChange={onOpenChange}>
       <Button>Open modal</Button>
       <Modal {...args}>
         <Dialog>

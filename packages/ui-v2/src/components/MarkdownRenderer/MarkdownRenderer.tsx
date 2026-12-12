@@ -41,6 +41,12 @@ declare module '../../contract/contract' {
 }
 
 export interface MarkdownRendererProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'content'>, MarkdownRendererOwnProps {
+  /**
+   * Classes added after the identity class `abmex-MarkdownRenderer` and the ABMEX default
+   * classes (dropped by `unstyled`).
+   * @default 'abmex-MarkdownRenderer'
+   */
+  className?: string;
   /** The Markdown source. */
   content: string;
   ref?: Ref<HTMLDivElement>;
