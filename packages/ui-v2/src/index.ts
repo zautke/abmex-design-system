@@ -1,6 +1,8 @@
 // @abmex/ui-v2: components on React Aria Components, Base Component Contract 1.0
 // (docs/decisions/base-component-contract-1.0.md). Prefer the per-component
 // entries (`@abmex/ui-v2/Button`) when bundle size matters (CF-32).
+import { Toast, ToastRegion } from './experimental/Toast';
+
 export { ComponentDefaultsProvider, OrphanPartError, ORPHAN_PART } from './contract/contract';
 export type { ComponentDefaults, StyleContract, SlotPropsValue } from './contract/contract';
 export * from './components/Autocomplete';
@@ -84,6 +86,12 @@ export * from './components/Tree';
 export * from './components/Virtualizer';
 export * from './components/VisuallyHidden';
 export * from './components/Wizard';
+export * from './utilities';
+// RAC's UNSTABLE_Toast* names for the alpha Toast, which stays at `@abmex/ui-v2/experimental/Toast`
+// (GOVERNANCE.md lifecycle): the root carries only RAC's own names for it (OD-4).
+export { Toast as UNSTABLE_Toast, ToastQueue as UNSTABLE_ToastQueue, ToastRegion as UNSTABLE_ToastRegion, UNSTABLE_ToastStateContext } from './experimental/Toast';
+export const UNSTABLE_ToastContent = Toast.Content;
+export const UNSTABLE_ToastList = ToastRegion.List;
 export * from './hooks/rac';
 export * from './hooks/generic';
 export * from './hooks/react-aria-behavior';

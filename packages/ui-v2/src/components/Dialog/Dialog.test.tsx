@@ -14,7 +14,8 @@ afterEach(cleanup);
 
 describe('Dialog (compound on RAC Dialog)', () => {
   it('exports the compound, its recipe and RAC DialogTrigger', () => {
-    expect(Object.keys(entry).sort()).toEqual(['Dialog', 'DialogTrigger', 'dialogVariants']);
+    // RAC's contexts for the folder are re-exported beside the compound (OD-4); they are not parts.
+    expect(Object.keys(entry).filter((name) => !name.endsWith('Context')).sort()).toEqual(['Dialog', 'DialogTrigger', 'dialogVariants']);
   });
 
   it('renders inline with no provider; Title labels it and Description describes it through RAC slots (CCC-7)', () => {

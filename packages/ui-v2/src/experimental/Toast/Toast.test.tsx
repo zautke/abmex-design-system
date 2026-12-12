@@ -7,6 +7,7 @@ import { resolve } from 'node:path';
 import { createRef, type ReactElement } from 'react';
 import { OrphanPartError } from '../../contract/contract';
 import { expectAnatomy } from '../../contract/__tests__/anatomy';
+import * as root from '../../index';
 import * as entry from './index';
 import { Toast, ToastQueue, ToastRegion, type ToastRegionProps } from './index';
 import manifest from './Toast.manifest.json';
@@ -39,14 +40,18 @@ const withToast = (note: Note = { title: 'Saved', description: 'Your changes are
 
 describe('Toast (compounds on RAC UNSTABLE_Toast*, stable ABMEX names)', () => {
   it('exports the two compounds, the recipe and RAC\'s queue under stable names (CF-05)', () => {
-    expect(Object.keys(entry).sort()).toEqual(['Toast', 'ToastQueue', 'ToastRegion', 'toastVariants']);
+    expect(Object.keys(entry).sort()).toEqual(['Toast', 'ToastQueue', 'ToastRegion', 'UNSTABLE_ToastStateContext', 'toastVariants']);
     expect(typeof ToastRegion.List).toBe('function');
     for (const part of ['Content', 'Title', 'Description', 'Close']) expect(typeof (Toast as unknown as Record<string, unknown>)[part]).toBe('function');
     expect(manifest.lifecycle.status).toBe('alpha');
   });
 
-  it('ships only from @abmex/ui-v2/experimental/Toast (alpha = exported under /experimental, GOVERNANCE.md)', () => {
-    expect(readFileSync(resolve(process.cwd(), 'packages/ui-v2/src/index.ts'), 'utf8')).not.toMatch(/Toast/);
+  it('ships its stable names only from @abmex/ui-v2/experimental/Toast (alpha = exported under /experimental, GOVERNANCE.md); the root has RAC\'s UNSTABLE_ names for the same objects (OD-4)', () => {
+    const rootExports: Record<string, unknown> = root;
+    expect(Object.keys(rootExports).filter((name) => /toast/i.test(name) && !name.startsWith('use')).sort()).toEqual([
+      'UNSTABLE_Toast', 'UNSTABLE_ToastContent', 'UNSTABLE_ToastList', 'UNSTABLE_ToastQueue', 'UNSTABLE_ToastRegion', 'UNSTABLE_ToastStateContext',
+    ]);
+    expect([root.UNSTABLE_Toast, root.UNSTABLE_ToastContent, root.UNSTABLE_ToastList, root.UNSTABLE_ToastQueue, root.UNSTABLE_ToastRegion]).toEqual([Toast, Toast.Content, ToastRegion.List, ToastQueue, ToastRegion]);
     const exports = JSON.parse(readFileSync(resolve(process.cwd(), 'packages/ui-v2/package.json'), 'utf8')).exports;
     expect(exports['./experimental/*'].import).toBe('./dist/experimental/*/index.js');
     expect(manifest.entry).toBe('@abmex/ui-v2/experimental/Toast');

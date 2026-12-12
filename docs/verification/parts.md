@@ -1,32 +1,37 @@
-# Verification: React Aria Components parts in the ABMEX/UI-v2 sidebar
+# Verification: React Aria Components exports and parts in @abmex/ui-v2 and its sidebar
 
-Scope `parts` of the API evidence phase (owner directive 2026-12-10). Every row is drawn from a primary source; nothing is from memory. The React Aria docs anatomy was read on **2026-12-10**; the package exports, the ui-v2 sources and the Storybook ids were read again on **2026-12-12**, after the eight parts first recorded as declined (CheckboxField, CheckboxButton, RadioField, RadioButton, SwitchField, SwitchButton, OverlayArrow, DropIndicator) were built on the owner's ruling that ui-v2 mirrors React Aria Components one-to-one. `DropIndicator` is in no docs anatomy block; its docs are the `dnd` page (API, DropIndicator), and RAC accepts `dragAndDropHooks` on GridList, ListBox, Table and Tree only (`dist/types/src/*.d.ts`), so those four roots carry it.
+Scope `parts` of the API evidence phase (owner directive 2026-12-10), corrected after the independent audit (`independent-audit.md`, D1 and D3 to D6, D10). Every row is drawn from a primary source; nothing is from memory. The React Aria docs anatomy was read on **2026-12-10** (`parts.anatomy.json`); the package exports, the ui-v2 sources and the story ids were read on **2026-12-12**. This file is generated: `node scripts/gen-parts-matrix.mjs` (`--help` lists the options).
 
 | Source | Version | How it was read |
 |---|---|---|
-| `react-aria-components` | 1.23.0 | `Object.keys(require('react-aria-components'))` from `apps/storybook`, and `dist/types/exports/index.d.ts` |
-| `react-aria` | 3.54.0 | installed with it |
-| React Aria docs | `@react-aria/mcp` 1.2.1 | `list_react_aria_pages` (216 pages), then `get_react_aria_page_info` and `get_react_aria_page {section_name: "API"}` for all 64 component pages that have an API section |
-| Storybook | 11.0.3 | Storybook MCP `docs-list` on this branch's dev server (port 43197): 263 `abmex-ui-v2-*` component entries (the `abmex-ui-v2-hooks-*` entries are the hooks matrices' scope) |
+| `react-aria-components` | 1.23.0 | `Object.keys(require('react-aria-components'))` from `apps/storybook` (**311** value exports, all scanned), and `dist/types/exports/index.d.ts` |
+| `react-aria` | 3.54.0 | installed with it; its exports are held by `exports-coverage.test.ts`, not listed here |
+| React Aria docs | `@react-aria/mcp` 1.2.1 | `list_react_aria_pages` (216 pages), then `get_react_aria_page_info` and `get_react_aria_page {section_name: "API"}` for all 64 component pages that have an API section; stored in `docs/verification/parts.anatomy.json` |
+| Storybook | 11.0.3 | ids built from each story module's `title` and checked against the Storybook index `http://localhost:43188/index.json` (1554 entries): 263 `abmex-ui-v2-*` component entries (the `abmex-ui-v2-hooks-*` entries are the hooks matrices' scope) |
 
 The 1.23.0 docs have no section named "Anatomy". Each component page opens its **API** section with the anatomy as a `tsx` block, followed by one props table per part; "anatomy" below means that block and "API table" a `###` heading of that section.
 
 ## Counts
 
+- RAC value exports: **311**. Capitalised and not a context (components, classes, constants; section 1): **177**. Contexts: **112**; lower-case values: **10**; hooks: **12** (section 1b).
+- Exported by ui-v2: **308** of 311, each the RAC object, an ABMEX wrapper of the same name or a dot part. Not exported: **3**, each with its governing rule. Held by `packages/ui-v2/src/contract/exports-coverage.test.ts`, which lists the exports of the installed package at test time and compares each object.
+- Storybook, section 1 (177): a story of their own RAC name: **144**. Exported with **no Storybook entry: 30** (open: the owner's ruling is that every export is visible under ABMEX/UI-v2). Not exported, so no story: **3**.
+- Storybook, section 1b (134): with an entry: **12** (the hooks). With none: **122** (open, as above).
 - ABMEX/UI-v2 sidebar: **76 roots**, **187 child entries** under **41** of them. 35 roots have no subcomponents (single-element components: their folder exports no part, which `stories.test.tsx` checks).
-- RAC component exports scanned (capitalised, not a context): **174**. Covered by a story of their own RAC name: **144**. Declined with a governing rule: **30**. Missing: **0**.
-- Docs anatomy elements scanned (48 pages with an anatomy block): **298**. declined: 6; covered: 270; standalone: 22.
+- Docs anatomy elements scanned (48 pages with an anatomy block): **298**. no story: 3; covered: 270; standalone: 22; declined: 3.
 - Child entries that document an ABMEX-only part (no RAC element of that name or slot): 2, listed last.
 
-Kept true by `packages/ui-v2/src/contract/parts-coverage.test.ts` (in `pnpm test`): it reads the export list from the installed package and fails when an export has neither a story of its name nor a reason in `packages/ui-v2/src/contract/__tests__/parts/rac-declined.json`; its negative case removes one reason and expects the failure. `stories.test.tsx` checks the other direction: every part a ui-v2 folder exports has a child story whose component is that part.
+Kept true by two tests in `pnpm test`. `exports-coverage.test.ts` fails when a RAC or react-aria value export is not in ui-v2 as the same object, a recorded wrapper or part, or a declined name with its rule. `parts-coverage.test.ts` fails when a capitalised RAC export has neither a story of its name nor an entry in `packages/ui-v2/src/contract/__tests__/parts/rac-declined.json`, when an entry marked `open:` is not exported or one marked `declined:` is, and when an entry has gained a story. `stories.test.tsx` checks the other direction: every part a ui-v2 folder exports has a child story whose component is that part.
 
-File paths in the ui-v2 column are under `packages/ui-v2/src/`; `.d.ts` paths under `react-aria-components/dist/types/exports/`. Story ids are the ids `docs-list` returned.
+File paths in the ui-v2 columns are under `packages/ui-v2/src/`; `.d.ts` paths under `react-aria-components/dist/types/exports/`.
 
-## 1. Every RAC component export
+## 1. Every capitalised RAC value export that is not a context
 
-| RAC export | Export evidence (.d.ts) | React Aria docs page (section API) | ui-v2 part (file:line) | Storybook id (docs-list) | Status |
+Status `open:` means exported by ui-v2 with no Storybook entry yet; `declined:` means not exported, with the rule.
+
+| RAC export | Export evidence (.d.ts) | React Aria docs page (section API) | ui-v2 export or part (file:line) | Storybook id | Status |
 |---|---|---|---|---|---|
-| `Autocomplete` | index.d.ts:2 ← `../src/Autocomplete` | Autocomplete (anatomy, API table) | none | none | declined: Root, not a part. Renders no element, so @abmex/ui-v2/Autocomplete re-exports it unchanged with no manifest or story module (contract section 5, CF-32; manifests.test.ts holds the folder to index.ts). |
+| `Autocomplete` | index.d.ts:2 ← `../src/Autocomplete` | Autocomplete (anatomy, API table) | `Autocomplete` components/Autocomplete/index.ts:6 ← `react-aria-components/Autocomplete` | none | open: exported, no Storybook entry yet (independent audit G2). @abmex/ui-v2/Autocomplete re-exports RAC's object; it renders no element, so it has no manifest (contract section 5, CF-32). |
 | `Breadcrumbs` | index.d.ts:3 ← `../src/Breadcrumbs` | Breadcrumbs (anatomy, API table) | `Breadcrumbs` components/Breadcrumbs/Breadcrumbs.tsx:55 | `abmex-ui-v2-breadcrumbs` | covered (root) |
 | `Breadcrumb` | index.d.ts:3 ← `../src/Breadcrumbs` | Breadcrumbs (anatomy, API table) | `Breadcrumbs.Item` components/Breadcrumbs/Breadcrumbs.tsx:56 | `abmex-ui-v2-breadcrumbs-breadcrumb` | covered (1 child) |
 | `Button` | index.d.ts:4 ← `../src/Button` | Calendar (anatomy); ComboBox (anatomy); DatePicker (anatomy); DateRangePicker (anatomy); Disclosure (anatomy); FileTrigger (anatomy); GridList (anatomy); Menu (anatomy); Modal (anatomy); NavigationTree (anatomy); NumberField (anatomy); Popover (anatomy); PreviewTrigger (anatomy); RangeCalendar (anatomy); SearchField (anatomy); Select (anatomy); Sheet (anatomy); Table (anatomy); TagGroup (anatomy); Toast (anatomy); Toolbar (anatomy); Tooltip (anatomy); Tree (anatomy); Wizard (anatomy) | `Button` components/Button/Button.tsx:56<br>`ComboBox.Button` components/ComboBox/ComboBox.tsx:87<br>`DatePicker.Button` components/DatePicker/DatePicker.tsx:61<br>`DateRangePicker.Button` components/DateRangePicker/DateRangePicker.tsx:63<br>`SearchField.Button` components/SearchField/SearchField.tsx:59<br>`Select.Trigger` components/Select/Select.tsx:111 | `abmex-ui-v2-button`<br>`abmex-ui-v2-combobox-button`<br>`abmex-ui-v2-datepicker-button`<br>`abmex-ui-v2-daterangepicker-button`<br>`abmex-ui-v2-searchfield-button`<br>`abmex-ui-v2-select-button` | covered (root + 5 child) |
@@ -46,7 +51,7 @@ File paths in the ui-v2 column are under `packages/ui-v2/src/`; `.d.ts` paths un
 | `CheckboxButton` | index.d.ts:6 ← `../src/Checkbox` | Checkbox (anatomy, API table) | `Checkbox.Button` components/Checkbox/Checkbox.tsx:121 | `abmex-ui-v2-checkbox-checkboxbutton` | covered (1 child) |
 | `ColorArea` | index.d.ts:7 ← `../src/ColorArea` | ColorArea (anatomy, API table) | `ColorArea` components/ColorArea/ColorArea.tsx:26 | `abmex-ui-v2-colorarea` | covered (root) |
 | `ColorField` | index.d.ts:8 ← `../src/ColorField` | ColorField (anatomy, API table) | `ColorField` components/ColorField/ColorField.tsx:49 | `abmex-ui-v2-colorfield` | covered (root) |
-| `ColorPicker` | index.d.ts:9 ← `../src/ColorPicker` | in no anatomy block or API table | none | none | declined: Root, not a part. Renders no element, so @abmex/ui-v2/ColorPicker re-exports it unchanged with no manifest or story module (contract section 5, CF-32). |
+| `ColorPicker` | index.d.ts:9 ← `../src/ColorPicker` | in no anatomy block or API table | `ColorPicker` components/ColorPicker/index.ts:5 ← `react-aria-components/ColorPicker` | none | open: exported, no Storybook entry yet (independent audit G2). @abmex/ui-v2/ColorPicker re-exports RAC's object; it renders no element, so it has no manifest (contract section 5, CF-32). |
 | `ColorSlider` | index.d.ts:10 ← `../src/ColorSlider` | ColorSlider (anatomy, API table) | `ColorSlider` components/ColorSlider/ColorSlider.tsx:61 | `abmex-ui-v2-colorslider` | covered (root) |
 | `ColorSwatch` | index.d.ts:11 ← `../src/ColorSwatch` | ColorSwatchPicker (anatomy) | `ColorSwatch` components/ColorSwatch/ColorSwatch.tsx:26 | `abmex-ui-v2-colorswatch` | covered (root) |
 | `ColorSwatchPicker` | index.d.ts:12 ← `../src/ColorSwatchPicker` | ColorSwatchPicker (anatomy, API table) | `ColorSwatchPicker` components/ColorSwatchPicker/ColorSwatchPicker.tsx:56 | `abmex-ui-v2-colorswatchpicker` | covered (root) |
@@ -56,7 +61,8 @@ File paths in the ui-v2 column are under `packages/ui-v2/src/`; `.d.ts` paths un
 | `ColorWheelTrack` | index.d.ts:14 ← `../src/ColorWheel` | ColorWheel (anatomy, API table) | `ColorWheel.Track` components/ColorWheel/ColorWheel.tsx:52 | `abmex-ui-v2-colorwheel-colorwheeltrack` | covered (1 child) |
 | `ComboBox` | index.d.ts:15 ← `../src/ComboBox` | ComboBox (anatomy, API table) | `ComboBox` components/ComboBox/ComboBox.tsx:84 | `abmex-ui-v2-combobox` | covered (root) |
 | `ComboBoxValue` | index.d.ts:15 ← `../src/ComboBox` | ComboBox (anatomy, API table) | `ComboBox.Value` components/ComboBox/ComboBox.tsx:88 | `abmex-ui-v2-combobox-comboboxvalue` | covered (1 child) |
-| `Provider` | index.d.ts:16 ← `../src/utils` | in no anatomy block or API table | none | none | declined: Utility, not a part. RAC's multi-context provider; not exported by ui-v2, which uses it only to describe how RAC props are defaulted (contract.tsx). |
+| `DEFAULT_SLOT` | index.d.ts:16 ← `../src/utils` | in no anatomy block or API table | `DEFAULT_SLOT` utilities.ts:6 ← `react-aria-components/slots` | none | open: exported since the independent audit (G5), no Storybook entry yet. The symbol that keys the default slot of a slotted context value, from the package root (utilities.ts). Earlier scans dropped it because it is not a component (D1). |
+| `Provider` | index.d.ts:16 ← `../src/utils` | in no anatomy block or API table | `Provider` utilities.ts:6 ← `react-aria-components/slots` | none | open: exported since the independent audit (G6), no Storybook entry yet. RAC's multi-context provider, from the package root (utilities.ts). |
 | `DateField` | index.d.ts:17 ← `../src/DateField` | DateField (anatomy, API table) | `DateField` components/DateField/DateField.tsx:66 | `abmex-ui-v2-datefield` | covered (root) |
 | `DateInput` | index.d.ts:17 ← `../src/DateField` | DateField (anatomy, API table); DatePicker (anatomy); DateRangePicker (anatomy); TimeField (anatomy, API table) | `DateInput` components/DateInput/DateInput.tsx:59<br>`DateField.Input` components/DateField/DateField.tsx:68<br>`DatePicker.Input` components/DatePicker/DatePicker.tsx:60<br>`TimeField.Input` components/TimeField/TimeField.tsx:46 | `abmex-ui-v2-dateinput`<br>`abmex-ui-v2-datefield-dateinput`<br>`abmex-ui-v2-datepicker-dateinput`<br>`abmex-ui-v2-timefield-dateinput` | covered (root + 3 child) |
 | `DateSegment` | index.d.ts:17 ← `../src/DateField` | DateField (anatomy, API table); TimeField (anatomy, API table) | `DateInput.Segment` components/DateInput/DateInput.tsx:60 | `abmex-ui-v2-dateinput-datesegment` | covered (1 child) |
@@ -70,7 +76,7 @@ File paths in the ui-v2 column are under `packages/ui-v2/src/`; `.d.ts` paths un
 | `DisclosurePanel` | index.d.ts:20 ← `../src/Disclosure` | Disclosure (anatomy, API table) | `Disclosure.Panel` components/Disclosure/Disclosure.tsx:89 | `abmex-ui-v2-disclosure-disclosurepanel` | covered (1 child) |
 | `DropZone` | index.d.ts:21 ← `../src/DropZone` | DropZone (anatomy, API table) | `DropZone` components/DropZone/DropZone.tsx:26 | `abmex-ui-v2-dropzone` | covered (root) |
 | `FieldError` | index.d.ts:22 ← `../src/FieldError` | Checkbox (anatomy); CheckboxGroup (anatomy); ColorField (anatomy); ComboBox (anatomy); DateField (anatomy); DatePicker (anatomy); DateRangePicker (anatomy); NumberField (anatomy); RadioGroup (anatomy); SearchField (anatomy); Select (anatomy); Switch (anatomy); TextField (anatomy); TimeField (anatomy) | `FieldError` components/FieldError/FieldError.tsx:27<br>`CheckboxGroup.FieldError` components/CheckboxGroup/CheckboxGroup.tsx:59<br>`ColorField.FieldError` components/ColorField/ColorField.tsx:57<br>`ComboBox.FieldError` components/ComboBox/ComboBox.tsx:96<br>`DateField.FieldError` components/DateField/DateField.tsx:49<br>`DatePicker.FieldError` components/DateField/DateField.tsx:49<br>`DateRangePicker.FieldError` components/DateField/DateField.tsx:49<br>`NumberField.FieldError` components/NumberField/NumberField.tsx:87<br>`RadioGroup.FieldError` components/RadioGroup/RadioGroup.tsx:165<br>`SearchField.FieldError` components/SearchField/SearchField.tsx:65<br>`Select.FieldError` components/Select/Select.tsx:121<br>`TextField.FieldError` components/TextField/TextField.tsx:70<br>`TimeField.FieldError` components/DateField/DateField.tsx:49 | `abmex-ui-v2-fielderror`<br>`abmex-ui-v2-checkboxgroup-fielderror`<br>`abmex-ui-v2-colorfield-fielderror`<br>`abmex-ui-v2-combobox-fielderror`<br>`abmex-ui-v2-datefield-fielderror`<br>`abmex-ui-v2-datepicker-fielderror`<br>`abmex-ui-v2-daterangepicker-fielderror`<br>`abmex-ui-v2-numberfield-fielderror`<br>`abmex-ui-v2-radiogroup-fielderror`<br>`abmex-ui-v2-searchfield-fielderror`<br>`abmex-ui-v2-select-fielderror`<br>`abmex-ui-v2-textfield-fielderror`<br>`abmex-ui-v2-timefield-fielderror` | covered (root + 12 child) |
-| `FileTrigger` | index.d.ts:23 ← `../src/FileTrigger` | FileTrigger (anatomy, API table) | none | none | declined: Root, not a part. Renders only a hidden file input around an ABMEX Button, so @abmex/ui-v2/FileTrigger re-exports it unchanged with no manifest or story module (contract section 5, CF-32). |
+| `FileTrigger` | index.d.ts:23 ← `../src/FileTrigger` | FileTrigger (anatomy, API table) | `FileTrigger` components/FileTrigger/index.ts:4 ← `react-aria-components/FileTrigger` | none | open: exported, no Storybook entry yet (independent audit G2). @abmex/ui-v2/FileTrigger re-exports RAC's object; it renders only a hidden file input around an ABMEX Button, so it has no manifest (contract section 5, CF-32). |
 | `Form` | index.d.ts:24 ← `../src/Form` | in no anatomy block or API table | `Form` components/Form/Form.tsx:26 | `abmex-ui-v2-form` | covered (root) |
 | `GridListLoadMoreItem` | index.d.ts:25 ← `../src/GridList` | GridList (anatomy, API table) | `GridList.LoadMoreItem` components/GridList/GridList.tsx:85 | `abmex-ui-v2-gridlist-gridlistloadmoreitem` | covered (1 child) |
 | `GridList` | index.d.ts:25 ← `../src/GridList` | Autocomplete (anatomy); GridList (anatomy, API table) | `GridList` components/GridList/GridList.tsx:80 | `abmex-ui-v2-gridlist` | covered (root) |
@@ -81,9 +87,10 @@ File paths in the ui-v2 column are under `packages/ui-v2/src/`; `.d.ts` paths un
 | `Header` | index.d.ts:27 ← `../src/Header` | ListBox (anatomy); Menu (anatomy) | `Header` components/Header/Header.tsx:21 | `abmex-ui-v2-header` | covered (root) |
 | `Heading` | index.d.ts:28 ← `../src/Heading` | Disclosure (anatomy); Modal (anatomy); Sheet (anatomy) | `Heading` components/Heading/Heading.tsx:35<br>`Disclosure.Heading` components/Disclosure/Disclosure.tsx:81 | `abmex-ui-v2-heading`<br>`abmex-ui-v2-disclosure-heading` | covered (root + 1 child) |
 | `Input` | index.d.ts:29 ← `../src/Input` | ColorField (anatomy); ComboBox (anatomy); NumberField (anatomy); SearchField (anatomy); TextField (anatomy) | `Input` components/Input/Input.tsx:34<br>`ColorField.Input` components/ColorField/ColorField.tsx:51<br>`ComboBox.Input` components/ComboBox/ComboBox.tsx:86<br>`NumberField.Input` components/NumberField/NumberField.tsx:79<br>`SearchField.Input` components/SearchField/SearchField.tsx:58<br>`TextField.Input` components/TextField/TextField.tsx:67 | `abmex-ui-v2-input`<br>`abmex-ui-v2-colorfield-input`<br>`abmex-ui-v2-combobox-input`<br>`abmex-ui-v2-numberfield-input`<br>`abmex-ui-v2-searchfield-input`<br>`abmex-ui-v2-textfield-input` | covered (root + 5 child) |
-| `Section` | index.d.ts:30 ← `../src/Collection` | in no anatomy block or API table | none | none | declined: Not exported by ui-v2. RAC's generic collection section; ui-v2 wraps the pattern-specific ListBoxSection, MenuSection, GridListSection and TreeSection as dot parts (CCC-6), each with a child story. |
-| `Collection` | index.d.ts:31 ← `react-aria/Collection` | in no anatomy block or API table | none | none | declined: Utility, not a part. Renders no element, so @abmex/ui-v2/Collection re-exports it unchanged with no manifest or story module (contract section 5, CF-32). |
-| `CollectionBuilder` | index.d.ts:32 ← `react-aria/CollectionBuilder` | in no anatomy block or API table | none | none | declined: Internal-only. RAC's collection plumbing for authors of new collection components; not a part of any anatomy and not exported by ui-v2. |
+| `Section` | index.d.ts:30 ← `../src/Collection` | in no anatomy block or API table | `Section` components/Collection/index.ts:11 ← `react-aria-components` | none | open: exported since the independent audit (G6), no Storybook entry yet. RAC's deprecated generic collection section, from @abmex/ui-v2/Collection; the ABMEX sections are the dot parts ListBox.Section, Menu.Section, GridList.Section and Tree.Section (CCC-6), each with a child story. |
+| `DefaultCollectionRenderer` | index.d.ts:30 ← `../src/Collection` | in no anatomy block or API table | `DefaultCollectionRenderer` components/Collection/index.ts:9 ← `react-aria-components/CollectionBuilder` | none | open: exported since the independent audit (G6), no Storybook entry yet. RAC's default collection renderer object, from @abmex/ui-v2/Collection with CollectionRendererContext. Earlier scans dropped it because it is an object, not a component (D1). |
+| `Collection` | index.d.ts:31 ← `react-aria/Collection` | in no anatomy block or API table | `Collection` components/Collection/index.ts:4 ← `react-aria-components/Collection` | none | open: exported, no Storybook entry yet (independent audit G2). @abmex/ui-v2/Collection re-exports RAC's object; it renders no element, so it has no manifest (contract section 5, CF-32). |
+| `CollectionBuilder` | index.d.ts:32 ← `react-aria/CollectionBuilder` | in no anatomy block or API table | `CollectionBuilder` components/Collection/index.ts:9 ← `react-aria-components/CollectionBuilder` | none | open: exported since the independent audit (G6), no Storybook entry yet. RAC's collection-authoring component, from @abmex/ui-v2/Collection with createLeafComponent and createBranchComponent. |
 | `Keyboard` | index.d.ts:33 ← `../src/Keyboard` | Menu (anatomy) | `Keyboard` components/Keyboard/Keyboard.tsx:24 | `abmex-ui-v2-keyboard` | covered (root) |
 | `Label` | index.d.ts:34 ← `../src/Label` | CheckboxGroup (anatomy); ColorField (anatomy); ColorSlider (anatomy); ComboBox (anatomy); DateField (anatomy); DatePicker (anatomy); DateRangePicker (anatomy); Meter (anatomy); NumberField (anatomy); ProgressBar (anatomy); RadioGroup (anatomy); SearchField (anatomy); Select (anatomy); Slider (anatomy); TagGroup (anatomy); TextField (anatomy); TimeField (anatomy); TokenField (anatomy) | `Label` components/Label/Label.tsx:22<br>`CheckboxGroup.Label` components/CheckboxGroup/CheckboxGroup.tsx:53<br>`ColorField.Label` components/ColorField/ColorField.tsx:50<br>`ColorSlider.Label` components/ColorSlider/ColorSlider.tsx:62<br>`ComboBox.Label` components/ComboBox/ComboBox.tsx:85<br>`DateField.Label` components/DateField/DateField.tsx:43<br>`DatePicker.Label` components/DateField/DateField.tsx:43<br>`DateRangePicker.Label` components/DateField/DateField.tsx:43<br>`Meter.Label` components/Meter/Meter.tsx:89<br>`NumberField.Label` components/NumberField/NumberField.tsx:77<br>`ProgressBar.Label` components/ProgressBar/ProgressBar.tsx:63<br>`RadioGroup.Label` components/RadioGroup/RadioGroup.tsx:156<br>`SearchField.Label` components/SearchField/SearchField.tsx:57<br>`Select.Label` components/Select/Select.tsx:110<br>`Slider.Label` components/Slider/Slider.tsx:82<br>`TagGroup.Label` components/TagGroup/TagGroup.tsx:80<br>`TextField.Label` components/TextField/TextField.tsx:66<br>`TimeField.Label` components/DateField/DateField.tsx:43<br>`TokenField.Label` components/TokenField/TokenField.tsx:71 | `abmex-ui-v2-label`<br>`abmex-ui-v2-checkboxgroup-label`<br>`abmex-ui-v2-colorfield-label`<br>`abmex-ui-v2-colorslider-label`<br>`abmex-ui-v2-combobox-label`<br>`abmex-ui-v2-datefield-label`<br>`abmex-ui-v2-datepicker-label`<br>`abmex-ui-v2-daterangepicker-label`<br>`abmex-ui-v2-meter-label`<br>`abmex-ui-v2-numberfield-label`<br>`abmex-ui-v2-progressbar-label`<br>`abmex-ui-v2-radiogroup-label`<br>`abmex-ui-v2-searchfield-label`<br>`abmex-ui-v2-select-label`<br>`abmex-ui-v2-slider-label`<br>`abmex-ui-v2-taggroup-label`<br>`abmex-ui-v2-textfield-label`<br>`abmex-ui-v2-timefield-label`<br>`abmex-ui-v2-tokenfield-label` | covered (root + 18 child) |
 | `Link` | index.d.ts:35 ← `../src/Link` | Breadcrumbs (anatomy); NavigationTree (anatomy); PreviewTrigger (anatomy) | `Link` components/Link/Link.tsx:26 | `abmex-ui-v2-link` | covered (root) |
@@ -100,7 +107,7 @@ File paths in the ui-v2 column are under `packages/ui-v2/src/`; `.d.ts` paths un
 | `SubmenuTrigger` | index.d.ts:38 ← `../src/Menu` | Menu (anatomy, API table) | `SubmenuTrigger` components/Menu/Menu.tsx:23 | `abmex-ui-v2-menu-submenutrigger` | covered (1 child) |
 | `Meter` | index.d.ts:39 ← `../src/Meter` | Meter (anatomy, API table) | `Meter` components/Meter/Meter.tsx:88 | `abmex-ui-v2-meter` | covered (root) |
 | `Modal` | index.d.ts:40 ← `../src/Modal` | Modal (anatomy, API table) | `Modal` components/Modal/Modal.tsx:43 | `abmex-ui-v2-modal` | covered (root) |
-| `ModalOverlay` | index.d.ts:40 ← `../src/Modal` | Modal (anatomy, API table) | none | none | declined: Internal part. The ABMEX Modal renders it itself and configures it through slotProps.overlay (OD-2; Modal.tsx); consumers never write it, so it is not a dot part and has no story of its own. |
+| `ModalOverlay` | index.d.ts:40 ← `../src/Modal` | Modal (anatomy, API table) | none | none | declined: OD-2 (base-component-contract-1.0). The ABMEX Modal renders RAC's ModalOverlay itself and takes its props through slotProps.overlay, so it is neither exported nor a dot part. Recorded as open in independent audit G3; when Modal gains the part, this entry goes. |
 | `NumberField` | index.d.ts:41 ← `../src/NumberField` | NumberField (anatomy, API table); Slider (anatomy) | `NumberField` components/NumberField/NumberField.tsx:76 | `abmex-ui-v2-numberfield` | covered (root) |
 | `OverlayArrow` | index.d.ts:42 ← `../src/OverlayArrow` | Popover (anatomy, API table); Tooltip (anatomy, API table) | `Popover.Arrow` components/Popover/Popover.tsx:66<br>`Tooltip.Arrow` components/Tooltip/Tooltip.tsx:70 | `abmex-ui-v2-popover-overlayarrow`<br>`abmex-ui-v2-tooltip-overlayarrow` | covered (2 child) |
 | `Popover` | index.d.ts:43 ← `../src/Popover` | ComboBox (anatomy); DatePicker (anatomy); DateRangePicker (anatomy); Menu (anatomy); Popover (anatomy, API table); PreviewTrigger (anatomy); Select (anatomy) | `Popover` components/Popover/Popover.tsx:65<br>`ComboBox.Popover` components/ComboBox/ComboBox.tsx:89<br>`DatePicker.Popover` components/DatePicker/DatePicker.tsx:62<br>`DateRangePicker.Popover` components/DateRangePicker/DateRangePicker.tsx:64<br>`Select.Popover` components/Select/Select.tsx:114 | `abmex-ui-v2-popover`<br>`abmex-ui-v2-combobox-popover`<br>`abmex-ui-v2-datepicker-popover`<br>`abmex-ui-v2-daterangepicker-popover`<br>`abmex-ui-v2-select-popover` | covered (root + 4 child) |
@@ -114,12 +121,12 @@ File paths in the ui-v2 column are under `packages/ui-v2/src/`; `.d.ts` paths un
 | `SelectValue` | index.d.ts:47 ← `../src/Select` | Select (anatomy, API table) | `Select.Value` components/Select/Select.tsx:112 | `abmex-ui-v2-select-selectvalue` | covered (1 child) |
 | `SelectionIndicator` | index.d.ts:48 ← `../src/SelectionIndicator` | GridList (anatomy); ListBox (anatomy); Menu (anatomy); RadioGroup (anatomy); Table (anatomy); Tabs (anatomy); TagGroup (anatomy); ToggleButtonGroup (anatomy); Tree (anatomy) | `SelectionIndicator` components/SelectionIndicator/SelectionIndicator.tsx:26 | `abmex-ui-v2-selectionindicator` | covered (root) |
 | `Separator` | index.d.ts:49 ← `../src/Separator` | Menu (anatomy); Toolbar (anatomy) | `Separator` components/Separator/Separator.tsx:29 | `abmex-ui-v2-separator` | covered (root) |
-| `SharedElementTransition` | index.d.ts:50 ← `../src/SharedElementTransition` | in no anatomy block or API table | none | none | declined: Root, not a part. Renders no element, so @abmex/ui-v2/SharedElementTransition re-exports it unchanged with no manifest or story module (contract section 5, CF-32). |
-| `SharedElement` | index.d.ts:50 ← `../src/SharedElementTransition` | in no anatomy block or API table | none | none | declined: Part of SharedElementTransition, which has no story module to nest under: both are re-exported unchanged from @abmex/ui-v2/SharedElementTransition, a folder manifests.test.ts holds to index.ts (contract section 5, CF-32). ABMEX's styled indicator is SelectionIndicator. |
+| `SharedElementTransition` | index.d.ts:50 ← `../src/SharedElementTransition` | in no anatomy block or API table | `SharedElementTransition` components/SharedElementTransition/index.ts:6 ← `react-aria-components/SharedElementTransition` | none | open: exported, no Storybook entry yet (independent audit G2). @abmex/ui-v2/SharedElementTransition re-exports RAC's object; it renders no element, so it has no manifest (contract section 5, CF-32). |
+| `SharedElement` | index.d.ts:50 ← `../src/SharedElementTransition` | in no anatomy block or API table | `SharedElement` components/SharedElementTransition/index.ts:6 ← `react-aria-components/SharedElementTransition` | none | open: exported, no Storybook entry yet (independent audit G2). Re-exported with SharedElementTransition from @abmex/ui-v2/SharedElementTransition (contract section 5, CF-32). ABMEX's styled indicator is SelectionIndicator. |
 | `SheetTrigger` | index.d.ts:51 ← `../src/Sheet` | Sheet (anatomy, API table) | `SheetTrigger` components/Sheet/Sheet.tsx:24 | `abmex-ui-v2-sheet-sheettrigger` | covered (1 child) |
-| `SheetOverlay` | index.d.ts:51 ← `../src/Sheet` | Sheet (anatomy, API table) | none | none | declined: Internal part. The ABMEX Sheet renders it itself (OD-2; Sheet.tsx, class abmex-Sheet-Overlay); consumers never write it, so it is not a dot part and has no story of its own. |
+| `SheetOverlay` | index.d.ts:51 ← `../src/Sheet` | Sheet (anatomy, API table) | none | none | declined: OD-2. The ABMEX Sheet renders RAC's SheetOverlay itself (class abmex-Sheet-Overlay) and takes its props on Sheet, so it is neither exported nor a dot part. Recorded as open in independent audit G3. |
 | `Sheet` | index.d.ts:51 ← `../src/Sheet` | Sheet (anatomy, API table) | `Sheet` components/Sheet/Sheet.tsx:101 | `abmex-ui-v2-sheet` | covered (root) |
-| `SheetBackdrop` | index.d.ts:51 ← `../src/Sheet` | Sheet (anatomy, API table) | none | none | declined: Internal part. The ABMEX Sheet renders it itself (OD-2; Sheet.tsx, class abmex-Sheet-Backdrop); consumers never write it, so it is not a dot part and has no story of its own. |
+| `SheetBackdrop` | index.d.ts:51 ← `../src/Sheet` | Sheet (anatomy, API table) | none | none | declined: OD-2. The ABMEX Sheet renders RAC's SheetBackdrop itself (class abmex-Sheet-Backdrop, slotProps.backdrop), so it is neither exported nor a dot part. Recorded as open in independent audit G3. |
 | `SheetContent` | index.d.ts:51 ← `../src/Sheet` | Sheet (anatomy, API table) | `Sheet.Content` components/Sheet/Sheet.tsx:102 | `abmex-ui-v2-sheet-sheetcontent` | covered (1 child) |
 | `Slider` | index.d.ts:52 ← `../src/Slider` | Slider (anatomy, API table) | `Slider` components/Slider/Slider.tsx:81 | `abmex-ui-v2-slider` | covered (root) |
 | `SliderOutput` | index.d.ts:52 ← `../src/Slider` | ColorSlider (anatomy); Slider (anatomy, API table) | `ColorSlider.Output` components/ColorSlider/ColorSlider.tsx:63<br>`Slider.Output` components/Slider/Slider.tsx:83 | `abmex-ui-v2-colorslider-slideroutput`<br>`abmex-ui-v2-slider-slideroutput` | covered (2 child) |
@@ -142,7 +149,7 @@ File paths in the ui-v2 column are under `packages/ui-v2/src/`; `.d.ts` paths un
 | `TableBody` | index.d.ts:55 ← `../src/Table` | Table (anatomy, API table) | `Table.Body` components/Table/Table.tsx:112 | `abmex-ui-v2-table-tablebody` | covered (1 child) |
 | `ResizableTableContainer` | index.d.ts:55 ← `../src/Table` | Table (anatomy, API table) | `ResizableTableContainer` components/ResizableTableContainer/ResizableTableContainer.tsx:27 | `abmex-ui-v2-resizabletablecontainer` | covered (root) |
 | `TableFooter` | index.d.ts:55 ← `../src/Table` | Table (anatomy, API table) | `Table.Footer` components/Table/Table.tsx:115 | `abmex-ui-v2-table-tablefooter` | covered (1 child) |
-| `TableLayout` | index.d.ts:56 ← `../src/TableLayout` | Virtualizer (API table) | none | none | declined: Not a component: a Virtualizer layout class, re-exported unchanged from @abmex/ui-v2/Virtualizer. |
+| `TableLayout` | index.d.ts:56 ← `../src/TableLayout` | Virtualizer (API table) | `TableLayout` components/Virtualizer/index.ts:5 ← `react-aria-components/Virtualizer` | none | open: exported, no Storybook entry yet (independent audit G2). A Virtualizer layout class, RAC's object, from @abmex/ui-v2/Virtualizer. |
 | `Tabs` | index.d.ts:57 ← `../src/Tabs` | Tabs (anatomy, API table) | `Tabs` components/Tabs/Tabs.tsx:79 | `abmex-ui-v2-tabs` | covered (root) |
 | `TabList` | index.d.ts:57 ← `../src/Tabs` | Tabs (anatomy, API table) | `Tabs.List` components/Tabs/Tabs.tsx:81 | `abmex-ui-v2-tabs-tablist` | covered (1 child) |
 | `TabPanels` | index.d.ts:57 ← `../src/Tabs` | Tabs (anatomy, API table) | `Tabs.Panels` components/Tabs/Tabs.tsx:83 | `abmex-ui-v2-tabs-tabpanels` | covered (1 child) |
@@ -157,7 +164,7 @@ File paths in the ui-v2 column are under `packages/ui-v2/src/`; `.d.ts` paths un
 | `TokenField` | index.d.ts:62 ← `../src/TokenField` | TokenField (anatomy, API table) | `TokenField` components/TokenField/TokenField.tsx:70 | `abmex-ui-v2-tokenfield` | covered (root) |
 | `TokenInput` | index.d.ts:62 ← `../src/TokenField` | TokenField (anatomy, API table) | `TokenField.Input` components/TokenField/TokenField.tsx:72 | `abmex-ui-v2-tokenfield-tokeninput` | covered (1 child) |
 | `Token` | index.d.ts:62 ← `../src/TokenField` | TokenField (anatomy, API table) | `TokenField.Token` components/TokenField/TokenField.tsx:73 | `abmex-ui-v2-tokenfield-token` | covered (1 child) |
-| `TokenFieldValue` | index.d.ts:63 ← `react-stately/useTokenFieldState` | TokenField (API table) | none | none | declined: Not a component: the class that models a TokenField's value (docs: TokenField, API, TokenFieldValue). |
+| `TokenFieldValue` | index.d.ts:63 ← `react-stately/useTokenFieldState` | TokenField (API table) | `TokenFieldValue` components/TokenField/index.ts:4 ← `react-aria-components/TokenField` | none | open: exported since the independent audit (G5), no Storybook entry yet. The class a consumer constructs for a TokenField value (docs: TokenField, API, TokenFieldValue), from @abmex/ui-v2/TokenField; the TokenField stories construct it. |
 | `UNSTABLE_Toast` | index.d.ts:64 ← `../src/Toast` | Toast (anatomy, API table) | `Toast` experimental/Toast/Toast.tsx:161 | `abmex-ui-v2-experimental-toast` | covered (root) |
 | `UNSTABLE_ToastList` | index.d.ts:64 ← `../src/Toast` | in no anatomy block or API table | `ToastRegion.List` experimental/Toast/Toast.tsx:134 | `abmex-ui-v2-experimental-toast-toastlist` | covered (1 child) |
 | `UNSTABLE_ToastRegion` | index.d.ts:64 ← `../src/Toast` | Toast (anatomy, API table) | `ToastRegion` experimental/Toast/Toast.tsx:134 | `abmex-ui-v2-experimental-toast-toastregion` | covered (1 child) |
@@ -183,31 +190,173 @@ File paths in the ui-v2 column are under `packages/ui-v2/src/`; `.d.ts` paths un
 | `WizardStep` | index.d.ts:71 ← `../src/Wizard` | Wizard (anatomy, API table) | `Wizard.Step` components/Wizard/Wizard.tsx:87 | `abmex-ui-v2-wizard-wizardstep` | covered (1 child) |
 | `WizardPanels` | index.d.ts:71 ← `../src/Wizard` | Wizard (anatomy, API table) | `Wizard.Panels` components/Wizard/Wizard.tsx:88 | `abmex-ui-v2-wizard-wizardpanels` | covered (1 child) |
 | `WizardPanel` | index.d.ts:71 ← `../src/Wizard` | Wizard (anatomy, API table) | `Wizard.Panel` components/Wizard/Wizard.tsx:89 | `abmex-ui-v2-wizard-wizardpanel` | covered (1 child) |
+| `DIRECTORY_DRAG_TYPE` | index.d.ts:73 ← `react-aria/useDrop` | in no anatomy block or API table | `DIRECTORY_DRAG_TYPE` utilities.ts:24 ← `react-aria-components/useDragAndDrop` | none | open: exported since the independent audit (G5), no Storybook entry yet. The drag type of a directory drop item, from the package root (utilities.ts). Earlier scans dropped it because it is not a component (D1). |
 | `DropIndicator` | index.d.ts:74 ← `../src/useDragAndDrop` | in no anatomy block or API table | `GridList.DropIndicator` components/GridList/GridList.tsx:87<br>`ListBox.DropIndicator` components/ListBox/ListBox.tsx:86<br>`Table.DropIndicator` components/Table/Table.tsx:119<br>`Tree.DropIndicator` components/Tree/Tree.tsx:102 | `abmex-ui-v2-gridlist-dropindicator`<br>`abmex-ui-v2-listbox-dropindicator`<br>`abmex-ui-v2-table-dropindicator`<br>`abmex-ui-v2-tree-dropindicator` | covered (4 child) |
-| `Virtualizer` | index.d.ts:75 ← `../src/Virtualizer` | Virtualizer (API table) | none | none | declined: Root, not a part. Renders no styled element, so @abmex/ui-v2/Virtualizer re-exports it unchanged with no manifest or story module (contract section 5, CF-32). |
-| `SSRProvider` | index.d.ts:76 ← `react-aria/SSRProvider` | SSRProvider (API table) | none | none | declined: Provider, not a part. Renders no element and is not exported by ui-v2; it has its own React Aria docs page. |
-| `RouterProvider` | index.d.ts:77 ← `react-aria/private/utils/openLink` | in no anatomy block or API table | none | none | declined: Provider, not a part. Renders no element; ui-v2 names it as the routing mechanism (contract section 13) and does not re-export it. |
-| `I18nProvider` | index.d.ts:78 ← `react-aria/I18nProvider` | I18nProvider (API table) | none | none | declined: Provider, not a part. Renders no element, so @abmex/ui-v2/I18nProvider re-exports it unchanged with no manifest or story module (contract section 13, CF-32). |
-| `Pressable` | index.d.ts:80 ← `react-aria/Pressable` | in no anatomy block or API table | none | none | declined: Utility, not a part. Renders no element, so @abmex/ui-v2/Pressable re-exports it unchanged with no manifest or story module (contract section 5, CF-32). |
-| `Focusable` | index.d.ts:81 ← `react-aria/Focusable` | PreviewTrigger (anatomy) | none | none | declined: Utility, not a part. Renders no element, so @abmex/ui-v2/Focusable re-exports it unchanged with no manifest or story module (contract section 5, CF-32). |
-| `VisuallyHidden` | index.d.ts:82 ← `react-aria/VisuallyHidden` | VisuallyHidden (API table) | none | none | declined: Utility, not a part. Nothing visible to style, so @abmex/ui-v2/VisuallyHidden re-exports it unchanged with no manifest or story module (contract section 5, CF-32). |
-| `UNSTABLE_ToastQueue` | index.d.ts:86 ← `react-stately/useToastState` | Toast (API table) | none | none | declined: Not a component: the toast queue class. ui-v2 re-exports it as ToastQueue from the experimental Toast entry, and the Toast stories drive it. |
-| `ListLayout` | index.d.ts:90 ← `react-stately/useVirtualizerState` | Virtualizer (API table) | none | none | declined: Not a component: a Virtualizer layout class, re-exported unchanged from @abmex/ui-v2/Virtualizer. |
-| `WaterfallLayout` | index.d.ts:90 ← `react-stately/useVirtualizerState` | Virtualizer (API table) | none | none | declined: Not a component: a Virtualizer layout class, re-exported unchanged from @abmex/ui-v2/Virtualizer. |
-| `Layout` | index.d.ts:90 ← `react-stately/useVirtualizerState` | in no anatomy block or API table | none | none | declined: Not a component: the Virtualizer layout base class (react-stately); not exported by ui-v2. |
-| `LayoutInfo` | index.d.ts:90 ← `react-stately/useVirtualizerState` | in no anatomy block or API table | none | none | declined: Not a component: a Virtualizer geometry class (react-stately); not exported by ui-v2. |
-| `Size` | index.d.ts:90 ← `react-stately/useVirtualizerState` | in no anatomy block or API table | none | none | declined: Not a component: a Virtualizer geometry class (react-stately); not exported by ui-v2. |
-| `Rect` | index.d.ts:90 ← `react-stately/useVirtualizerState` | in no anatomy block or API table | none | none | declined: Not a component: a Virtualizer geometry class (react-stately); not exported by ui-v2. |
-| `Point` | index.d.ts:90 ← `react-stately/useVirtualizerState` | in no anatomy block or API table | none | none | declined: Not a component: a Virtualizer geometry class (react-stately); not exported by ui-v2. |
-| `GridLayout` | index.d.ts:91 ← `../src/GridLayout` | Virtualizer (API table) | none | none | declined: Not a component: a Virtualizer layout class, re-exported unchanged from @abmex/ui-v2/Virtualizer. |
+| `Virtualizer` | index.d.ts:75 ← `../src/Virtualizer` | Virtualizer (API table) | `Virtualizer` components/Virtualizer/index.ts:5 ← `react-aria-components/Virtualizer` | none | open: exported, no Storybook entry yet (independent audit G2). @abmex/ui-v2/Virtualizer re-exports RAC's object; it renders no styled element, so it has no manifest (contract section 5, CF-32). |
+| `SSRProvider` | index.d.ts:76 ← `react-aria/SSRProvider` | SSRProvider (API table) | `SSRProvider` utilities.ts:19 ← `react-aria-components` | none | open: exported since the independent audit (G6), no Storybook entry yet. Renders no element; a no-op on React 18 and later. From the package root (utilities.ts); it has its own React Aria docs page. |
+| `RouterProvider` | index.d.ts:77 ← `react-aria/private/utils/openLink` | in no anatomy block or API table | `RouterProvider` utilities.ts:19 ← `react-aria-components` | none | open: exported since the independent audit (G5), no Storybook entry yet. Renders no element; the way to give Link, Tabs, Menu, Breadcrumbs and ListBox items client-side routing (contract section 13). From the package root (utilities.ts). |
+| `I18nProvider` | index.d.ts:78 ← `react-aria/I18nProvider` | I18nProvider (API table) | `I18nProvider` components/I18nProvider/index.ts:5 ← `react-aria-components/I18nProvider` | none | open: exported, no Storybook entry yet (independent audit G2). @abmex/ui-v2/I18nProvider re-exports RAC's object; it renders no element, so it has no manifest (contract section 13, CF-32). |
+| `Pressable` | index.d.ts:80 ← `react-aria/Pressable` | in no anatomy block or API table | `Pressable` components/Pressable/index.ts:4 ← `react-aria-components/Pressable` | none | open: exported, no Storybook entry yet (independent audit G2). @abmex/ui-v2/Pressable re-exports RAC's object; it renders no element, so it has no manifest (contract section 5, CF-32). |
+| `Focusable` | index.d.ts:81 ← `react-aria/Focusable` | PreviewTrigger (anatomy) | `Focusable` components/Focusable/index.ts:4 ← `react-aria-components/Focusable` | none | open: exported, no Storybook entry yet (independent audit G2). @abmex/ui-v2/Focusable re-exports RAC's object; it renders no element, so it has no manifest (contract section 5, CF-32). |
+| `VisuallyHidden` | index.d.ts:82 ← `react-aria/VisuallyHidden` | VisuallyHidden (API table) | `VisuallyHidden` components/VisuallyHidden/index.ts:3 ← `react-aria-components/VisuallyHidden` | none | open: exported, no Storybook entry yet (independent audit G2). @abmex/ui-v2/VisuallyHidden re-exports RAC's object; nothing visible to style, so it has no manifest (contract section 5, CF-32). |
+| `UNSTABLE_ToastQueue` | index.d.ts:86 ← `react-stately/useToastState` | Toast (API table) | `UNSTABLE_ToastQueue` index.ts:92 ← `./experimental/Toast` | none | open: exported since the independent audit (G7), no Storybook entry yet. The toast queue class: RAC's object, as ToastQueue from @abmex/ui-v2/experimental/Toast and under RAC's name from the root. The Toast stories drive it. |
+| `ListLayout` | index.d.ts:90 ← `react-stately/useVirtualizerState` | Virtualizer (API table) | `ListLayout` components/Virtualizer/index.ts:5 ← `react-aria-components/Virtualizer` | none | open: exported, no Storybook entry yet (independent audit G2). A Virtualizer layout class, RAC's object, from @abmex/ui-v2/Virtualizer. |
+| `WaterfallLayout` | index.d.ts:90 ← `react-stately/useVirtualizerState` | Virtualizer (API table) | `WaterfallLayout` components/Virtualizer/index.ts:5 ← `react-aria-components/Virtualizer` | none | open: exported, no Storybook entry yet (independent audit G2). A Virtualizer layout class, RAC's object, from @abmex/ui-v2/Virtualizer. |
+| `Layout` | index.d.ts:90 ← `react-stately/useVirtualizerState` | in no anatomy block or API table | `Layout` components/Virtualizer/index.ts:5 ← `react-aria-components/Virtualizer` | none | open: exported since the independent audit (G6), no Storybook entry yet. The Virtualizer layout base class, from @abmex/ui-v2/Virtualizer. |
+| `LayoutInfo` | index.d.ts:90 ← `react-stately/useVirtualizerState` | in no anatomy block or API table | `LayoutInfo` components/Virtualizer/index.ts:5 ← `react-aria-components/Virtualizer` | none | open: exported since the independent audit (G6), no Storybook entry yet. A Virtualizer geometry class, from @abmex/ui-v2/Virtualizer. |
+| `Size` | index.d.ts:90 ← `react-stately/useVirtualizerState` | in no anatomy block or API table | `Size` components/Virtualizer/index.ts:5 ← `react-aria-components/Virtualizer` | none | open: exported since the independent audit (G6), no Storybook entry yet. A Virtualizer geometry class, from @abmex/ui-v2/Virtualizer. |
+| `Rect` | index.d.ts:90 ← `react-stately/useVirtualizerState` | in no anatomy block or API table | `Rect` components/Virtualizer/index.ts:5 ← `react-aria-components/Virtualizer` | none | open: exported since the independent audit (G6), no Storybook entry yet. A Virtualizer geometry class, from @abmex/ui-v2/Virtualizer. |
+| `Point` | index.d.ts:90 ← `react-stately/useVirtualizerState` | in no anatomy block or API table | `Point` components/Virtualizer/index.ts:5 ← `react-aria-components/Virtualizer` | none | open: exported since the independent audit (G6), no Storybook entry yet. A Virtualizer geometry class, from @abmex/ui-v2/Virtualizer. |
+| `GridLayout` | index.d.ts:91 ← `../src/GridLayout` | Virtualizer (API table) | `GridLayout` components/Virtualizer/index.ts:9 ← `react-aria-components` | none | open: exported, no Storybook entry yet (independent audit G2). A Virtualizer layout class from @abmex/ui-v2/Virtualizer: RAC's main-entry subclass (with useLayoutOptions) since the audit; before it was react-stately's base class from the Virtualizer subpath (G4). |
+
+## 1b. Every other RAC value export: contexts, lower-case values and hooks
+
+All are RAC's own objects re-exported under the same name. The contexts sit in the index of the component folder they configure, so `<XContext.Provider>`, `useContextProps` and `useSlottedContext` work with the ABMEX components (`components/Button/Button.context.test.tsx`).
+
+| RAC export | Kind | Export evidence (.d.ts) | ui-v2 re-export (file:line ← module) | Storybook id |
+|---|---|---|---|---|
+| `AutocompleteContext` | context | index.d.ts:2 ← `../src/Autocomplete` | components/Autocomplete/index.ts:11 ← `react-aria-components/Autocomplete` | none |
+| `AutocompleteStateContext` | context | index.d.ts:2 ← `../src/Autocomplete` | components/Autocomplete/index.ts:11 ← `react-aria-components/Autocomplete` | none |
+| `SelectableCollectionContext` | context | index.d.ts:2 ← `../src/Autocomplete` | components/Autocomplete/index.ts:11 ← `react-aria-components/Autocomplete` | none |
+| `FieldInputContext` | context | index.d.ts:2 ← `../src/Autocomplete` | components/Autocomplete/index.ts:11 ← `react-aria-components/Autocomplete` | none |
+| `BreadcrumbsContext` | context | index.d.ts:3 ← `../src/Breadcrumbs` | components/Breadcrumbs/index.ts:6 ← `react-aria-components/Breadcrumbs` | none |
+| `ButtonContext` | context | index.d.ts:4 ← `../src/Button` | components/Button/index.ts:6 ← `react-aria-components/Button` | none |
+| `CalendarContext` | context | index.d.ts:5 ← `../src/Calendar` | components/Calendar/index.ts:6 ← `react-aria-components/Calendar` | none |
+| `RangeCalendarContext` | context | index.d.ts:5 ← `../src/Calendar` | components/RangeCalendar/index.ts:6 ← `react-aria-components/RangeCalendar` | none |
+| `CalendarStateContext` | context | index.d.ts:5 ← `../src/Calendar` | components/Calendar/index.ts:6 ← `react-aria-components/Calendar` | none |
+| `RangeCalendarStateContext` | context | index.d.ts:5 ← `../src/Calendar` | components/RangeCalendar/index.ts:6 ← `react-aria-components/RangeCalendar` | none |
+| `CheckboxContext` | context | index.d.ts:6 ← `../src/Checkbox` | components/Checkbox/index.ts:6 ← `react-aria-components/Checkbox` | none |
+| `CheckboxFieldContext` | context | index.d.ts:6 ← `../src/Checkbox` | components/Checkbox/index.ts:7 ← `react-aria-components` | none |
+| `CheckboxGroupContext` | context | index.d.ts:6 ← `../src/Checkbox` | components/CheckboxGroup/index.ts:6 ← `react-aria-components/CheckboxGroup` | none |
+| `CheckboxGroupStateContext` | context | index.d.ts:6 ← `../src/Checkbox` | components/CheckboxGroup/index.ts:6 ← `react-aria-components/CheckboxGroup` | none |
+| `ColorAreaContext` | context | index.d.ts:7 ← `../src/ColorArea` | components/ColorArea/index.ts:6 ← `react-aria-components/ColorArea` | none |
+| `ColorAreaStateContext` | context | index.d.ts:7 ← `../src/ColorArea` | components/ColorArea/index.ts:6 ← `react-aria-components/ColorArea` | none |
+| `ColorFieldContext` | context | index.d.ts:8 ← `../src/ColorField` | components/ColorField/index.ts:6 ← `react-aria-components/ColorField` | none |
+| `ColorFieldStateContext` | context | index.d.ts:8 ← `../src/ColorField` | components/ColorField/index.ts:6 ← `react-aria-components/ColorField` | none |
+| `ColorPickerContext` | context | index.d.ts:9 ← `../src/ColorPicker` | components/ColorPicker/index.ts:9 ← `react-aria-components/ColorPicker` | none |
+| `ColorPickerStateContext` | context | index.d.ts:9 ← `../src/ColorPicker` | components/ColorPicker/index.ts:9 ← `react-aria-components/ColorPicker` | none |
+| `ColorSliderContext` | context | index.d.ts:10 ← `../src/ColorSlider` | components/ColorSlider/index.ts:6 ← `react-aria-components/ColorSlider` | none |
+| `ColorSliderStateContext` | context | index.d.ts:10 ← `../src/ColorSlider` | components/ColorSlider/index.ts:6 ← `react-aria-components/ColorSlider` | none |
+| `ColorSwatchContext` | context | index.d.ts:11 ← `../src/ColorSwatch` | components/ColorSwatch/index.ts:6 ← `react-aria-components/ColorSwatch` | none |
+| `ColorSwatchPickerContext` | context | index.d.ts:12 ← `../src/ColorSwatchPicker` | components/ColorSwatchPicker/index.ts:6 ← `react-aria-components/ColorSwatchPicker` | none |
+| `ColorWheelContext` | context | index.d.ts:14 ← `../src/ColorWheel` | components/ColorWheel/index.ts:6 ← `react-aria-components/ColorWheel` | none |
+| `ColorWheelTrackContext` | context | index.d.ts:14 ← `../src/ColorWheel` | components/ColorWheel/index.ts:6 ← `react-aria-components/ColorWheel` | none |
+| `ColorWheelStateContext` | context | index.d.ts:14 ← `../src/ColorWheel` | components/ColorWheel/index.ts:6 ← `react-aria-components/ColorWheel` | none |
+| `ComboBoxContext` | context | index.d.ts:15 ← `../src/ComboBox` | components/ComboBox/index.ts:6 ← `react-aria-components/ComboBox` | none |
+| `ComboBoxStateContext` | context | index.d.ts:15 ← `../src/ComboBox` | components/ComboBox/index.ts:6 ← `react-aria-components/ComboBox` | none |
+| `ComboBoxValueContext` | context | index.d.ts:15 ← `../src/ComboBox` | components/ComboBox/index.ts:6 ← `react-aria-components/ComboBox` | none |
+| `composeRenderProps` | value | index.d.ts:16 ← `../src/utils` | utilities.ts:7 ← `react-aria-components/composeRenderProps` | none |
+| `useContextProps` | hook | index.d.ts:16 ← `../src/utils` | hooks/useContextProps/index.ts:2 ← `react-aria-components/slots` | `abmex-ui-v2-hooks-usecontextprops` |
+| `useRenderProps` | hook | index.d.ts:16 ← `../src/utils` | hooks/useRenderProps/index.ts:2 ← `react-aria-components/useRenderProps` | `abmex-ui-v2-hooks-userenderprops` |
+| `useSlottedContext` | hook | index.d.ts:16 ← `../src/utils` | hooks/useSlottedContext/index.ts:2 ← `react-aria-components/slots` | `abmex-ui-v2-hooks-useslottedcontext` |
+| `DateFieldContext` | context | index.d.ts:17 ← `../src/DateField` | components/DateField/index.ts:6 ← `react-aria-components/DateField` | none |
+| `TimeFieldContext` | context | index.d.ts:17 ← `../src/DateField` | components/TimeField/index.ts:6 ← `react-aria-components/TimeField` | none |
+| `DateFieldStateContext` | context | index.d.ts:17 ← `../src/DateField` | components/DateField/index.ts:6 ← `react-aria-components/DateField` | none |
+| `TimeFieldStateContext` | context | index.d.ts:17 ← `../src/DateField` | components/TimeField/index.ts:6 ← `react-aria-components/TimeField` | none |
+| `DatePickerContext` | context | index.d.ts:18 ← `../src/DatePicker` | components/DatePicker/index.ts:6 ← `react-aria-components/DatePicker` | none |
+| `DateRangePickerContext` | context | index.d.ts:18 ← `../src/DatePicker` | components/DateRangePicker/index.ts:6 ← `react-aria-components/DateRangePicker` | none |
+| `DatePickerStateContext` | context | index.d.ts:18 ← `../src/DatePicker` | components/DatePicker/index.ts:6 ← `react-aria-components/DatePicker` | none |
+| `DateRangePickerStateContext` | context | index.d.ts:18 ← `../src/DatePicker` | components/DateRangePicker/index.ts:6 ← `react-aria-components/DateRangePicker` | none |
+| `DialogContext` | context | index.d.ts:19 ← `../src/Dialog` | components/Dialog/index.ts:6 ← `react-aria-components/Dialog` | none |
+| `OverlayTriggerStateContext` | context | index.d.ts:19 ← `../src/Dialog` | components/Dialog/index.ts:6 ← `react-aria-components/Dialog` | none |
+| `DisclosureGroupStateContext` | context | index.d.ts:20 ← `../src/Disclosure` | components/DisclosureGroup/index.ts:6 ← `react-aria-components/DisclosureGroup` | none |
+| `DisclosureStateContext` | context | index.d.ts:20 ← `../src/Disclosure` | components/Disclosure/index.ts:14 ← `react-aria-components/Disclosure` | none |
+| `DisclosureContext` | context | index.d.ts:20 ← `../src/Disclosure` | components/Disclosure/index.ts:14 ← `react-aria-components/Disclosure` | none |
+| `DropZoneContext` | context | index.d.ts:21 ← `../src/DropZone` | components/DropZone/index.ts:6 ← `react-aria-components/DropZone` | none |
+| `FieldErrorContext` | context | index.d.ts:22 ← `../src/FieldError` | components/FieldError/index.ts:6 ← `react-aria-components/FieldError` | none |
+| `FormContext` | context | index.d.ts:24 ← `../src/Form` | components/Form/index.ts:6 ← `react-aria-components/Form` | none |
+| `GridListContext` | context | index.d.ts:25 ← `../src/GridList` | components/GridList/index.ts:6 ← `react-aria-components/GridList` | none |
+| `GridListHeaderContext` | context | index.d.ts:25 ← `../src/GridList` | components/GridList/index.ts:6 ← `react-aria-components/GridList` | none |
+| `GroupContext` | context | index.d.ts:26 ← `../src/Group` | components/Group/index.ts:6 ← `react-aria-components/Group` | none |
+| `HeaderContext` | context | index.d.ts:27 ← `../src/Header` | components/Header/index.ts:6 ← `react-aria-components/Header` | none |
+| `HeadingContext` | context | index.d.ts:28 ← `../src/Heading` | components/Heading/index.ts:6 ← `react-aria-components/Heading` | none |
+| `InputContext` | context | index.d.ts:29 ← `../src/Input` | components/Input/index.ts:6 ← `react-aria-components/Input` | none |
+| `CollectionRendererContext` | context | index.d.ts:30 ← `../src/Collection` | components/Collection/index.ts:15 ← `react-aria-components/CollectionBuilder` | none |
+| `createLeafComponent` | value | index.d.ts:32 ← `react-aria/CollectionBuilder` | components/Collection/index.ts:9 ← `react-aria-components/CollectionBuilder` | none |
+| `createBranchComponent` | value | index.d.ts:32 ← `react-aria/CollectionBuilder` | components/Collection/index.ts:9 ← `react-aria-components/CollectionBuilder` | none |
+| `KeyboardContext` | context | index.d.ts:33 ← `../src/Keyboard` | components/Keyboard/index.ts:6 ← `react-aria-components/Keyboard` | none |
+| `LabelContext` | context | index.d.ts:34 ← `../src/Label` | components/Label/index.ts:6 ← `react-aria-components/Label` | none |
+| `LinkContext` | context | index.d.ts:35 ← `../src/Link` | components/Link/index.ts:6 ← `react-aria-components/Link` | none |
+| `ListBoxContext` | context | index.d.ts:37 ← `../src/ListBox` | components/ListBox/index.ts:6 ← `react-aria-components/ListBox` | none |
+| `ListStateContext` | context | index.d.ts:37 ← `../src/ListBox` | components/ListBox/index.ts:6 ← `react-aria-components/ListBox` | none |
+| `MenuContext` | context | index.d.ts:38 ← `../src/Menu` | components/Menu/index.ts:6 ← `react-aria-components/Menu` | none |
+| `MenuStateContext` | context | index.d.ts:38 ← `../src/Menu` | components/Menu/index.ts:6 ← `react-aria-components/Menu` | none |
+| `RootMenuTriggerStateContext` | context | index.d.ts:38 ← `../src/Menu` | components/Menu/index.ts:6 ← `react-aria-components/Menu` | none |
+| `MeterContext` | context | index.d.ts:39 ← `../src/Meter` | components/Meter/index.ts:6 ← `react-aria-components` | none |
+| `ModalContext` | context | index.d.ts:40 ← `../src/Modal` | components/Modal/index.ts:6 ← `react-aria-components/Modal` | none |
+| `NumberFieldContext` | context | index.d.ts:41 ← `../src/NumberField` | components/NumberField/index.ts:6 ← `react-aria-components/NumberField` | none |
+| `NumberFieldStateContext` | context | index.d.ts:41 ← `../src/NumberField` | components/NumberField/index.ts:6 ← `react-aria-components/NumberField` | none |
+| `PopoverContext` | context | index.d.ts:43 ← `../src/Popover` | components/Popover/index.ts:9 ← `react-aria-components/Popover` | none |
+| `ProgressBarContext` | context | index.d.ts:44 ← `../src/ProgressBar` | components/ProgressBar/index.ts:6 ← `react-aria-components/ProgressBar` | none |
+| `RadioGroupContext` | context | index.d.ts:45 ← `../src/RadioGroup` | components/RadioGroup/index.ts:6 ← `react-aria-components/RadioGroup` | none |
+| `RadioContext` | context | index.d.ts:45 ← `../src/RadioGroup` | components/RadioGroup/index.ts:6 ← `react-aria-components/RadioGroup` | none |
+| `RadioFieldContext` | context | index.d.ts:45 ← `../src/RadioGroup` | components/RadioGroup/index.ts:6 ← `react-aria-components/RadioGroup` | none |
+| `RadioGroupStateContext` | context | index.d.ts:45 ← `../src/RadioGroup` | components/RadioGroup/index.ts:6 ← `react-aria-components/RadioGroup` | none |
+| `SearchFieldContext` | context | index.d.ts:46 ← `../src/SearchField` | components/SearchField/index.ts:6 ← `react-aria-components/SearchField` | none |
+| `SelectContext` | context | index.d.ts:47 ← `../src/Select` | components/Select/index.ts:17 ← `react-aria-components/Select` | none |
+| `SelectValueContext` | context | index.d.ts:47 ← `../src/Select` | components/Select/index.ts:17 ← `react-aria-components/Select` | none |
+| `SelectStateContext` | context | index.d.ts:47 ← `../src/Select` | components/Select/index.ts:17 ← `react-aria-components/Select` | none |
+| `SelectionIndicatorContext` | context | index.d.ts:48 ← `../src/SelectionIndicator` | components/SelectionIndicator/index.ts:6 ← `react-aria-components/SelectionIndicator` | none |
+| `SeparatorContext` | context | index.d.ts:49 ← `../src/Separator` | components/Separator/index.ts:6 ← `react-aria-components/Separator` | none |
+| `SliderContext` | context | index.d.ts:52 ← `../src/Slider` | components/Slider/index.ts:6 ← `react-aria-components/Slider` | none |
+| `SliderOutputContext` | context | index.d.ts:52 ← `../src/Slider` | components/Slider/index.ts:6 ← `react-aria-components/Slider` | none |
+| `SliderTrackContext` | context | index.d.ts:52 ← `../src/Slider` | components/Slider/index.ts:6 ← `react-aria-components/Slider` | none |
+| `SliderFillContext` | context | index.d.ts:52 ← `../src/Slider` | components/Slider/index.ts:6 ← `react-aria-components/Slider` | none |
+| `SliderStateContext` | context | index.d.ts:52 ← `../src/Slider` | components/Slider/index.ts:6 ← `react-aria-components/Slider` | none |
+| `ProgressListContext` | context | index.d.ts:53 ← `../src/ProgressList` | components/ProgressList/index.ts:5 ← `react-aria-components/ProgressList` | none |
+| `SwitchContext` | context | index.d.ts:54 ← `../src/Switch` | components/Switch/index.ts:6 ← `react-aria-components/Switch` | none |
+| `SwitchFieldContext` | context | index.d.ts:54 ← `../src/Switch` | components/Switch/index.ts:7 ← `react-aria-components` | none |
+| `TableContext` | context | index.d.ts:55 ← `../src/Table` | components/Table/index.ts:6 ← `react-aria-components/Table` | none |
+| `useTableOptions` | hook | index.d.ts:55 ← `../src/Table` | hooks/useTableOptions/index.ts:2 ← `react-aria-components/Table` | `abmex-ui-v2-hooks-usetableoptions` |
+| `TableStateContext` | context | index.d.ts:55 ← `../src/Table` | components/Table/index.ts:6 ← `react-aria-components/Table` | none |
+| `TableColumnResizeStateContext` | context | index.d.ts:55 ← `../src/Table` | components/Table/index.ts:6 ← `react-aria-components/Table` | none |
+| `TabsContext` | context | index.d.ts:57 ← `../src/Tabs` | components/Tabs/index.ts:6 ← `react-aria-components/Tabs` | none |
+| `TabListStateContext` | context | index.d.ts:57 ← `../src/Tabs` | components/Tabs/index.ts:6 ← `react-aria-components/Tabs` | none |
+| `TagGroupContext` | context | index.d.ts:58 ← `../src/TagGroup` | components/TagGroup/index.ts:6 ← `react-aria-components/TagGroup` | none |
+| `TagListContext` | context | index.d.ts:58 ← `../src/TagGroup` | components/TagGroup/index.ts:6 ← `react-aria-components/TagGroup` | none |
+| `TextContext` | context | index.d.ts:59 ← `../src/Text` | components/Text/index.ts:6 ← `react-aria-components/Text` | none |
+| `TextAreaContext` | context | index.d.ts:60 ← `../src/TextArea` | components/TextArea/index.ts:6 ← `react-aria-components/TextArea` | none |
+| `TextFieldContext` | context | index.d.ts:61 ← `../src/TextField` | components/TextField/index.ts:15 ← `react-aria-components/TextField` | none |
+| `TokenFieldContext` | context | index.d.ts:62 ← `../src/TokenField` | components/TokenField/index.ts:7 ← `react-aria-components/TokenField` | none |
+| `UNSTABLE_ToastStateContext` | context | index.d.ts:64 ← `../src/Toast` | experimental/Toast/index.ts:19 ← `react-aria-components/Toast` | none |
+| `ToggleButtonContext` | context | index.d.ts:65 ← `../src/ToggleButton` | components/ToggleButton/index.ts:6 ← `react-aria-components/ToggleButton` | none |
+| `ToggleButtonGroupContext` | context | index.d.ts:66 ← `../src/ToggleButtonGroup` | components/ToggleButtonGroup/index.ts:6 ← `react-aria-components/ToggleButtonGroup` | none |
+| `ToggleGroupStateContext` | context | index.d.ts:66 ← `../src/ToggleButtonGroup` | components/ToggleButtonGroup/index.ts:6 ← `react-aria-components/ToggleButtonGroup` | none |
+| `ToolbarContext` | context | index.d.ts:67 ← `../src/Toolbar` | components/Toolbar/index.ts:6 ← `react-aria-components/Toolbar` | none |
+| `TooltipTriggerStateContext` | context | index.d.ts:68 ← `../src/Tooltip` | components/Tooltip/index.ts:6 ← `react-aria-components/Tooltip` | none |
+| `TooltipContext` | context | index.d.ts:68 ← `../src/Tooltip` | components/Tooltip/index.ts:6 ← `react-aria-components/Tooltip` | none |
+| `NavigationTreeContext` | context | index.d.ts:69 ← `../src/NavigationTree` | components/NavigationTree/index.ts:5 ← `react-aria-components/NavigationTree` | none |
+| `NavigationTreeItemStateContext` | context | index.d.ts:69 ← `../src/NavigationTree` | components/NavigationTree/index.ts:6 ← `react-aria-components` | none |
+| `TreeContext` | context | index.d.ts:70 ← `../src/Tree` | components/Tree/index.ts:6 ← `react-aria-components/Tree` | none |
+| `TreeStateContext` | context | index.d.ts:70 ← `../src/Tree` | components/Tree/index.ts:6 ← `react-aria-components/Tree` | none |
+| `WizardContext` | context | index.d.ts:71 ← `../src/Wizard` | components/Wizard/index.ts:5 ← `react-aria-components/Wizard` | none |
+| `WizardStateContext` | context | index.d.ts:71 ← `../src/Wizard` | components/Wizard/index.ts:5 ← `react-aria-components/Wizard` | none |
+| `useDrag` | hook | index.d.ts:72 ← `react-aria/useDrag` | hooks/useDrag/index.ts:2 ← `react-aria-components/useDrag` | `abmex-ui-v2-hooks-usedrag` |
+| `useDrop` | hook | index.d.ts:73 ← `react-aria/useDrop` | hooks/useDrop/index.ts:2 ← `react-aria-components/useDrop` | `abmex-ui-v2-hooks-usedrop` |
+| `isDirectoryDropItem` | value | index.d.ts:73 ← `react-aria/useDrop` | utilities.ts:24 ← `react-aria-components/useDragAndDrop` | none |
+| `isFileDropItem` | value | index.d.ts:73 ← `react-aria/useDrop` | utilities.ts:24 ← `react-aria-components/useDragAndDrop` | none |
+| `isTextDropItem` | value | index.d.ts:73 ← `react-aria/useDrop` | utilities.ts:24 ← `react-aria-components/useDragAndDrop` | none |
+| `useDragAndDrop` | hook | index.d.ts:74 ← `../src/useDragAndDrop` | hooks/useDragAndDrop/index.ts:2 ← `react-aria-components/useDragAndDrop` | `abmex-ui-v2-hooks-usedraganddrop` |
+| `DropIndicatorContext` | context | index.d.ts:74 ← `../src/useDragAndDrop` | utilities.ts:24 ← `react-aria-components/useDragAndDrop` | none |
+| `DragAndDropContext` | context | index.d.ts:74 ← `../src/useDragAndDrop` | utilities.ts:24 ← `react-aria-components/useDragAndDrop` | none |
+| `useLocale` | hook | index.d.ts:78 ← `react-aria/I18nProvider` | components/I18nProvider/index.ts:7 ← `../../hooks/useLocale` | `abmex-ui-v2-hooks-uselocale` |
+| `isRTL` | value | index.d.ts:78 ← `react-aria/I18nProvider` | components/I18nProvider/index.ts:5 ← `react-aria-components/I18nProvider` | none |
+| `useFilter` | hook | index.d.ts:79 ← `react-aria/useFilter` | components/Autocomplete/index.ts:8 ← `../../hooks/useFilter` | `abmex-ui-v2-hooks-usefilter` |
+| `FormValidationContext` | context | index.d.ts:83 ← `react-stately/private/form/useFormValidationState` | components/Form/index.ts:7 ← `react-aria-components` | none |
+| `parseColor` | value | index.d.ts:84 ← `react-stately/Color` | components/ColorPicker/index.ts:5 ← `react-aria-components/ColorPicker` | none |
+| `getColorChannels` | value | index.d.ts:84 ← `react-stately/Color` | components/ColorPicker/index.ts:5 ← `react-aria-components/ColorPicker` | none |
+| `setInteractionModality` | value | index.d.ts:85 ← `react-aria/useFocusVisible` | utilities.ts:34 ← `react-aria-components` | none |
+| `useListData` | hook | index.d.ts:87 ← `react-stately/useListData` | hooks/useListData/index.ts:2 ← `react-aria-components/useListData` | `abmex-ui-v2-hooks-uselistdata` |
+| `useTreeData` | hook | index.d.ts:88 ← `react-stately/useTreeData` | hooks/useTreeData/index.ts:2 ← `react-aria-components/useTreeData` | `abmex-ui-v2-hooks-usetreedata` |
+| `useAsyncList` | hook | index.d.ts:89 ← `react-stately/useAsyncList` | hooks/useAsyncList/index.ts:2 ← `react-aria-components/useAsyncList` | `abmex-ui-v2-hooks-useasynclist` |
 
 ## 2. Every element of every docs anatomy
 
 One row per element of each page's anatomy block, slots included. An element RAC routes through a slot is a child entry named for the slot (contract section 5, part names).
 
-| Docs page | Anatomy element | ui-v2 part (file:line) | Storybook id (docs-list) | Status |
+| Docs page | Anatomy element | ui-v2 part (file:line) | Storybook id | Status |
 |---|---|---|---|---|
-| Autocomplete | `<Autocomplete>` | none | none | declined: see `Autocomplete` above |
+| Autocomplete | `<Autocomplete>` | `Autocomplete` components/Autocomplete/index.ts:6 ← `react-aria-components/Autocomplete` | none | no story: see `Autocomplete` in section 1 |
 | Autocomplete | `<SearchField>` | `SearchField` components/SearchField/SearchField.tsx:56 | `abmex-ui-v2-searchfield` | covered (standalone root, CCC-6) |
 | Autocomplete | `<TextField>` | `TextField` components/TextField/TextField.tsx:65 | `abmex-ui-v2-textfield` | covered (standalone root, CCC-6) |
 | Autocomplete | `<Menu>` | `Menu` components/Menu/Menu.tsx:72 | `abmex-ui-v2-menu` | covered (standalone root, CCC-6) |
@@ -300,7 +449,7 @@ One row per element of each page's anatomy block, slots included. An element RAC
 | DisclosureGroup | `<Disclosure>` | `Disclosure` components/Disclosure/Disclosure.tsx:122 | `abmex-ui-v2-disclosure` | covered (standalone root, CCC-6) |
 | DropZone | `<DropZone>` | `DropZone` components/DropZone/DropZone.tsx:26 | `abmex-ui-v2-dropzone` | covered (root) |
 | DropZone | `<Text slot="label">` | `Text` components/Text/Text.tsx:36 | `abmex-ui-v2-text` | standalone: the ABMEX Text with RAC's `slot="label"`; DropZone has no dot part for it (contract section 5: a dot part exists only where the compound composes the component) |
-| FileTrigger | `<FileTrigger>` | none | none | declined: see `FileTrigger` above |
+| FileTrigger | `<FileTrigger>` | `FileTrigger` components/FileTrigger/index.ts:4 ← `react-aria-components/FileTrigger` | none | no story: see `FileTrigger` in section 1 |
 | FileTrigger | `<Button>` | `Button` components/Button/Button.tsx:56 | `abmex-ui-v2-button` | covered (standalone root, CCC-6) |
 | GridList | `<GridList>` | `GridList` components/GridList/GridList.tsx:80 | `abmex-ui-v2-gridlist` | covered (root) |
 | GridList | `<GridListItem>` | `GridList.Item` components/GridList/GridList.tsx:81 | `abmex-ui-v2-gridlist-gridlistitem` | covered (child) |
@@ -334,7 +483,7 @@ One row per element of each page's anatomy block, slots included. An element RAC
 | Meter | `<Label>` | `Meter.Label` components/Meter/Meter.tsx:89 | `abmex-ui-v2-meter-label` | covered (child) |
 | Modal | `<DialogTrigger>` | `DialogTrigger` components/Dialog/Dialog.tsx:15 | `abmex-ui-v2-dialog-dialogtrigger` | covered (child) |
 | Modal | `<Button>` | `Button` components/Button/Button.tsx:56 | `abmex-ui-v2-button` | covered (standalone root, CCC-6) |
-| Modal | `<ModalOverlay>` | none | none | declined: see `ModalOverlay` above |
+| Modal | `<ModalOverlay>` | none | none | declined: see `ModalOverlay` in section 1 |
 | Modal | `<Modal>` | `Modal` components/Modal/Modal.tsx:43 | `abmex-ui-v2-modal` | covered (root) |
 | Modal | `<Dialog>` | `Dialog` components/Dialog/Dialog.tsx:55 | `abmex-ui-v2-dialog` | covered (root) |
 | Modal | `<Heading slot="title">` | `Dialog.Title` components/Dialog/Dialog.tsx:56 | `abmex-ui-v2-dialog-title` | covered (child) |
@@ -362,7 +511,7 @@ One row per element of each page's anatomy block, slots included. An element RAC
 | PreviewTrigger | `<PreviewTrigger>` | `PreviewTrigger` components/Popover/index.ts:5 | `abmex-ui-v2-popover-previewtrigger` | covered (child) |
 | PreviewTrigger | `<Link>` | `Link` components/Link/Link.tsx:26 | `abmex-ui-v2-link` | covered (standalone root, CCC-6) |
 | PreviewTrigger | `<Button>` | `Button` components/Button/Button.tsx:56 | `abmex-ui-v2-button` | covered (standalone root, CCC-6) |
-| PreviewTrigger | `<Focusable>` | none | none | declined: see `Focusable` above |
+| PreviewTrigger | `<Focusable>` | `Focusable` components/Focusable/index.ts:4 ← `react-aria-components/Focusable` | none | no story: see `Focusable` in section 1 |
 | PreviewTrigger | `<Popover>` | `Popover` components/Popover/Popover.tsx:65 | `abmex-ui-v2-popover` | covered (root) |
 | ProgressBar | `<ProgressBar>` | `ProgressBar` components/ProgressBar/ProgressBar.tsx:62 | `abmex-ui-v2-progressbar` | covered (root) |
 | ProgressBar | `<Label>` | `ProgressBar.Label` components/ProgressBar/ProgressBar.tsx:63 | `abmex-ui-v2-progressbar-label` | covered (child) |
@@ -404,8 +553,8 @@ One row per element of each page's anatomy block, slots included. An element RAC
 | Select | `<ListBox>` | `Select.ListBox` components/Select/Select.tsx:115 | `abmex-ui-v2-select-listbox` | covered (child) |
 | Sheet | `<SheetTrigger>` | `SheetTrigger` components/Sheet/Sheet.tsx:24 | `abmex-ui-v2-sheet-sheettrigger` | covered (child) |
 | Sheet | `<Button>` | `Button` components/Button/Button.tsx:56 | `abmex-ui-v2-button` | covered (standalone root, CCC-6) |
-| Sheet | `<SheetOverlay>` | none | none | declined: see `SheetOverlay` above |
-| Sheet | `<SheetBackdrop>` | none | none | declined: see `SheetBackdrop` above |
+| Sheet | `<SheetOverlay>` | none | none | declined: see `SheetOverlay` in section 1 |
+| Sheet | `<SheetBackdrop>` | none | none | declined: see `SheetBackdrop` in section 1 |
 | Sheet | `<Sheet>` | `Sheet` components/Sheet/Sheet.tsx:101 | `abmex-ui-v2-sheet` | covered (root) |
 | Sheet | `<SheetContent>` | `Sheet.Content` components/Sheet/Sheet.tsx:102 | `abmex-ui-v2-sheet-sheetcontent` | covered (child) |
 | Sheet | `<Heading slot="title">` | `Heading` components/Heading/Heading.tsx:35 | `abmex-ui-v2-heading` | standalone: the ABMEX Heading with RAC's `slot="title"`; Sheet has no dot part for it (contract section 5: a dot part exists only where the compound composes the component) |
@@ -510,7 +659,7 @@ One row per element of each page's anatomy block, slots included. An element RAC
 
 Parts ui-v2 adds that no RAC export or anatomy element names; each has a child entry all the same.
 
-| ui-v2 part | file:line | Storybook id (docs-list) |
+| ui-v2 part | file:line | Storybook id |
 |---|---|---|
 | `Disclosure.Indicator` | components/Disclosure/Disclosure.tsx:100 | `abmex-ui-v2-disclosure-indicator` |
 | `Select.Indicator` | components/Select/Select.tsx:113 | `abmex-ui-v2-select-indicator` |

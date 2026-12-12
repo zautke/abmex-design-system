@@ -29,7 +29,8 @@ const panel = (container: HTMLElement) => container.querySelector<HTMLElement>('
 
 describe('Disclosure (compound on RAC Disclosure)', () => {
   it('exports the compound and its recipe, with every manifest part on the compound (CF-05 as amended)', () => {
-    expect(Object.keys(entry).sort()).toEqual(['Disclosure', 'disclosureVariants']);
+    // RAC's contexts for the folder are re-exported beside the compound (OD-4); they are not parts.
+    expect(Object.keys(entry).filter((name) => !name.endsWith('Context')).sort()).toEqual(['Disclosure', 'disclosureVariants']);
     expect(typeof entry.disclosureVariants().panel()).toBe('string');
     for (const part of Object.keys(manifest.partMap).filter((p) => p !== 'Root')) {
       expect(typeof (Disclosure as unknown as Record<string, unknown>)[part]).toBe('function');

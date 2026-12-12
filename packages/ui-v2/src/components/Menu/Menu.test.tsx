@@ -34,7 +34,8 @@ const Fixture = ({ onAction = () => {} }: { onAction?: (key: unknown) => void })
 
 describe('Menu (atom with parts on RAC Menu)', () => {
   it('exports the menu, its recipe and RAC MenuTrigger/SubmenuTrigger', () => {
-    expect(Object.keys(entry).sort()).toEqual(['Menu', 'MenuTrigger', 'SubmenuTrigger', 'menuVariants']);
+    // RAC's contexts for the folder are re-exported beside the compound (OD-4); they are not parts.
+    expect(Object.keys(entry).filter((name) => !name.endsWith('Context')).sort()).toEqual(['Menu', 'MenuTrigger', 'SubmenuTrigger', 'menuVariants']);
   });
 
   it('renders inline with no provider (CF-27)', () => {

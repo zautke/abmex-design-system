@@ -1,6 +1,6 @@
 import preview from '@abmex/storybook/preview';
 import { fn } from 'storybook/test';
-import { TokenFieldValue } from 'react-aria-components/TokenField';
+import { TokenFieldValue } from './index';
 import { TokenFieldInput } from '../../contract/__tests__/parts/TokenField';
 import { TokenField } from './TokenField';
 
