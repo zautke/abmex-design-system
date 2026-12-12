@@ -52,7 +52,7 @@
       "values": "HTMLAttributes | (state) => HTMLAttributes",
       "default": "undefined",
       "part": "Overlay",
-      "note": "OD-2: internally rendered backdrop"
+      "note": "OD-2: the backdrop when Modal is written alone. Modal.Overlay is the same part written by the consumer, with RAC ModalOverlay's props"
     }
   ],
   "states": {
@@ -102,7 +102,7 @@
       "CF-21": "ui package",
       "CF-26": "formParticipation=false",
       "CF-29": "field=false",
-      "CF-15": "the overlay part is rendered by Modal itself, never by the consumer"
+      "CF-15": "Modal.Overlay is written around Modal (RAC's anatomy), so it has no root to be outside of; Modal alone renders it itself"
     }
   }
 }
