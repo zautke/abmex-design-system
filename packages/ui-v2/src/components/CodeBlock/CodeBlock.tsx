@@ -34,6 +34,12 @@ declare module '../../contract/contract' {
 type PartProps = HTMLAttributes<HTMLElement> & SlotPart;
 
 export interface CodeBlockProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'>, CodeBlockOwnProps {
+  /**
+   * Classes added after the identity class `abmex-CodeBlock` and the ABMEX default
+   * classes (dropped by `unstyled`).
+   * @default 'abmex-CodeBlock'
+   */
+  className?: string;
   /** The code. */
   value: string;
   /** A Prism language name; empty or unknown highlights as plain text. @default 'text' */

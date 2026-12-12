@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 // Story-level checks over every ui-v2 story:
-// - story index: every component folder with a manifest has a story module titled
-//   ABMEX/UI-v2/<Name> with at least one story, and its manifest lists that title;
+// - story index: every component folder has a story module titled ABMEX/UI-v2/<Name>
+//   with at least one story, and its manifest (an element-less RAC re-export has none)
+//   lists that title;
 //   every hook folder has a story module titled ABMEX/UI-v2/Hooks/<hookName>;
 // - subcomponents: every part the folder's module exports (dot parts, and its other
 //   exported components) has its own story module titled ABMEX/UI-v2/<Name>/<Part>,
@@ -82,14 +83,16 @@ describe('ui-v2 story index', () => {
   for (const [area, prefix] of Object.entries(AREAS)) {
     for (const folder of readdirSync(resolve(SRC, area))) {
       const manifestPath = resolve(SRC, area, folder, `${folder}.manifest.json`);
-      if (!existsSync(manifestPath)) continue;
+      // An element-less RAC re-export has no manifest (contract section 5; manifests.test.ts checks
+      // the folder), but it has stories, and its exports are held to the same rules.
+      const hasManifest = existsSync(manifestPath);
       const title = `${prefix}${folder}`;
       const modules = storyModules.filter((m) => m.area === area && m.folder === folder);
       it(`${folder} has stories under ${title}`, () => {
         const module = modules.find((m) => m.title === title);
         expect(module?.title).toBe(title);
         expect(stories.filter((s) => s.area === area && s.title === title).length).toBeGreaterThan(0);
-        expect(JSON.parse(readFileSync(manifestPath, 'utf8')).stories).toEqual([title]);
+        if (hasManifest) expect(JSON.parse(readFileSync(manifestPath, 'utf8')).stories).toEqual([title]);
       });
       it(`${folder}: every subcomponent has a story under ${title}/`, () => {
         const entry = entryOf(area, folder);
@@ -120,6 +123,95 @@ describe('ui-v2 story index', () => {
     // A context the folder re-exports from RAC is not a part.
     expect(exportedParts('Root', { Root, RootContext: createContext(null) })).toEqual(['Root.Item']);
   });
+});
+
+// Part docs: each shim in __tests__/parts (the export a part's story documents) names the identity
+// class its part applies, as the `@default` of the `className` it redeclares (or in its description,
+// for a part that takes no className), or says that the part renders no element (or, for a React Aria
+// object re-exported unchanged, that there is no `abmex-*` identity class). The class named is checked
+// against the DOM of the part's own stories.
+const shimModules = import.meta.glob<Module>('./__tests__/parts/*.tsx', { eager: true });
+const shimSources = import.meta.glob<string>('./__tests__/parts/*.tsx', { eager: true, query: '?raw', import: 'default' });
+
+interface ShimDocs { identity: string | null; noElement: boolean }
+/** Export name -> what its shim documents: the JSDoc above the export and the props it redeclares. */
+function shimDocs(source: string): Record<string, ShimDocs> {
+  const out: Record<string, ShimDocs> = {};
+  const exports = [...source.matchAll(/^export const (\w+) = /gm)];
+  exports.forEach((match, index) => {
+    const description = source.slice(source.lastIndexOf('\n/**', match.index), match.index);
+    const body = source.slice(match.index, exports[index + 1]?.index ?? source.length).split('\n/**')[0]!;
+    const identity = /@default '(abmex-[\w-]+)'/.exec(body)?.[1] ?? /identity class `(abmex-[\w-]+)`/.exec(description)?.[1] ?? null;
+    out[match[1]!] = { identity, noElement: /renders no element|there is no `abmex-\*` identity class/.test(description) };
+  });
+  return out;
+}
+
+/** Parts whose element is not in the DOM of a story that is only rendered (jsdom, no interaction), with the reason. */
+const NOT_IN_STATIC_DOM: Record<string, string> = {
+  'ABMEX/UI-v2/ComboBox/Popover': 'the popover is closed until the ComboBox opens',
+  'ABMEX/UI-v2/ComboBox/ListBox': 'inside the closed popover',
+  'ABMEX/UI-v2/Popover/OverlayArrow': 'inside a Popover that is closed until its trigger is pressed',
+  'ABMEX/UI-v2/Tooltip/OverlayArrow': 'inside a Tooltip that is closed until its trigger is hovered or focused',
+  'ABMEX/UI-v2/Sheet/SheetContent': 'inside a Sheet that is closed until its trigger is pressed',
+  'ABMEX/UI-v2/ListBox/DropIndicator': 'RAC renders a drop indicator only during a drag',
+  'ABMEX/UI-v2/GridList/DropIndicator': 'RAC renders a drop indicator only during a drag',
+  'ABMEX/UI-v2/Table/DropIndicator': 'RAC renders a drop indicator only during a drag',
+  'ABMEX/UI-v2/Tree/DropIndicator': 'RAC renders a drop indicator only during a drag',
+  'ABMEX/UI-v2/Table/TableLoadMoreItem': 'RAC renders the loader row only while isLoading, and the story starts idle (see the story)',
+};
+
+/** What is wrong with a part's documented identity, given the classes its stories render, or null. */
+function identityProblem(title: string, docs: ShimDocs | undefined, rendered: Set<string>, absent: Record<string, string>): string | null {
+  if (!docs) return `${title}: its component is not a documented export of __tests__/parts`;
+  if (!docs.identity) return docs.noElement ? null : `${title}: names no identity class and does not say it renders no element`;
+  if (docs.noElement) return `${title}: says it renders no element and names ${docs.identity}`;
+  const found = rendered.has(docs.identity);
+  if (title in absent) return found ? `${title}: ${docs.identity} is rendered, so its NOT_IN_STATIC_DOM entry is stale` : null;
+  return found ? null : `${title}: documents ${docs.identity}, which its stories do not render`;
+}
+
+describe('ui-v2 part docs: the identity class each part documents is the one it renders', () => {
+  it('negative: a wrong class, a missing one, an unexplained one and a stale exception are reported', () => {
+    const docs = shimDocs("/**\n * `Root.Item`: an item.\n */\nexport const RootItem = Root.Item as Part<P, {\n  /**\n   * @default 'abmex-Root-Item'\n   */\n  className?: string;\n}>;\n/** `Root.Trigger`: renders no element. */\nexport const RootTrigger = T as Part<P>;\n/** `Root.Bare`: a part. */\nexport const RootBare = B as Part<P>;\n/** `Root.Picker`: takes no className; its Select carries the identity class `abmex-Root-Picker`. */\nexport const RootPicker = K as Part<P>;\n");
+    expect(docs).toEqual({
+      RootItem: { identity: 'abmex-Root-Item', noElement: false },
+      RootTrigger: { identity: null, noElement: true },
+      RootBare: { identity: null, noElement: false },
+      RootPicker: { identity: 'abmex-Root-Picker', noElement: false },
+    });
+    expect(identityProblem('X/Root/RootItem', docs.RootItem, new Set(['abmex-Root-Item']), {})).toBeNull();
+    expect(identityProblem('X/Root/RootItem', docs.RootItem, new Set(['abmex-Root-Other']), {})).toBe('X/Root/RootItem: documents abmex-Root-Item, which its stories do not render');
+    expect(identityProblem('X/Root/RootItem', docs.RootItem, new Set(), { 'X/Root/RootItem': 'closed' })).toBeNull();
+    expect(identityProblem('X/Root/RootItem', docs.RootItem, new Set(['abmex-Root-Item']), { 'X/Root/RootItem': 'closed' })).toMatch(/stale/);
+    expect(identityProblem('X/Root/RootTrigger', docs.RootTrigger, new Set(), {})).toBeNull();
+    expect(identityProblem('X/Root/RootBare', docs.RootBare, new Set(), {})).toMatch(/names no identity class/);
+    expect(identityProblem('X/Root/Gone', undefined, new Set(), {})).toMatch(/not a documented export/);
+  });
+
+  const documented = new Map<unknown, ShimDocs>();
+  for (const [path, module] of Object.entries(shimModules)) {
+    const docs = shimDocs(shimSources[path]!);
+    for (const [name, value] of Object.entries(module)) if (docs[name]) documented.set(value, docs[name]);
+  }
+  // A part's story module is one level under its root's.
+  const partModules = storyModules.filter((m) => m.area !== 'hooks' && m.title !== `${AREAS[m.area as keyof typeof AREAS]}${m.folder}`);
+  it('every NOT_IN_STATIC_DOM entry names a part story', () => {
+    expect(Object.keys(NOT_IN_STATIC_DOM).filter((title) => !partModules.some((m) => m.title === title))).toEqual([]);
+  });
+  for (const module of partModules) {
+    it(`${module.title} documents the class it renders`, async () => {
+      const rendered = new Set<string>();
+      for (const story of stories.filter((s) => s.title === module.title)) {
+        await act(async () => {
+          render(<story.Component />);
+        });
+        for (const element of document.body.querySelectorAll('[class]')) for (const token of element.classList) rendered.add(token);
+        cleanup();
+      }
+      expect(identityProblem(module.title, documented.get(module.component), rendered, NOT_IN_STATIC_DOM)).toBeNull();
+    });
+  }
 });
 
 // Hooks: one folder per hook (`hooks/<hookName>/index.ts` exporting `<hookName>`), one story

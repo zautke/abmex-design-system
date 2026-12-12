@@ -22,4 +22,11 @@ export const SheetBackdrop = Sheet.Backdrop as Part<SheetBackdropProps>;
  * `Sheet.Content` (RAC SheetContent): the scrollable content area of the sheet, a dialog
  * labelled by a Heading in the `title` slot or by `aria-label`. It renders only inside a Sheet.
  */
-export const SheetContent = Sheet.Content as Part<SheetContentProps>;
+export const SheetContent = Sheet.Content as Part<SheetContentProps, {
+  /**
+   * Classes added after the identity class `abmex-Sheet-Content` and the ABMEX default
+   * classes (dropped by `unstyled`).
+   * @default 'abmex-Sheet-Content'
+   */
+  className?: SheetContentProps['className'];
+}>;

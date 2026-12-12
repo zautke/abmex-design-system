@@ -37,6 +37,12 @@ declare module '../../contract/contract' {
 }
 
 export interface LayoutContainerProps extends HTMLAttributes<HTMLElement>, LayoutContainerOwnProps {
+  /**
+   * Classes added after the identity class `abmex-LayoutContainer` and the ABMEX default
+   * classes (dropped by `unstyled`).
+   * @default 'abmex-LayoutContainer'
+   */
+  className?: string;
   /** The element to render (structural components only, OD-1). @default 'div' */
   as?: 'div' | 'section' | 'article' | 'aside' | 'header' | 'footer' | 'main' | 'nav' | 'ul' | 'ol' | 'li' | 'form' | 'fieldset';
   ref?: Ref<HTMLElement>;

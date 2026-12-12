@@ -34,16 +34,20 @@ function Usage() {
   -j, --jobs <n>       pages checked in parallel (default 4)
   -f, --filter <text>  only stories whose id contains <text> (negative fixtures always run)
   -d, --dump <file>    write every story's Code panel snippet to <file> (JSON, id -> code)
+  -r, --report <file>  write the run's evidence to <file> (JSON: per story its snippet, problem and
+                       long-snippet reason; per Docs page its problem; the lists and the summary lines),
+                       the input of scripts/generate-codeblocks-matrix.mjs
   -h, --help           this text`);
 }
 const argv = process.argv.slice(2);
-const opts = { jobs: 4, filter: '', dump: '' };
+const opts = { jobs: 4, filter: '', dump: '', report: '' };
 for (let i = 0; i < argv.length; i++) {
   const a = argv[i];
   if (a === '-h' || a === '--help') { Usage(); process.exit(0); }
   else if (a === '-j' || a === '--jobs') opts.jobs = Number(argv[++i]);
   else if (a === '-f' || a === '--filter') opts.filter = argv[++i] ?? '';
   else if (a === '-d' || a === '--dump') opts.dump = argv[++i] ?? '';
+  else if (a === '-r' || a === '--report') opts.report = argv[++i] ?? '';
   else { Usage(); process.exit(2); }
 }
 if (!(opts.jobs > 0)) { Usage(); process.exit(2); }
@@ -127,6 +131,7 @@ test('every story in the built Storybook has controls and a code snippet', async
   const unrendered = [];
   const noCode = [];
   const snippets = {};
+  const report = { filter: opts.filter, stories: {}, docs: {} };
   const caught = [];
   const badBlocks = [];
   const caughtDocs = [];
@@ -187,6 +192,7 @@ test('every story in the built Storybook has controls and a code snippet', async
           }
           await panel.getByRole('tab', { name: /^Controls/ }).click();
         }
+        report.stories[id] = { code: snippets[id] ?? '', problem, longReason, controls: ok > 0, negative: negative.has(id) };
         if (negative.has(id)) { if (problem) caught.push(id); else noCode.push(`${id} (negative fixture passed the code check)`); }
         else if (problem) noCode.push(`${id} (${problem})`);
       }
@@ -232,6 +238,7 @@ test('every story in the built Storybook has controls and a code snippet', async
         });
         blocksChecked += blocks.length;
         const problem = (storybookBlocks ? `${storybookBlocks} code block(s) in Storybook's highlighter, not the ABMEX CodeBlock` : null) ?? blocks.map(blockProblem).find(Boolean);
+        report.docs[id] = { blocks: blocks.length, problem: problem ?? null, negative: negativeDocs.has(id) };
         if (negativeDocs.has(id)) { if (problem) caughtDocs.push(id); else badBlocks.push(`${id} (negative fixture passed the code-block check)`); }
         else if (problem) badBlocks.push(`${id} (${problem})`);
       }
@@ -242,8 +249,12 @@ test('every story in the built Storybook has controls and a code snippet', async
     server.close();
   }
   if (opts.dump) await writeFile(opts.dump, JSON.stringify(snippets, null, 2));
-  console.log(`stories: ${ids.length - negative.size}; without controls: ${noControls.length}; not rendered: ${unrendered.length}; without a code snippet: ${noCode.length}; negative fixtures caught: ${caught.length} of ${negative.size}`);
-  console.log(`docs pages: ${docsIds.length - negativeDocs.size}; code blocks checked: ${blocksChecked}; badly rendered or unformatted: ${badBlocks.length}; negative fixtures caught: ${caughtDocs.length} of ${negativeDocs.size}`);
+  const summary = [
+    `stories: ${ids.length - negative.size}; without controls: ${noControls.length}; not rendered: ${unrendered.length}; without a code snippet: ${noCode.length}; negative fixtures caught: ${caught.length} of ${negative.size}`,
+    `docs pages: ${docsIds.length - negativeDocs.size}; code blocks checked: ${blocksChecked}; badly rendered or unformatted: ${badBlocks.length}; negative fixtures caught: ${caughtDocs.length} of ${negativeDocs.size}`,
+  ];
+  if (opts.report) await writeFile(opts.report, JSON.stringify({ ...report, noControls, unrendered, noCode, badBlocks, summary }, null, 2));
+  for (const line of summary) console.log(line);
   for (const line of noCode) console.log(`  no code: ${line}`);
   for (const line of badBlocks) console.log(`  code block: ${line}`);
   for (const line of unrendered) console.log(`  not rendered: ${line}`);

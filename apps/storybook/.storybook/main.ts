@@ -109,6 +109,8 @@ export default defineMain({
         if (!file || !file.includes('node_modules')) return true;
         if (prop.parent && ['GlobalDOMEvents', 'GlobalDOMAttributes'].includes(prop.parent.name)) return false;
         const pkg = file.slice(file.lastIndexOf('node_modules/') + 'node_modules/'.length);
+        // The Virtualizer layouts (ABMEX/UI-v2/Virtualizer/<Layout>) take their options from React Stately.
+        if (pkg.startsWith('react-stately/') && prop.parent && /^(List|Grid|Waterfall)LayoutOptions$|^TableLayoutProps$/.test(prop.parent.name)) return true;
         return /^(react-aria-components|react-aria|@react-aria|@react-types)\//.test(pkg);
       },
     },
