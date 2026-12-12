@@ -19,7 +19,8 @@
     "table-row",
     "table-cell",
     "table-footer",
-    "table-load-more-item"
+    "table-load-more-item",
+    "table-drop-indicator"
   ],
   "partMap": {
     "Root": "table",
@@ -30,7 +31,8 @@
     "Row": "table-row",
     "Cell": "table-cell",
     "Footer": "table-footer",
-    "LoadMoreItem": "table-load-more-item"
+    "LoadMoreItem": "table-load-more-item",
+    "DropIndicator": "table-drop-indicator"
   },
   "focusable": "Row",
   "options": [

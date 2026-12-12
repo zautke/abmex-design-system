@@ -11,10 +11,12 @@
     "underlying": "react-aria-components/Popover"
   },
   "parts": [
-    "popover"
+    "popover",
+    "popover-arrow"
   ],
   "partMap": {
-    "Root": "popover"
+    "Root": "popover",
+    "Arrow": "popover-arrow"
   },
   "options": [
     {
@@ -87,13 +89,20 @@
       "CF-08",
       "CF-12",
       "CF-27",
-      "CF-22"
+      "CF-22",
+      "CF-15"
     ],
     "exempt": {
       "CF-21": "ui package",
       "CF-26": "formParticipation=false",
-      "CF-29": "field=false",
-      "CF-15": "atom: no parts"
+      "CF-29": "field=false"
     }
-  }
+  },
+  "errors": [
+    {
+      "code": "ABMEX_ORPHAN_PART",
+      "name": "OrphanPartError",
+      "when": "Arrow rendered outside Root"
+    }
+  ]
 }

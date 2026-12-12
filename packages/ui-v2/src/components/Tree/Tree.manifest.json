@@ -18,7 +18,8 @@
     "tree-chevron",
     "tree-section",
     "tree-header",
-    "tree-load-more-item"
+    "tree-load-more-item",
+    "tree-drop-indicator"
   ],
   "partMap": {
     "Root": "tree",
@@ -26,7 +27,8 @@
     "Chevron": "tree-chevron",
     "Section": "tree-section",
     "Header": "tree-header",
-    "LoadMoreItem": "tree-load-more-item"
+    "LoadMoreItem": "tree-load-more-item",
+    "DropIndicator": "tree-drop-indicator"
   },
   "focusable": "Item",
   "options": [

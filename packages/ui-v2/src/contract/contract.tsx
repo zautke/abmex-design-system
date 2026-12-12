@@ -6,7 +6,7 @@
 // part identity (`data-slot`), defaults for ABMEX-owned props, and a named
 // error for a part rendered outside its root.
 import clsx, { type ClassValue } from 'clsx';
-import { createContext, useContext, useMemo, type ComponentType, type CSSProperties, type ReactElement, type ReactNode } from 'react';
+import { createContext, createElement, useContext, useMemo, type ComponentType, type CSSProperties, type ReactElement, type ReactNode } from 'react';
 import { composeRenderProps } from 'react-aria-components/composeRenderProps';
 import type { ClassNameOrFunction } from 'react-aria-components';
 import { twMerge } from 'tailwind-merge';
@@ -163,6 +163,11 @@ export interface PartOptions<P> {
   preset?: Partial<P>;
   /** The part wraps a RAC component directly (it takes no `unstyled` prop; the root's applies). */
   rac?: boolean;
+  /**
+   * The element RAC renders for a part to which it forwards no DOM props (DropIndicator in
+   * ListBox, GridList and Tree): `data-slot` is then set through RAC's `render` prop, on that element.
+   */
+  element?: 'div';
 }
 
 /**
@@ -186,7 +191,14 @@ export function partOf<P extends { className?: unknown; unstyled?: boolean }>(
     const scope = usePart(part);
     const unstyled = props.unstyled ?? scope.unstyled;
     const className = partClassName(props.className as ClassNameOrFunction<unknown> | undefined, unstyled, identity, options.defaults ?? '');
-    const own = options.rac ? {} : { unstyled };
+    const own: Record<string, unknown> = options.rac ? {} : { unstyled };
+    if (options.element) {
+      const consumer = (props as { render?: (dom: object, state: unknown) => ReactElement }).render;
+      own.render = (dom: object, state: unknown) => {
+        const slotted = { ...dom, 'data-slot': dataSlot };
+        return consumer ? consumer(slotted, state) : createElement(options.element!, slotted);
+      };
+    }
     return <Inner {...options.preset} {...props} {...(options.slot ? { slot: options.slot } : {})} {...own} data-slot={dataSlot} className={className} />;
   }
   Part.displayName = `${component}.${part}`;

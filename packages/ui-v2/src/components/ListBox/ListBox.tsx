@@ -15,6 +15,7 @@ import {
   ListBoxLoadMoreItem as RACListBoxLoadMoreItem,
   type ListBoxLoadMoreItemProps as RACListBoxLoadMoreItemProps,
 } from 'react-aria-components/ListBox';
+import { DropIndicator as RACDropIndicator, type DropIndicatorProps as RACDropIndicatorProps } from 'react-aria-components/useDragAndDrop';
 import { tv } from 'tailwind-variants';
 import { composeClassName, createCompoundContext, partOf, useDefaults, type StyleContract } from '../../contract/contract';
 
@@ -28,6 +29,8 @@ export const listBoxVariants = tv({
       'focus:bg-surface-2 hover:bg-surface-2 selected:bg-primary-soft selected:text-primary-soft-fg disabled:opacity-disabled',
     ],
     section: 'flex flex-col gap-0.5',
+    // RAC renders it between items while a drag is over the list; it has no height of its own.
+    dropIndicator: 'drop-target:outline-1 drop-target:outline-offset-0 drop-target:outline-primary',
   },
 });
 const styles = listBoxVariants();
@@ -58,6 +61,10 @@ export interface ListBoxLoadMoreItemProps extends RACListBoxLoadMoreItemProps {
   ref?: Ref<HTMLDivElement>;
 }
 
+export interface ListBoxDropIndicatorProps extends RACDropIndicatorProps {
+  ref?: Ref<HTMLElement>;
+}
+
 const [Scope, usePart] = createCompoundContext<StyleContract>('ListBox');
 
 function Root<T extends object>(input: ListBoxProps<T>) {
@@ -75,4 +82,6 @@ export const ListBox = Object.assign(Root, {
   Section: partOf<ListBoxSectionProps>(usePart, 'ListBox', 'Section', RACListBoxSection, { rac: true, defaults: styles.section() }) as <T extends object>(props: ListBoxSectionProps<T>) => ReactElement,
   /** RAC's ListBoxLoadMoreItem: the sentinel that loads more items, showing its children while loading. */
   LoadMoreItem: partOf<ListBoxLoadMoreItemProps>(usePart, 'ListBox', 'LoadMoreItem', RACListBoxLoadMoreItem, { rac: true, defaults: styles.loadMoreItem() }) as (props: ListBoxLoadMoreItemProps) => ReactElement,
+  /** RAC's DropIndicator: where dragged items will land. Return it from useDragAndDrop's `renderDropIndicator`. */
+  DropIndicator: partOf<ListBoxDropIndicatorProps>(usePart, 'ListBox', 'DropIndicator', RACDropIndicator, { rac: true, element: 'div', defaults: styles.dropIndicator() }) as (props: ListBoxDropIndicatorProps) => ReactElement,
 });

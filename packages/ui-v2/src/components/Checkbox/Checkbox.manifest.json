@@ -12,11 +12,15 @@
   },
   "parts": [
     "checkbox",
-    "checkbox-box"
+    "checkbox-box",
+    "checkbox-field",
+    "checkbox-button"
   ],
   "partMap": {
     "Root": "checkbox",
-    "Box": "checkbox-box"
+    "Box": "checkbox-box",
+    "Field": "checkbox-field",
+    "Button": "checkbox-button"
   },
   "focusable": "Root",
   "options": [
@@ -61,6 +65,13 @@
       "default": "undefined",
       "part": "Box",
       "note": "OD-2: internally rendered box"
+    },
+    {
+      "prop": "slotProps.box",
+      "values": "HTMLAttributes | (state) => HTMLAttributes",
+      "default": "undefined",
+      "part": "Button",
+      "note": "OD-2: internal box, as on Root"
     }
   ],
   "states": {
@@ -106,12 +117,19 @@
       "CF-08",
       "CF-12",
       "CF-27",
-      "CF-26"
+      "CF-26",
+      "CF-15"
     ],
     "exempt": {
       "CF-21": "ui package",
-      "CF-29": "field=false",
-      "CF-15": "the box part is rendered by Checkbox itself"
+      "CF-29": "field=false"
     }
-  }
+  },
+  "errors": [
+    {
+      "code": "ABMEX_ORPHAN_PART",
+      "name": "OrphanPartError",
+      "when": "Button rendered outside Field"
+    }
+  ]
 }

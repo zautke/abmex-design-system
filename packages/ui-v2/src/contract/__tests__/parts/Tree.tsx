@@ -1,6 +1,7 @@
 // Docgen for Tree's parts (see ./docs.ts).
 import {
   Tree,
+  type TreeDropIndicatorProps,
   type TreeChevronProps,
   type TreeHeaderProps,
   type TreeItemContentProps,
@@ -22,3 +23,9 @@ export const TreeSection = Tree.Section as Part<TreeSectionProps>;
 export const TreeHeader = Tree.Header as Part<TreeHeaderProps>;
 /** `Tree.LoadMoreItem` (RAC TreeLoadMoreItem): the sentinel at the end of a Tree (or of an item's children) that calls `onLoadMore` as it scrolls into view, showing its children while `isLoading`. */
 export const TreeLoadMoreItem = Tree.LoadMoreItem as Part<TreeLoadMoreItemProps>;
+/**
+ * `Tree.DropIndicator` (RAC DropIndicator): the line between items that shows where dragged data will
+ * land. Return it from useDragAndDrop's `renderDropIndicator`, passing the `target` it is called with.
+ * RAC renders it only for the current drop target, or for every position during a keyboard drag.
+ */
+export const DropIndicator = Tree.DropIndicator as Part<TreeDropIndicatorProps>;

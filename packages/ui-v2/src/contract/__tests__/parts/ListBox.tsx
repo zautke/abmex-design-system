@@ -1,5 +1,5 @@
 // Docgen for ListBox's parts (see ./docs.ts).
-import { ListBox, type ListBoxItemProps, type ListBoxLoadMoreItemProps, type ListBoxSectionProps } from '../../../components/ListBox/ListBox';
+import { ListBox, type ListBoxDropIndicatorProps, type ListBoxItemProps, type ListBoxLoadMoreItemProps, type ListBoxSectionProps } from '../../../components/ListBox/ListBox';
 import type { Part } from './docs';
 
 /**
@@ -17,3 +17,9 @@ export const ListBoxSection = ListBox.Section as Part<ListBoxSectionProps>;
  * that calls `onLoadMore` when it scrolls into view, showing its children while `isLoading`.
  */
 export const ListBoxLoadMoreItem = ListBox.LoadMoreItem as Part<ListBoxLoadMoreItemProps>;
+/**
+ * `ListBox.DropIndicator` (RAC DropIndicator): the line between items that shows where dragged data will
+ * land. Return it from useDragAndDrop's `renderDropIndicator`, passing the `target` it is called with.
+ * RAC renders it only for the current drop target, or for every position during a keyboard drag.
+ */
+export const DropIndicator = ListBox.DropIndicator as Part<ListBoxDropIndicatorProps>;

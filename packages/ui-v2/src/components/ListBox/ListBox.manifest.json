@@ -14,13 +14,15 @@
     "list-box",
     "list-box-item",
     "list-box-section",
-    "list-box-load-more-item"
+    "list-box-load-more-item",
+    "list-box-drop-indicator"
   ],
   "partMap": {
     "Root": "list-box",
     "Item": "list-box-item",
     "Section": "list-box-section",
-    "LoadMoreItem": "list-box-load-more-item"
+    "LoadMoreItem": "list-box-load-more-item",
+    "DropIndicator": "list-box-drop-indicator"
   },
   "focusable": "Item",
   "options": [
@@ -97,7 +99,8 @@
     "--primary-soft",
     "--primary-soft-fg",
     "--radius",
-    "--opacity-disabled"
+    "--opacity-disabled",
+    "--primary"
   ],
   "stories": [
     "ABMEX/UI-v2/ListBox"

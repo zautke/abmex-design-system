@@ -20,6 +20,7 @@ import {
   TreeLoadMoreItem as RACTreeLoadMoreItem,
   type TreeLoadMoreItemProps as RACTreeLoadMoreItemProps,
 } from 'react-aria-components/Tree';
+import { DropIndicator as RACDropIndicator, type DropIndicatorProps as RACDropIndicatorProps } from 'react-aria-components/useDragAndDrop';
 import { tv } from 'tailwind-variants';
 import { composeClassName, createCompoundContext, partOf, useDefaults, type StyleContract } from '../../contract/contract';
 import { Button, type ButtonProps } from '../Button/Button';
@@ -68,6 +69,10 @@ export interface TreeLoadMoreItemProps extends RACTreeLoadMoreItemProps {
   ref?: Ref<HTMLDivElement>;
 }
 
+export interface TreeDropIndicatorProps extends RACDropIndicatorProps {
+  ref?: Ref<HTMLElement>;
+}
+
 const [Scope, usePart] = createCompoundContext<StyleContract>('Tree');
 
 function Root<T extends object>(input: TreeProps<T>) {
@@ -93,4 +98,6 @@ export const Tree = Object.assign(Root, {
   Header: partOf<TreeHeaderProps>(usePart, 'Tree', 'Header', RACTreeHeader, { rac: true, defaults: styles.header() }),
   /** RAC's TreeLoadMoreItem: the sentinel that loads more items, showing its children while loading. */
   LoadMoreItem: partOf<TreeLoadMoreItemProps>(usePart, 'Tree', 'LoadMoreItem', RACTreeLoadMoreItem, { rac: true, defaults: styles.loadMoreItem() }) as (props: TreeLoadMoreItemProps) => ReactElement,
+  /** RAC's DropIndicator: where dragged items will land. Return it from useDragAndDrop's `renderDropIndicator`. */
+  DropIndicator: partOf<TreeDropIndicatorProps>(usePart, 'Tree', 'DropIndicator', RACDropIndicator, { rac: true, element: 'div', defaults: styles.dropIndicator() }) as (props: TreeDropIndicatorProps) => ReactElement,
 });

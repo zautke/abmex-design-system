@@ -125,6 +125,15 @@ const MUTATIONS: Mutation[] = [
       'react-aria useToast keeps a toast\'s role="alert" content aria-hidden until a layout effect after mount so NVDA announces it (react-aria 3.54.0 dist/private/toast/useToast.mjs:44-66; hook stories useToast, useToastRegion)',
     matches: (d) => d.attribute === 'aria-hidden' && d.before === 'true' && d.after === null && d.element.getAttribute('role') === 'alert',
   },
+  {
+    name: 'draggable-table-ids',
+    reason:
+      'RAC Table with dragAndDropHooks: the server pass names its column headers and cells after the collection document\'s useId, not the table\'s own; the client rebuild names them after the table, so ids and generated keys change while every value keeps its shape. Upstream exception, SPEC CF-25 (react-aria-components 1.23.0 dist/private/Table.mjs; story Table/DropIndicator)',
+    matches: (d) => {
+      const shape = (value: string | null) => (value ?? '').replace(/react-aria-[_A-Za-z0-9]+/g, '#');
+      return (d.attribute === 'id' || d.attribute === 'data-key' || d.attribute === 'aria-labelledby') && !!d.element.closest('table')?.querySelector('[draggable]') && shape(d.before) === shape(d.after);
+    },
+  },
 ];
 
 /** Counted by the two id rules below, which need both trees. */

@@ -19,6 +19,7 @@ import {
   GridListLoadMoreItem as RACGridListLoadMoreItem,
   type GridListLoadMoreItemProps as RACGridListLoadMoreItemProps,
 } from 'react-aria-components/GridList';
+import { DropIndicator as RACDropIndicator, type DropIndicatorProps as RACDropIndicatorProps } from 'react-aria-components/useDragAndDrop';
 import { tv } from 'tailwind-variants';
 import { composeClassName, createCompoundContext, partOf, useDefaults, type StyleContract } from '../../contract/contract';
 import { listBoxVariants } from '../ListBox/ListBox';
@@ -60,6 +61,10 @@ export interface GridListLoadMoreItemProps extends RACGridListLoadMoreItemProps 
   ref?: Ref<HTMLDivElement>;
 }
 
+export interface GridListDropIndicatorProps extends RACDropIndicatorProps {
+  ref?: Ref<HTMLElement>;
+}
+
 const [Scope, usePart] = createCompoundContext<StyleContract>('GridList');
 
 function Root<T extends object>(input: GridListProps<T>) {
@@ -78,4 +83,6 @@ export const GridList = Object.assign(Root, {
   Header: partOf<GridListHeaderProps>(usePart, 'GridList', 'Header', RACGridListHeader, { rac: true, defaults: styles.header() }),
   /** RAC's GridListLoadMoreItem: the sentinel that loads more items, showing its children while loading. */
   LoadMoreItem: partOf<GridListLoadMoreItemProps>(usePart, 'GridList', 'LoadMoreItem', RACGridListLoadMoreItem, { rac: true, defaults: styles.loadMoreItem() }) as (props: GridListLoadMoreItemProps) => ReactElement,
+  /** RAC's DropIndicator: where dragged items will land. Return it from useDragAndDrop's `renderDropIndicator`. */
+  DropIndicator: partOf<GridListDropIndicatorProps>(usePart, 'GridList', 'DropIndicator', RACDropIndicator, { rac: true, element: 'div', defaults: styles.dropIndicator() }) as (props: GridListDropIndicatorProps) => ReactElement,
 });

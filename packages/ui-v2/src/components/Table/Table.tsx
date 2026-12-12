@@ -26,6 +26,7 @@ import {
   TableLoadMoreItem as RACTableLoadMoreItem,
   type TableLoadMoreItemProps as RACTableLoadMoreItemProps,
 } from 'react-aria-components/Table';
+import { DropIndicator as RACDropIndicator, type DropIndicatorProps as RACDropIndicatorProps } from 'react-aria-components/useDragAndDrop';
 import { tv } from 'tailwind-variants';
 import { composeClassName, createCompoundContext, partOf, useDefaults, type StyleContract } from '../../contract/contract';
 
@@ -33,6 +34,8 @@ import { composeClassName, createCompoundContext, partOf, useDefaults, type Styl
 export const tableVariants = tv({
   slots: {
     loadMoreItem: 'text-center text-sm text-fg-muted',
+    // RAC renders it between rows while a drag is over the table; it has no height of its own.
+    dropIndicator: 'drop-target:outline-1 drop-target:outline-offset-0 drop-target:outline-primary',
     root: 'w-full border-collapse text-sm text-fg outline-none',
     header: 'border-b border-border',
     column: 'relative h-8 px-2 text-start font-medium text-fg-muted outline-none allows-sorting:cursor-default',
@@ -86,6 +89,10 @@ export interface TableLoadMoreItemProps extends RACTableLoadMoreItemProps {
   ref?: Ref<HTMLTableRowElement>;
 }
 
+export interface TableDropIndicatorProps extends RACDropIndicatorProps {
+  ref?: Ref<HTMLElement>;
+}
+
 const [Scope, usePart] = createCompoundContext<StyleContract>('Table');
 
 function Root(input: TableProps) {
@@ -108,4 +115,6 @@ export const Table = Object.assign(Root, {
   Footer: partOf<TableFooterProps>(usePart, 'Table', 'Footer', RACTableFooter, { rac: true, defaults: styles.footer() }) as <T extends object>(props: TableFooterProps<T>) => ReactElement,
   /** RAC's TableLoadMoreItem: the sentinel that loads more items, showing its children while loading. */
   LoadMoreItem: partOf<TableLoadMoreItemProps>(usePart, 'Table', 'LoadMoreItem', RACTableLoadMoreItem, { rac: true, defaults: styles.loadMoreItem() }) as (props: TableLoadMoreItemProps) => ReactElement,
+  /** RAC's DropIndicator: where dragged items will land. Return it from useDragAndDrop's `renderDropIndicator`. */
+  DropIndicator: partOf<TableDropIndicatorProps>(usePart, 'Table', 'DropIndicator', RACDropIndicator, { rac: true, defaults: styles.dropIndicator() }) as (props: TableDropIndicatorProps) => ReactElement,
 });

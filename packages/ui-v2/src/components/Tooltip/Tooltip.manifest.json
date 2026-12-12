@@ -11,10 +11,12 @@
     "underlying": "react-aria-components/Tooltip"
   },
   "parts": [
-    "tooltip"
+    "tooltip",
+    "tooltip-arrow"
   ],
   "partMap": {
-    "Root": "tooltip"
+    "Root": "tooltip",
+    "Arrow": "tooltip-arrow"
   },
   "options": [
     {
@@ -86,13 +88,20 @@
       "CF-08",
       "CF-12",
       "CF-27",
-      "CF-22"
+      "CF-22",
+      "CF-15"
     ],
     "exempt": {
       "CF-21": "ui package",
       "CF-26": "formParticipation=false",
-      "CF-29": "field=false",
-      "CF-15": "atom: no parts"
+      "CF-29": "field=false"
     }
-  }
+  },
+  "errors": [
+    {
+      "code": "ABMEX_ORPHAN_PART",
+      "name": "OrphanPartError",
+      "when": "Arrow rendered outside Root"
+    }
+  ]
 }
