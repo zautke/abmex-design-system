@@ -48,7 +48,7 @@ declare module '../../contract/contract' {
   interface ComponentDefaults { Select?: SelectOwnProps }
 }
 
-export interface SelectProps<T extends object = object, M extends SelectMode = 'single'> extends RACSelectProps<T, M>, SelectOwnProps {
+export interface SelectProps<T = object, M extends SelectMode = 'single'> extends RACSelectProps<T, M>, SelectOwnProps {
   /**
    * Classes added after the identity class `abmex-Select` and the ABMEX default
    * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
@@ -59,15 +59,15 @@ export interface SelectProps<T extends object = object, M extends SelectMode = '
 }
 export type SelectLabelProps = LabelProps;
 export type SelectTriggerProps = ButtonProps;
-export interface SelectValueProps<T extends object = object> extends RACSelectValueProps<T> {
+export interface SelectValueProps<T = object> extends RACSelectValueProps<T> {
   ref?: Ref<HTMLSpanElement>;
 }
 export interface SelectIndicatorProps extends HTMLAttributes<HTMLSpanElement> {
   ref?: Ref<HTMLSpanElement>;
 }
 export type SelectPopoverProps = PopoverProps;
-export type SelectListBoxProps<T extends object = object> = ListBoxProps<T>;
-export type SelectDescriptionProps = Omit<TextProps, 'slot'>;
+export type SelectListBoxProps<T = object> = ListBoxProps<T>;
+export type SelectDescriptionProps = TextProps;
 export type SelectFieldErrorProps = FieldErrorProps;
 
 /** RAC Select's selection modes. */
@@ -75,7 +75,7 @@ type SelectMode = 'single' | 'multiple';
 
 const [Scope, usePart] = createCompoundContext<StyleContract>('Select');
 
-function Root<T extends object, M extends SelectMode = 'single'>(input: SelectProps<T, M>) {
+function Root<T, M extends SelectMode = 'single'>(input: SelectProps<T, M>) {
   const { unstyled, className, ...props } = useDefaults('Select', input);
   return (
     <Scope value={{ unstyled }}>
@@ -109,10 +109,10 @@ function Indicator({ className, children, ...props }: SelectIndicatorProps) {
 export const Select = Object.assign(Root, {
   Label: partOf<SelectLabelProps>(usePart, 'Select', 'Label', Label, { defaults: styles.label() }),
   Trigger: partOf<SelectTriggerProps>(usePart, 'Select', 'Trigger', Button, { preset: { variant: 'outline' }, defaults: styles.trigger() }),
-  Value: partOf<SelectValueProps>(usePart, 'Select', 'Value', RACSelectValue, { rac: true, defaults: styles.value() }) as <T extends object>(props: SelectValueProps<T>) => ReactElement,
+  Value: partOf<SelectValueProps>(usePart, 'Select', 'Value', RACSelectValue, { rac: true, defaults: styles.value() }) as <T>(props: SelectValueProps<T>) => ReactElement,
   Indicator,
   Popover: partOf<SelectPopoverProps>(usePart, 'Select', 'Popover', Popover, { defaults: styles.popover() }),
-  ListBox: partOf<SelectListBoxProps>(usePart, 'Select', 'ListBox', ListBox, { defaults: styles.listBox() }) as <T extends object>(props: SelectListBoxProps<T>) => ReactElement,
+  ListBox: partOf<SelectListBoxProps>(usePart, 'Select', 'ListBox', ListBox, { defaults: styles.listBox() }) as <T>(props: SelectListBoxProps<T>) => ReactElement,
   Description: partOf<SelectDescriptionProps>(usePart, 'Select', 'Description', Text as (props: SelectDescriptionProps) => ReactElement, {
     slot: 'description',
     preset: { tone: 'muted' },

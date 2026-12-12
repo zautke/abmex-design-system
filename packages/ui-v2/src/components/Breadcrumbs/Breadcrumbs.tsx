@@ -27,7 +27,7 @@ declare module '../../contract/contract' {
   interface ComponentDefaults { Breadcrumbs?: BreadcrumbsOwnProps }
 }
 
-export interface BreadcrumbsProps<T extends object = object> extends RACBreadcrumbsProps<T>, BreadcrumbsOwnProps {
+export interface BreadcrumbsProps<T = object> extends RACBreadcrumbsProps<T>, BreadcrumbsOwnProps {
   /**
    * Classes added after the identity class `abmex-Breadcrumbs` and the ABMEX default
    * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
@@ -42,7 +42,7 @@ export interface BreadcrumbsItemProps extends RACBreadcrumbProps {
 
 const [Scope, usePart] = createCompoundContext<StyleContract>('Breadcrumbs');
 
-function Root<T extends object>(input: BreadcrumbsProps<T>) {
+function Root<T>(input: BreadcrumbsProps<T>) {
   const { unstyled, className, ...props } = useDefaults('Breadcrumbs', input);
   return (
     <Scope value={{ unstyled }}>

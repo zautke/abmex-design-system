@@ -6,8 +6,9 @@
 //
 // Parts: Label, Group, Input (DateInput), Button, Popover, Dialog, Calendar,
 // Description, FieldError.
-import type { Ref } from 'react';
+import type { ReactElement, Ref } from 'react';
 import type { DateValue } from 'react-aria-components';
+import type { CalendarSelectionMode } from 'react-aria-components/Calendar';
 import { DatePicker as RACDatePicker, type DatePickerProps as RACDatePickerProps, type DatePickerRenderProps } from 'react-aria-components/DatePicker';
 import { tv } from 'tailwind-variants';
 import { composeClassName, createCompoundContext, partOf, useDefaults, type StyleContract } from '../../contract/contract';
@@ -61,5 +62,6 @@ export const DatePicker = Object.assign(Root, {
   Button: partOf<ButtonProps>(usePart, 'DatePicker', 'Button', Button, { preset: { variant: 'ghost', size: 'sm' }, defaults: styles.button() }),
   Popover: partOf<PopoverProps>(usePart, 'DatePicker', 'Popover', Popover),
   Dialog: partOf<DialogProps>(usePart, 'DatePicker', 'Dialog', Dialog, { defaults: styles.dialog() }),
-  Calendar: partOf<CalendarProps>(usePart, 'DatePicker', 'Calendar', Calendar),
+  /** The ABMEX Calendar, with RAC Calendar's type parameters (value type and selection mode). */
+  Calendar: partOf<CalendarProps>(usePart, 'DatePicker', 'Calendar', Calendar) as <T extends DateValue, M extends CalendarSelectionMode = 'single'>(props: CalendarProps<T, M>) => ReactElement,
 });

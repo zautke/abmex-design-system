@@ -38,7 +38,7 @@ export interface SearchFieldProps extends RACSearchFieldProps, SearchFieldOwnPro
 export type SearchFieldLabelProps = LabelProps;
 export type SearchFieldInputProps = InputProps;
 export type SearchFieldButtonProps = ButtonProps;
-export type SearchFieldDescriptionProps = Omit<TextProps, 'slot'>;
+export type SearchFieldDescriptionProps = TextProps;
 export type SearchFieldFieldErrorProps = FieldErrorProps;
 
 const [Scope, usePart] = createCompoundContext<StyleContract>('SearchField');

@@ -61,28 +61,28 @@ export interface TableProps extends RACTableProps, TableOwnProps {
    * @default 'abmex-Table'
    */
   className?: RACTableProps['className'];
-  ref?: Ref<HTMLTableElement>;
+  ref?: Ref<HTMLTableElement | HTMLDivElement>;
 }
-export interface TableHeaderProps<T extends object = object> extends RACTableHeaderProps<T> {
-  ref?: Ref<HTMLTableSectionElement>;
+export interface TableHeaderProps<T = object> extends RACTableHeaderProps<T> {
+  ref?: Ref<HTMLTableSectionElement | HTMLDivElement>;
 }
 export interface TableColumnProps extends RACColumnProps {
-  ref?: Ref<HTMLTableCellElement>;
+  ref?: Ref<HTMLTableCellElement | HTMLDivElement>;
 }
 export interface TableColumnResizerProps extends RACColumnResizerProps {
   ref?: Ref<HTMLDivElement>;
 }
-export interface TableBodyProps<T extends object = object> extends RACTableBodyProps<T> {
-  ref?: Ref<HTMLTableSectionElement>;
+export interface TableBodyProps<T = object> extends RACTableBodyProps<T> {
+  ref?: Ref<HTMLTableSectionElement | HTMLDivElement>;
 }
-export interface TableRowProps<T extends object = object> extends RACRowProps<T> {
-  ref?: Ref<HTMLTableRowElement>;
+export interface TableRowProps<T = object> extends RACRowProps<T> {
+  ref?: Ref<HTMLTableRowElement | HTMLDivElement>;
 }
 export interface TableCellProps extends RACCellProps {
-  ref?: Ref<HTMLTableCellElement>;
+  ref?: Ref<HTMLTableCellElement | HTMLDivElement>;
 }
-export interface TableFooterProps<T extends object = object> extends RACTableFooterProps<T> {
-  ref?: Ref<HTMLTableSectionElement>;
+export interface TableFooterProps<T = object> extends RACTableFooterProps<T> {
+  ref?: Ref<HTMLTableSectionElement | HTMLDivElement>;
 }
 
 export interface TableLoadMoreItemProps extends RACTableLoadMoreItemProps {
@@ -106,13 +106,13 @@ function Root(input: TableProps) {
 
 /** `Table` (root) with `.Header`, `.Column`, `.ColumnResizer`, `.Body`, `.Row`, `.Cell`, `.Footer`. Collection parts keep RAC's item type parameter. */
 export const Table = Object.assign(Root, {
-  Header: partOf<TableHeaderProps>(usePart, 'Table', 'Header', RACTableHeader, { rac: true, defaults: styles.header() }) as <T extends object>(props: TableHeaderProps<T>) => ReactElement,
+  Header: partOf<TableHeaderProps>(usePart, 'Table', 'Header', RACTableHeader, { rac: true, defaults: styles.header() }) as <T>(props: TableHeaderProps<T>) => ReactElement,
   Column: partOf<TableColumnProps>(usePart, 'Table', 'Column', RACColumn, { rac: true, defaults: styles.column() }),
   ColumnResizer: partOf<TableColumnResizerProps>(usePart, 'Table', 'ColumnResizer', RACColumnResizer, { rac: true, defaults: styles.columnResizer() }),
-  Body: partOf<TableBodyProps>(usePart, 'Table', 'Body', RACTableBody, { rac: true, defaults: styles.body() }) as <T extends object>(props: TableBodyProps<T>) => ReactElement,
-  Row: partOf<TableRowProps>(usePart, 'Table', 'Row', RACRow, { rac: true, defaults: styles.row() }) as <T extends object>(props: TableRowProps<T>) => ReactElement,
+  Body: partOf<TableBodyProps>(usePart, 'Table', 'Body', RACTableBody, { rac: true, defaults: styles.body() }) as <T>(props: TableBodyProps<T>) => ReactElement,
+  Row: partOf<TableRowProps>(usePart, 'Table', 'Row', RACRow, { rac: true, defaults: styles.row() }) as <T>(props: TableRowProps<T>) => ReactElement,
   Cell: partOf<TableCellProps>(usePart, 'Table', 'Cell', RACCell, { rac: true, defaults: styles.cell() }),
-  Footer: partOf<TableFooterProps>(usePart, 'Table', 'Footer', RACTableFooter, { rac: true, defaults: styles.footer() }) as <T extends object>(props: TableFooterProps<T>) => ReactElement,
+  Footer: partOf<TableFooterProps>(usePart, 'Table', 'Footer', RACTableFooter, { rac: true, defaults: styles.footer() }) as <T>(props: TableFooterProps<T>) => ReactElement,
   /** RAC's TableLoadMoreItem: the sentinel that loads more items, showing its children while loading. */
   LoadMoreItem: partOf<TableLoadMoreItemProps>(usePart, 'Table', 'LoadMoreItem', RACTableLoadMoreItem, { rac: true, defaults: styles.loadMoreItem() }) as (props: TableLoadMoreItemProps) => ReactElement,
   /** RAC's DropIndicator: where dragged items will land. Return it from useDragAndDrop's `renderDropIndicator`. */

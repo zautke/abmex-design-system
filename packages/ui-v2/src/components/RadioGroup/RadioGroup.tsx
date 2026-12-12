@@ -80,7 +80,7 @@ export interface RadioGroupRadioButtonProps extends RACRadioButtonProps {
   /** The internally rendered mark: an object or a function of RAC's radio render state (OD-2). */
   slotProps?: RadioGroupRadioProps['slotProps'];
 }
-export type RadioGroupDescriptionProps = Omit<TextProps, 'slot'>;
+export type RadioGroupDescriptionProps = TextProps;
 export type RadioGroupFieldErrorProps = FieldErrorProps;
 
 const [Scope, usePart] = createCompoundContext<StyleContract>('RadioGroup');

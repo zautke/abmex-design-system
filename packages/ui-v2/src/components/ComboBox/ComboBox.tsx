@@ -49,7 +49,7 @@ declare module '../../contract/contract' {
 /** RAC ComboBox's selection modes. */
 type ComboBoxMode = 'single' | 'multiple';
 
-export interface ComboBoxProps<T extends object = object, M extends ComboBoxMode = 'single'> extends RACComboBoxProps<T, M>, ComboBoxOwnProps {
+export interface ComboBoxProps<T = object, M extends ComboBoxMode = 'single'> extends RACComboBoxProps<T, M>, ComboBoxOwnProps {
   /**
    * Classes added after the identity class `abmex-ComboBox` and the ABMEX default
    * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
@@ -61,17 +61,17 @@ export interface ComboBoxProps<T extends object = object, M extends ComboBoxMode
 export type ComboBoxLabelProps = LabelProps;
 export type ComboBoxInputProps = InputProps;
 export type ComboBoxButtonProps = ButtonProps;
-export interface ComboBoxValueProps<T extends object = object> extends RACComboBoxValueProps<T> {
+export interface ComboBoxValueProps<T = object> extends RACComboBoxValueProps<T> {
   ref?: Ref<HTMLDivElement>;
 }
 export type ComboBoxPopoverProps = PopoverProps;
-export type ComboBoxListBoxProps<T extends object = object> = ListBoxProps<T>;
-export type ComboBoxDescriptionProps = Omit<TextProps, 'slot'>;
+export type ComboBoxListBoxProps<T = object> = ListBoxProps<T>;
+export type ComboBoxDescriptionProps = TextProps;
 export type ComboBoxFieldErrorProps = FieldErrorProps;
 
 const [Scope, usePart] = createCompoundContext<StyleContract>('ComboBox');
 
-function Root<T extends object, M extends ComboBoxMode = 'single'>(input: ComboBoxProps<T, M>) {
+function Root<T, M extends ComboBoxMode = 'single'>(input: ComboBoxProps<T, M>) {
   const { unstyled, className, ...props } = useDefaults('ComboBox', input);
   return (
     <Scope value={{ unstyled }}>
@@ -85,9 +85,9 @@ export const ComboBox = Object.assign(Root, {
   Label: partOf<ComboBoxLabelProps>(usePart, 'ComboBox', 'Label', Label),
   Input: partOf<ComboBoxInputProps>(usePart, 'ComboBox', 'Input', Input),
   Button: partOf<ComboBoxButtonProps>(usePart, 'ComboBox', 'Button', Button, { preset: { variant: 'ghost', size: 'sm' } }),
-  Value: partOf<ComboBoxValueProps>(usePart, 'ComboBox', 'Value', RACComboBoxValue, { rac: true, defaults: styles.value() }) as <T extends object>(props: ComboBoxValueProps<T>) => ReactElement,
+  Value: partOf<ComboBoxValueProps>(usePart, 'ComboBox', 'Value', RACComboBoxValue, { rac: true, defaults: styles.value() }) as <T>(props: ComboBoxValueProps<T>) => ReactElement,
   Popover: partOf<ComboBoxPopoverProps>(usePart, 'ComboBox', 'Popover', Popover, { defaults: styles.popover() }),
-  ListBox: partOf<ComboBoxListBoxProps>(usePart, 'ComboBox', 'ListBox', ListBox) as <T extends object>(props: ComboBoxListBoxProps<T>) => ReactElement,
+  ListBox: partOf<ComboBoxListBoxProps>(usePart, 'ComboBox', 'ListBox', ListBox) as <T>(props: ComboBoxListBoxProps<T>) => ReactElement,
   Description: partOf<ComboBoxDescriptionProps>(usePart, 'ComboBox', 'Description', Text as (props: ComboBoxDescriptionProps) => ReactElement, {
     slot: 'description',
     preset: { tone: 'muted' },

@@ -44,7 +44,7 @@ declare module '../../contract/contract' {
   interface ComponentDefaults { Tree?: TreeOwnProps }
 }
 
-export interface TreeProps<T extends object = object> extends RACTreeProps<T>, TreeOwnProps {
+export interface TreeProps<T = object> extends RACTreeProps<T>, TreeOwnProps {
   /**
    * Classes added after the identity class `abmex-Tree` and the ABMEX default
    * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
@@ -53,17 +53,20 @@ export interface TreeProps<T extends object = object> extends RACTreeProps<T>, T
   className?: RACTreeProps<T>['className'];
   ref?: Ref<HTMLDivElement>;
 }
-export interface TreeItemProps<T extends object = object> extends RACTreeItemProps<T> {
+export interface TreeItemProps<T = object> extends RACTreeItemProps<T> {
   ref?: Ref<HTMLDivElement>;
 }
-export type TreeItemContentProps = RACTreeItemContentProps;
-export interface TreeSectionProps<T extends object = object> extends RACTreeSectionProps<T> {
+export interface TreeItemContentProps extends RACTreeItemContentProps {
+  /** RAC types the ref as `Element`: TreeItemContent renders no element of its own. */
+  ref?: Ref<Element>;
+}
+export interface TreeSectionProps<T = object> extends RACTreeSectionProps<T> {
   ref?: Ref<HTMLDivElement>;
 }
 export interface TreeHeaderProps extends RACTreeHeaderProps {
   ref?: Ref<HTMLDivElement>;
 }
-export type TreeChevronProps = Omit<ButtonProps, 'slot'>;
+export type TreeChevronProps = ButtonProps;
 
 export interface TreeLoadMoreItemProps extends RACTreeLoadMoreItemProps {
   ref?: Ref<HTMLDivElement>;
@@ -75,7 +78,7 @@ export interface TreeDropIndicatorProps extends RACDropIndicatorProps {
 
 const [Scope, usePart] = createCompoundContext<StyleContract>('Tree');
 
-function Root<T extends object>(input: TreeProps<T>) {
+function Root<T>(input: TreeProps<T>) {
   const { unstyled, className, ...props } = useDefaults('Tree', input);
   return (
     <Scope value={{ unstyled }}>
@@ -86,7 +89,7 @@ function Root<T extends object>(input: TreeProps<T>) {
 
 /** `Tree` (root) with `.Item`, `.ItemContent`, `.Chevron`, `.Section`, `.Header`. */
 export const Tree = Object.assign(Root, {
-  Item: partOf<TreeItemProps>(usePart, 'Tree', 'Item', RACTreeItem, { rac: true, defaults: styles.item() }) as <T extends object>(props: TreeItemProps<T>) => ReactElement,
+  Item: partOf<TreeItemProps>(usePart, 'Tree', 'Item', RACTreeItem, { rac: true, defaults: styles.item() }) as <T>(props: TreeItemProps<T>) => ReactElement,
   /** RAC's TreeItemContent, unchanged: it renders no element of its own (contract section 5). */
   ItemContent: RACTreeItemContent as (props: TreeItemContentProps) => ReactElement,
   Chevron: partOf<TreeChevronProps>(usePart, 'Tree', 'Chevron', Button as (props: TreeChevronProps) => ReactElement, {
@@ -94,7 +97,7 @@ export const Tree = Object.assign(Root, {
     preset: { variant: 'ghost', size: 'sm' },
     defaults: styles.chevron(),
   }),
-  Section: partOf<TreeSectionProps>(usePart, 'Tree', 'Section', RACTreeSection, { rac: true, defaults: styles.section() }) as <T extends object>(props: TreeSectionProps<T>) => ReactElement,
+  Section: partOf<TreeSectionProps>(usePart, 'Tree', 'Section', RACTreeSection, { rac: true, defaults: styles.section() }) as <T>(props: TreeSectionProps<T>) => ReactElement,
   Header: partOf<TreeHeaderProps>(usePart, 'Tree', 'Header', RACTreeHeader, { rac: true, defaults: styles.header() }),
   /** RAC's TreeLoadMoreItem: the sentinel that loads more items, showing its children while loading. */
   LoadMoreItem: partOf<TreeLoadMoreItemProps>(usePart, 'Tree', 'LoadMoreItem', RACTreeLoadMoreItem, { rac: true, defaults: styles.loadMoreItem() }) as (props: TreeLoadMoreItemProps) => ReactElement,

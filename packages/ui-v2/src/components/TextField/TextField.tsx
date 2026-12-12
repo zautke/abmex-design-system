@@ -40,7 +40,7 @@ export interface TextFieldProps extends RACTextFieldProps, TextFieldOwnProps {
 export type TextFieldLabelProps = LabelProps;
 export type TextFieldInputProps = InputProps;
 export type TextFieldTextAreaProps = TextAreaProps;
-export type TextFieldDescriptionProps = Omit<TextProps, 'slot'>;
+export type TextFieldDescriptionProps = TextProps;
 export type TextFieldFieldErrorProps = FieldErrorProps;
 
 const [Scope, usePart] = createCompoundContext<StyleContract>('TextField');

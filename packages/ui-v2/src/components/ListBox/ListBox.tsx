@@ -41,7 +41,7 @@ declare module '../../contract/contract' {
   interface ComponentDefaults { ListBox?: ListBoxOwnProps }
 }
 
-export interface ListBoxProps<T extends object = object> extends RACListBoxProps<T>, ListBoxOwnProps {
+export interface ListBoxProps<T = object> extends RACListBoxProps<T>, ListBoxOwnProps {
   /**
    * Classes added after the identity class `abmex-ListBox` and the ABMEX default
    * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
@@ -50,10 +50,10 @@ export interface ListBoxProps<T extends object = object> extends RACListBoxProps
   className?: RACListBoxProps<T>['className'];
   ref?: Ref<HTMLDivElement>;
 }
-export interface ListBoxItemProps<T extends object = object> extends RACListBoxItemProps<T> {
+export interface ListBoxItemProps<T = object> extends RACListBoxItemProps<T> {
   ref?: Ref<HTMLDivElement>;
 }
-export interface ListBoxSectionProps<T extends object = object> extends RACListBoxSectionProps<T> {
+export interface ListBoxSectionProps<T = object> extends RACListBoxSectionProps<T> {
   ref?: Ref<HTMLElement>;
 }
 
@@ -67,7 +67,7 @@ export interface ListBoxDropIndicatorProps extends RACDropIndicatorProps {
 
 const [Scope, usePart] = createCompoundContext<StyleContract>('ListBox');
 
-function Root<T extends object>(input: ListBoxProps<T>) {
+function Root<T>(input: ListBoxProps<T>) {
   const { unstyled, className, ...props } = useDefaults('ListBox', input);
   return (
     <Scope value={{ unstyled }}>
@@ -78,8 +78,8 @@ function Root<T extends object>(input: ListBoxProps<T>) {
 
 /** `ListBox` (root) with `.Item` and `.Section`. Collection parts keep RAC's item type parameter. */
 export const ListBox = Object.assign(Root, {
-  Item: partOf<ListBoxItemProps>(usePart, 'ListBox', 'Item', RACListBoxItem, { rac: true, defaults: styles.item() }) as <T extends object>(props: ListBoxItemProps<T>) => ReactElement,
-  Section: partOf<ListBoxSectionProps>(usePart, 'ListBox', 'Section', RACListBoxSection, { rac: true, defaults: styles.section() }) as <T extends object>(props: ListBoxSectionProps<T>) => ReactElement,
+  Item: partOf<ListBoxItemProps>(usePart, 'ListBox', 'Item', RACListBoxItem, { rac: true, defaults: styles.item() }) as <T>(props: ListBoxItemProps<T>) => ReactElement,
+  Section: partOf<ListBoxSectionProps>(usePart, 'ListBox', 'Section', RACListBoxSection, { rac: true, defaults: styles.section() }) as <T>(props: ListBoxSectionProps<T>) => ReactElement,
   /** RAC's ListBoxLoadMoreItem: the sentinel that loads more items, showing its children while loading. */
   LoadMoreItem: partOf<ListBoxLoadMoreItemProps>(usePart, 'ListBox', 'LoadMoreItem', RACListBoxLoadMoreItem, { rac: true, defaults: styles.loadMoreItem() }) as (props: ListBoxLoadMoreItemProps) => ReactElement,
   /** RAC's DropIndicator: where dragged items will land. Return it from useDragAndDrop's `renderDropIndicator`. */

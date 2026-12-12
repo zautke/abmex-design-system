@@ -1,6 +1,7 @@
-import type { HTMLAttributes } from 'react';
+import { createElement, type HTMLAttributes } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import { mergeSlotProps } from './contract';
+import { mergeSlotProps, partOf } from './contract';
 
 describe('mergeSlotProps (OD-2, MUI model)', () => {
   const own: HTMLAttributes<HTMLSpanElement> = { className: 'h-4 text-fg', style: { opacity: 1, color: 'red' }, title: 'own', role: 'img' };
@@ -22,5 +23,18 @@ describe('mergeSlotProps (OD-2, MUI model)', () => {
     const slot = ({ isSelected }: { isSelected: boolean }): HTMLAttributes<HTMLSpanElement> => ({ title: isSelected ? 'on' : 'off' });
     const merged = mergeSlotProps(own, slot, { isSelected: true });
     expect(merged.title).toBe('on');
+  });
+});
+
+describe('partOf: a preset RAC slot is a default (audit G8)', () => {
+  const Probe = (props: { slot?: string | null; className?: unknown }) => createElement('i', { 'data-got': String(props.slot) });
+  const Part = partOf(() => ({}), 'Root', 'Close', Probe, { slot: 'close' });
+  const got = (props: { slot?: string | null }) => renderToStaticMarkup(createElement(Part, props));
+
+  it('applies the preset when the consumer passes none, and the consumer\'s slot (or null, RAC\'s opt-out) when given', () => {
+    expect(got({})).toContain('data-got="close"');
+    expect(got({ slot: undefined })).toContain('data-got="close"');
+    expect(got({ slot: 'dismiss' })).toContain('data-got="dismiss"');
+    expect(got({ slot: null })).toContain('data-got="null"');
   });
 });

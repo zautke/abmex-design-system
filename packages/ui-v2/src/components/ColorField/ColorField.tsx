@@ -32,7 +32,7 @@ export interface ColorFieldProps extends RACColorFieldProps, ColorFieldOwnProps 
   className?: RACColorFieldProps['className'];
   ref?: Ref<HTMLDivElement>;
 }
-export type ColorFieldDescriptionProps = Omit<TextProps, 'slot'>;
+export type ColorFieldDescriptionProps = TextProps;
 
 const [Scope, usePart] = createCompoundContext<StyleContract>('ColorField');
 

@@ -50,8 +50,8 @@ export interface NumberFieldProps extends RACNumberFieldProps, NumberFieldOwnPro
 export type NumberFieldLabelProps = LabelProps;
 export type NumberFieldGroupProps = GroupProps;
 export type NumberFieldInputProps = InputProps;
-export type NumberFieldStepperProps = Omit<ButtonProps, 'slot'>;
-export type NumberFieldDescriptionProps = Omit<TextProps, 'slot'>;
+export type NumberFieldStepperProps = ButtonProps;
+export type NumberFieldDescriptionProps = TextProps;
 export type NumberFieldFieldErrorProps = FieldErrorProps;
 
 const [Scope, usePart] = createCompoundContext<StyleContract>('NumberField');
