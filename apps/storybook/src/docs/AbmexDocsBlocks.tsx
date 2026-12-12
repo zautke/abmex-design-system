@@ -87,13 +87,22 @@ function fenceLanguage(className: unknown, children: ReactNode): string | null {
   return typeof children === 'string' && /[\n\r]/.test(children) ? 'text' : null;
 }
 
-/** `code`: a fence becomes the ABMEX CodeBlock (as written: fences are hand-made); inline code stays `<code>`. */
+/** Fence languages Prettier formats (formatSnippet's parser reads JavaScript, TypeScript and JSX). */
+const formatted = /^(jsx|tsx|js|ts|javascript|typescript)$/;
+
+/**
+ * `code`: a fence becomes the ABMEX CodeBlock; inline code stays `<code>`. A JavaScript or TypeScript fence is
+ * formatted like every other snippet (a fence Prettier cannot parse shows as written); other languages show as written.
+ */
 export function AbmexCode({ className, children, ...rest }: HTMLAttributes<HTMLElement>) {
   const language = fenceLanguage(className, children);
+  const text = String(children).replace(/\n$/, '');
+  const format = language !== null && formatted.test(language);
+  const value = useFormatted(format ? text : undefined);
   if (language === null) return <code className={className} {...rest}>{children}</code>;
   return (
     <span className="sb-unstyled block">
-      <CodeBlock value={String(children).replace(/\n$/, '')} language={language} />
+      <CodeBlock value={format ? value : text} language={language} />
     </span>
   );
 }

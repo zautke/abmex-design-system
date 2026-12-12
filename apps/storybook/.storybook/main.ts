@@ -37,6 +37,24 @@ const kitLayer: Plugin = {
   },
 };
 
+// A hook story's Code panel shows the harness function that calls the hook
+// (`import source from '../_harness/x.tsx?raw'`, cut by `partSource`). The panel
+// shows an explicit `docs.source.code` as given, past any transform, so the raw
+// module is formatted here, at build time, with the options formatSnippet uses.
+const harnessRaw = /[\\/]hooks[\\/]_harness[\\/][^\\/]+\.tsx\?raw$/;
+const harnessSource: Plugin = {
+  name: 'abmex-harness-source',
+  enforce: 'pre',
+  async load(id) {
+    if (!harnessRaw.test(id)) return null;
+    const file = id.slice(0, id.indexOf('?'));
+    this.addWatchFile(file);
+    const { format } = await import('prettier');
+    const code = await format(readFileSync(file, 'utf8'), { parser: 'babel-ts', singleQuote: true, printWidth: 80 });
+    return `export default ${JSON.stringify(code)}`;
+  },
+};
+
 // Each ui-v2 root lists its subcomponents (ABMEX/UI-v2/<Root>/<Part>) after its own
 // docs and stories, in composition order, from the list the story-index test checks.
 // The sort needs every root named to order one root's children, so the roots are
@@ -117,7 +135,7 @@ export default defineMain({
     const tailwindcss = (await import('@tailwindcss/vite')).default;
     const local = (path: string) => `${repo}/${path}`;
     return mergeConfig(config, {
-      plugins: [tailwindcss(), kitLayer],
+      plugins: [tailwindcss(), kitLayer, harnessSource],
       resolve: {
         dedupe: ['react', 'react-dom'],
         alias: [

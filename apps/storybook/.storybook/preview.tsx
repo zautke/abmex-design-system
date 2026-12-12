@@ -2,6 +2,7 @@ import { definePreview, type Decorator } from '@storybook/react-vite';
 import addonA11y from '@storybook/addon-a11y';
 import addonDocs from '@storybook/addon-docs';
 import addonThemes, { withThemeByDataAttribute } from '@storybook/addon-themes';
+import { emitTransformCode, useEffect } from 'storybook/preview-api';
 import * as RAC from 'react-aria-components';
 import * as Stately from 'react-stately';
 
@@ -38,6 +39,24 @@ const withFamily: Decorator = (Story, context) => {
   return <Story />;
 };
 
+// `docs.source.transform` runs only on a snippet the preview emits, and the React
+// renderer emits one only for live JSX (a story whose render takes args). A story
+// shown as its own source (a render function without args, `type: 'code'`) emits
+// nothing, so the Code panel fell back to `originalSource` exactly as written,
+// long lines included. Emit that source through the transform, so the Code panel
+// shows it formatted. A story with an explicit `source.code` is left alone: the
+// panel always shows that string (hook stories get theirs formatted at build
+// time, see `harnessSource` in main.ts).
+const withFormattedSource: Decorator = (Story, context) => {
+  const source = context.parameters.docs?.source as { code?: string; type?: string; originalSource?: string } | undefined;
+  const isStatic = source?.type !== 'dynamic' && !source?.code && (source?.type === 'code' || !context.parameters.__isArgsStory);
+  const code = isStatic ? source?.originalSource : undefined;
+  useEffect(() => {
+    if (code) void emitTransformCode(code, context);
+  }, [code, context.id]);
+  return <Story />;
+};
+
 export default definePreview({
   addons: [addonDocs(), addonThemes(), addonA11y()],
   // Every story file gets a Docs page; its props table and controls come from
@@ -59,6 +78,7 @@ export default definePreview({
   },
   initialGlobals: { family: 'phosphor' },
   decorators: [
+    withFormattedSource,
     withFamily,
     withThemeByDataAttribute({
       themes: { dark: 'dark', light: 'light' },
