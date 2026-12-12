@@ -14,6 +14,7 @@ import {
   Provider,
   useContextProps,
 } from 'react-aria-components'; // AUDIT-MERGE: import from @abmex/ui-v2
+import { ComponentDefaultsProvider } from '../../../../packages/ui-v2/src/contract/contract';
 import { Button } from '../../../../packages/ui-v2/src/components/Button';
 import { Dialog, DialogTrigger } from '../../../../packages/ui-v2/src/components/Dialog';
 import { Link } from '../../../../packages/ui-v2/src/components/Link';
@@ -151,5 +152,19 @@ export function ContextPropsExample() {
       <CaptionLabel>Project name</CaptionLabel>
       <TextField.Input />
     </TextField>
+  );
+}
+
+export function DefaultsExample() {
+  return (
+    <ComponentDefaultsProvider
+      defaults={{ Button: { variant: 'outline', size: 'sm' } }}
+    >
+      <div className="flex items-center gap-2">
+        <Button>Rename</Button>
+        <Button>Move</Button>
+        <Button variant="solid">Save</Button>
+      </div>
+    </ComponentDefaultsProvider>
   );
 }

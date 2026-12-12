@@ -74,8 +74,10 @@ export const Focusable = FocusableExport as Documented<ComponentProps<typeof Foc
 
 /**
  * `I18nProvider` (React Aria I18nProvider, re-exported unchanged): renders no element. It sets
- * the locale, and with it the direction, of every ABMEX component inside it (contract section
- * 13): dates, numbers, calendars and collation follow it. Without it the browser's locale applies.
+ * the locale of every ABMEX component inside it (contract section 13): dates, numbers, calendars,
+ * collation and the direction of keyboard navigation follow it. It writes no `dir` attribute:
+ * read the direction with `useLocale()` and set `dir` on your page. Without it the browser's
+ * locale applies.
  */
 export const I18nProvider = I18nProviderExport as Documented<I18nProviderProps>;
 

@@ -5,7 +5,7 @@ import { NumberField } from '../NumberField/NumberField';
 import { I18nProvider } from './index';
 
 // I18nProvider renders no element: the ABMEX components inside it take their locale, numbering
-// system, first day of the week and direction from it.
+// system and first day of the week from it. It writes no `dir` attribute (see its description).
 const meta = preview.meta({
   title: 'ABMEX/UI-v2/I18nProvider',
   component: I18nProviderDocs,
@@ -17,7 +17,7 @@ const meta = preview.meta({
   parameters: { docs: { source: { type: 'code' } } },
 });
 
-/** Change `locale`: the month and weekday names, the digits, the week's first day and the direction follow. */
+/** Change `locale`: the month and weekday names, the digits, the week's first day and the number format follow. */
 export const Default = meta.story({
   render: (args) => (
     <I18nProvider {...args}>

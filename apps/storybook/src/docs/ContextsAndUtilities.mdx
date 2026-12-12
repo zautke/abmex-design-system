@@ -4,6 +4,7 @@ import { partSource } from '../../../../packages/ui-v2/src/hooks/_harness/shared
 import {
   ContextList,
   ContextPropsExample,
+  DefaultsExample,
   ProviderExample,
   SlotsExample,
   StateContextExample,
@@ -69,21 +70,35 @@ A component written inside a React Aria component can read that component's stat
 
 <Source code={`${partSource(raw, 'CaptionLabel')}\n\n${partSource(raw, 'ContextPropsExample')}`} language="tsx" />
 
+## ABMEX's own defaults
+
+React Aria's props are defaulted through React Aria's contexts, as above. ABMEX's own props (`variant`, `size`, `unstyled`) are defaulted through `ComponentDefaultsProvider`, so the two mechanisms never hold the same key (owner decision OD-3). Providers nest: an inner one overrides the outer one key by key, and a prop on the instance wins over both. It is exported from `@abmex/ui-v2` today:
+
+```tsx
+import { Button, ComponentDefaultsProvider } from '@abmex/ui-v2';
+```
+
+<div data-mode="light" className="sb-unstyled"><DefaultsExample /></div>
+
+<Source code={partSource(raw, 'DefaultsExample')} language="tsx" />
+
 ## Utilities
 
-| Export | What it is for |
-|---|---|
-| `Provider` | Provides several contexts at once (above). |
-| `DEFAULT_SLOT` | The key of the unnamed slot in a slotted context value (above). |
-| `composeRenderProps` | Merges a `className`, `style` or `children` value that may be a function of render state with your own: `composeRenderProps(className, (className, state) => ...)`. |
-| `RouterProvider` | Gives every link-like component inside it (`Link`, `Tabs`, `Menu`, `Breadcrumbs`, `ListBox` items) client-side navigation: `navigate` and `useHref` from your router. |
-| `SSRProvider` | Keeps generated ids stable between server and client on React 17. On React 18 and later (ui-v2 needs 19) it does nothing. |
-| `TokenFieldValue` | The class that holds the value of a `TokenField`: its text and tokens. `value`, `defaultValue` and `onChange` use it. |
-| `DIRECTORY_DRAG_TYPE` | The drag type of a dropped directory, for `acceptedDragTypes` and `getDropOperation`. |
-| `isFileDropItem`, `isDirectoryDropItem`, `isTextDropItem` | Type guards for the items an `onDrop` handler receives (`DropZone`, `useDrop`, `useDragAndDrop`). |
-| `getColorChannels` | The channel names of a color space (`rgb`, `hsl`, `hsb`), next to `parseColor`. |
-| `setInteractionModality` | Sets the current input modality (`keyboard`, `pointer`, `virtual`), for focusing an element from code as if by keyboard. |
-| `Section` | React Aria's generic collection section, deprecated there. Use the section of the collection: `ListBox.Section`, `Menu.Section`, `GridList.Section`, `Tree.Section`. |
-| `CollectionBuilder`, `createLeafComponent`, `createBranchComponent` | The building blocks of a collection component of your own: they turn JSX children into a collection of nodes. |
-| `DefaultCollectionRenderer` | The renderer a collection uses when it is not in a `Virtualizer`; pair it with `CollectionRendererContext` to write a renderer of your own. |
-| `Layout`, `LayoutInfo`, `Rect`, `Size`, `Point` | The base class and geometry classes for a `Virtualizer` layout of your own. `Size` is also how `GridLayout` and `WaterfallLayout` take item sizes (see ABMEX/UI-v2/Virtualizer). |
+- `Provider`: provides several contexts at once (above).
+- `DEFAULT_SLOT`: the key of the unnamed slot in a slotted context value (above).
+- `composeRenderProps`: merges a `className`, `style` or `children` value that may be a function of render state with your own: `composeRenderProps(className, (className, state) => ...)`.
+- `RouterProvider`: gives every link-like component inside it (`Link`, `Tabs`, `Menu`, `Breadcrumbs`, `ListBox` items) client-side navigation: `navigate` and `useHref` from your router.
+- `SSRProvider`: keeps generated ids stable between server and client on React 17. On React 18 and later (ui-v2 needs 19) it does nothing.
+- `TokenFieldValue`: the class that holds the value of a `TokenField`: its text and tokens. `value`, `defaultValue` and `onChange` use it.
+- `DIRECTORY_DRAG_TYPE`: the drag type of a dropped directory, for `acceptedDragTypes` and `getDropOperation`.
+- `isFileDropItem`, `isDirectoryDropItem`, `isTextDropItem`: type guards for the items an `onDrop` handler receives (`DropZone`, `useDrop`, `useDragAndDrop`).
+- `getColorChannels`: the channel names of a color space (`rgb`, `hsl`, `hsb`), next to `parseColor`.
+- `setInteractionModality`: sets the current input modality (`keyboard`, `pointer`, `virtual`), for focusing an element from code as if by keyboard.
+- `Section`: React Aria's generic collection section, deprecated there. Use the section of the collection: `ListBox.Section`, `Menu.Section`, `GridList.Section`, `Tree.Section`.
+- `CollectionBuilder`, `createLeafComponent`, `createBranchComponent`: the building blocks of a collection component of your own: they turn JSX children into a collection of nodes.
+- `DefaultCollectionRenderer`: the renderer a collection uses when it is not in a `Virtualizer`; pair it with `CollectionRendererContext` to write a renderer of your own.
+- `Layout`, `LayoutInfo`, `Rect`, `Size`, `Point`: the base class and geometry classes for a `Virtualizer` layout of your own. `Size` is also how `GridLayout` and `WaterfallLayout` take item sizes (see ABMEX/UI-v2/Virtualizer).
+- `parseColor`: parses a CSS color string into React Aria's `Color` object, the value type of the color components (see ABMEX/UI-v2/ColorPicker).
+- `isRTL`: whether a locale string is written right to left, next to `useLocale`.
+- `ComponentDefaultsProvider`: scoped defaults for ABMEX's own props (above). ABMEX's, not React Aria's.
+- `OrphanPartError`, `ORPHAN_PART`: the error a dot part throws when it is rendered outside its root (`ListBox.Item` outside `ListBox`), and the `code` it carries. ABMEX's, not React Aria's.

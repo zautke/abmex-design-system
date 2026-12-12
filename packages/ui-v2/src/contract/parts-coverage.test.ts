@@ -35,9 +35,11 @@ const storyPaths = (['components', 'experimental'] as const).flatMap((area) =>
 /** Sidebar paths that document a RAC export: named for it, without RAC's UNSTABLE_ prefix. */
 const storiesOf = (name: string, paths: string[]) => paths.filter((path) => path.split('/').at(-1) === name.replace(/^UNSTABLE_/, ''));
 
-/** Names the docs page ABMEX/UI-v2/Contexts and utilities lists (each in backticks in its source). */
+/** Names the docs page ABMEX/UI-v2/Contexts and utilities lists: the head of each item of its Utilities list. */
 const UTILITIES_PAGE = resolve(process.cwd(), 'apps/storybook/src/docs/ContextsAndUtilities.mdx');
-const documented = new Set([...readFileSync(UTILITIES_PAGE, 'utf8').matchAll(/`([A-Za-z_]\w*)`/g)].map((match) => match[1]!));
+const utilitiesListed = (page: string) =>
+  (page.split('\n## Utilities\n')[1] ?? '').split('\n').filter((line) => line.startsWith('- `')).flatMap((line) => [...line.slice(0, line.indexOf(': ')).matchAll(/`(\w+)`/g)].map((match) => match[1]!));
+const documented = utilitiesListed(readFileSync(UTILITIES_PAGE, 'utf8'));
 
 /**
  * What is wrong with the coverage of `exports`, or []. `exported` are the names the ui-v2 package
@@ -79,6 +81,9 @@ describe('RAC parts coverage (docs/verification/parts.md)', () => {
     expect(coverageProblems(['Size'], [], {}, ['Size'])).toEqual(['Size has no story and no recorded reason']);
     expect(coverageProblems(['Size'], [], {}, ['Size'], ['Size'])).toEqual([]);
     expect(coverageProblems(['Size'], [], {}, [], ['Size'])).toEqual(['Size has no story and no recorded reason']);
+    // Only the heads of the page's Utilities list count, not a name its prose mentions.
+    expect(utilitiesListed('`Button` text\n## Utilities\n\n- `Layout`, `Size`: geometry for a `Virtualizer` layout.\n- `Provider`: several contexts.\n')).toEqual(['Layout', 'Size', 'Provider']);
+    expect(documented).toEqual(expect.arrayContaining(['Provider', 'DEFAULT_SLOT', 'RouterProvider', 'TokenFieldValue', 'Size']));
     // The 15 exports the 2026-12-12 audit found declined yet exported (G2, D2) now have stories.
     for (const name of ['Autocomplete', 'Collection', 'ColorPicker', 'FileTrigger', 'Focusable', 'I18nProvider', 'Pressable', 'SharedElementTransition', 'SharedElement', 'Virtualizer', 'VisuallyHidden', 'GridLayout', 'ListLayout', 'TableLayout', 'WaterfallLayout']) {
       expect(storiesOf(name, storyPaths), name).toHaveLength(1);
