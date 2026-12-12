@@ -55,7 +55,7 @@ export interface DisclosureProps extends RACDisclosureProps, DisclosureOwnProps 
 }
 export type DisclosureHeadingProps = HeadingProps;
 /** Every ABMEX Button prop except `slot`, which is always "trigger". */
-export type DisclosureTriggerProps = Omit<ButtonProps, 'slot'>;
+export type DisclosureTriggerProps = ButtonProps;
 export interface DisclosurePanelProps extends RACDisclosurePanelProps {
   ref?: Ref<HTMLDivElement>;
 }

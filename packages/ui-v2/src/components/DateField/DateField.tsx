@@ -34,7 +34,7 @@ export interface DateFieldProps<T extends DateValue = DateValue> extends RACDate
 }
 export type DateFieldLabelProps = LabelProps;
 export type DateFieldInputProps = DateInputProps;
-export type DateFieldDescriptionProps = Omit<TextProps, 'slot'>;
+export type DateFieldDescriptionProps = TextProps;
 export type DateFieldFieldErrorProps = FieldErrorProps;
 
 /** Label, Input, Description and FieldError parts, shared by the date and time fields and pickers. */

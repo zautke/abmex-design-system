@@ -34,7 +34,7 @@ export interface CheckboxGroupProps extends RACCheckboxGroupProps, CheckboxGroup
   ref?: Ref<HTMLDivElement>;
 }
 export type CheckboxGroupLabelProps = LabelProps;
-export type CheckboxGroupDescriptionProps = Omit<TextProps, 'slot'>;
+export type CheckboxGroupDescriptionProps = TextProps;
 export type CheckboxGroupFieldErrorProps = FieldErrorProps;
 
 const [Scope, usePart] = createCompoundContext<StyleContract>('CheckboxGroup');

@@ -36,9 +36,9 @@ export interface DialogProps extends RACDialogProps, DialogOwnProps {
   className?: RACDialogProps['className'];
   ref?: Ref<HTMLElement>;
 }
-export type DialogTitleProps = Omit<HeadingProps, 'slot'>;
-export type DialogDescriptionProps = Omit<TextProps, 'slot'>;
-export type DialogCloseProps = Omit<ButtonProps, 'slot'>;
+export type DialogTitleProps = HeadingProps;
+export type DialogDescriptionProps = TextProps;
+export type DialogCloseProps = ButtonProps;
 
 const [Scope, usePart] = createCompoundContext<StyleContract>('Dialog');
 

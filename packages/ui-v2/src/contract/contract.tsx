@@ -156,7 +156,10 @@ export function kebab(name: string): string {
 }
 
 export interface PartOptions<P> {
-  /** RAC `slot` preset, so the RAC root's slotted context reaches the part (CCC-7). */
+  /**
+   * RAC `slot` preset, so the RAC root's slotted context reaches the part (CCC-7). It is the part's
+   * default: a `slot` the consumer passes replaces it, as on the RAC component (`null` opts out of the context).
+   */
   slot?: string;
   /** The compound recipe's class string for this part. */
   defaults?: string;
@@ -199,7 +202,8 @@ export function partOf<P extends { className?: unknown; unstyled?: boolean }>(
         return consumer ? consumer(slotted, state) : createElement(options.element!, slotted);
       };
     }
-    return <Inner {...options.preset} {...props} {...(options.slot ? { slot: options.slot } : {})} {...own} data-slot={dataSlot} className={className} />;
+    const slot = (props as { slot?: string | null }).slot;
+    return <Inner {...options.preset} {...props} {...(options.slot && slot === undefined ? { slot: options.slot } : {})} {...own} data-slot={dataSlot} className={className} />;
   }
   Part.displayName = `${component}.${part}`;
   return Part;

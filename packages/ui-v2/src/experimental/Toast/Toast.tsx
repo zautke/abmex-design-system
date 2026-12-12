@@ -17,7 +17,7 @@
 //                `.Title` and `.Description` are the ABMEX Text in RAC's
 //                "title" and "description" slots (they label and describe the
 //                toast), `.Close` is the ABMEX Button in RAC's "close" slot
-import type { CSSProperties, ReactElement, ReactNode, Ref } from 'react';
+import type { ComponentProps, CSSProperties, ReactElement, ReactNode, Ref } from 'react';
 import {
   UNSTABLE_Toast as RACToast,
   UNSTABLE_ToastContent as RACToastContent,
@@ -89,15 +89,11 @@ export interface ToastProps<T> extends RACToastProps<T>, ToastOwnProps {
   className?: RACToastProps<T>['className'];
   ref?: Ref<HTMLDivElement>;
 }
-export interface ToastContentProps {
-  className?: string;
-  style?: CSSProperties;
-  children?: ReactNode;
-  ref?: Ref<HTMLDivElement>;
-}
-export type ToastTitleProps = Omit<TextProps, 'slot'>;
-export type ToastDescriptionProps = Omit<TextProps, 'slot'>;
-export type ToastCloseProps = Omit<ButtonProps, 'slot'>;
+/** RAC ToastContent's props (the `react-aria-components/Toast` entry does not export the interface). */
+export type ToastContentProps = ComponentProps<typeof RACToastContent>;
+export type ToastTitleProps = TextProps;
+export type ToastDescriptionProps = TextProps;
+export type ToastCloseProps = ButtonProps;
 
 const [RegionScope, useRegionPart] = createCompoundContext<StyleContract>('ToastRegion');
 const [ToastScope, useToastPart] = createCompoundContext<StyleContract>('Toast');

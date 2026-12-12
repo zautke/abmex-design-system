@@ -69,13 +69,25 @@ export interface CalendarProps<T extends DateValue = DateValue, M extends Calend
   className?: RACCalendarProps<T, M>['className'];
   ref?: Ref<HTMLDivElement>;
 }
-export type CalendarHeadingProps = RACCalendarHeadingProps;
-export type CalendarStepProps = Omit<ButtonProps, 'slot'>;
-export type CalendarGridProps = RACCalendarGridProps;
-export type CalendarGridHeaderProps = RACCalendarGridHeaderProps;
-export type CalendarHeaderCellProps = RACCalendarHeaderCellProps;
-export type CalendarGridBodyProps = RACCalendarGridBodyProps;
-export type CalendarCellProps = RACCalendarCellProps;
+export interface CalendarHeadingProps extends RACCalendarHeadingProps {
+  ref?: Ref<HTMLHeadingElement>;
+}
+export type CalendarStepProps = ButtonProps;
+export interface CalendarGridProps extends RACCalendarGridProps {
+  ref?: Ref<HTMLTableElement>;
+}
+export interface CalendarGridHeaderProps extends RACCalendarGridHeaderProps {
+  ref?: Ref<HTMLTableSectionElement>;
+}
+export interface CalendarHeaderCellProps extends RACCalendarHeaderCellProps {
+  ref?: Ref<HTMLTableCellElement>;
+}
+export interface CalendarGridBodyProps extends RACCalendarGridBodyProps {
+  ref?: Ref<HTMLTableSectionElement>;
+}
+export interface CalendarCellProps extends RACCalendarCellProps {
+  ref?: Ref<HTMLTableCellElement>;
+}
 /** RAC's picker props; `children` is optional: by default the picker is an ABMEX Select. */
 export type CalendarMonthPickerProps = Omit<RACCalendarMonthPickerProps, 'children'> & Partial<Pick<RACCalendarMonthPickerProps, 'children'>>;
 export type CalendarYearPickerProps = Omit<RACCalendarYearPickerProps, 'children'> & Partial<Pick<RACCalendarYearPickerProps, 'children'>>;

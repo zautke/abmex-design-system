@@ -51,13 +51,13 @@ export interface TabsProps extends RACTabsProps, TabsOwnProps {
   className?: RACTabsProps['className'];
   ref?: Ref<HTMLDivElement>;
 }
-export interface TabsListProps<T extends object = object> extends RACTabListProps<T> {
+export interface TabsListProps<T = object> extends RACTabListProps<T> {
   ref?: Ref<HTMLDivElement>;
 }
 export interface TabsTabProps extends RACTabProps {
   ref?: Ref<HTMLDivElement>;
 }
-export interface TabsPanelsProps<T extends object = object> extends RACTabPanelsProps<T> {
+export interface TabsPanelsProps<T = object> extends RACTabPanelsProps<T> {
   ref?: Ref<HTMLDivElement>;
 }
 export interface TabsPanelProps extends RACTabPanelProps {
@@ -78,8 +78,8 @@ function Root(input: TabsProps) {
 /** `Tabs` (root) with `.List`, `.Tab`, `.Panels`, `.Panel`. */
 export const Tabs = Object.assign(Root, {
   // Collection parts keep RAC's item type parameter.
-  List: partOf<TabsListProps>(usePart, 'Tabs', 'List', RACTabList, { rac: true, defaults: styles.list() }) as <T extends object>(props: TabsListProps<T>) => ReactElement,
+  List: partOf<TabsListProps>(usePart, 'Tabs', 'List', RACTabList, { rac: true, defaults: styles.list() }) as <T>(props: TabsListProps<T>) => ReactElement,
   Tab: partOf<TabsTabProps>(usePart, 'Tabs', 'Tab', RACTab, { rac: true, defaults: styles.tab() }),
-  Panels: partOf<TabsPanelsProps>(usePart, 'Tabs', 'Panels', RACTabPanels, { rac: true, defaults: styles.panels() }) as <T extends object>(props: TabsPanelsProps<T>) => ReactElement,
+  Panels: partOf<TabsPanelsProps>(usePart, 'Tabs', 'Panels', RACTabPanels, { rac: true, defaults: styles.panels() }) as <T>(props: TabsPanelsProps<T>) => ReactElement,
   Panel: partOf<TabsPanelProps>(usePart, 'Tabs', 'Panel', RACTabPanel, { rac: true, defaults: styles.panel() }),
 });

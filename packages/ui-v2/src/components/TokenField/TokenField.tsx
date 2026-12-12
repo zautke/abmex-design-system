@@ -12,6 +12,7 @@ import {
   TokenInput as RACTokenInput,
   type TokenFieldProps as RACTokenFieldProps,
   type TokenFieldRenderProps,
+  type TokenFieldValue,
   type TokenInputProps as RACTokenInputProps,
   type TokenProps as RACTokenProps,
 } from 'react-aria-components/TokenField';
@@ -38,30 +39,30 @@ declare module '../../contract/contract' {
   interface ComponentDefaults { TokenField?: TokenFieldOwnProps }
 }
 
-export interface TokenFieldProps extends RACTokenFieldProps, TokenFieldOwnProps {
+export interface TokenFieldProps<T extends TokenFieldValue = TokenFieldValue> extends RACTokenFieldProps<T>, TokenFieldOwnProps {
   /**
    * Classes added after the identity class `abmex-TokenField` and the ABMEX default
    * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
    * @default 'abmex-TokenField'
    */
-  className?: RACTokenFieldProps['className'];
+  className?: RACTokenFieldProps<T>['className'];
   ref?: Ref<HTMLDivElement>;
 }
-export interface TokenFieldInputProps extends RACTokenInputProps {
+export interface TokenFieldInputProps<T extends TokenFieldValue = TokenFieldValue> extends RACTokenInputProps<T> {
   ref?: Ref<HTMLDivElement>;
 }
 export interface TokenFieldTokenProps extends RACTokenProps {
   ref?: Ref<HTMLSpanElement>;
 }
-export type TokenFieldDescriptionProps = Omit<TextProps, 'slot'>;
+export type TokenFieldDescriptionProps = TextProps;
 
 const [Scope, usePart] = createCompoundContext<StyleContract>('TokenField');
 
-function Root(input: TokenFieldProps) {
+function Root<T extends TokenFieldValue = TokenFieldValue>(input: TokenFieldProps<T>) {
   const { unstyled, className, ...props } = useDefaults('TokenField', input);
   return (
     <Scope value={{ unstyled }}>
-      <RACTokenField data-slot="token-field" {...props} className={composeClassName<TokenFieldRenderProps>(className, unstyled, 'abmex-TokenField', () => styles.root())} />
+      <RACTokenField<T> data-slot="token-field" {...props} className={composeClassName<TokenFieldRenderProps>(className, unstyled, 'abmex-TokenField', () => styles.root())} />
     </Scope>
   );
 }
@@ -69,7 +70,7 @@ function Root(input: TokenFieldProps) {
 /** `TokenField` (root) with `.Label`, `.Input`, `.Token`, `.Description`. */
 export const TokenField = Object.assign(Root, {
   Label: partOf<LabelProps>(usePart, 'TokenField', 'Label', Label),
-  Input: partOf<TokenFieldInputProps>(usePart, 'TokenField', 'Input', RACTokenInput, { rac: true, defaults: styles.input() }) as (props: TokenFieldInputProps) => ReactElement,
+  Input: partOf<TokenFieldInputProps>(usePart, 'TokenField', 'Input', RACTokenInput, { rac: true, defaults: styles.input() }) as <T extends TokenFieldValue = TokenFieldValue>(props: TokenFieldInputProps<T>) => ReactElement,
   Token: partOf<TokenFieldTokenProps>(usePart, 'TokenField', 'Token', RACToken, { rac: true, defaults: styles.token() }),
   Description: partOf<TokenFieldDescriptionProps>(usePart, 'TokenField', 'Description', Text as (props: TokenFieldDescriptionProps) => ReactElement, {
     slot: 'description',

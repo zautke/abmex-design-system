@@ -63,7 +63,7 @@
       "values": "HTMLAttributes | (state) => HTMLAttributes",
       "default": "undefined",
       "part": "Overlay",
-      "note": "OD-2: internal parts"
+      "note": "OD-2: the overlay and backdrop when Sheet is written alone; every key is forwarded. Sheet.Overlay and Sheet.Backdrop are the same parts written by the consumer, with RAC's props"
     }
   ],
   "states": {

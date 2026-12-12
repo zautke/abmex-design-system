@@ -46,7 +46,7 @@ export interface NavigationTreeProps<T = object> extends RACNavigationTreeProps<
   className?: RACNavigationTreeProps<T>['className'];
   ref?: Ref<HTMLDivElement>;
 }
-export interface NavigationTreeItemProps<T extends object = object> extends RACNavigationTreeItemProps<T> {
+export interface NavigationTreeItemProps<T = object> extends RACNavigationTreeItemProps<T> {
   ref?: Ref<HTMLDivElement>;
 }
 export type { NavigationTreeItemContentProps, NavigationTreeSectionProps, NavigationTreeHeaderProps };

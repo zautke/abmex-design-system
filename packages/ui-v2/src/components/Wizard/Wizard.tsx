@@ -50,19 +50,19 @@ export interface WizardProps extends RACWizardProps, WizardOwnProps {
   className?: RACWizardProps['className'];
   ref?: Ref<HTMLDivElement>;
 }
-export interface WizardStepListProps<T extends object = object> extends RACWizardStepListProps<T> {
+export interface WizardStepListProps<T = object> extends RACWizardStepListProps<T> {
   ref?: Ref<HTMLDivElement>;
 }
 export interface WizardStepProps extends RACWizardStepProps {
   ref?: Ref<HTMLDivElement>;
 }
-export interface WizardPanelsProps<T extends object = object> extends RACWizardPanelsProps<T> {
+export interface WizardPanelsProps<T = object> extends RACWizardPanelsProps<T> {
   ref?: Ref<HTMLDivElement>;
 }
 export interface WizardPanelProps extends RACWizardPanelProps {
   ref?: Ref<HTMLDivElement>;
 }
-export type WizardStepButtonProps = Omit<ButtonProps, 'slot'>;
+export type WizardStepButtonProps = ButtonProps;
 
 const [Scope, usePart] = createCompoundContext<StyleContract>('Wizard');
 

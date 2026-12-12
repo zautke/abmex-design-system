@@ -35,7 +35,7 @@ export interface DateRangePickerProps<T extends DateValue = DateValue> extends R
   className?: RACDateRangePickerProps<T>['className'];
   ref?: Ref<HTMLDivElement>;
 }
-export type DateRangePickerInputProps = Omit<DateInputProps, 'slot'>;
+export type DateRangePickerInputProps = DateInputProps;
 
 const [Scope, usePart] = createCompoundContext<StyleContract>('DateRangePicker');
 
@@ -63,5 +63,6 @@ export const DateRangePicker = Object.assign(Root, {
   Button: partOf<ButtonProps>(usePart, 'DateRangePicker', 'Button', Button, { preset: { variant: 'ghost', size: 'sm' }, defaults: styles.button() }),
   Popover: partOf<PopoverProps>(usePart, 'DateRangePicker', 'Popover', Popover),
   Dialog: partOf<DialogProps>(usePart, 'DateRangePicker', 'Dialog', Dialog, { defaults: styles.dialog() }),
-  RangeCalendar: partOf<RangeCalendarProps>(usePart, 'DateRangePicker', 'RangeCalendar', RangeCalendar),
+  /** The ABMEX RangeCalendar, with RAC RangeCalendar's value type parameter. */
+  RangeCalendar: partOf<RangeCalendarProps>(usePart, 'DateRangePicker', 'RangeCalendar', RangeCalendar) as <T extends DateValue>(props: RangeCalendarProps<T>) => ReactElement,
 });

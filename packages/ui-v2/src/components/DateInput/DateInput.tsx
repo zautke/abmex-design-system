@@ -41,7 +41,7 @@ export interface DateInputProps extends RACDateInputProps, DateInputOwnProps {
   ref?: Ref<HTMLDivElement>;
 }
 export interface DateInputSegmentProps extends RACDateSegmentProps {
-  ref?: Ref<HTMLDivElement>;
+  ref?: Ref<HTMLSpanElement>;
 }
 
 const [Scope, usePart] = createCompoundContext<StyleContract>('DateInput');

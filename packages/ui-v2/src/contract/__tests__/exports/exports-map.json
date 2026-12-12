@@ -38,6 +38,7 @@
     "Menu",
     "Meter",
     "Modal",
+    "ModalOverlay",
     "NavigationTree",
     "NumberField",
     "Popover",
@@ -53,6 +54,8 @@
     "SelectionIndicator",
     "Separator",
     "Sheet",
+    "SheetBackdrop",
+    "SheetOverlay",
     "Slider",
     "Switch",
     "SwitchButton",
@@ -284,10 +287,6 @@
       "Wizard.StepList"
     ]
   },
-  "declined": {
-    "ModalOverlay": "OD-2 (base-component-contract-1.0): the ABMEX Modal renders RAC's ModalOverlay itself and takes its props through slotProps.overlay, so a second public ModalOverlay would build a Modal without its overlay class. Open as independent audit G3 (types scope); remove this entry when Modal gains the part.",
-    "SheetOverlay": "OD-2: the ABMEX Sheet renders RAC's SheetOverlay itself (class abmex-Sheet-Overlay) and takes its props on Sheet. Open as independent audit G3 (types scope); remove this entry when Sheet gains the part.",
-    "SheetBackdrop": "OD-2: the ABMEX Sheet renders RAC's SheetBackdrop itself (class abmex-Sheet-Backdrop, slotProps.backdrop). Open as independent audit G3 (types scope); remove this entry when Sheet gains the part."
-  },
+  "declined": {},
   "reactAriaClashes": {}
 }

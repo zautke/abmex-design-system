@@ -37,7 +37,7 @@ declare module '../../contract/contract' {
   interface ComponentDefaults { Menu?: MenuOwnProps }
 }
 
-export interface MenuProps<T extends object = object> extends RACMenuProps<T>, MenuOwnProps {
+export interface MenuProps<T = object> extends RACMenuProps<T>, MenuOwnProps {
   /**
    * Classes added after the identity class `abmex-Menu` and the ABMEX default
    * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
@@ -46,10 +46,10 @@ export interface MenuProps<T extends object = object> extends RACMenuProps<T>, M
   className?: RACMenuProps<T>['className'];
   ref?: Ref<HTMLDivElement>;
 }
-export interface MenuItemProps<T extends object = object> extends RACMenuItemProps<T> {
+export interface MenuItemProps<T = object> extends RACMenuItemProps<T> {
   ref?: Ref<HTMLDivElement>;
 }
-export interface MenuSectionProps<T extends object = object> extends RACMenuSectionProps<T> {
+export interface MenuSectionProps<T = object> extends RACMenuSectionProps<T> {
   ref?: Ref<HTMLElement>;
 }
 
@@ -59,7 +59,7 @@ export interface MenuLoadMoreItemProps extends RACMenuLoadMoreItemProps {
 
 const [Scope, usePart] = createCompoundContext<StyleContract>('Menu');
 
-function Root<T extends object>(input: MenuProps<T>) {
+function Root<T>(input: MenuProps<T>) {
   const { unstyled, className, ...props } = useDefaults('Menu', input);
   return (
     <Scope value={{ unstyled }}>
@@ -70,8 +70,8 @@ function Root<T extends object>(input: MenuProps<T>) {
 
 /** `Menu` (root) with `.Item` and `.Section`. Collection parts keep RAC's item type parameter. */
 export const Menu = Object.assign(Root, {
-  Item: partOf<MenuItemProps>(usePart, 'Menu', 'Item', RACMenuItem, { rac: true, defaults: styles.item() }) as <T extends object>(props: MenuItemProps<T>) => ReactElement,
-  Section: partOf<MenuSectionProps>(usePart, 'Menu', 'Section', RACMenuSection, { rac: true, defaults: styles.section() }) as <T extends object>(props: MenuSectionProps<T>) => ReactElement,
+  Item: partOf<MenuItemProps>(usePart, 'Menu', 'Item', RACMenuItem, { rac: true, defaults: styles.item() }) as <T>(props: MenuItemProps<T>) => ReactElement,
+  Section: partOf<MenuSectionProps>(usePart, 'Menu', 'Section', RACMenuSection, { rac: true, defaults: styles.section() }) as <T>(props: MenuSectionProps<T>) => ReactElement,
   /** RAC's MenuLoadMoreItem: the sentinel that loads more items, showing its children while loading. */
   LoadMoreItem: partOf<MenuLoadMoreItemProps>(usePart, 'Menu', 'LoadMoreItem', RACMenuLoadMoreItem, { rac: true, defaults: styles.loadMoreItem() }) as (props: MenuLoadMoreItemProps) => ReactElement,
 });

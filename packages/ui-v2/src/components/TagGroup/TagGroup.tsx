@@ -54,15 +54,15 @@ export interface TagGroupProps extends RACTagGroupProps, TagGroupOwnProps {
   ref?: Ref<HTMLDivElement>;
 }
 export type TagGroupLabelProps = LabelProps;
-export interface TagGroupListProps<T extends object = object> extends RACTagListProps<T> {
+export interface TagGroupListProps<T = object> extends RACTagListProps<T> {
   ref?: Ref<HTMLDivElement>;
 }
 export interface TagGroupTagProps extends RACTagProps {
   ref?: Ref<HTMLDivElement>;
 }
-export type TagGroupRemoveProps = Omit<ButtonProps, 'slot'>;
-export type TagGroupDescriptionProps = Omit<TextProps, 'slot'>;
-export type TagGroupErrorMessageProps = Omit<TextProps, 'slot'>;
+export type TagGroupRemoveProps = ButtonProps;
+export type TagGroupDescriptionProps = TextProps;
+export type TagGroupErrorMessageProps = TextProps;
 
 const [Scope, usePart] = createCompoundContext<StyleContract>('TagGroup');
 
@@ -78,7 +78,7 @@ function Root(input: TagGroupProps) {
 /** `TagGroup` (root) with `.Label`, `.List`, `.Tag`, `.Remove`, `.Description`, `.ErrorMessage`. */
 export const TagGroup = Object.assign(Root, {
   Label: partOf<TagGroupLabelProps>(usePart, 'TagGroup', 'Label', Label),
-  List: partOf<TagGroupListProps>(usePart, 'TagGroup', 'List', RACTagList, { rac: true, defaults: styles.list() }) as <T extends object>(props: TagGroupListProps<T>) => ReactElement,
+  List: partOf<TagGroupListProps>(usePart, 'TagGroup', 'List', RACTagList, { rac: true, defaults: styles.list() }) as <T>(props: TagGroupListProps<T>) => ReactElement,
   Tag: partOf<TagGroupTagProps>(usePart, 'TagGroup', 'Tag', RACTag, { rac: true, defaults: styles.tag() }),
   Remove: partOf<TagGroupRemoveProps>(usePart, 'TagGroup', 'Remove', Button as (props: TagGroupRemoveProps) => ReactElement, {
     slot: 'remove',

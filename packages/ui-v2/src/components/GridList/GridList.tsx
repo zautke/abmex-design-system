@@ -38,7 +38,7 @@ declare module '../../contract/contract' {
   interface ComponentDefaults { GridList?: GridListOwnProps }
 }
 
-export interface GridListProps<T extends object = object> extends RACGridListProps<T>, GridListOwnProps {
+export interface GridListProps<T = object> extends RACGridListProps<T>, GridListOwnProps {
   /**
    * Classes added after the identity class `abmex-GridList` and the ABMEX default
    * classes (dropped by `unstyled`): a string, or a function of RAC's render state (OD-6).
@@ -47,10 +47,10 @@ export interface GridListProps<T extends object = object> extends RACGridListPro
   className?: RACGridListProps<T>['className'];
   ref?: Ref<HTMLDivElement>;
 }
-export interface GridListItemProps<T extends object = object> extends RACGridListItemProps<T> {
+export interface GridListItemProps<T = object> extends RACGridListItemProps<T> {
   ref?: Ref<HTMLDivElement>;
 }
-export interface GridListSectionProps<T extends object = object> extends RACGridListSectionProps<T> {
+export interface GridListSectionProps<T = object> extends RACGridListSectionProps<T> {
   ref?: Ref<HTMLDivElement>;
 }
 export interface GridListHeaderProps extends RACGridListHeaderProps {
@@ -67,7 +67,7 @@ export interface GridListDropIndicatorProps extends RACDropIndicatorProps {
 
 const [Scope, usePart] = createCompoundContext<StyleContract>('GridList');
 
-function Root<T extends object>(input: GridListProps<T>) {
+function Root<T>(input: GridListProps<T>) {
   const { unstyled, className, ...props } = useDefaults('GridList', input);
   return (
     <Scope value={{ unstyled }}>
@@ -78,8 +78,8 @@ function Root<T extends object>(input: GridListProps<T>) {
 
 /** `GridList` (root) with `.Item`, `.Section`, `.Header`. Collection parts keep RAC's item type parameter. */
 export const GridList = Object.assign(Root, {
-  Item: partOf<GridListItemProps>(usePart, 'GridList', 'Item', RACGridListItem, { rac: true, defaults: styles.item() }) as <T extends object>(props: GridListItemProps<T>) => ReactElement,
-  Section: partOf<GridListSectionProps>(usePart, 'GridList', 'Section', RACGridListSection, { rac: true, defaults: styles.section() }) as <T extends object>(props: GridListSectionProps<T>) => ReactElement,
+  Item: partOf<GridListItemProps>(usePart, 'GridList', 'Item', RACGridListItem, { rac: true, defaults: styles.item() }) as <T>(props: GridListItemProps<T>) => ReactElement,
+  Section: partOf<GridListSectionProps>(usePart, 'GridList', 'Section', RACGridListSection, { rac: true, defaults: styles.section() }) as <T>(props: GridListSectionProps<T>) => ReactElement,
   Header: partOf<GridListHeaderProps>(usePart, 'GridList', 'Header', RACGridListHeader, { rac: true, defaults: styles.header() }),
   /** RAC's GridListLoadMoreItem: the sentinel that loads more items, showing its children while loading. */
   LoadMoreItem: partOf<GridListLoadMoreItemProps>(usePart, 'GridList', 'LoadMoreItem', RACGridListLoadMoreItem, { rac: true, defaults: styles.loadMoreItem() }) as (props: GridListLoadMoreItemProps) => ReactElement,
