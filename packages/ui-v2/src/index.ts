@@ -60,6 +60,7 @@ export * from './components/ProgressList';
 export * from './components/RadioGroup';
 export * from './components/RangeCalendar';
 export * from './components/ResizableTableContainer';
+export * from './components/SearchComboBox';
 export * from './components/SearchField';
 export * from './components/Select';
 export * from './components/SelectionIndicator';

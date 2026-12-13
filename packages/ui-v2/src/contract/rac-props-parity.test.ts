@@ -21,6 +21,8 @@ const ROLE: Record<string, string> = {
   Description: 'Text', ErrorMessage: 'Text', Title: 'Heading', Start: 'DateInput', End: 'DateInput',
   // A toast's title is RAC's Text in the `title` slot, not a Heading.
   'Toast.Title': 'Text',
+  // SearchComboBox names its parts by role: the field, the live status line, the result list.
+  'SearchComboBox.Field': 'SearchField', 'SearchComboBox.Status': 'Text', 'SearchComboBox.List': 'ListBox',
 };
 /** Labels with no RAC counterpart (ABMEX-drawn icons), with the reason. */
 const LAYOUT_CLASS = 'a Virtualizer layout class (RAC\'s object, held identical by exports-coverage.test.ts), not a component with props';
