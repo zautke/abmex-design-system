@@ -24,7 +24,11 @@ const match = (query: string) => (query ? corpus.filter((h) => `${h.title} ${h.s
 export function useFakeSearch(query: string, delay = 300) {
   const [state, setState] = useState(() => ({ query, items: match(query), loading: false }));
   useEffect(() => {
-    if (query === state.query) return;
+    if (query === state.query) {
+      // Back to the resolved query while another search was pending: its timer is gone, so clear loading here.
+      setState((s) => (s.loading ? { ...s, loading: false } : s));
+      return;
+    }
     setState((s) => ({ ...s, loading: true }));
     const timer = setTimeout(() => setState({ query, items: match(query), loading: false }), delay);
     return () => clearTimeout(timer);
