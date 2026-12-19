@@ -16,5 +16,7 @@ describe('ProgressBar (compound on RAC ProgressBar)', () => {
     const loading = screen.getByRole('progressbar', { name: 'Loading' });
     expect(loading.hasAttribute('aria-valuenow')).toBe(false);
     expect(loading.hasAttribute('data-indeterminate')).toBe(true);
+    // No inline size on an indeterminate fill: it would beat the recipe's width and leave the indicator zero-wide.
+    expect(loading.querySelector<HTMLElement>('[data-slot="progress-bar-fill"]')!.style.inlineSize).toBe('');
   });
 });

@@ -21,5 +21,8 @@ describe('Meter (compound on RAC Meter)', () => {
     const fill = container.querySelector<HTMLElement>('[data-slot="meter-fill"]')!;
     expect(fill.style.inlineSize).toBe('30%');
     expect(fill.classList).toContain('mine');
+    // The fill and track are spans: without a block display neither height nor inline size applies.
+    expect(fill.classList).toContain('block');
+    expect(fill.parentElement!.classList).toContain('block');
   });
 });

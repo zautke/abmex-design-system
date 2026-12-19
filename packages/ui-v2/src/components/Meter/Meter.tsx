@@ -17,8 +17,8 @@ export const meterVariants = tv({
   slots: {
     root: 'grid grid-cols-[1fr_auto] items-center gap-x-2 gap-y-1 text-sm text-fg',
     label: '',
-    track: 'col-span-2 h-2 w-full overflow-hidden rounded-base bg-surface-3',
-    fill: 'h-full rounded-base bg-primary transition-[width] duration-base',
+    track: 'col-span-2 block h-2 w-full overflow-hidden rounded-base bg-surface-3',
+    fill: 'block h-full rounded-base bg-primary transition-[width] duration-base',
   },
 });
 const styles = meterVariants();
@@ -52,14 +52,15 @@ export function renderBar(
   component: 'Meter' | 'ProgressBar',
   unstyled: boolean | undefined,
   slotProps: MeterProps['slotProps'],
-  state: { percentage?: number },
+  state: { percentage?: number; isIndeterminate?: boolean },
 ) {
   const slot = component === 'Meter' ? 'meter' : 'progress-bar';
   return (
     <span {...mergeSlotProps({ 'data-slot': `${slot}-track`, className: cn(`abmex-${component}-Track`, !unstyled && styles.track()) }, slotProps?.track, state as MeterRenderProps)}>
       <span
         {...mergeSlotProps(
-          { 'data-slot': `${slot}-fill`, className: cn(`abmex-${component}-Fill`, !unstyled && styles.fill()), style: { inlineSize: `${state.percentage ?? 0}%` } },
+          { 'data-slot': `${slot}-fill`, className: cn(`abmex-${component}-Fill`, !unstyled && styles.fill()), // Indeterminate progress has no value: its width belongs to the recipe, so no inline size competes with it.
+          style: state.isIndeterminate ? undefined : { inlineSize: `${state.percentage ?? 0}%` } },
           slotProps?.fill,
           state as MeterRenderProps,
         )}

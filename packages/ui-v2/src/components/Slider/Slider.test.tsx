@@ -36,4 +36,14 @@ describe('Slider (compound on RAC Slider)', () => {
     expect(() => render(<Slider.Thumb />)).toThrow(OrphanPartError);
     quiet.mockRestore();
   });
+
+  it('vertical: the rail, fill and thumb carry classes that turn them to the vertical axis', () => {
+    const { container } = render(<Slider orientation="vertical" defaultValue={40} aria-label="Level"><Slider.Track><Slider.Fill /><Slider.Thumb /></Slider.Track></Slider>);
+    const track = container.querySelector<HTMLElement>('[data-slot="slider-track"]')!;
+    expect(track.getAttribute('data-orientation')).toBe('vertical');
+    expect(track.className).toContain('orientation-vertical:before:h-full');
+    expect(track.className).toContain('orientation-vertical:before:w-1');
+    expect(container.querySelector<HTMLElement>('[data-slot="slider-fill"]')!.className).toContain('in-data-[orientation=vertical]:w-1!');
+    expect(container.querySelector<HTMLElement>('[data-slot="slider-thumb"]')!.className).toContain('in-data-[orientation=vertical]:left-1/2');
+  });
 });

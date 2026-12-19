@@ -20,6 +20,8 @@ const meta = preview.meta({
 });
 
 export const Default = meta.story({});
+/** Vertical: the rail, fill and thumb follow the vertical axis. */
+export const Vertical = meta.story({ args: { orientation: 'vertical' } });
 /** Second composition: a range with two thumbs and no fill. */
 export const Range = meta.story({
   render: (args) => (

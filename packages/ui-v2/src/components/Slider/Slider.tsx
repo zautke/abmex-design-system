@@ -27,10 +27,12 @@ export const sliderVariants = tv({
     root: 'grid grid-cols-[1fr_auto] items-center gap-x-2 gap-y-1 orientation-vertical:grid-cols-1',
     label: '',
     output: 'text-sm text-fg-muted tabular-nums',
-    track: 'col-span-2 relative h-5 w-full orientation-vertical:h-40 orientation-vertical:w-5 before:absolute before:inset-x-0 before:top-1/2 before:h-1 before:-translate-y-1/2 before:rounded-base before:bg-surface-3 disabled:opacity-disabled',
-    fill: 'absolute top-1/2 h-1 -translate-y-1/2 rounded-base bg-primary',
+    track: 'col-span-2 relative h-5 w-full orientation-vertical:h-40 orientation-vertical:w-5 before:absolute before:inset-x-0 before:top-1/2 before:h-1 before:-translate-y-1/2 before:rounded-base before:bg-surface-3 disabled:opacity-disabled orientation-vertical:before:inset-x-auto orientation-vertical:before:inset-y-0 orientation-vertical:before:left-1/2 orientation-vertical:before:h-full orientation-vertical:before:w-1 orientation-vertical:before:translate-y-0 orientation-vertical:before:-translate-x-1/2',
+    // RAC sizes the fill inline: the travel axis by value, the cross axis at 100%. The cross axis is narrowed to the
+    // rail's thickness with important utilities, the only thing that outranks an inline style.
+    fill: 'absolute rounded-base bg-primary in-data-[orientation=horizontal]:top-1/2 in-data-[orientation=horizontal]:h-1! in-data-[orientation=horizontal]:-translate-y-1/2 in-data-[orientation=vertical]:left-1/2 in-data-[orientation=vertical]:w-1! in-data-[orientation=vertical]:-translate-x-1/2',
     thumb: [
-      'top-1/2 size-4 rounded-base border border-primary bg-surface shadow-overlay transition-colors duration-fast',
+      'top-1/2 in-data-[orientation=vertical]:left-1/2 size-4 rounded-base border border-primary bg-surface shadow-overlay transition-colors duration-fast',
       'dragging:bg-primary focus-visible:outline-solid focus-visible:outline-focus focus-visible:outline-(length:--ring-width) focus-visible:outline-offset-(--ring-offset)',
     ],
   },
