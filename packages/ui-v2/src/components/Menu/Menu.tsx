@@ -17,8 +17,8 @@ import {
   type MenuLoadMoreItemProps as RACMenuLoadMoreItemProps,
 } from 'react-aria-components/Menu';
 import { tv } from 'tailwind-variants';
-import { composeClassName, createCompoundContext, partOf, useDefaults, type StyleContract } from '../../contract/contract';
-import { listBoxVariants, useIsVirtualized } from '../ListBox/ListBox';
+import { composeClassName, createCompoundContext, partOf, useDefaults, useIsVirtualized, type StyleContract } from '../../contract/contract';
+import { listBoxVariants } from '../ListBox/ListBox';
 
 export { MenuTrigger, SubmenuTrigger } from 'react-aria-components/Menu';
 export type { MenuTriggerProps, SubmenuTriggerProps } from 'react-aria-components/Menu';

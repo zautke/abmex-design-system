@@ -3,7 +3,7 @@
 // pieces directly (CCC-6): Item (ListBoxItem), Section (ListBoxSection). A
 // section's heading is the standalone ABMEX Header. RAC reuses ListBox inside
 // Select and ComboBox, which configure it through ListBoxContext.
-import { useContext, type ReactElement, type Ref } from 'react';
+import type { ReactElement, Ref } from 'react';
 import {
   ListBox as RACListBox,
   ListBoxItem as RACListBoxItem,
@@ -15,10 +15,9 @@ import {
   ListBoxLoadMoreItem as RACListBoxLoadMoreItem,
   type ListBoxLoadMoreItemProps as RACListBoxLoadMoreItemProps,
 } from 'react-aria-components/ListBox';
-import { CollectionRendererContext } from 'react-aria-components/CollectionBuilder';
 import { DropIndicator as RACDropIndicator, type DropIndicatorProps as RACDropIndicatorProps } from 'react-aria-components/useDragAndDrop';
 import { tv } from 'tailwind-variants';
-import { composeClassName, createCompoundContext, partOf, useDefaults, type StyleContract } from '../../contract/contract';
+import { composeClassName, createCompoundContext, partOf, useDefaults, useIsVirtualized, type StyleContract } from '../../contract/contract';
 
 /** ListBox's look as a recipe, one function per part (OD-1). Menu reuses `item`. */
 export const listBoxVariants = tv({
@@ -41,8 +40,6 @@ export const listBoxVariants = tv({
   },
 });
 
-/** Whether the collection is inside RAC's `Virtualizer` (RAC sets no attribute for it; its renderer context says so). */
-export const useIsVirtualized = (): boolean => Boolean(useContext(CollectionRendererContext).isVirtualized);
 const styles = listBoxVariants();
 
 export type ListBoxOwnProps = StyleContract;

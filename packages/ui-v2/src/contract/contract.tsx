@@ -7,6 +7,7 @@
 // error for a part rendered outside its root.
 import clsx, { type ClassValue } from 'clsx';
 import { createContext, createElement, useContext, useMemo, type ComponentType, type CSSProperties, type ReactElement, type ReactNode } from 'react';
+import { CollectionRendererContext } from 'react-aria-components/CollectionBuilder';
 import { composeRenderProps } from 'react-aria-components/composeRenderProps';
 import type { ClassNameOrFunction } from 'react-aria-components';
 import { twMerge } from 'tailwind-merge';
@@ -42,6 +43,13 @@ export function composeClassName<S>(
     cn(identity, !unstyled && defaults(state), consumer),
   );
 }
+
+/**
+ * Whether a collection root is inside RAC's `Virtualizer`. RAC sets no attribute or render state
+ * for it; its renderer context says so. A virtualized root holds one absolutely laid out sizer as
+ * tall as the whole collection, so its recipe must not be a padded flex container.
+ */
+export const useIsVirtualized = (): boolean => Boolean(useContext(CollectionRendererContext).isVirtualized);
 
 /** For RAC parts whose `className` is a plain string (Heading, for example). */
 export function mergeClassName(className: string | undefined, unstyled: boolean | undefined, identity: string, defaults: string): string {

@@ -21,8 +21,8 @@ import {
 } from 'react-aria-components/GridList';
 import { DropIndicator as RACDropIndicator, type DropIndicatorProps as RACDropIndicatorProps } from 'react-aria-components/useDragAndDrop';
 import { tv } from 'tailwind-variants';
-import { composeClassName, createCompoundContext, partOf, useDefaults, type StyleContract } from '../../contract/contract';
-import { listBoxVariants, useIsVirtualized } from '../ListBox/ListBox';
+import { composeClassName, createCompoundContext, partOf, useDefaults, useIsVirtualized, type StyleContract } from '../../contract/contract';
+import { listBoxVariants } from '../ListBox/ListBox';
 
 /** GridList's look as a recipe, one function per part (OD-1); rows look like ListBox items. */
 export const gridListVariants = tv({

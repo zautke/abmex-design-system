@@ -22,9 +22,9 @@ import {
 } from 'react-aria-components/Tree';
 import { DropIndicator as RACDropIndicator, type DropIndicatorProps as RACDropIndicatorProps } from 'react-aria-components/useDragAndDrop';
 import { tv } from 'tailwind-variants';
-import { composeClassName, createCompoundContext, partOf, useDefaults, type StyleContract } from '../../contract/contract';
+import { composeClassName, createCompoundContext, partOf, useDefaults, useIsVirtualized, type StyleContract } from '../../contract/contract';
 import { Button, type ButtonProps } from '../Button/Button';
-import { listBoxVariants, useIsVirtualized } from '../ListBox/ListBox';
+import { listBoxVariants } from '../ListBox/ListBox';
 
 /** Tree's look as a recipe, one function per part (OD-1); rows look like ListBox items, indented by level. */
 export const treeVariants = tv({
