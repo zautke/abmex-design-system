@@ -33,9 +33,12 @@ function racProblems(rac: Exports, ui: Exports, map: ExportsMap): string[] {
   const problems: string[] = [];
   for (const name of Object.keys(rac)) {
     for (const path of map.parts[name] ?? []) if (partOf(ui, path) == null) problems.push(`${name}: part ${path} does not exist`);
+    if (map.parts[name]?.length && !map.parts[name].some((path) => partOf(ui, path) === ui[name])) problems.push(`${name} is not exported as one of its recorded parts`);
     if (name in map.declined) {
       if (!map.declined[name]?.trim()) problems.push(`${name} is declined without a rule`);
       if (name in ui || name in map.parts) problems.push(`${name} is declined but ui-v2 has it`);
+    } else if (name in map.parts) {
+      // settled above: the name is one of its recorded parts
     } else if (name in ui) {
       const same = ui[name] === rac[name];
       const wrapper = map.wrappers.includes(name);

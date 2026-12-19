@@ -87,6 +87,7 @@ export * from './components/Virtualizer';
 export * from './components/VisuallyHidden';
 export * from './components/Wizard';
 export * from './utilities';
+export * from './rac-names';
 // RAC's UNSTABLE_Toast* names for the alpha Toast, which stays at `@abmex/ui-v2/experimental/Toast`
 // (GOVERNANCE.md lifecycle): the root carries only RAC's own names for it (OD-4).
 export { Toast as UNSTABLE_Toast, ToastQueue as UNSTABLE_ToastQueue, ToastRegion as UNSTABLE_ToastRegion, UNSTABLE_ToastStateContext } from './experimental/Toast';
