@@ -27,6 +27,13 @@
     "packages/ui/src/components/theme/ThemeEditorPanel.tsx": 8
   },
   "heroui-import": {
+    "packages/ui/src/components/Alert/Alert.tsx": 1,
+    "packages/ui/src/components/Badge/Badge.tsx": 1,
+    "packages/ui/src/components/Card/Card.tsx": 1,
+    "packages/ui/src/components/Progress/Progress.tsx": 1,
+    "packages/ui/src/components/Separator/Separator.tsx": 1,
+    "packages/ui/src/components/Skeleton/Skeleton.tsx": 1,
+    "packages/ui/src/components/TagGroup/TagGroup.tsx": 1,
     "packages/ui/src/components/chat/MessageViewToggle.tsx": 1,
     "packages/ui/src/components/chat/ModelBadgeRow.tsx": 1,
     "packages/ui/src/components/chat/ScrollResumeButton.tsx": 1,

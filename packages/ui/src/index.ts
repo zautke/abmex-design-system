@@ -19,7 +19,19 @@ export * from './components/theme';
 export * from './components/tabs';
 export * from './components/button-group';
 export * from './components/theme-toggle';
-export * from './components/display';
+
+// ── Components (one folder each) ──────────────────────────────────────────
+export * from './components/Alert';
+export * from './components/Avatar';
+export * from './components/Badge';
+export * from './components/Card';
+export * from './components/EmptyState';
+export * from './components/Image';
+export * from './components/MetricCard';
+export * from './components/Progress';
+export * from './components/Separator';
+export * from './components/Skeleton';
+export * from './components/TagGroup';
 
 // ── Primitives ─────────────────────────────────────────────────────────────
 export { Text, Icon, Button, IconButton, BaseLayoutContainer, ComponentDefaultsProvider } from './primitives/foundation';

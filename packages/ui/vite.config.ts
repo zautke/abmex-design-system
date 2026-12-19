@@ -16,6 +16,10 @@ export default defineConfig({
         resolve(__dirname, 'src/components/tabs/Sortable.tsx'),
         resolve(__dirname, 'src/components/button-group/index.ts'),
         resolve(__dirname, 'src/components/theme-toggle/index.ts'),
+        // One entry per component folder: `@abmex/ui/<Name>` (CF-32).
+        ...['Alert', 'Avatar', 'Badge', 'Card', 'EmptyState', 'Image', 'MetricCard', 'Progress', 'Separator', 'Skeleton', 'TagGroup'].map(
+          name => resolve(__dirname, `src/components/${name}/index.ts`),
+        ),
         ...['chat', 'composer', 'conversations', 'settings', 'status', 'theme'].map(
           family => resolve(__dirname, `src/components/${family}/index.ts`),
         ),

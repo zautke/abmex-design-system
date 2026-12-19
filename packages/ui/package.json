@@ -1,6 +1,6 @@
 {
   "name": "@abmex/ui",
-  "version": "0.13.0-token-categories.2",
+  "version": "0.13.0-intake-display-components.1",
   "description": "Reusable React AI-chat UI components on HeroUI v3 \u2014 presentation only, extracted from Merlyn (WXT MV3 extension).",
   "type": "module",
   "private": false,
@@ -38,6 +38,50 @@
     "./theme-toggle": {
       "types": "./dist/components/theme-toggle/index.d.ts",
       "import": "./dist/components/theme-toggle/index.js"
+    },
+    "./Alert": {
+      "types": "./dist/components/Alert/index.d.ts",
+      "import": "./dist/components/Alert/index.js"
+    },
+    "./Avatar": {
+      "types": "./dist/components/Avatar/index.d.ts",
+      "import": "./dist/components/Avatar/index.js"
+    },
+    "./Badge": {
+      "types": "./dist/components/Badge/index.d.ts",
+      "import": "./dist/components/Badge/index.js"
+    },
+    "./Card": {
+      "types": "./dist/components/Card/index.d.ts",
+      "import": "./dist/components/Card/index.js"
+    },
+    "./EmptyState": {
+      "types": "./dist/components/EmptyState/index.d.ts",
+      "import": "./dist/components/EmptyState/index.js"
+    },
+    "./Image": {
+      "types": "./dist/components/Image/index.d.ts",
+      "import": "./dist/components/Image/index.js"
+    },
+    "./MetricCard": {
+      "types": "./dist/components/MetricCard/index.d.ts",
+      "import": "./dist/components/MetricCard/index.js"
+    },
+    "./Progress": {
+      "types": "./dist/components/Progress/index.d.ts",
+      "import": "./dist/components/Progress/index.js"
+    },
+    "./Separator": {
+      "types": "./dist/components/Separator/index.d.ts",
+      "import": "./dist/components/Separator/index.js"
+    },
+    "./Skeleton": {
+      "types": "./dist/components/Skeleton/index.d.ts",
+      "import": "./dist/components/Skeleton/index.js"
+    },
+    "./TagGroup": {
+      "types": "./dist/components/TagGroup/index.d.ts",
+      "import": "./dist/components/TagGroup/index.js"
     },
     "./components/chat": {
       "types": "./dist/components/chat/index.d.ts",
