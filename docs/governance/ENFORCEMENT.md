@@ -31,7 +31,7 @@ There is no pre-commit hook, and none is proposed: CI on every pull request is t
 | Type tests (`tests/package-types.ts`, `packages/ui/type-tests/foundation.tsx` restored) | Public type surface compiles under strict; Base Component Contract types | Packages |
 | `publish.yml` version checks | Both packages share a version; trunk versions are exactly three numbers | Publish only |
 
-Not in `pnpm check`, run by hand: `pnpm test:browser` (Playwright: tab focus and timing; Tailwind `dark:` and `light:` variants across nested scopes, restored), and the Swift theme tests.
+Not in `pnpm check`, run by hand: `pnpm test:browser` (Playwright: tab focus and timing; Tailwind `dark:` and `light:` variants across nested scopes, restored; Sidebar collapse, keyboard order and resizing, persisted state and chevron morph), and the Swift theme tests.
 
 ### The ratchet baseline on 2026-12-06
 
