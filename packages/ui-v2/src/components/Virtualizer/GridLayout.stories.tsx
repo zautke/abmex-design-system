@@ -8,8 +8,6 @@ const photos = Array.from({ length: 300 }, (_, index) => ({ id: index + 1, name:
 
 // GridLayout is a class, not a component: it is passed to Virtualizer as `layout`, and the
 // controls are its `layoutOptions`. Item sizes are React Aria's Size objects, in CSS pixels.
-// `block p-0`: the ListBox recipe is a padded flex column; a flex container would shrink the layout's
-// full-height sizer to the viewport, so the list could not scroll.
 // Item counts are modest because the jsdom story checks (axe, server render) render every item:
 // jsdom has no layout, so nothing is virtualized there.
 const meta = preview.meta({
@@ -31,7 +29,7 @@ const meta = preview.meta({
 export const Default = meta.story({
   render: (args) => (
     <Virtualizer layout={GridLayout} layoutOptions={{ minItemSize: new Size(96, 64), maxItemSize: new Size(160, 96), minSpace: new Size(8, 8), ...args }}>
-      <ListBox aria-label="Photos" items={photos} layout="grid" selectionMode="multiple" className="block h-64 p-0 max-w-xl border border-border rounded-base">
+      <ListBox aria-label="Photos" items={photos} layout="grid" selectionMode="multiple" className="h-64 max-w-xl border border-border rounded-base">
         {(photo) => (
           <ListBox.Item id={photo.id} className="justify-center border border-border">
             {photo.name}

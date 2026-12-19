@@ -22,7 +22,7 @@ import {
 import { DropIndicator as RACDropIndicator, type DropIndicatorProps as RACDropIndicatorProps } from 'react-aria-components/useDragAndDrop';
 import { tv } from 'tailwind-variants';
 import { composeClassName, createCompoundContext, partOf, useDefaults, type StyleContract } from '../../contract/contract';
-import { listBoxVariants } from '../ListBox/ListBox';
+import { listBoxVariants, useIsVirtualized } from '../ListBox/ListBox';
 
 /** GridList's look as a recipe, one function per part (OD-1); rows look like ListBox items. */
 export const gridListVariants = tv({
@@ -69,9 +69,10 @@ const [Scope, usePart] = createCompoundContext<StyleContract>('GridList');
 
 function Root<T>(input: GridListProps<T>) {
   const { unstyled, className, ...props } = useDefaults('GridList', input);
+  const virtualized = useIsVirtualized();
   return (
     <Scope value={{ unstyled }}>
-      <RACGridList data-slot="grid-list" {...props} className={composeClassName<GridListRenderProps>(className, unstyled, 'abmex-GridList', () => styles.root())} />
+      <RACGridList data-slot="grid-list" {...props} className={composeClassName<GridListRenderProps>(className, unstyled, 'abmex-GridList', () => styles.root({ virtualized }))} />
     </Scope>
   );
 }

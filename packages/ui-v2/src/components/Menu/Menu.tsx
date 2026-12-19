@@ -18,7 +18,7 @@ import {
 } from 'react-aria-components/Menu';
 import { tv } from 'tailwind-variants';
 import { composeClassName, createCompoundContext, partOf, useDefaults, type StyleContract } from '../../contract/contract';
-import { listBoxVariants } from '../ListBox/ListBox';
+import { listBoxVariants, useIsVirtualized } from '../ListBox/ListBox';
 
 export { MenuTrigger, SubmenuTrigger } from 'react-aria-components/Menu';
 export type { MenuTriggerProps, SubmenuTriggerProps } from 'react-aria-components/Menu';
@@ -61,9 +61,10 @@ const [Scope, usePart] = createCompoundContext<StyleContract>('Menu');
 
 function Root<T>(input: MenuProps<T>) {
   const { unstyled, className, ...props } = useDefaults('Menu', input);
+  const virtualized = useIsVirtualized();
   return (
     <Scope value={{ unstyled }}>
-      <RACMenu data-slot="menu" {...props} className={composeClassName(className, unstyled, 'abmex-Menu', () => styles.root())} />
+      <RACMenu data-slot="menu" {...props} className={composeClassName(className, unstyled, 'abmex-Menu', () => styles.root({ virtualized }))} />
     </Scope>
   );
 }

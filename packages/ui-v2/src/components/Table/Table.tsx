@@ -29,6 +29,7 @@ import {
 import { DropIndicator as RACDropIndicator, type DropIndicatorProps as RACDropIndicatorProps } from 'react-aria-components/useDragAndDrop';
 import { tv } from 'tailwind-variants';
 import { composeClassName, createCompoundContext, partOf, useDefaults, type StyleContract } from '../../contract/contract';
+import { useIsVirtualized } from '../ListBox/ListBox';
 
 /** Table's look as a recipe, one function per part (OD-1). */
 export const tableVariants = tv({
@@ -44,6 +45,10 @@ export const tableVariants = tv({
     row: 'outline-none transition-colors duration-fast hover:bg-surface-2 selected:bg-primary-soft selected:text-primary-soft-fg disabled:opacity-disabled',
     cell: 'px-2 py-1.5 border-b border-border outline-none',
     footer: 'border-t border-border font-medium',
+  },
+  variants: {
+    // Inside RAC's Virtualizer the root is the scroll container (a div, not a table), as a ListBox root always is.
+    virtualized: { true: { root: 'overflow-auto' } },
   },
 });
 const styles = tableVariants();
@@ -97,9 +102,10 @@ const [Scope, usePart] = createCompoundContext<StyleContract>('Table');
 
 function Root(input: TableProps) {
   const { unstyled, className, ...props } = useDefaults('Table', input);
+  const virtualized = useIsVirtualized();
   return (
     <Scope value={{ unstyled }}>
-      <RACTable data-slot="table" {...props} className={composeClassName<TableRenderProps>(className, unstyled, 'abmex-Table', () => styles.root())} />
+      <RACTable data-slot="table" {...props} className={composeClassName<TableRenderProps>(className, unstyled, 'abmex-Table', () => styles.root({ virtualized }))} />
     </Scope>
   );
 }

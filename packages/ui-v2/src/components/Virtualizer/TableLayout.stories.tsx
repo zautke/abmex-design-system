@@ -33,7 +33,7 @@ const meta = preview.meta({
 export const Default = meta.story({
   render: (args) => (
     <Virtualizer layout={TableLayout} layoutOptions={args}>
-      <Table aria-label="Files" selectionMode="single" className="h-64 max-w-xl overflow-auto border border-border rounded-base">
+      <Table aria-label="Files" selectionMode="single" className="h-64 max-w-xl border border-border rounded-base">
         <Table.Header>
           <Table.Column id="name" isRowHeader>Name</Table.Column>
           <Table.Column id="kind">Kind</Table.Column>

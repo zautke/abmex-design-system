@@ -3,7 +3,7 @@
 // pieces directly (CCC-6): Item (ListBoxItem), Section (ListBoxSection). A
 // section's heading is the standalone ABMEX Header. RAC reuses ListBox inside
 // Select and ComboBox, which configure it through ListBoxContext.
-import type { ReactElement, Ref } from 'react';
+import { useContext, type ReactElement, type Ref } from 'react';
 import {
   ListBox as RACListBox,
   ListBoxItem as RACListBoxItem,
@@ -15,6 +15,7 @@ import {
   ListBoxLoadMoreItem as RACListBoxLoadMoreItem,
   type ListBoxLoadMoreItemProps as RACListBoxLoadMoreItemProps,
 } from 'react-aria-components/ListBox';
+import { CollectionRendererContext } from 'react-aria-components/CollectionBuilder';
 import { DropIndicator as RACDropIndicator, type DropIndicatorProps as RACDropIndicatorProps } from 'react-aria-components/useDragAndDrop';
 import { tv } from 'tailwind-variants';
 import { composeClassName, createCompoundContext, partOf, useDefaults, type StyleContract } from '../../contract/contract';
@@ -32,7 +33,16 @@ export const listBoxVariants = tv({
     // RAC renders it between items while a drag is over the list; it has no height of its own.
     dropIndicator: 'drop-target:outline-1 drop-target:outline-offset-0 drop-target:outline-primary',
   },
+  variants: {
+    // Inside RAC's Virtualizer the root holds one absolutely laid out sizer as tall as the whole
+    // list. A flex column would shrink it to the viewport, so nothing could scroll, and padding
+    // would shift it: spacing comes from the layout's `padding` and `gap` options instead.
+    virtualized: { true: { root: 'block p-0' } },
+  },
 });
+
+/** Whether the collection is inside RAC's `Virtualizer` (RAC sets no attribute for it; its renderer context says so). */
+export const useIsVirtualized = (): boolean => Boolean(useContext(CollectionRendererContext).isVirtualized);
 const styles = listBoxVariants();
 
 export type ListBoxOwnProps = StyleContract;
@@ -69,9 +79,10 @@ const [Scope, usePart] = createCompoundContext<StyleContract>('ListBox');
 
 function Root<T>(input: ListBoxProps<T>) {
   const { unstyled, className, ...props } = useDefaults('ListBox', input);
+  const virtualized = useIsVirtualized();
   return (
     <Scope value={{ unstyled }}>
-      <RACListBox data-slot="list-box" {...props} className={composeClassName<ListBoxRenderProps>(className, unstyled, 'abmex-ListBox', () => styles.root())} />
+      <RACListBox data-slot="list-box" {...props} className={composeClassName<ListBoxRenderProps>(className, unstyled, 'abmex-ListBox', () => styles.root({ virtualized }))} />
     </Scope>
   );
 }

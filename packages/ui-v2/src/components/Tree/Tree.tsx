@@ -24,7 +24,7 @@ import { DropIndicator as RACDropIndicator, type DropIndicatorProps as RACDropIn
 import { tv } from 'tailwind-variants';
 import { composeClassName, createCompoundContext, partOf, useDefaults, type StyleContract } from '../../contract/contract';
 import { Button, type ButtonProps } from '../Button/Button';
-import { listBoxVariants } from '../ListBox/ListBox';
+import { listBoxVariants, useIsVirtualized } from '../ListBox/ListBox';
 
 /** Tree's look as a recipe, one function per part (OD-1); rows look like ListBox items, indented by level. */
 export const treeVariants = tv({
@@ -80,9 +80,10 @@ const [Scope, usePart] = createCompoundContext<StyleContract>('Tree');
 
 function Root<T>(input: TreeProps<T>) {
   const { unstyled, className, ...props } = useDefaults('Tree', input);
+  const virtualized = useIsVirtualized();
   return (
     <Scope value={{ unstyled }}>
-      <RACTree data-slot="tree" {...props} className={composeClassName<TreeRenderProps>(className, unstyled, 'abmex-Tree', () => styles.root())} />
+      <RACTree data-slot="tree" {...props} className={composeClassName<TreeRenderProps>(className, unstyled, 'abmex-Tree', () => styles.root({ virtualized }))} />
     </Scope>
   );
 }

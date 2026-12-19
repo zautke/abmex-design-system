@@ -4,7 +4,12 @@ import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { OrphanPartError } from '../../contract/contract';
 import { expectAnatomy } from '../../contract/__tests__/anatomy';
+import { GridList } from '../GridList';
 import { Header } from '../Header';
+import { Menu } from '../Menu';
+import { Table } from '../Table';
+import { Tree } from '../Tree';
+import { ListLayout, TableLayout, Virtualizer } from '../Virtualizer';
 import { useDragAndDrop } from '../../hooks/useDragAndDrop';
 import { ListBox, type ListBoxDropIndicatorProps, type ListBoxProps } from './index';
 import manifest from './ListBox.manifest.json';
@@ -108,5 +113,44 @@ describe('ListBox (atom with parts on RAC ListBox)', () => {
     const quiet = vi.spyOn(console, 'error').mockImplementation(() => {});
     expect(() => render(<ListBox.DropIndicator target={{ type: 'root' }} />)).toThrow(OrphanPartError);
     quiet.mockRestore();
+  });
+});
+
+// Inside RAC's Virtualizer the root must be a block with no padding, or the layout's full-height
+// sizer shrinks to the viewport and the list cannot scroll (seen in a browser: tests/browser).
+describe('ListBox, GridList, Tree and Menu inside Virtualizer', () => {
+  const roots = [
+    ['listbox', (key: string) => <ListBox key={key} aria-label={key}><ListBox.Item id="a">A</ListBox.Item></ListBox>],
+    ['grid', (key: string) => <GridList key={key} aria-label={key}><GridList.Item id="a">A</GridList.Item></GridList>],
+    ['treegrid', (key: string) => <Tree key={key} aria-label={key}><Tree.Item id="a" textValue="A"><Tree.ItemContent>A</Tree.ItemContent></Tree.Item></Tree>],
+    ['menu', (key: string) => <Menu key={key} aria-label={key}><Menu.Item id="a">A</Menu.Item></Menu>],
+  ] as const;
+
+  it.each(roots)('%s: block without padding when virtualized, the padded flex column otherwise', (role, build) => {
+    render(<><Virtualizer layout={ListLayout}>{build('virtual')}</Virtualizer>{build('plain')}</>);
+    const classes = (name: string) => [...screen.getByRole(role, { name }).classList];
+    expect(classes('virtual')).toEqual(expect.arrayContaining(['block', 'p-0', 'overflow-auto']));
+    expect(classes('virtual')).not.toEqual(expect.arrayContaining(['flex']));
+    expect(classes('virtual')).not.toContain('p-1');
+    expect(classes('plain')).toEqual(expect.arrayContaining(['flex', 'flex-col', 'gap-0.5', 'p-1', 'overflow-auto']));
+    expect(classes('plain')).not.toContain('block');
+    expect(classes('plain')).not.toContain('p-0');
+  });
+
+  it('Table: the scroll container when virtualized, unchanged otherwise', () => {
+    const build = (name: string) => (
+      <Table aria-label={name}>
+        <Table.Header><Table.Column isRowHeader>Name</Table.Column></Table.Header>
+        <Table.Body><Table.Row><Table.Cell>A</Table.Cell></Table.Row></Table.Body>
+      </Table>
+    );
+    render(<><Virtualizer layout={TableLayout}>{build('virtual')}</Virtualizer>{build('plain')}</>);
+    expect([...screen.getByRole('grid', { name: 'virtual' }).classList]).toContain('overflow-auto');
+    expect([...screen.getByRole('grid', { name: 'plain' }).classList]).toEqual(['abmex-Table', 'w-full', 'border-collapse', 'text-sm', 'text-fg', 'outline-none']);
+  });
+
+  it('a consumer class still wins over the virtualized default', () => {
+    render(<Virtualizer layout={ListLayout}><ListBox aria-label="Padded" className="p-2"><ListBox.Item id="a">A</ListBox.Item></ListBox></Virtualizer>);
+    expect([...screen.getByRole('listbox', { name: 'Padded' }).classList]).toEqual(expect.arrayContaining(['block', 'p-2']));
   });
 });
