@@ -38,7 +38,7 @@
     "react-dom": "^19.2.0"
   },
   "dependencies": {
-    "@abmex/themes": "workspace:^",
+    "@abmex/themes": "^1.0.0",
     "clsx": "2.1.1",
     "culori": "4.0.2",
     "react-aria": "3.54.0",
