@@ -96,10 +96,10 @@ File paths in the ui-v2 columns are under `packages/ui-v2/src/`; `.d.ts` paths u
 | `Label` | index.d.ts:34 ← `../src/Label` | CheckboxGroup (anatomy); ColorField (anatomy); ColorSlider (anatomy); ComboBox (anatomy); DateField (anatomy); DatePicker (anatomy); DateRangePicker (anatomy); Meter (anatomy); NumberField (anatomy); ProgressBar (anatomy); RadioGroup (anatomy); SearchField (anatomy); Select (anatomy); Slider (anatomy); TagGroup (anatomy); TextField (anatomy); TimeField (anatomy); TokenField (anatomy) | `Label` components/Label/Label.tsx:28<br>`CheckboxGroup.Label` components/CheckboxGroup/CheckboxGroup.tsx:53<br>`ColorField.Label` components/ColorField/ColorField.tsx:50<br>`ColorSlider.Label` components/ColorSlider/ColorSlider.tsx:62<br>`ComboBox.Label` components/ComboBox/ComboBox.tsx:85<br>`DateField.Label` components/DateField/DateField.tsx:43<br>`DatePicker.Label` components/DateField/DateField.tsx:43<br>`DateRangePicker.Label` components/DateField/DateField.tsx:43<br>`Meter.Label` components/Meter/Meter.tsx:89<br>`NumberField.Label` components/NumberField/NumberField.tsx:77<br>`ProgressBar.Label` components/ProgressBar/ProgressBar.tsx:63<br>`RadioGroup.Label` components/RadioGroup/RadioGroup.tsx:156<br>`SearchField.Label` components/SearchField/SearchField.tsx:57<br>`Select.Label` components/Select/Select.tsx:110<br>`Slider.Label` components/Slider/Slider.tsx:82<br>`TagGroup.Label` components/TagGroup/TagGroup.tsx:80<br>`TextField.Label` components/TextField/TextField.tsx:66<br>`TimeField.Label` components/DateField/DateField.tsx:43<br>`TokenField.Label` components/TokenField/TokenField.tsx:72 | `abmex-ui-v2-label`<br>`abmex-ui-v2-checkboxgroup-label`<br>`abmex-ui-v2-colorfield-label`<br>`abmex-ui-v2-colorslider-label`<br>`abmex-ui-v2-combobox-label`<br>`abmex-ui-v2-datefield-label`<br>`abmex-ui-v2-datepicker-label`<br>`abmex-ui-v2-daterangepicker-label`<br>`abmex-ui-v2-meter-label`<br>`abmex-ui-v2-numberfield-label`<br>`abmex-ui-v2-progressbar-label`<br>`abmex-ui-v2-radiogroup-label`<br>`abmex-ui-v2-searchfield-label`<br>`abmex-ui-v2-select-label`<br>`abmex-ui-v2-slider-label`<br>`abmex-ui-v2-taggroup-label`<br>`abmex-ui-v2-textfield-label`<br>`abmex-ui-v2-timefield-label`<br>`abmex-ui-v2-tokenfield-label` | covered (root + 18 child) |
 | `Link` | index.d.ts:35 ← `../src/Link` | Breadcrumbs (anatomy); NavigationTree (anatomy); PreviewTrigger (anatomy) | `Link` components/Link/Link.tsx:26 | `abmex-ui-v2-link` | covered (root) |
 | `PreviewTrigger` | index.d.ts:36 ← `../src/PreviewTrigger` | PreviewTrigger (anatomy, API table) | `PreviewTrigger` components/Popover/index.ts:5 | `abmex-ui-v2-popover-previewtrigger` | covered (1 child) |
-| `ListBoxLoadMoreItem` | index.d.ts:37 ← `../src/ListBox` | ListBox (anatomy, API table) | `ListBox.LoadMoreItem` components/ListBox/ListBox.tsx:95 | `abmex-ui-v2-listbox-listboxloadmoreitem` | covered (1 child) |
-| `ListBox` | index.d.ts:37 ← `../src/ListBox` | Autocomplete (anatomy); ComboBox (anatomy); ListBox (anatomy, API table); Select (anatomy) | `ListBox` components/ListBox/ListBox.tsx:91<br>`ComboBox.ListBox` components/ComboBox/ComboBox.tsx:90<br>`Select.ListBox` components/Select/Select.tsx:115 | `abmex-ui-v2-listbox`<br>`abmex-ui-v2-combobox-listbox`<br>`abmex-ui-v2-select-listbox` | covered (root + 2 child) |
-| `ListBoxItem` | index.d.ts:37 ← `../src/ListBox` | ListBox (anatomy, API table) | `ListBox.Item` components/ListBox/ListBox.tsx:92 | `abmex-ui-v2-listbox-listboxitem` | covered (1 child) |
-| `ListBoxSection` | index.d.ts:37 ← `../src/ListBox` | ListBox (anatomy, API table) | `ListBox.Section` components/ListBox/ListBox.tsx:93 | `abmex-ui-v2-listbox-listboxsection` | covered (1 child) |
+| `ListBoxLoadMoreItem` | index.d.ts:37 ← `../src/ListBox` | ListBox (anatomy, API table) | `ListBox.LoadMoreItem` components/ListBox/ListBox.tsx:92 | `abmex-ui-v2-listbox-listboxloadmoreitem` | covered (1 child) |
+| `ListBox` | index.d.ts:37 ← `../src/ListBox` | Autocomplete (anatomy); ComboBox (anatomy); ListBox (anatomy, API table); Select (anatomy) | `ListBox` components/ListBox/ListBox.tsx:88<br>`ComboBox.ListBox` components/ComboBox/ComboBox.tsx:90<br>`Select.ListBox` components/Select/Select.tsx:115 | `abmex-ui-v2-listbox`<br>`abmex-ui-v2-combobox-listbox`<br>`abmex-ui-v2-select-listbox` | covered (root + 2 child) |
+| `ListBoxItem` | index.d.ts:37 ← `../src/ListBox` | ListBox (anatomy, API table) | `ListBox.Item` components/ListBox/ListBox.tsx:89 | `abmex-ui-v2-listbox-listboxitem` | covered (1 child) |
+| `ListBoxSection` | index.d.ts:37 ← `../src/ListBox` | ListBox (anatomy, API table) | `ListBox.Section` components/ListBox/ListBox.tsx:90 | `abmex-ui-v2-listbox-listboxsection` | covered (1 child) |
 | `Menu` | index.d.ts:38 ← `../src/Menu` | Autocomplete (anatomy); Menu (anatomy, API table) | `Menu` components/Menu/Menu.tsx:73 | `abmex-ui-v2-menu` | covered (root) |
 | `MenuItem` | index.d.ts:38 ← `../src/Menu` | Menu (anatomy, API table) | `Menu.Item` components/Menu/Menu.tsx:74 | `abmex-ui-v2-menu-menuitem` | covered (1 child) |
 | `MenuLoadMoreItem` | index.d.ts:38 ← `../src/Menu` | Menu (anatomy, API table) | `Menu.LoadMoreItem` components/Menu/Menu.tsx:77 | `abmex-ui-v2-menu-menuloadmoreitem` | covered (1 child) |
@@ -140,16 +140,16 @@ File paths in the ui-v2 columns are under `packages/ui-v2/src/`; `.d.ts` paths u
 | `Switch` | index.d.ts:54 ← `../src/Switch` | in no anatomy block or API table | `Switch` components/Switch/Switch.tsx:144 | `abmex-ui-v2-switch` | covered (root) |
 | `SwitchField` | index.d.ts:54 ← `../src/Switch` | Switch (anatomy, API table) | `Switch.Field` components/Switch/Switch.tsx:117 | `abmex-ui-v2-switch-switchfield` | covered (1 child) |
 | `SwitchButton` | index.d.ts:54 ← `../src/Switch` | Switch (anatomy, API table) | `Switch.Button` components/Switch/Switch.tsx:126 | `abmex-ui-v2-switch-switchbutton` | covered (1 child) |
-| `TableLoadMoreItem` | index.d.ts:55 ← `../src/Table` | Table (anatomy, API table) | `Table.LoadMoreItem` components/Table/Table.tsx:123 | `abmex-ui-v2-table-tableloadmoreitem` | covered (1 child) |
-| `Table` | index.d.ts:55 ← `../src/Table` | Autocomplete (anatomy); Table (anatomy, API table) | `Table` components/Table/Table.tsx:114 | `abmex-ui-v2-table` | covered (root) |
-| `Row` | index.d.ts:55 ← `../src/Table` | Table (anatomy, API table) | `Table.Row` components/Table/Table.tsx:119 | `abmex-ui-v2-table-row` | covered (1 child) |
-| `Cell` | index.d.ts:55 ← `../src/Table` | Table (anatomy, API table) | `Table.Cell` components/Table/Table.tsx:120 | `abmex-ui-v2-table-cell` | covered (1 child) |
-| `Column` | index.d.ts:55 ← `../src/Table` | Table (anatomy, API table) | `Table.Column` components/Table/Table.tsx:116 | `abmex-ui-v2-table-column` | covered (1 child) |
-| `ColumnResizer` | index.d.ts:55 ← `../src/Table` | Table (anatomy, API table) | `Table.ColumnResizer` components/Table/Table.tsx:117 | `abmex-ui-v2-table-columnresizer` | covered (1 child) |
-| `TableHeader` | index.d.ts:55 ← `../src/Table` | Table (anatomy, API table) | `Table.Header` components/Table/Table.tsx:115 | `abmex-ui-v2-table-tableheader` | covered (1 child) |
-| `TableBody` | index.d.ts:55 ← `../src/Table` | Table (anatomy, API table) | `Table.Body` components/Table/Table.tsx:118 | `abmex-ui-v2-table-tablebody` | covered (1 child) |
+| `TableLoadMoreItem` | index.d.ts:55 ← `../src/Table` | Table (anatomy, API table) | `Table.LoadMoreItem` components/Table/Table.tsx:122 | `abmex-ui-v2-table-tableloadmoreitem` | covered (1 child) |
+| `Table` | index.d.ts:55 ← `../src/Table` | Autocomplete (anatomy); Table (anatomy, API table) | `Table` components/Table/Table.tsx:113 | `abmex-ui-v2-table` | covered (root) |
+| `Row` | index.d.ts:55 ← `../src/Table` | Table (anatomy, API table) | `Table.Row` components/Table/Table.tsx:118 | `abmex-ui-v2-table-row` | covered (1 child) |
+| `Cell` | index.d.ts:55 ← `../src/Table` | Table (anatomy, API table) | `Table.Cell` components/Table/Table.tsx:119 | `abmex-ui-v2-table-cell` | covered (1 child) |
+| `Column` | index.d.ts:55 ← `../src/Table` | Table (anatomy, API table) | `Table.Column` components/Table/Table.tsx:115 | `abmex-ui-v2-table-column` | covered (1 child) |
+| `ColumnResizer` | index.d.ts:55 ← `../src/Table` | Table (anatomy, API table) | `Table.ColumnResizer` components/Table/Table.tsx:116 | `abmex-ui-v2-table-columnresizer` | covered (1 child) |
+| `TableHeader` | index.d.ts:55 ← `../src/Table` | Table (anatomy, API table) | `Table.Header` components/Table/Table.tsx:114 | `abmex-ui-v2-table-tableheader` | covered (1 child) |
+| `TableBody` | index.d.ts:55 ← `../src/Table` | Table (anatomy, API table) | `Table.Body` components/Table/Table.tsx:117 | `abmex-ui-v2-table-tablebody` | covered (1 child) |
 | `ResizableTableContainer` | index.d.ts:55 ← `../src/Table` | Table (anatomy, API table) | `ResizableTableContainer` components/ResizableTableContainer/ResizableTableContainer.tsx:27 | `abmex-ui-v2-resizabletablecontainer` | covered (root) |
-| `TableFooter` | index.d.ts:55 ← `../src/Table` | Table (anatomy, API table) | `Table.Footer` components/Table/Table.tsx:121 | `abmex-ui-v2-table-tablefooter` | covered (1 child) |
+| `TableFooter` | index.d.ts:55 ← `../src/Table` | Table (anatomy, API table) | `Table.Footer` components/Table/Table.tsx:120 | `abmex-ui-v2-table-tablefooter` | covered (1 child) |
 | `TableLayout` | index.d.ts:56 ← `../src/TableLayout` | Virtualizer (API table) | `TableLayout` components/Virtualizer/index.ts:5 (RAC's, re-exported unchanged) | `abmex-ui-v2-virtualizer-tablelayout` | covered (1 child) |
 | `Tabs` | index.d.ts:57 ← `../src/Tabs` | Tabs (anatomy, API table) | `Tabs` components/Tabs/Tabs.tsx:79 | `abmex-ui-v2-tabs` | covered (root) |
 | `TabList` | index.d.ts:57 ← `../src/Tabs` | Tabs (anatomy, API table) | `Tabs.List` components/Tabs/Tabs.tsx:81 | `abmex-ui-v2-tabs-tablist` | covered (1 child) |
@@ -192,7 +192,7 @@ File paths in the ui-v2 columns are under `packages/ui-v2/src/`; `.d.ts` paths u
 | `WizardPanels` | index.d.ts:71 ← `../src/Wizard` | Wizard (anatomy, API table) | `Wizard.Panels` components/Wizard/Wizard.tsx:88 | `abmex-ui-v2-wizard-wizardpanels` | covered (1 child) |
 | `WizardPanel` | index.d.ts:71 ← `../src/Wizard` | Wizard (anatomy, API table) | `Wizard.Panel` components/Wizard/Wizard.tsx:89 | `abmex-ui-v2-wizard-wizardpanel` | covered (1 child) |
 | `DIRECTORY_DRAG_TYPE` | index.d.ts:73 ← `react-aria/useDrop` | in no anatomy block or API table | `DIRECTORY_DRAG_TYPE` utilities.ts:24 ← `react-aria-components/useDragAndDrop` | Contexts and utilities page (`abmex-ui-v2-contexts-and-utilities`) | covered (docs page: nothing to render) |
-| `DropIndicator` | index.d.ts:74 ← `../src/useDragAndDrop` | in no anatomy block or API table | `GridList.DropIndicator` components/GridList/GridList.tsx:88<br>`ListBox.DropIndicator` components/ListBox/ListBox.tsx:97<br>`Table.DropIndicator` components/Table/Table.tsx:125<br>`Tree.DropIndicator` components/Tree/Tree.tsx:106 | `abmex-ui-v2-gridlist-dropindicator`<br>`abmex-ui-v2-listbox-dropindicator`<br>`abmex-ui-v2-table-dropindicator`<br>`abmex-ui-v2-tree-dropindicator` | covered (4 child) |
+| `DropIndicator` | index.d.ts:74 ← `../src/useDragAndDrop` | in no anatomy block or API table | `GridList.DropIndicator` components/GridList/GridList.tsx:88<br>`ListBox.DropIndicator` components/ListBox/ListBox.tsx:94<br>`Table.DropIndicator` components/Table/Table.tsx:124<br>`Tree.DropIndicator` components/Tree/Tree.tsx:106 | `abmex-ui-v2-gridlist-dropindicator`<br>`abmex-ui-v2-listbox-dropindicator`<br>`abmex-ui-v2-table-dropindicator`<br>`abmex-ui-v2-tree-dropindicator` | covered (4 child) |
 | `Virtualizer` | index.d.ts:75 ← `../src/Virtualizer` | Virtualizer (API table) | `Virtualizer` components/Virtualizer/index.ts:5 (RAC's, re-exported unchanged) | `abmex-ui-v2-virtualizer` | covered (root) |
 | `SSRProvider` | index.d.ts:76 ← `react-aria/SSRProvider` | SSRProvider (API table) | `SSRProvider` utilities.ts:19 ← `react-aria-components` | Contexts and utilities page (`abmex-ui-v2-contexts-and-utilities`) | covered (docs page: nothing to render) |
 | `RouterProvider` | index.d.ts:77 ← `react-aria/private/utils/openLink` | in no anatomy block or API table | `RouterProvider` utilities.ts:19 ← `react-aria-components` | Contexts and utilities page (`abmex-ui-v2-contexts-and-utilities`) | covered (docs page: nothing to render) |
@@ -361,10 +361,10 @@ One row per element of each page's anatomy block, slots included. An element RAC
 | Autocomplete | `<SearchField>` | `SearchField` components/SearchField/SearchField.tsx:56 | `abmex-ui-v2-searchfield` | covered (standalone root, CCC-6) |
 | Autocomplete | `<TextField>` | `TextField` components/TextField/TextField.tsx:65 | `abmex-ui-v2-textfield` | covered (standalone root, CCC-6) |
 | Autocomplete | `<Menu>` | `Menu` components/Menu/Menu.tsx:73 | `abmex-ui-v2-menu` | covered (standalone root, CCC-6) |
-| Autocomplete | `<ListBox>` | `ListBox` components/ListBox/ListBox.tsx:91 | `abmex-ui-v2-listbox` | covered (standalone root, CCC-6) |
+| Autocomplete | `<ListBox>` | `ListBox` components/ListBox/ListBox.tsx:88 | `abmex-ui-v2-listbox` | covered (standalone root, CCC-6) |
 | Autocomplete | `<TagGroup>` | `TagGroup` components/TagGroup/TagGroup.tsx:79 | `abmex-ui-v2-taggroup` | covered (standalone root, CCC-6) |
 | Autocomplete | `<GridList>` | `GridList` components/GridList/GridList.tsx:81 | `abmex-ui-v2-gridlist` | covered (standalone root, CCC-6) |
-| Autocomplete | `<Table>` | `Table` components/Table/Table.tsx:114 | `abmex-ui-v2-table` | covered (standalone root, CCC-6) |
+| Autocomplete | `<Table>` | `Table` components/Table/Table.tsx:113 | `abmex-ui-v2-table` | covered (standalone root, CCC-6) |
 | Breadcrumbs | `<Breadcrumbs>` | `Breadcrumbs` components/Breadcrumbs/Breadcrumbs.tsx:55 | `abmex-ui-v2-breadcrumbs` | covered (root) |
 | Breadcrumbs | `<Breadcrumb>` | `Breadcrumbs.Item` components/Breadcrumbs/Breadcrumbs.tsx:56 | `abmex-ui-v2-breadcrumbs-breadcrumb` | covered (child) |
 | Breadcrumbs | `<Link>` | `Link` components/Link/Link.tsx:26 | `abmex-ui-v2-link` | covered (standalone root, CCC-6) |
@@ -458,14 +458,14 @@ One row per element of each page's anatomy block, slots included. An element RAC
 | GridList | `<Checkbox slot="selection">` | `Checkbox` components/Checkbox/Checkbox.tsx:139 | `abmex-ui-v2-checkbox` | standalone: the ABMEX Checkbox with RAC's `slot="selection"`; GridList has no dot part for it (contract section 5: a dot part exists only where the compound composes the component) |
 | GridList | `<SelectionIndicator>` | `SelectionIndicator` components/SelectionIndicator/SelectionIndicator.tsx:26 | `abmex-ui-v2-selectionindicator` | covered (standalone root, CCC-6) |
 | GridList | `<GridListLoadMoreItem>` | `GridList.LoadMoreItem` components/GridList/GridList.tsx:86 | `abmex-ui-v2-gridlist-gridlistloadmoreitem` | covered (child) |
-| ListBox | `<ListBox>` | `ListBox` components/ListBox/ListBox.tsx:91 | `abmex-ui-v2-listbox` | covered (root) |
-| ListBox | `<ListBoxItem>` | `ListBox.Item` components/ListBox/ListBox.tsx:92 | `abmex-ui-v2-listbox-listboxitem` | covered (child) |
+| ListBox | `<ListBox>` | `ListBox` components/ListBox/ListBox.tsx:88 | `abmex-ui-v2-listbox` | covered (root) |
+| ListBox | `<ListBoxItem>` | `ListBox.Item` components/ListBox/ListBox.tsx:89 | `abmex-ui-v2-listbox-listboxitem` | covered (child) |
 | ListBox | `<Text slot="label">` | `Text` components/Text/Text.tsx:42 | `abmex-ui-v2-text` | standalone: the ABMEX Text with RAC's `slot="label"`; ListBox has no dot part for it (contract section 5: a dot part exists only where the compound composes the component) |
 | ListBox | `<Text slot="description">` | `Text` components/Text/Text.tsx:42 | `abmex-ui-v2-text` | standalone: the ABMEX Text with RAC's `slot="description"`; ListBox has no dot part for it (contract section 5: a dot part exists only where the compound composes the component) |
 | ListBox | `<SelectionIndicator>` | `SelectionIndicator` components/SelectionIndicator/SelectionIndicator.tsx:26 | `abmex-ui-v2-selectionindicator` | covered (standalone root, CCC-6) |
-| ListBox | `<ListBoxSection>` | `ListBox.Section` components/ListBox/ListBox.tsx:93 | `abmex-ui-v2-listbox-listboxsection` | covered (child) |
+| ListBox | `<ListBoxSection>` | `ListBox.Section` components/ListBox/ListBox.tsx:90 | `abmex-ui-v2-listbox-listboxsection` | covered (child) |
 | ListBox | `<Header>` | `Header` components/Header/Header.tsx:27 | `abmex-ui-v2-header` | covered (standalone root, CCC-6) |
-| ListBox | `<ListBoxLoadMoreItem>` | `ListBox.LoadMoreItem` components/ListBox/ListBox.tsx:95 | `abmex-ui-v2-listbox-listboxloadmoreitem` | covered (child) |
+| ListBox | `<ListBoxLoadMoreItem>` | `ListBox.LoadMoreItem` components/ListBox/ListBox.tsx:92 | `abmex-ui-v2-listbox-listboxloadmoreitem` | covered (child) |
 | Menu | `<MenuTrigger>` | `MenuTrigger` components/Menu/Menu.tsx:23 | `abmex-ui-v2-menu-menutrigger` | covered (child) |
 | Menu | `<Button>` | `Button` components/Button/Button.tsx:56 | `abmex-ui-v2-button` | covered (standalone root, CCC-6) |
 | Menu | `<Popover>` | `Popover` components/Popover/Popover.tsx:65 | `abmex-ui-v2-popover` | covered (standalone root, CCC-6) |
@@ -573,19 +573,19 @@ One row per element of each page's anatomy block, slots included. An element RAC
 | Switch | `<Text slot="description">` | `Text` components/Text/Text.tsx:42 | `abmex-ui-v2-text` | standalone: the ABMEX Text with RAC's `slot="description"`; Switch has no dot part for it (contract section 5: a dot part exists only where the compound composes the component) |
 | Switch | `<FieldError>` | `FieldError` components/FieldError/FieldError.tsx:27 | `abmex-ui-v2-fielderror` | covered (standalone root, CCC-6) |
 | Table | `<ResizableTableContainer>` | `ResizableTableContainer` components/ResizableTableContainer/ResizableTableContainer.tsx:27 | `abmex-ui-v2-resizabletablecontainer` | covered (standalone root, CCC-6) |
-| Table | `<Table>` | `Table` components/Table/Table.tsx:114 | `abmex-ui-v2-table` | covered (root) |
-| Table | `<TableHeader>` | `Table.Header` components/Table/Table.tsx:115 | `abmex-ui-v2-table-tableheader` | covered (child) |
-| Table | `<Column>` | `Table.Column` components/Table/Table.tsx:116 | `abmex-ui-v2-table-column` | covered (child) |
+| Table | `<Table>` | `Table` components/Table/Table.tsx:113 | `abmex-ui-v2-table` | covered (root) |
+| Table | `<TableHeader>` | `Table.Header` components/Table/Table.tsx:114 | `abmex-ui-v2-table-tableheader` | covered (child) |
+| Table | `<Column>` | `Table.Column` components/Table/Table.tsx:115 | `abmex-ui-v2-table-column` | covered (child) |
 | Table | `<Checkbox slot="selection">` | `Checkbox` components/Checkbox/Checkbox.tsx:139 | `abmex-ui-v2-checkbox` | standalone: the ABMEX Checkbox with RAC's `slot="selection"`; Table has no dot part for it (contract section 5: a dot part exists only where the compound composes the component) |
-| Table | `<ColumnResizer>` | `Table.ColumnResizer` components/Table/Table.tsx:117 | `abmex-ui-v2-table-columnresizer` | covered (child) |
-| Table | `<TableBody>` | `Table.Body` components/Table/Table.tsx:118 | `abmex-ui-v2-table-tablebody` | covered (child) |
-| Table | `<Row>` | `Table.Row` components/Table/Table.tsx:119 | `abmex-ui-v2-table-row` | covered (child) |
-| Table | `<Cell>` | `Table.Cell` components/Table/Table.tsx:120 | `abmex-ui-v2-table-cell` | covered (child) |
+| Table | `<ColumnResizer>` | `Table.ColumnResizer` components/Table/Table.tsx:116 | `abmex-ui-v2-table-columnresizer` | covered (child) |
+| Table | `<TableBody>` | `Table.Body` components/Table/Table.tsx:117 | `abmex-ui-v2-table-tablebody` | covered (child) |
+| Table | `<Row>` | `Table.Row` components/Table/Table.tsx:118 | `abmex-ui-v2-table-row` | covered (child) |
+| Table | `<Cell>` | `Table.Cell` components/Table/Table.tsx:119 | `abmex-ui-v2-table-cell` | covered (child) |
 | Table | `<Button slot="drag">` | `Button` components/Button/Button.tsx:56 | `abmex-ui-v2-button` | standalone: the ABMEX Button with RAC's `slot="drag"`; Table has no dot part for it (contract section 5: a dot part exists only where the compound composes the component) |
 | Table | `<SelectionIndicator>` | `SelectionIndicator` components/SelectionIndicator/SelectionIndicator.tsx:26 | `abmex-ui-v2-selectionindicator` | covered (standalone root, CCC-6) |
 | Table | `<Button slot="chevron">` | `Button` components/Button/Button.tsx:56 | `abmex-ui-v2-button` | standalone: the ABMEX Button with RAC's `slot="chevron"`; Table has no dot part for it (contract section 5: a dot part exists only where the compound composes the component) |
-| Table | `<TableLoadMoreItem>` | `Table.LoadMoreItem` components/Table/Table.tsx:123 | `abmex-ui-v2-table-tableloadmoreitem` | covered (child) |
-| Table | `<TableFooter>` | `Table.Footer` components/Table/Table.tsx:121 | `abmex-ui-v2-table-tablefooter` | covered (child) |
+| Table | `<TableLoadMoreItem>` | `Table.LoadMoreItem` components/Table/Table.tsx:122 | `abmex-ui-v2-table-tableloadmoreitem` | covered (child) |
+| Table | `<TableFooter>` | `Table.Footer` components/Table/Table.tsx:120 | `abmex-ui-v2-table-tablefooter` | covered (child) |
 | Tabs | `<Tabs>` | `Tabs` components/Tabs/Tabs.tsx:79 | `abmex-ui-v2-tabs` | covered (root) |
 | Tabs | `<TabList>` | `Tabs.List` components/Tabs/Tabs.tsx:81 | `abmex-ui-v2-tabs-tablist` | covered (child) |
 | Tabs | `<Tab>` | `Tabs.Tab` components/Tabs/Tabs.tsx:82 | `abmex-ui-v2-tabs-tab` | covered (child) |
