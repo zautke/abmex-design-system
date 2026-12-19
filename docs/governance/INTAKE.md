@@ -71,7 +71,7 @@ New components. Each is a class 2 change and needs a proposal.
 | 8 | Markdown math | Normalisation and lazy KaTeX | donor-braisenly-design, mdeditor | 7 | S | — |
 | 9 | Layer tokens | The z-index role scale | mdeditor | 6 | S | T2 |
 | 10 | `InlineEdit` | Click-to-edit text; logic from the system's conversation rename, API shape from the donor item | donor-braisenly-ui | 6 | S | C4 |
-| 11 | `Combobox` | Inline-results combobox. Check first whether the engine's ComboBox already covers it. | donor-braisenly-design | 6 | M | H1 |
+| 11 | `Combobox` | Inline-results combobox. Check first whether the engine's ComboBox already covers it. **Imported 2026-12-13** as `SearchComboBox` in `@abmex/ui-v2` (branch `feat/ui-v2-search-combobox`): the engine's ComboBox is popover-only, so the inline pattern is Autocomplete over the ABMEX SearchField and ListBox; first consumer is chatgpt-index's sidebar search | donor-braisenly-design | 6 | M | H1 |
 | 12 | `Dropzone`, `CircularProgress` | Tested in the donor project | donor-design-system | 6 | S | H5, H8 |
 | 13 | Stories with an accessibility addon | Storybook setup with automated accessibility checks and a theme workbench. **Shipped 2026-12-07** as `apps/storybook` (pull request #33): Storybook 11 with `@storybook/addon-a11y` on every story, mode and family toolbars, token pages and a theme workbench. The automated scan as a gate (CF-16) is still open | donor-design-system | 6 | M | A6, G2 |
 | 14 | `TurnStats`, tool-part renderer registry | For `@abmex/ai`; the first exists today only in dead code in Merlyn | Merlyn | 6 | S | D2 |

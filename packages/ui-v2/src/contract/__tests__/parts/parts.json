@@ -27,6 +27,7 @@
   "ProgressList": { "ProgressListItem": "ProgressList.Item", "ProgressListItemContent": "ProgressList.ItemContent" },
   "RadioGroup": { "Label": "RadioGroup.Label", "Radio": "RadioGroup.Radio", "RadioField": "RadioGroup.RadioField", "RadioButton": "RadioGroup.RadioButton", "Description": "RadioGroup.Description", "FieldError": "RadioGroup.FieldError" },
   "RangeCalendar": { "Previous": "RangeCalendar.Previous", "CalendarHeading": "RangeCalendar.Heading", "Next": "RangeCalendar.Next", "CalendarMonthPicker": "RangeCalendar.MonthPicker", "CalendarYearPicker": "RangeCalendar.YearPicker", "CalendarGrid": "RangeCalendar.Grid", "CalendarGridHeader": "RangeCalendar.GridHeader", "CalendarHeaderCell": "RangeCalendar.HeaderCell", "CalendarGridBody": "RangeCalendar.GridBody", "CalendarCell": "RangeCalendar.Cell" },
+  "SearchComboBox": { "Field": "SearchComboBox.Field", "Status": "SearchComboBox.Status", "List": "SearchComboBox.List" },
   "SearchField": { "Label": "SearchField.Label", "Input": "SearchField.Input", "Button": "SearchField.Button", "Description": "SearchField.Description", "FieldError": "SearchField.FieldError" },
   "Select": { "Label": "Select.Label", "Button": "Select.Trigger", "SelectValue": "Select.Value", "Indicator": "Select.Indicator", "Popover": "Select.Popover", "ListBox": "Select.ListBox", "Description": "Select.Description", "FieldError": "Select.FieldError" },
   "SharedElementTransition": { "SharedElement": "SharedElement" },
