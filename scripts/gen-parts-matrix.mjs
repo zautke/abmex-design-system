@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Writes docs/verification/parts.md from primary sources: the installed react-aria-components,
 // the ui-v2 sources and story modules, the React Aria docs anatomy (docs/verification/parts.anatomy.json,
-// captured from the React Aria docs MCP) and, with --index, a Storybook index.json to check every id against.
+// captured from the React Aria docs MCP), the docs page apps/storybook/src/docs/ContextsAndUtilities.mdx and,
+// with --index, a Storybook index.json to check every id against.
 // Run from the repository root.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -85,12 +86,31 @@ const paths = Object.keys(byShort);
 const parts = JSON.parse(fs.readFileSync(`${SRC}/contract/__tests__/parts/parts.json`));
 const noStory = JSON.parse(fs.readFileSync(`${SRC}/contract/__tests__/parts/rac-declined.json`));
 
+// The docs page that shows the exports with nothing to render: every context (listed from the package when the
+// page renders) and the names at the head of each item of its Utilities list (same rule as
+// packages/ui-v2/src/contract/__tests__/utilities-page.ts).
+const PAGE = 'apps/storybook/src/docs/ContextsAndUtilities.mdx';
+const pageText = fs.readFileSync(PAGE, 'utf8');
+const pageTitle = /<Meta title="([^"]+)"/.exec(pageText)[1];
+const pageId = idFor(pageTitle);
+if (indexIds && !indexIds.has(`${pageId}--docs`)) throw new Error('docs page not in the Storybook index: ' + pageId);
+const pageLists = new Set((pageText.split('\n## Utilities\n')[1] ?? '').split('\n').filter((l) => l.startsWith('- `')).flatMap((l) => [...l.slice(0, l.indexOf(': ')).matchAll(/`(\w+)`/g)].map((m) => m[1])));
+if (!/<ContextList \/>/.test(pageText)) throw new Error('the docs page no longer renders <ContextList />');
+const onPage = (n) => isContext(n) || pageLists.has(n);
+const PAGE_CELL = `Contexts and utilities page (\`${pageId}\`)`;
+
 const dirOf = (root) => (fs.existsSync(`${SRC}/components/${root}`) ? `components/${root}` : `experimental/${root}`);
 const linesOf = (f) => fs.readFileSync(`${SRC}/${f}`, 'utf8').split('\n');
 const find = (f, re) => { const i = linesOf(f).findIndex((l) => re.test(l)); return i < 0 ? null : `${f}:${i + 1}`; };
 const fallbacks = [];
 function implOf(p) { // p: 'Root' or 'Root/Label'
   const [root, label] = p.split('/'); const dir = dirOf(root); const main = `${dir}/${root}.tsx`;
+  if (!fs.existsSync(`${SRC}/${main}`)) { // a folder that only re-exports RAC's objects: index.ts and stories
+    const name = label ? parts[root][label] : root;
+    const at = find(`${dir}/index.ts`, new RegExp(`^export \\{[^}]*\\b${name}\\b`));
+    if (!at) throw new Error(`${name} is not exported by ${dir}/index.ts`);
+    return [name, `${at} (RAC's, re-exported unchanged)`];
+  }
   if (!label) return [root, find(main, new RegExp(`^export (const|function) ${root}\\b`)) ?? find(main, new RegExp(`\\b${root}\\b.*=`)) ?? main];
   const exp = parts[root][label];
   if (!exp.includes('.')) return [exp, find(main, new RegExp(`^export .*\\b${exp}\\b`)) ?? find(`${dir}/index.ts`, new RegExp(`^export .*\\b${exp}\\b`))];
@@ -122,7 +142,7 @@ function exportOf(n) {
 const cell = (s) => String(s).replace(/\|/g, '\\|');
 
 // ---- Table A: capitalised values
-const rowsA = []; const used = new Set(); const tally = { covered: 0, open: 0, declined: 0 };
+const rowsA = []; const used = new Set(); const tally = { covered: 0, page: 0, declined: 0 };
 for (const n of names) {
   const b = n.replace('UNSTABLE_', '');
   const ps = paths.filter((p) => p.split('/').at(-1) === b).sort((x, y) => x.split('/').length - y.split('/').length || x.localeCompare(y));
@@ -133,18 +153,23 @@ for (const n of names) {
     const kinds = [ps.some((p) => !p.includes('/')) && 'root', ps.some((p) => p.includes('/')) && `${ps.filter((p) => p.includes('/')).length} child`].filter(Boolean).join(' + ');
     rowsA.push(`| \`${n}\` | ${dtsOf(n)} | ${docs} | ${impl.join('<br>')} | ${ps.map((p) => `\`${idOf(p)}\``).join('<br>')} | covered (${kinds}) |`);
   } else {
-    const reason = noStory[n];
-    const kind = /^(open|declined): /.exec(reason ?? '')?.[1];
-    if (!kind) throw new Error(`${n} has no story and no "open: " or "declined: " reason in rac-declined.json`);
     const at = exportOf(n);
-    if ((kind === 'declined') !== (at === null)) throw new Error(`${n}: ${kind} but ${at ? 'exported at ' + at : 'not exported'}`);
-    tally[kind]++;
-    rowsA.push(`| \`${n}\` | ${dtsOf(n)} | ${docs} | ${at ? `\`${n}\` ${at}` : 'none'} | none | ${cell(reason)} |`);
+    if (at && onPage(n)) {
+      if (n in noStory) throw new Error(`${n} is exported and on the docs page, yet listed in rac-declined.json`);
+      tally.page++;
+      rowsA.push(`| \`${n}\` | ${dtsOf(n)} | ${docs} | \`${n}\` ${at} | ${PAGE_CELL} | covered (docs page: nothing to render) |`);
+      continue;
+    }
+    const reason = noStory[n];
+    if (!reason?.trim()) throw new Error(`${n} has no story, is not ${at ? 'on the docs page' : 'exported'} and has no reason in rac-declined.json`);
+    if (at) throw new Error(`${n}: declined but exported at ${at}`);
+    tally.declined++;
+    rowsA.push(`| \`${n}\` | ${dtsOf(n)} | ${docs} | none | none | declined: ${cell(reason)} |`);
   }
 }
 
 // ---- Table A2: contexts, lower-case values and hooks
-const rowsA2 = []; const tally2 = { context: 0, value: 0, hook: 0, withStory: 0 };
+const rowsA2 = []; const tally2 = { context: 0, value: 0, hook: 0, withStory: 0, page: 0 };
 for (const n of others) {
   const kind = isContext(n) ? 'context' : isHook(n) ? 'hook' : 'value';
   tally2[kind]++;
@@ -153,7 +178,9 @@ for (const n of others) {
   const title = kind === 'hook' ? `ABMEX/UI-v2/Hooks/${n}` : titles.find((t) => t.split('/').at(-1) === n);
   const has = kind === 'hook' ? hookTitles.has(title) : Boolean(title);
   if (has) tally2.withStory++;
-  rowsA2.push(`| \`${n}\` | ${kind} | ${dtsOf(n)} | ${at} | ${has ? `\`${checked(idFor(title))}\`` : 'none'} |`);
+  else if (onPage(n)) tally2.page++;
+  else throw new Error(`${n} (${kind}) has no story and is not on the docs page`);
+  rowsA2.push(`| \`${n}\` | ${kind} | ${dtsOf(n)} | ${at} | ${has ? `\`${checked(idFor(title))}\`` : PAGE_CELL} |`);
 }
 
 // ---- Table B: docs anatomy
@@ -172,9 +199,11 @@ for (const [page, { tags }] of Object.entries(anatomy)) {
     if (!p && byShort[name]) { p = name; status = slot ? `standalone: the ABMEX ${name} with RAC's \`slot="${slot}"\`; ${roots[0]} has no dot part for it (contract section 5: a dot part exists only where the compound composes the component)` : 'covered (standalone root, CCC-6)'; }
     if (p) { used.add(p); const [e, at] = implOf(p); rowsB.push(`| ${page} | \`${el}\` | \`${e}\` ${at} | \`${idOf(p)}\` | ${status} |`); }
     else {
-      const k = Object.keys(noStory).find((key) => key.replace('UNSTABLE_', '') === name); if (!k) throw new Error(`unresolved ${page} ${t}`);
-      status = /^declined: /.test(noStory[k]) ? 'declined' : 'no story';
-      rowsB.push(`| ${page} | \`${el}\` | ${exportOf(k) ? `\`${k}\` ${exportOf(k)}` : 'none'} | none | ${status}: see \`${k}\` in section 1 |`);
+      const k = names.find((key) => key.replace('UNSTABLE_', '') === name); if (!k) throw new Error(`unresolved ${page} ${t}`);
+      const at = exportOf(k);
+      if (at && onPage(k)) { status = 'covered (docs page)'; rowsB.push(`| ${page} | \`${el}\` | \`${k}\` ${at} | ${PAGE_CELL} | ${status} |`); }
+      else if (!at && noStory[k]) { status = 'declined'; rowsB.push(`| ${page} | \`${el}\` | none | none | declined: see \`${k}\` in section 1 |`); }
+      else throw new Error(`unresolved ${page} ${t}`);
     }
     const key = status.split(/[:(]/)[0].trim(); statB[key] = (statB[key] ?? 0) + 1;
   }
@@ -192,7 +221,7 @@ const idSource = args.index
 
 const md = `# Verification: React Aria Components exports and parts in @abmex/ui-v2 and its sidebar
 
-Scope \`parts\` of the API evidence phase (owner directive 2026-12-10), corrected after the independent audit (\`independent-audit.md\`, D1 and D3 to D6, D10). Every row is drawn from a primary source; nothing is from memory. The React Aria docs anatomy was read on **2026-12-10** (\`parts.anatomy.json\`); the package exports, the ui-v2 sources and the story ids were read on **${args.date}**. This file is generated: \`node scripts/gen-parts-matrix.mjs\` (\`--help\` lists the options).
+Scope \`parts\` of the API evidence phase (owner directive 2026-12-10), corrected after the independent audit (\`independent-audit.md\`, D1 to D6 and D10; its section "Resolution (2026-12-12)" says what closed each). Every row is drawn from a primary source; nothing is from memory. The React Aria docs anatomy was read on **2026-12-10** (\`parts.anatomy.json\`); the package exports, the ui-v2 sources and the story ids were read on **${args.date}**. This file is generated: \`node scripts/gen-parts-matrix.mjs\` (\`--help\` lists the options).
 
 | Source | Version | How it was read |
 |---|---|---|
@@ -206,22 +235,23 @@ The 1.23.0 docs have no section named "Anatomy". Each component page opens its *
 ## Counts
 
 - RAC value exports: **${all.length}**. Capitalised and not a context (components, classes, constants; section 1): **${names.length}**. Contexts: **${tally2.context}**; lower-case values: **${tally2.value}**; hooks: **${tally2.hook}** (section 1b).
-- Exported by ui-v2: **${all.length - tally.declined}** of ${all.length}, each the RAC object, an ABMEX wrapper of the same name or a dot part. Not exported: **${tally.declined}**, each with its governing rule. Held by \`packages/ui-v2/src/contract/exports-coverage.test.ts\`, which lists the exports of the installed package at test time and compares each object.
-- Storybook, section 1 (${names.length}): a story of their own RAC name: **${tally.covered}**. Exported with **no Storybook entry: ${tally.open}** (open: the owner's ruling is that every export is visible under ABMEX/UI-v2). Not exported, so no story: **${tally.declined}**.
-- Storybook, section 1b (${others.length}): with an entry: **${tally2.withStory}** (the hooks). With none: **${others.length - tally2.withStory}** (open, as above).
+- Exported by ui-v2: **${all.length - tally.declined}** of ${all.length}, each the RAC object, an ABMEX wrapper of the same name or a dot part. Not exported: **${tally.declined}**${tally.declined ? ', each with its governing rule' : ''}. Held by \`packages/ui-v2/src/contract/exports-coverage.test.ts\`, which lists the exports of the installed package at test time and compares each object.
+- Owner ruling 2026-12-12: everything ui-v2 exports is visible under ABMEX/UI-v2. An export that renders something has a story of its own RAC name; one with nothing to render (a context, class, provider, constant or function) has a line on the docs page \`${pageTitle}\` (\`${PAGE}\`, Storybook id \`${pageId}\`). The Storybook column of every row says which of the two covers it.
+- Section 1 (${names.length}): covered by a story: **${tally.covered}**. Covered by the docs page: **${tally.page}**. Not exported, with a rule (\`rac-declined.json\`): **${tally.declined}**. Covered by neither: **0** (the generator stops on one).
+- Section 1b (${others.length}): covered by a story: **${tally2.withStory}** (the hooks, under ABMEX/UI-v2/Hooks). Covered by the docs page: **${tally2.page}** (the ${tally2.context} contexts, which the page lists from the installed package when it renders, and ${tally2.page - tally2.context} lower-case values named in its Utilities list). Covered by neither: **0**.
 - ABMEX/UI-v2 sidebar: **${rootsAll.length} roots**, **${children.length} child entries** under **${withKids.length}** of them. ${rootsAll.length - withKids.length} roots have no subcomponents (single-element components: their folder exports no part, which \`stories.test.tsx\` checks).
 - Docs anatomy elements scanned (${pagesWithAnatomy} pages with an anatomy block): **${rowsB.length}**. ${Object.entries(statB).map(([k, v]) => `${k}: ${v}`).join('; ')}.
 - Child entries that document an ABMEX-only part (no RAC element of that name or slot): ${extra.length}, listed last.
 
-Kept true by two tests in \`pnpm test\`. \`exports-coverage.test.ts\` fails when a RAC or react-aria value export is not in ui-v2 as the same object, a recorded wrapper or part, or a declined name with its rule. \`parts-coverage.test.ts\` fails when a capitalised RAC export has neither a story of its name nor an entry in \`packages/ui-v2/src/contract/__tests__/parts/rac-declined.json\`, when an entry marked \`open:\` is not exported or one marked \`declined:\` is, and when an entry has gained a story. \`stories.test.tsx\` checks the other direction: every part a ui-v2 folder exports has a child story whose component is that part.
+Kept true by two tests in \`pnpm test\`. \`exports-coverage.test.ts\` fails when a RAC or react-aria value export is not in ui-v2 as the same object, a recorded wrapper or part, or a declined name with its rule. \`parts-coverage.test.ts\` fails when a capitalised RAC export has neither a story of its name, nor (being exported by ui-v2) a line on the docs page, nor a reason in \`packages/ui-v2/src/contract/__tests__/parts/rac-declined.json\`; and when a name in that file is exported by ui-v2, has a story or is no longer a RAC export. \`stories.test.tsx\` checks the other direction: every part a ui-v2 folder exports has a child story whose component is that part.
 
 File paths in the ui-v2 columns are under \`packages/ui-v2/src/\`; \`.d.ts\` paths under \`react-aria-components/dist/types/exports/\`.
 
 ## 1. Every capitalised RAC value export that is not a context
 
-Status \`open:\` means exported by ui-v2 with no Storybook entry yet; \`declined:\` means not exported, with the rule.
+\`(RAC's, re-exported unchanged)\` marks a folder with no component file of its own: its \`index.ts\` re-exports RAC's object and its stories show it.
 
-| RAC export | Export evidence (.d.ts) | React Aria docs page (section API) | ui-v2 export or part (file:line) | Storybook id | Status |
+| RAC export | Export evidence (.d.ts) | React Aria docs page (section API) | ui-v2 export or part (file:line) | Covered in Storybook by | Status |
 |---|---|---|---|---|---|
 ${rowsA.join('\n')}
 
@@ -229,7 +259,7 @@ ${rowsA.join('\n')}
 
 All are RAC's own objects re-exported under the same name. The contexts sit in the index of the component folder they configure, so \`<XContext.Provider>\`, \`useContextProps\` and \`useSlottedContext\` work with the ABMEX components (\`components/Button/Button.context.test.tsx\`).
 
-| RAC export | Kind | Export evidence (.d.ts) | ui-v2 re-export (file:line ← module) | Storybook id |
+| RAC export | Kind | Export evidence (.d.ts) | ui-v2 re-export (file:line ← module) | Covered in Storybook by |
 |---|---|---|---|---|
 ${rowsA2.join('\n')}
 
@@ -237,7 +267,7 @@ ${rowsA2.join('\n')}
 
 One row per element of each page's anatomy block, slots included. An element RAC routes through a slot is a child entry named for the slot (contract section 5, part names).
 
-| Docs page | Anatomy element | ui-v2 part (file:line) | Storybook id | Status |
+| Docs page | Anatomy element | ui-v2 part (file:line) | Covered in Storybook by | Status |
 |---|---|---|---|---|
 ${rowsB.join('\n')}
 
