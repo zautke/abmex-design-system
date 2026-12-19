@@ -1,6 +1,6 @@
 # Code snippets and docs code blocks: coverage matrix (codeblocks)
 
-Checked 2026-12-10; matrix regenerated 2026-12-12 over every story of the built index. Storybook 11.0.3 (`storybook`, `@storybook/react-vite`, `@storybook/addon-docs`), Prettier 3.10.2,
+Checked 2026-12-10; matrix regenerated 2026-12-19 over every story of the built index. Storybook 11.0.3 (`storybook`, `@storybook/react-vite`, `@storybook/addon-docs`), Prettier 3.10.2,
 React Aria Components 1.23.0, @heroui/styles 3.2.2, @abmex/ui-v2 CodeBlock (react-syntax-highlighter 16.1.1).
 
 ## Sources
@@ -60,17 +60,17 @@ The run's summary lines are in the generated block.
 
 ## Scope
 
-Items: every `type: "story"` entry of the built `apps/storybook/storybook-static/index.json`: **981** stories
-(and 608 Docs pages), the list `tests/browser/storybook-controls.test.mjs` derives at run time. The third column
+Items: every `type: "story"` entry of the built `apps/storybook/storybook-static/index.json`: **987** stories
+(and 611 Docs pages), the list `tests/browser/storybook-controls.test.mjs` derives at run time. The third column
 names the story's component in the built components manifest (the source of the Storybook MCP `docs-list`); `-` means the
 manifest has no component of that id (a docs-only, token or check entry).
 
 Evidence: the report of that check, run over the same build (`--report`). Its summary lines:
 
-- stories: 978; without controls: 0; not rendered: 0; without a code snippet: 0; negative fixtures caught: 3 of 3
-- docs pages: 606; code blocks checked: 1176; badly rendered or unformatted: 0; negative fixtures caught: 2 of 2
+- stories: 984; without controls: 0; not rendered: 0; without a code snippet: 0; negative fixtures caught: 3 of 3
+- docs pages: 609; code blocks checked: 1185; badly rendered or unformatted: 0; negative fixtures caught: 2 of 2
 
-Docs pages: 608 in the index, 608 in the report, 0 failing
+Docs pages: 611 in the index, 611 in the report, 0 failing
 (a page tagged `negative-fixture-docs` must fail, and counts as failing only when it passes).
 
 ## Counts per group
@@ -81,10 +81,10 @@ Docs pages: 608 in the index, 608 in the report, 0 failing
 | ABMEX/Theme | 6 | 6 | 0 | 0 |
 | ABMEX/Tokens | 12 | 12 | 0 | 0 |
 | ABMEX/UI | 195 | 195 | 0 | 0 |
-| ABMEX/UI-v2 | 519 | 519 | 0 | 0 |
+| ABMEX/UI-v2 | 525 | 525 | 0 | 0 |
 | Checks | 5 | 2 | 0 | 3 |
 | React Aria | 91 | 91 | 0 | 0 |
-| **all** | 981 | 978 | 0 | 3 |
+| **all** | 987 | 984 | 0 | 3 |
 
 No story is missing, failing or declined: every row is covered, or a negative fixture that fails as it must.
 
@@ -576,6 +576,8 @@ No story is missing, failing or declined: every row is covered, or a negative fi
 | abmex-ui-v2-meter-label--default | ABMEX/UI-v2 | abmex-ui-v2-meter-label | 1 | 41 | covered |
 | abmex-ui-v2-modal--default | ABMEX/UI-v2 | abmex-ui-v2-modal | 12 | 74 | covered |
 | abmex-ui-v2-modal--overlay-slot-props | ABMEX/UI-v2 | abmex-ui-v2-modal | 21 | 55 | covered |
+| abmex-ui-v2-modal-modaloverlay--default | ABMEX/UI-v2 | abmex-ui-v2-modal-modaloverlay | 18 | 57 | covered |
+| abmex-ui-v2-modal-modaloverlay--class-name-from-state | ABMEX/UI-v2 | abmex-ui-v2-modal-modaloverlay | 19 | 57 | covered |
 | abmex-ui-v2-navigationtree--default | ABMEX/UI-v2 | abmex-ui-v2-navigationtree | 24 | 64 | covered |
 | abmex-ui-v2-navigationtree-navigationtreeitem--default | ABMEX/UI-v2 | abmex-ui-v2-navigationtree-navigationtreeitem | 23 | 80 | covered |
 | abmex-ui-v2-navigationtree-navigationtreeitemcontent--default | ABMEX/UI-v2 | abmex-ui-v2-navigationtree-navigationtreeitemcontent | 12 | 64 | covered |
@@ -655,6 +657,10 @@ No story is missing, failing or declined: every row is covered, or a negative fi
 | abmex-ui-v2-sheet--default | ABMEX/UI-v2 | abmex-ui-v2-sheet | 19 | 57 | covered |
 | abmex-ui-v2-sheet--from-right | ABMEX/UI-v2 | abmex-ui-v2-sheet | 19 | 57 | covered |
 | abmex-ui-v2-sheet-sheettrigger--default | ABMEX/UI-v2 | abmex-ui-v2-sheet-sheettrigger | 11 | 58 | covered |
+| abmex-ui-v2-sheet-sheetoverlay--default | ABMEX/UI-v2 | abmex-ui-v2-sheet-sheetoverlay | 17 | 76 | covered |
+| abmex-ui-v2-sheet-sheetoverlay--from-right | ABMEX/UI-v2 | abmex-ui-v2-sheet-sheetoverlay | 17 | 75 | covered |
+| abmex-ui-v2-sheet-sheetbackdrop--default | ABMEX/UI-v2 | abmex-ui-v2-sheet-sheetbackdrop | 17 | 59 | covered |
+| abmex-ui-v2-sheet-sheetbackdrop--swipe-animation | ABMEX/UI-v2 | abmex-ui-v2-sheet-sheetbackdrop | 23 | 59 | covered |
 | abmex-ui-v2-sheet-sheetcontent--default | ABMEX/UI-v2 | abmex-ui-v2-sheet-sheetcontent | 14 | 57 | covered |
 | abmex-ui-v2-slider--default | ABMEX/UI-v2 | abmex-ui-v2-slider | 17 | 37 | covered |
 | abmex-ui-v2-slider--range | ABMEX/UI-v2 | abmex-ui-v2-slider | 17 | 36 | covered |
@@ -755,11 +761,11 @@ No story is missing, failing or declined: every row is covered, or a negative fi
 | abmex-ui-v2-tree-treeloadmoreitem--loading | ABMEX/UI-v2 | abmex-ui-v2-tree-treeloadmoreitem | 11 | 52 | covered |
 | abmex-ui-v2-tree-treeloadmoreitem--idle | ABMEX/UI-v2 | abmex-ui-v2-tree-treeloadmoreitem | 11 | 60 | covered |
 | abmex-ui-v2-tree-dropindicator--default | ABMEX/UI-v2 | abmex-ui-v2-tree-dropindicator | 1 | 28 | covered |
-| abmex-ui-v2-virtualizer--default | ABMEX/UI-v2 | abmex-ui-v2-virtualizer | 18 | 77 | covered |
-| abmex-ui-v2-virtualizer-listlayout--default | ABMEX/UI-v2 | abmex-ui-v2-virtualizer-listlayout | 14 | 77 | covered |
-| abmex-ui-v2-virtualizer-gridlayout--default | ABMEX/UI-v2 | abmex-ui-v2-virtualizer-gridlayout | 30 | 77 | covered |
-| abmex-ui-v2-virtualizer-tablelayout--default | ABMEX/UI-v2 | abmex-ui-v2-virtualizer-tablelayout | 28 | 81 | covered |
-| abmex-ui-v2-virtualizer-waterfalllayout--default | ABMEX/UI-v2 | abmex-ui-v2-virtualizer-waterfalllayout | 30 | 77 | covered |
+| abmex-ui-v2-virtualizer--default | ABMEX/UI-v2 | abmex-ui-v2-virtualizer | 18 | 73 | covered |
+| abmex-ui-v2-virtualizer-listlayout--default | ABMEX/UI-v2 | abmex-ui-v2-virtualizer-listlayout | 14 | 73 | covered |
+| abmex-ui-v2-virtualizer-gridlayout--default | ABMEX/UI-v2 | abmex-ui-v2-virtualizer-gridlayout | 30 | 67 | covered |
+| abmex-ui-v2-virtualizer-tablelayout--default | ABMEX/UI-v2 | abmex-ui-v2-virtualizer-tablelayout | 28 | 67 | covered |
+| abmex-ui-v2-virtualizer-waterfalllayout--default | ABMEX/UI-v2 | abmex-ui-v2-virtualizer-waterfalllayout | 30 | 73 | covered |
 | abmex-ui-v2-visuallyhidden--default | ABMEX/UI-v2 | abmex-ui-v2-visuallyhidden | 6 | 57 | covered |
 | abmex-ui-v2-visuallyhidden--skip-link | ABMEX/UI-v2 | abmex-ui-v2-visuallyhidden | 8 | 71 | covered |
 | abmex-ui-v2-wizard--default | ABMEX/UI-v2 | abmex-ui-v2-wizard | 21 | 66 | covered |

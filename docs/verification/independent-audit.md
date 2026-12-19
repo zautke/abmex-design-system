@@ -596,3 +596,51 @@ Agreements, for the record: `hooks-rac.md` (12 RAC hooks, 4 generic hooks, all e
 - `parts.md`'s "64 component pages that have an API section": this audit queried 80 pages chosen by name pattern and found 62 with an API section; the two sets were not reconciled.
 - Parts' props for the 53 name-matched (not `partOf`-parsed) part → RAC pairs rest on a name match checked by eye.
 - The built package (`dist`) was not inspected; all findings are against `src`.
+
+## Resolution (2026-12-12)
+
+What closed each gap and disagreement above, on branch `feat/ui-v2-storybook` (`git log 72876fa..HEAD`). Every line was checked again against the tree on 2026-12-19 at `7271ee7` and later, by the means named in it; nothing is copied from a commit message. "Run-time check" is a throwaway vitest file that imported `react-aria-components` 1.23.0, `react-aria` 3.54.0 and `packages/ui-v2/src/index.ts` and compared `Object.keys` and object identity (the method of `exports-coverage.test.ts`). "Build" is `apps/storybook/storybook-static` built from `7271ee7`: 987 stories, 611 docs pages.
+
+Run-time check, in numbers: RAC value exports **311**; exported by ui-v2 under the same name **247** (170 the identical object, 77 an ABMEX wrapper, all 77 recorded in `__tests__/exports/exports-map.json`); the other **64** are offered as dot parts of a root only (`ListBoxItem` is `ListBox.Item`), each with a child story. Declined: 0. react-aria value exports **160**; exported by ui-v2 **160**, all the identical object. "311 of 311" therefore means mirrored, by name or as a dot part: it does not mean 311 names can be imported from the package root.
+
+### Gaps
+
+| # | Status | What closed it | How it was checked |
+|---|---|---|---|
+| G1 | closed | `94d1116`: each context is re-exported from the index of the folder it configures, and from the root. Held by `contract/exports-coverage.test.ts`. | Run-time check: 112 of 112 RAC contexts are in ui-v2 and identical. `components/Button/Button.context.test.tsx` provides `ButtonContext` to the ABMEX Button. |
+| G2 | closed | `df21903`: story modules for the 10 re-export folders, `SharedElement` and the 4 layouts; `ComponentDefaultsProvider` is on the docs page `ABMEX/UI-v2/Contexts and utilities`. | Build index holds all 15 `abmex-ui-v2-*--docs` ids and `abmex-ui-v2-contexts-and-utilities--docs`. `parts.md` (regenerated): 162 covered by a story, 15 by the docs page, 0 by neither. |
+| G3 | closed in part | `7ebb48c`: `Modal.Overlay`, `Sheet.Overlay`, `Sheet.Backdrop` are parts with stories (`ModalOverlay.stories.tsx`, `SheetOverlay.stories.tsx`, `SheetBackdrop.stories.tsx`); `ModalOverlay`, `SheetOverlay`, `SheetBackdrop` are also root exports. `render` is back in the `Sheet` props type; `slotProps.overlay` forwards every key (`Sheet.tsx`, `mergeSlotProps` in a `render`). | Run-time check: the three names are exported (wrappers) and the three parts are functions. Build index holds the three part ids. Props: `rac-props-parity.ts` compiles. Two points stay open, below. |
+| G4 | closed | `94d1116`: `components/Virtualizer/index.ts` takes `GridLayout` from RAC's main entry and exports the type `TableLayoutProps`. | Run-time check: `GridLayout === require('react-aria-components').GridLayout` is true. |
+| G5 | closed | `94d1116`: `utilities.ts` and the folder indexes. | Run-time check: all 8 names identical to RAC's. |
+| G6 | closed | `94d1116`. The three the audit judged legitimate absences (`Provider`, `SSRProvider`, `Section`) are exported too, under the one-to-one ruling. | Run-time check: all 14 names identical to RAC's. Each has a line on the docs page (`parts.md` section 1). |
+| G7 | closed | `94d1116`: the five `UNSTABLE_Toast*` names and `UNSTABLE_ToastStateContext` are root exports. | Run-time check: `UNSTABLE_Toast`, `-Content`, `-List`, `-Region` are recorded wrappers; `UNSTABLE_ToastQueue` and `UNSTABLE_ToastStateContext` are identical. The Storybook entry is still `ABMEX/UI-v2/Experimental/Toast`. |
+| G8 | closed | `9d06e93`: `contract/rac-props-parity.test.ts` writes `__tests__/rac-props-parity.ts` (292 pair lines and two negative cases); `tsc --noEmit` fails on a dropped or narrowed prop. | The generated file is current and the package typecheck passes in `pnpm check` (run for this section). The individual `ref` and `slot` cases of section 4b were not re-read one by one: the type test is the evidence. |
+| G9 | closed | `df21903`: each part documents its concrete identity class. | Build manifest `manifests/components.json`: of 281 ui-v2 component entries, 254 document `className` with an `abmex-*` default, none with a wrong one; the 12 roots the audit named all do. 2 have `className` and no default (`SharedElement`, `VisuallyHidden`: RAC's objects, no ABMEX class); 25 have no `className` prop (triggers, pickers, item-content parts, element-less re-exports, layout classes). |
+| G10 | closed | `df21903`: `Modal.stories.tsx` passes `onOpenChange` to `DialogTrigger`. | Build, Chrome: `abmex-ui-v2-modal--default` opened by a click; the dialog is shown and the console holds no React Aria warning. |
+
+### Disagreements
+
+| # | Status | What closed it | How it was checked |
+|---|---|---|---|
+| D1 | closed | `4722a28`, then `scripts/gen-parts-matrix.mjs` as fixed on 2026-12-19. | `parts.md` scans 177 capitalised non-context values and 134 others: 311. `DEFAULT_SLOT`, `DIRECTORY_DRAG_TYPE` and `DefaultCollectionRenderer` each have a row. |
+| D2 | closed | `df21903`, `a7591fb`, `07445ae`: the 15 have stories; `rac-declined.json` is empty and its comment states the rule. | `parts-coverage.test.ts` passes and fails a name that is declined yet exported. The generator stops on a row covered by neither a story nor the docs page. |
+| D3 | closed | `4722a28`: `parts.md` section 1b lists the 112 contexts, 10 lower-case values and 12 hooks. | Regenerated: 12 covered by a story, 122 by the docs page, 0 by neither. The contexts are covered because the page lists them from the installed package when it renders; that list was read in source (`ContextsAndUtilitiesExamples.tsx`), not counted in a browser. |
+| D4 | closed | G4. | `parts.md` row `GridLayout` cites `components/Virtualizer/index.ts:9`, the main-entry export. |
+| D5 | closed | G5. | `TokenFieldValue` is exported from `components/TokenField/index.ts` and is on the docs page. |
+| D6 | closed | G5. | `RouterProvider` is identical to RAC's and is on the docs page. |
+| D7 | open as a difference of definition | Nothing: the generator keeps its rule (an element is "standalone" only when the page's root has no part for it). | Regenerated: 298 elements, 276 covered, 22 standalone, 0 declined. The audit's 74/43/175 split is not reproduced, as before. |
+| D8 | closed | `a7591fb`: `codeblocks.md` is generated by `scripts/generate-codeblocks-matrix.mjs` from the report of `tests/browser/storybook-controls.test.mjs`. | Regenerated on 2026-12-19 over the build: 987 stories, 0 failing; 611 docs pages, 0 failing; `--check` reports the document current. |
+| D9 | closed | `hooks-components.md` says "30 covered by another matrix … None of the 30 is declined". | Read in the file. |
+| D10 | closed | The generator reads a Storybook index given by `--index`; no port is recorded. | `parts.md` sources row names `apps/storybook/storybook-static/index.json` (1598 entries). |
+
+### Still open
+
+- **RAC 1.23.0 `SheetBackdrop` ignores `render`** (upstream). RAC types the prop and does not apply it; `Sheet.Backdrop` passes it through and documents that (`68039d8`, `Sheet.tsx`). Nothing in ui-v2 can close it.
+- **A one-element `Sheet` routes DOM attributes to the overlay.** `<Sheet>` outside a `Sheet.Overlay` sends every prop except the swipe and stack animation props, `className`, `style`, `children`, `render` and `ref` to the overlay it renders (`Sheet.tsx`, `Root`), so `id`, `data-*` and event handlers given to `Sheet` land on the overlay element. Read from source; not run. The explicit form (`Sheet.Overlay` around `Sheet`) routes them to the sheet.
+- **Hooks matrices.** `hooks-components.md`, `hooks-behavior.md` and `hooks-rac.md` are written by hand: only D9's sentence changed. `hooks-behavior.md` counts "126 hooks" where react-aria has 160 value exports (126 hooks and 34 others), and none of the three says that the non-hook react-aria values are held by `exports-coverage.test.ts` and shown on the docs page. `hooks-rac.md` still marks three `@abmex/ui` hooks "declined" (AI domain), which is a scope statement, not a React Aria gap.
+- **No per-component entry path for the root utilities.** `package.json` exports `.`, `./<Component>` and `./experimental/<Name>`. The values in `src/utilities.ts` (`Provider`, `DEFAULT_SLOT`, `composeRenderProps`, `RouterProvider`, `SSRProvider`, `mergeProps`, `FocusScope` and the rest) can be imported from the package root only.
+- **64 RAC names are dot parts only** (see the numbers above): `import { ListBoxItem } from '@abmex/ui-v2'` does not resolve. This is the contract's part rule, not an oversight, but it is where "one to one" stops.
+- **D7**, as in the table.
+- **Not verified, as in the audit:** `tailwind.md`; the built package (`dist`); live rendering of every story beyond the code and controls check; the one 404 on an iframe load (seen again on 2026-12-19 on a dev server and on the static build; the resource was not identified).
+
+Also fixed on 2026-12-19, outside the audit: a ListBox, GridList, Tree, Menu or Table inside `<Virtualizer>` could not scroll without a consumer override (`7271ee7`).
