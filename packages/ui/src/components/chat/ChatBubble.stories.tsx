@@ -15,7 +15,8 @@ const listStyle = {
 };
 
 const meta = preview.meta({
-  title: 'ABMEX/UI/ChatBubble',
+  title: 'ABMEX/AI/Chat/ChatBubble',
+  parameters: { docs: { subtitle: 'v1 (@abmex/ui); rebuild on @abmex/ui-v2 in @abmex/ai pending' } },
   component: ChatBubble,
   args: { role: 'assistant', children: 'The summary is ready. It covers the three open questions from the notes.' },
   argTypes: {

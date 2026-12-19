@@ -1,5 +1,27 @@
 # @abmex/ui
 
+## 0.19.0
+
+Adds `@abmex/ui-v2`, the current head of the component library, and the Storybook that documents it. `@abmex/ui` (v1) is frozen and carries no code change; it stays for consumers until the cutover.
+
+### Added
+
+- New package `@abmex/ui-v2`, in lockstep with `ui` and `themes`: Base Component Contract 1.0 on React Aria Components (RAC) 1.23.0.
+  - Every value export of `react-aria-components` 1.23.0 (311) and of `react-aria` 3.54.0 (160) imports from the package root under React Aria's own name. 170 RAC names are the identical object, 77 are ABMEX wrappers, and 64 are parts also reachable by dot notation (`ListBoxItem` is `ListBox.Item`).
+  - Components emit `abmex-*` identity classes and pass RAC render state, `className`, `style` and `render` through.
+  - Hooks: RAC's 12 hooks, every `react-aria` hook, and ports of the v1 generic hooks.
+  - Dependency components behind their own subpaths: `CodeBlock`, `MarkdownRenderer`, `ColorSystem`, `ThemeEditor`. Toast is alpha at `@abmex/ui-v2/experimental/Toast`.
+  - ListBox, GridList, Tree, Menu and Table scroll inside `Virtualizer` with no class override.
+- `@abmex/themes`: `react-aria.tailwind.css`, a generated Tailwind layer with the `tailwindcss-react-aria-components` 2.2.0 variants (unprefixed: `selected:`, `pressed:`, `focus-visible:` and the rest) and `tw-animate-css` 1.4.0. It is a separate file; the existing Tailwind theme file and v1's compiled CSS are unchanged.
+- Storybook: the group `ABMEX/UI-v2` with one entry per component, every part nested under its root, a `Hooks` group of 138 hook stories and a "Contexts and utilities" page. Docs pages render the ABMEX `CodeBlock` with formatted snippets. Add-ons: MCP (`/mcp`) and Vitest.
+
+### Internal
+
+- New script `pnpm test:stories` (every story as a browser test, run by hand). `pnpm check` and `pnpm test:storybook` are unchanged in scope; `ENFORCEMENT.md` lists all three.
+- The governance ratchet also covers `packages/ui-v2/src`, with the new rule `px-length`.
+- `docs/verification/` holds one generated coverage matrix per area and an independent audit with its resolution.
+- `@abmex/ai` stays at 0.1.0 on its own version line.
+
 ## 0.18.0
 
 Ships the `@abmex/ai` work first stamped 0.16.0 on its branch; 0.16.0 was never released, and the release follows 0.17.0.

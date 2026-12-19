@@ -6,6 +6,8 @@ const meta = preview.meta({ title: 'ABMEX/Tokens/Scale', parameters: { layout: '
 
 // On the web the spacing scale is Tailwind's --spacing unit (0.25rem): space-n is n units.
 export const Spacing = meta.story({
+  // The live JSX lists every spacing token as a row (over 120 lines); the story's source says the same in ten.
+  parameters: { docs: { source: { type: 'code' } } },
   args: { filter: '' },
   argTypes: { filter: { control: 'text', description: 'Show only tokens whose name contains this text' } },
   render: ({ filter }) => (

@@ -130,7 +130,35 @@ const meta = preview.meta({
     themes: { control: false },
     activeTheme: { control: false },
   },
-  parameters: { layout: 'fullscreen' },
+  parameters: {
+    layout: 'fullscreen',
+    // The stories pass the full token stylesheet as cssText; the auto snippet would print it (about 730 lines).
+    docs: {
+      source: {
+        code: `import tokensCss from '@abmex/themes/phosphor/phosphor.tokens.css?raw';
+import { ThemeEditorPanel } from '@abmex/ui';
+
+<ThemeEditorPanel
+  cssText={tokensCss}
+  themes={themes}
+  activeTheme={activeTheme}
+  setActiveThemeId={setActiveThemeId}
+  colors={activeTheme.colors}
+  setColors={setColors}
+  handleFamilyChange={handleFamilyChange}
+  overrides={activeTheme.overrides}
+  setOverrides={setOverrides}
+  handleOverrideChange={handleOverrideChange}
+  onResetAll={resetActiveTheme}
+  saveNewTheme={saveNewTheme}
+  renameTheme={renameTheme}
+  deleteTheme={deleteTheme}
+  themeStatus={themeStatus}
+  onClose={closeEditor}
+/>`,
+      },
+    },
+  },
   render: args => <Store {...args} initialThemes={args.themes} initialActiveId={args.activeTheme.id} />,
 });
 

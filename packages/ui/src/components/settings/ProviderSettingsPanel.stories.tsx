@@ -56,7 +56,8 @@ function Consumer(args: ProviderSettingsPanelProps) {
 }
 
 const meta = preview.meta({
-  title: 'ABMEX/UI/ProviderSettingsPanel',
+  title: 'ABMEX/AI/Settings/ProviderSettingsPanel',
+  parameters: { docs: { subtitle: 'v1 (@abmex/ui); rebuild on @abmex/ui-v2 in @abmex/ai pending' } },
   component: ProviderSettingsPanel,
   args: {
     state: CONNECTED,

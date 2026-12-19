@@ -21,6 +21,8 @@ function usage() {
   -h, --help     show this help`);
 }
 
+// @abmex/ui (v1, frozen) and @abmex/ui-v2 (contract 1.0) share the component rules.
+const UI_SRC = /^packages\/ui(-v2)?\/src\//;
 const SOURCE = /\.(ts|tsx|css)$/;
 const TEST = /(\.test\.|\.stories\.|type-tests|__tests__)/;
 
@@ -37,12 +39,12 @@ const RULES = {
   },
   // CF-10: components take colour from tokens, never literals.
   'raw-colour-literal': {
-    only: (file) => file.startsWith('packages/ui/src/') && /\.(ts|tsx)$/.test(file),
+    only: (file) => UI_SRC.test(file) && /\.(ts|tsx)$/.test(file),
     count: (text) => (text.match(/#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b(?![0-9a-zA-Z_-])|\b(?:rgba?|hsla?|oklch|oklab)\(\s*[\d.]/g) ?? []).length,
   },
   // Styleguide: no functional text below 11px.
   'text-below-11px': {
-    only: (file) => file.startsWith('packages/ui/src/') && file.endsWith('.tsx'),
+    only: (file) => UI_SRC.test(file) && file.endsWith('.tsx'),
     // Arbitrary sizes count in px or rem (16px = 1rem), so a px-to-rem rewrite cannot hide one.
     count: (text) => (text.match(/\btext-3xs\b/g) ?? []).length
       + [...text.matchAll(/\btext-\[(\d*\.?\d+)(px|rem)\]/g)].filter(([, n, unit]) => Number(n) * (unit === 'rem' ? 16 : 1) < 11).length,
@@ -50,8 +52,14 @@ const RULES = {
   // Base-library ruling (2026-12-06): HeroUI is a replaceable styled layer.
   // Its imports are counted so the coupling can only shrink.
   'heroui-import': {
-    only: (file) => file.startsWith('packages/ui/src/') && /\.(ts|tsx)$/.test(file),
+    only: (file) => UI_SRC.test(file) && /\.(ts|tsx)$/.test(file),
     count: (text) => (text.match(/from\s+['"]@heroui\/[^'"]+['"]/g) ?? []).length,
+  },
+  // Owner ruling 2026-12-07: sizes are rem. @abmex/ui-v2 starts at zero px
+  // lengths; v1 is frozen and counted by the rem phase, not here.
+  'px-length': {
+    only: (file) => file.startsWith('packages/ui-v2/src/'),
+    count: (text) => (text.match(/\b\d*\.?\d+px\b/g) ?? []).length,
   },
   // Governance: the system never names a consumer.
   'consumer-name': {

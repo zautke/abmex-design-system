@@ -2,7 +2,8 @@ import preview from '@abmex/storybook/preview';
 import { ConnectionIndicator } from './ConnectionIndicator';
 
 const meta = preview.meta({
-  title: 'ABMEX/UI/ConnectionIndicator',
+  title: 'ABMEX/AI/Status/ConnectionIndicator',
+  parameters: { docs: { subtitle: 'v1 (@abmex/ui); rebuild on @abmex/ui-v2 in @abmex/ai pending' } },
   component: ConnectionIndicator,
   args: { connectedCount: 1, isLoading: false, label: 'Provider A · 3 models' },
   argTypes: {

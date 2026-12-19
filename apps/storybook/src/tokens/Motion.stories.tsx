@@ -14,7 +14,14 @@ const dot = (moved: boolean, duration: string, ease: string) => ({
   background: 'var(--primary)', transform: moved ? 'translateX(11rem)' : 'none', transition: `transform var(${duration}) var(${ease})`,
 });
 
-const meta = preview.meta({ title: 'ABMEX/Tokens/Motion', parameters: { layout: 'fullscreen' } });
+const meta = preview.meta({
+  title: 'ABMEX/Tokens/Motion',
+  parameters: {
+    layout: 'fullscreen',
+    // The rendered token tables run to hundreds of lines of generated JSX; the story's own source is the code to read.
+    docs: { source: { type: 'code' } },
+  },
+});
 
 // Every duration collapses to 1ms under prefers-reduced-motion, so the dots jump instead of gliding.
 const byName = (filter: string) => (name: string) => name.includes(filter);

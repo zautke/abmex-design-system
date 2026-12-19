@@ -1,0 +1,118 @@
+{
+  "$schema": "../../../../../specification/checks/manifest.schema.json",
+  "name": "Meter",
+  "package": "@abmex/ui-v2",
+  "entry": "@abmex/ui-v2/Meter",
+  "kind": "compound",
+  "composes": [
+    "Label"
+  ],
+  "engine": {
+    "library": "react-aria-components@1.23.0",
+    "export": "Meter",
+    "underlying": "react-aria-components/Meter"
+  },
+  "parts": [
+    "meter",
+    "meter-label",
+    "meter-track",
+    "meter-fill"
+  ],
+  "partMap": {
+    "Root": "meter",
+    "Label": "meter-label",
+    "Track": "meter-track",
+    "Fill": "meter-fill"
+  },
+  "options": [
+    {
+      "prop": "unstyled",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "ABMEX-owned; reaches every part"
+    },
+    {
+      "prop": "value",
+      "values": "number",
+      "default": "0",
+      "part": "Root",
+      "note": "RAC prop"
+    },
+    {
+      "prop": "minValue / maxValue",
+      "values": "number",
+      "default": "0 / 100",
+      "part": "Root",
+      "note": "RAC prop"
+    },
+    {
+      "prop": "valueLabel",
+      "values": "ReactNode",
+      "default": "formatted percentage",
+      "part": "Root",
+      "note": "RAC prop"
+    },
+    {
+      "prop": "slotProps.track / slotProps.fill",
+      "values": "HTMLAttributes | (state) => HTMLAttributes",
+      "default": "undefined",
+      "part": "Track",
+      "note": "OD-2: internal bar"
+    }
+  ],
+  "states": {
+    "declared": false,
+    "note": "stateless; RAC computes percentage"
+  },
+  "formParticipation": false,
+  "field": false,
+  "events": {
+    "declared": false,
+    "note": "RAC events, RAC order (context handler, then local)"
+  },
+  "lifecycle": {
+    "status": "draft",
+    "a11yReviewed": null
+  },
+  "budget": {
+    "gzipBytes": 6144
+  },
+  "tokens": [
+    "--surface-3",
+    "--primary",
+    "--radius",
+    "--duration-base"
+  ],
+  "stories": [
+    "ABMEX/UI-v2/Meter"
+  ],
+  "native": {
+    "swiftui": "pending"
+  },
+  "coverage": {
+    "exercises": [
+      "CF-01",
+      "CF-02",
+      "CF-05",
+      "CF-07",
+      "CF-08",
+      "CF-12",
+      "CF-15",
+      "CF-27"
+    ],
+    "exempt": {
+      "CF-21": "ui package",
+      "CF-26": "formParticipation=false",
+      "CF-29": "field=false",
+      "CF-15": "Track, Fill rendered by Meter itself; Label throws outside Root"
+    }
+  },
+  "errors": [
+    {
+      "code": "ABMEX_ORPHAN_PART",
+      "name": "OrphanPartError",
+      "when": "any part rendered outside Root"
+    }
+  ]
+}

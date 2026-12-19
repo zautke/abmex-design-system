@@ -18,3 +18,14 @@ body {
   background: var(--bg);
   color: var(--fg);
 }
+
+/* Code blocks (docs "Show code", MDX code fences): Storybook's highlighter
+ * marks JSX tags as `<span class="token tag">`, and HeroUI's Tag component
+ * class `.tag` (in @abmex/ui's compiled stylesheet) made each one an
+ * inline-flex box. A flex box drops whitespace-only text, so every newline
+ * and indent between attributes vanished and snippets read as one line.
+ * Unlayered, so it beats any layered component class; :where keeps it at zero
+ * specificity, so the highlighter's own token colours still win. */
+:where(pre .token, code .token) {
+  all: revert;
+}

@@ -29,7 +29,8 @@ function List({ children }: { children: ReactNode }) {
 }
 
 const meta = preview.meta({
-  title: 'ABMEX/UI/ConversationListItem',
+  title: 'ABMEX/AI/Conversations/ConversationListItem',
+  parameters: { docs: { subtitle: 'v1 (@abmex/ui); rebuild on @abmex/ui-v2 in @abmex/ai pending' } },
   component: ConversationListItem,
   args: { conversation, isActive: false, onSelect: fn(), onDelete: fn(), onRename: fn() },
   argTypes: { isActive: { control: 'boolean' } },
