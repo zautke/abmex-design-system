@@ -18,6 +18,9 @@ export interface CompoundContract<Part extends string> {
   slotProps?: Partial<Record<Part, PartSlotProps>>;
 }
 
+/** What every part receives after merging: its marker and the merged styling. */
+export interface PartMarker { 'data-slot': string; className?: string; style?: CSSProperties }
+
 /** Thrown when a part renders outside its root. Same name and code as the spec prototype. */
 export class OrphanPartError extends Error {
   override name = 'OrphanPartError';
@@ -44,21 +47,32 @@ export function createCompound<Part extends string, Extra extends object = objec
    * Merges, lowest first: the system's styling (skipped when unstyled), the
    * root's `slotProps[part]`, then the part's own props. Adds `data-slot`.
    */
-  function partProps<P extends PropBag>(value: Value, part: Part, own: P, styling?: string): P {
+  function partProps<P extends object>(value: Value, part: Part, own: P, styling?: string): P & PartMarker {
     const merged = mergePartProps(
       { className: value.unstyled ? undefined : styling },
       value.slotProps?.[part],
-      own,
+      own as PropBag,
     );
     merged['data-slot'] = `${root}-${kebab(part)}`;
     if (typeof merged.className === 'string') merged.className = cn(merged.className);
-    return merged as P;
+    return merged as P & PartMarker;
   }
   return { Context, useCompound, partProps, rootSlot: root };
 }
 
 export type Side = 'top' | 'right' | 'bottom' | 'left';
 export type Align = 'start' | 'center' | 'end';
-/** Floating-content position as the engine spells it: `bottom`, `top start`, … */
-export const placementOf = (side: Side = 'bottom', align: Align = 'center') =>
-  (align === 'center' ? side : `${side} ${align}`) as `${Side}` | `${Side} ${'start' | 'end'}`;
+type Placement = Side | `${'top' | 'bottom'} ${'start' | 'end'}` | `${'left' | 'right'} ${'top' | 'bottom'}`;
+/**
+ * Floating-content position as the engine spells it: `bottom`, `top start`,
+ * `right top`. On the left and right sides the engine names the cross axis
+ * `top`/`bottom`, so `start`/`end` are translated.
+ */
+export function placementOf(side: Side = 'bottom', align: Align = 'center'): Placement {
+  if (align === 'center') return side;
+  if (side === 'left' || side === 'right') return `${side} ${align === 'start' ? 'top' : 'bottom'}`;
+  return `${side} ${align}`;
+}
+
+/** Merges the props an engine render prop hands over with a part's own props (part wins). */
+export const mergeEngine = (engine: object, own: object) => mergePartProps(engine as PropBag, own as PropBag);

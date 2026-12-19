@@ -5,8 +5,7 @@
 // `layer-tooltip` stacking layer.
 import type { CSSProperties, HTMLAttributes, ReactNode, Ref } from 'react';
 import { Tooltip as Engine } from '@heroui/react';
-import { mergePartProps } from '../../primitives/foundation/contract';
-import { createCompound, placementOf } from '../../internal/compound';
+import { createCompound, mergeEngine, placementOf } from '../../internal/compound';
 import type { Align, CompoundContract, Side } from '../../internal/compound';
 
 export type TooltipPart = 'trigger' | 'content';
@@ -54,7 +53,7 @@ function TooltipRoot({ open, defaultOpen, onOpenChange, delay, closeDelay, disab
 function Trigger(own: TooltipTriggerProps) {
   const props = partProps(useCompound('Trigger'), 'trigger', own,
     'inline-flex items-center justify-center rounded-base text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus');
-  return <Engine.Trigger render={(engine) => <button {...mergePartProps(engine, props)} type="button" />} />;
+  return <Engine.Trigger render={(engine) => <button {...mergeEngine(engine, props)} type="button" />} />;
 }
 
 function Content({ side = 'top', align, sideOffset = 4, children, ...own }: TooltipContentProps) {

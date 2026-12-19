@@ -27,6 +27,10 @@
     "packages/ui/src/components/theme/ThemeEditorPanel.tsx": 8
   },
   "heroui-import": {
+    "packages/ui/src/components/Dialog/Dialog.tsx": 1,
+    "packages/ui/src/components/DropdownMenu/DropdownMenu.tsx": 1,
+    "packages/ui/src/components/Popover/Popover.tsx": 1,
+    "packages/ui/src/components/Tooltip/Tooltip.tsx": 1,
     "packages/ui/src/components/chat/MessageViewToggle.tsx": 1,
     "packages/ui/src/components/chat/ModelBadgeRow.tsx": 1,
     "packages/ui/src/components/chat/ScrollResumeButton.tsx": 1,

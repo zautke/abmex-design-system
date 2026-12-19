@@ -5,8 +5,7 @@
 // `layer-dropdown` stacking layer.
 import type { CSSProperties, HTMLAttributes, ReactNode, Ref } from 'react';
 import { Popover as Engine } from '@heroui/react';
-import { mergePartProps } from '../../primitives/foundation/contract';
-import { createCompound, placementOf } from '../../internal/compound';
+import { createCompound, mergeEngine, placementOf } from '../../internal/compound';
 import type { Align, CompoundContract, Side } from '../../internal/compound';
 
 export type PopoverPart = 'trigger' | 'content';
@@ -53,7 +52,7 @@ function PopoverRoot({ open, defaultOpen, onOpenChange, unstyled, slotProps, chi
 function Trigger({ disabled, ...own }: PopoverTriggerProps) {
   const props = partProps(useCompound('Trigger'), 'trigger', own,
     'inline-flex items-center justify-center gap-2 rounded-base border border-border px-3 py-2 text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:opacity-50');
-  return <Engine.Trigger render={(engine) => <button {...mergePartProps(engine, props)} type="button" disabled={disabled} role={undefined} />} />;
+  return <Engine.Trigger render={(engine) => <button {...mergeEngine(engine, props)} type="button" disabled={disabled} role={undefined} />} />;
 }
 
 function Content({ side, align, sideOffset = 4, children, 'aria-label': label, 'aria-labelledby': labelledBy, ...own }: PopoverContentProps) {

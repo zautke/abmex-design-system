@@ -19,6 +19,10 @@ export default defineConfig({
         ...['chat', 'composer', 'conversations', 'settings', 'status', 'theme'].map(
           family => resolve(__dirname, `src/components/${family}/index.ts`),
         ),
+        // One subpath per root component: @abmex/ui/<Name> (styleguide section 1, CF-32).
+        ...['Dialog', 'DropdownMenu', 'Popover', 'Tooltip'].map(
+          name => resolve(__dirname, `src/components/${name}/index.ts`),
+        ),
       ],
       formats: ['es'],
       fileName: (_format, name) => `${name}.js`,

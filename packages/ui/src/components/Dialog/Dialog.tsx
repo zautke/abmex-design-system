@@ -5,9 +5,8 @@
 import { useId, useLayoutEffect, useState } from 'react';
 import type { CSSProperties, HTMLAttributes, ReactNode, Ref } from 'react';
 import { Modal } from '@heroui/react';
-import { mergePartProps } from '../../primitives/foundation/contract';
 import { cn } from '../../utils/cn';
-import { createCompound } from '../../internal/compound';
+import { createCompound, mergeEngine } from '../../internal/compound';
 import type { CompoundContract } from '../../internal/compound';
 
 export type DialogPart = 'trigger' | 'overlay' | 'content' | 'header' | 'footer' | 'title' | 'description' | 'close';
@@ -55,7 +54,7 @@ function DialogRoot({ open, defaultOpen, onOpenChange, unstyled, slotProps, chil
 function Trigger({ disabled, ...own }: DialogTriggerProps) {
   const props = partProps(useCompound('Trigger'), 'trigger', own,
     'inline-flex items-center justify-center gap-2 rounded-base border border-border px-3 py-2 text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:opacity-50');
-  return <Modal.Trigger render={(engine) => <button {...mergePartProps(engine, props)} type="button" disabled={disabled} role={undefined} />} />;
+  return <Modal.Trigger render={(engine) => <button {...mergeEngine(engine, props)} type="button" disabled={disabled} role={undefined} />} />;
 }
 
 function Content({ dismissable = true, closeButton = true, children, 'aria-label': ariaLabel, ...own }: DialogContentProps) {

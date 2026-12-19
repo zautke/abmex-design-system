@@ -1,6 +1,6 @@
 {
   "name": "@abmex/ui",
-  "version": "0.14.0",
+  "version": "0.14.0-intake-overlay-components.1",
   "description": "Reusable React AI-chat UI components on HeroUI v3 \u2014 presentation only, extracted from Merlyn (WXT MV3 extension).",
   "type": "module",
   "private": false,
@@ -62,6 +62,22 @@
     "./components/theme": {
       "types": "./dist/components/theme/index.d.ts",
       "import": "./dist/components/theme/index.js"
+    },
+    "./Dialog": {
+      "types": "./dist/components/Dialog/index.d.ts",
+      "import": "./dist/components/Dialog/index.js"
+    },
+    "./DropdownMenu": {
+      "types": "./dist/components/DropdownMenu/index.d.ts",
+      "import": "./dist/components/DropdownMenu/index.js"
+    },
+    "./Popover": {
+      "types": "./dist/components/Popover/index.d.ts",
+      "import": "./dist/components/Popover/index.js"
+    },
+    "./Tooltip": {
+      "types": "./dist/components/Tooltip/index.d.ts",
+      "import": "./dist/components/Tooltip/index.js"
     },
     "./components/*": {
       "types": "./dist/components/*.d.ts",

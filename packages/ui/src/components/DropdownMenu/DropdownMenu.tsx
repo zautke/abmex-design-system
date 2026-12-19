@@ -5,7 +5,7 @@
 // with ArrowRight. Content renders in a portal on the `layer-dropdown`
 // stacking layer.
 import { createContext, use, useId } from 'react';
-import type { CSSProperties, ReactNode, Ref } from 'react';
+import type { CSSProperties, ReactElement, ReactNode, Ref } from 'react';
 import { Dropdown, Header, Separator as EngineSeparator } from '@heroui/react';
 import { createCompound, OrphanPartError, placementOf } from '../../internal/compound';
 import type { Align, CompoundContract, Side } from '../../internal/compound';
@@ -62,7 +62,7 @@ export type DropdownMenuLabelProps = PartBase & { inset?: boolean };
 export type DropdownMenuSeparatorProps = Omit<PartBase, 'children'>;
 export type DropdownMenuShortcutProps = PartBase;
 export interface DropdownMenuGroupProps extends PartBase { 'aria-label'?: string }
-export interface DropdownMenuSubProps { children: [ReactNode, ReactNode] }
+export interface DropdownMenuSubProps { children: [ReactElement, ReactElement] }
 export type DropdownMenuSubTriggerProps = ItemBase;
 export type DropdownMenuSubContentProps = DropdownMenuContentProps;
 
@@ -88,11 +88,14 @@ function Trigger({ disabled, ...own }: DropdownMenuTriggerProps) {
 }
 
 function Menu({ part, side, align, sideOffset = 4, children, 'aria-label': label, ...own }: DropdownMenuContentProps & { part: 'content' | 'subContent' }) {
-  const { className, style, ...rest } = partProps(useCompound(part === 'content' ? 'Content' : 'SubContent'), part, own,
+  const { className, style, 'data-slot': slot, ...rest } = partProps(useCompound(part === 'content' ? 'Content' : 'SubContent'), part, own,
     'min-w-32 overflow-hidden rounded-base border border-border bg-overlay p-1 text-fg shadow-overlay');
+  // The engine stamps its own data-slot on the popover after the props it is
+  // given, so the part marker is restored through the engine's render prop.
   return (
     <Dropdown.Popover placement={placementOf(part === 'content' ? side : side ?? 'right', align ?? 'start')} offset={sideOffset}
-      className={className} style={{ ...style, zIndex: LAYER }} {...rest}>
+      className={className} style={{ ...style, zIndex: LAYER }} {...rest}
+      render={(dom) => <div {...dom} data-slot={slot} />}>
       <Dropdown.Menu aria-label={label} className="outline-none">{children}</Dropdown.Menu>
     </Dropdown.Popover>
   );

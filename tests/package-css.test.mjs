@@ -15,6 +15,16 @@ test('component families have explicit, built JavaScript and type exports', asyn
   }
 });
 
+test('each new root component is importable as @abmex/ui/<Name>', async () => {
+  const manifest = JSON.parse(await readFile('packages/ui/package.json', 'utf8'));
+  for (const name of ['Dialog', 'DropdownMenu', 'Popover', 'Tooltip']) {
+    const entry = manifest.exports[`./${name}`];
+    assert.ok(entry, `Missing public ${name} entry`);
+    await access(resolve('packages/ui', entry.import));
+    await access(resolve('packages/ui', entry.types));
+  }
+});
+
 test('primitive metadata and declarations match the public package identity', async () => {
   const manifest = JSON.parse(await readFile(resolve(packageRoot, 'package.json'), 'utf8'));
   assert.ok(manifest.files.includes('dist'), 'The published package must include built artifacts');
