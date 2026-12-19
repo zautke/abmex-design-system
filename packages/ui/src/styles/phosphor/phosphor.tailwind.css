@@ -35,6 +35,10 @@
   --color-ph-fg-sage: var(--ph-fg-sage);
   --color-ph-fg-muted: var(--ph-fg-muted);
   --color-ph-fg-disabled: var(--ph-fg-disabled);
+  --color-ph-folder: var(--ph-folder);
+  --color-ph-paper: var(--ph-paper);
+  --color-ph-folder-edge: var(--ph-folder-edge);
+  --color-ph-page: var(--ph-page);
   --color-ph-primary: var(--ph-primary);
   --color-ph-primary-fg: var(--ph-primary-fg);
   --color-ph-primary-hover: var(--ph-primary-hover);

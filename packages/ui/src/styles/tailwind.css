@@ -22,6 +22,8 @@
  * between this marker and the end marker as the editor's "heroui" group. */
 @import './phosphor/adapters/heroui.css';
 /* theme-editor: heroui-bridge-end */
+@import './mask/mask.css';
+@import '../components/theme-toggle/theme-transition.css';
 @source '../components';
 @source '../hooks';
 @source '../internal';

@@ -1,7 +1,8 @@
-import { useEffect, useId, useRef, useState, type ComponentPropsWithRef, type ReactNode } from 'react';
+import { useContext, useEffect, useEffectEvent, useId, useRef, useState, type ComponentPropsWithRef, type ReactNode } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { cn } from '../../utils/cn';
 import { focusRing, motion, useTabsOptional } from './Tabs';
+import { ButtonGroupContext } from '../button-group/ButtonGroup';
 
 export interface SwitcherItem {
   value: string;
@@ -32,6 +33,8 @@ export interface TabsSwitcherProps extends Omit<ComponentPropsWithRef<'div'>, 'o
   /** Controlled open state; omit for uncontrolled. */
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
+  /** Classes for the caret trigger button (`className` styles the wrapper). */
+  triggerClassName?: string;
   'aria-label'?: string;
 }
 
@@ -52,6 +55,7 @@ export function Switcher({
   open: openProp,
   onOpenChange,
   className,
+  triggerClassName,
   'aria-label': ariaLabel = 'Switch document',
   ...rest
 }: TabsSwitcherProps) {
@@ -69,6 +73,7 @@ export function Switcher({
   const root = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const listId = useId();
+  const grouped = useContext(ButtonGroupContext);
 
   const q = query.trim().toLowerCase();
   const visible = groups
@@ -98,10 +103,12 @@ export function Switcher({
     // eslint-disable-next-line react-hooks/exhaustive-deps -- on open only
   }, [open]);
 
+  // Latest `close` (controlled `onOpenChange` may change) without re-binding the listener.
+  const closeOutside = useEffectEvent(() => close(false));
   useEffect(() => {
     if (!open) return;
     const onDown = (e: PointerEvent) => {
-      if (!root.current?.contains(e.target as Node)) close(false);
+      if (!root.current?.contains(e.target as Node)) closeOutside();
     };
     document.addEventListener('pointerdown', onDown);
     return () => document.removeEventListener('pointerdown', onDown);
@@ -121,10 +128,12 @@ export function Switcher({
         aria-expanded={open}
         onClick={() => (open ? close() : show())}
         className={cn(
-          'grid size-9 place-items-center rounded-[var(--ph-radius)] text-ph-fg-sage hover:bg-ph-surface-2 hover:text-ph-fg',
+          'grid size-9 place-items-center text-ph-fg-sage hover:bg-ph-surface-2 hover:text-ph-fg',
+          !grouped && 'rounded-[var(--ph-radius)]',
           open && 'bg-ph-surface-2 text-ph-fg',
           motion,
           focusRing,
+          triggerClassName,
         )}
       >
         <ChevronDown aria-hidden className="size-4" />

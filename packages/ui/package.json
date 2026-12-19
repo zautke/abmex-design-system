@@ -1,6 +1,6 @@
 {
   "name": "@abmex/ui",
-  "version": "0.5.0",
+  "version": "0.6.4",
   "description": "Reusable React AI-chat UI components on HeroUI v3 — presentation only, extracted from Merlyn (WXT MV3 extension).",
   "type": "module",
   "private": false,
@@ -30,6 +30,14 @@
     "./tabs/sortable": {
       "types": "./dist/components/tabs/Sortable.d.ts",
       "import": "./dist/components/tabs/Sortable.js"
+    },
+    "./button-group": {
+      "types": "./dist/components/button-group/index.d.ts",
+      "import": "./dist/components/button-group/index.js"
+    },
+    "./theme-toggle": {
+      "types": "./dist/components/theme-toggle/index.d.ts",
+      "import": "./dist/components/theme-toggle/index.js"
     },
     "./components/*": {
       "types": "./dist/components/*.d.ts",
