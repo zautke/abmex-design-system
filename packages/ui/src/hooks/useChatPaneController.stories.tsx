@@ -55,7 +55,8 @@ function WithAdapter({ scopeId }: { scopeId?: string | null }) {
 }
 
 const meta = preview.meta({
-  title: 'ABMEX/UI/Hooks/useChatPaneController',
+  title: 'ABMEX/AI/Hooks/useChatPaneController',
+  parameters: { docs: { subtitle: 'v1 (@abmex/ui); rebuild on @abmex/ui-v2 in @abmex/ai pending' } },
   args: { scopeId: 'c1' },
   argTypes: { scopeId: { control: 'inline-radio', options: ['c1', 'c2', null, undefined] } },
   render: args => <WithAdapter scopeId={args.scopeId} />,

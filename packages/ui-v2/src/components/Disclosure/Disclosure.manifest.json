@@ -1,0 +1,133 @@
+{
+  "$schema": "../../../../../specification/checks/manifest.schema.json",
+  "name": "Disclosure",
+  "package": "@abmex/ui-v2",
+  "entry": "@abmex/ui-v2/Disclosure",
+  "kind": "compound",
+  "composes": [
+    "Button",
+    "Heading"
+  ],
+  "engine": {
+    "library": "react-aria-components@1.23.0",
+    "export": "Disclosure",
+    "underlying": "react-aria-components/Disclosure (Disclosure, DisclosurePanel, Heading, ButtonContext slot \"trigger\", DisclosureStateContext)"
+  },
+  "parts": [
+    "disclosure",
+    "disclosure-heading",
+    "disclosure-trigger",
+    "disclosure-panel",
+    "disclosure-indicator"
+  ],
+  "partMap": {
+    "Root": "disclosure",
+    "Heading": "disclosure-heading",
+    "Trigger": "disclosure-trigger",
+    "Panel": "disclosure-panel",
+    "Indicator": "disclosure-indicator"
+  },
+  "focusable": "Trigger",
+  "options": [
+    {
+      "prop": "isExpanded",
+      "values": "boolean",
+      "default": "undefined (uncontrolled)",
+      "part": "Root",
+      "note": "RAC prop, passed through"
+    },
+    {
+      "prop": "defaultExpanded",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "RAC prop, passed through"
+    },
+    {
+      "prop": "onExpandedChange",
+      "values": "(isExpanded: boolean) => void",
+      "default": "undefined",
+      "part": "Root",
+      "note": "RAC prop; a controlled isExpanded is the veto path"
+    },
+    {
+      "prop": "isDisabled",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "RAC prop, passed through"
+    },
+    {
+      "prop": "unstyled",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "ABMEX-owned; reaches every part"
+    },
+    {
+      "prop": "level",
+      "values": "number",
+      "default": "3",
+      "part": "Heading",
+      "note": "RAC Heading prop"
+    },
+    {
+      "prop": "variant",
+      "values": "'solid' | 'outline' | 'ghost'",
+      "default": "'ghost'",
+      "part": "Trigger",
+      "note": "Button prop; Trigger is the ABMEX Button"
+    }
+  ],
+  "states": {
+    "declared": false,
+    "note": "RAC useDisclosureState owns expanded; ABMEX keeps no state"
+  },
+  "formParticipation": false,
+  "field": false,
+  "events": {
+    "declared": false,
+    "note": "RAC events only"
+  },
+  "lifecycle": {
+    "status": "draft",
+    "a11yReviewed": null
+  },
+  "budget": {
+    "gzipBytes": 4096
+  },
+  "tokens": [
+    "--fg",
+    "--duration-fast"
+  ],
+  "stories": [
+    "ABMEX/UI-v2/Disclosure"
+  ],
+  "native": {
+    "swiftui": "pending"
+  },
+  "coverage": {
+    "exercises": [
+      "CF-01",
+      "CF-02",
+      "CF-05",
+      "CF-07",
+      "CF-08",
+      "CF-12",
+      "CF-15",
+      "CF-27"
+    ],
+    "exempt": {
+      "CF-26": "formParticipation=false",
+      "CF-29": "field=false",
+      "CF-21": "ui package"
+    }
+  },
+  "errors": [
+    {
+      "code": "ABMEX_ORPHAN_PART",
+      "name": "OrphanPartError",
+      "when": "any part rendered outside Root"
+    }
+  ]
+}

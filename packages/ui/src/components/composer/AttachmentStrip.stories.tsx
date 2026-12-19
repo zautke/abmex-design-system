@@ -41,7 +41,8 @@ function StripHarness({ attachments: initial, onRemove, ...rest }: AttachmentStr
 }
 
 const meta = preview.meta({
-  title: 'ABMEX/UI/AttachmentStrip',
+  title: 'ABMEX/AI/Composer/AttachmentStrip',
+  parameters: { docs: { subtitle: 'v1 (@abmex/ui); rebuild on @abmex/ui-v2 in @abmex/ai pending' } },
   component: AttachmentStrip,
   args: { attachments: sample, onRemove: fn() },
   render: args => <StripHarness {...args} />,

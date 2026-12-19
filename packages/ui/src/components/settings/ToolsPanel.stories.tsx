@@ -37,7 +37,8 @@ function Consumer(args: ToolsPanelValuesProps) {
 }
 
 const meta = preview.meta({
-  title: 'ABMEX/UI/ToolsPanel',
+  title: 'ABMEX/AI/Settings/ToolsPanel',
+  parameters: { docs: { subtitle: 'v1 (@abmex/ui); rebuild on @abmex/ui-v2 in @abmex/ai pending' } },
   // ToolsPanel takes a union (values mode | sections mode). The controls follow
   // values mode; SectionsMode below renders the other branch.
   component: ToolsPanel as (props: ToolsPanelValuesProps) => ReturnType<typeof ToolsPanel>,

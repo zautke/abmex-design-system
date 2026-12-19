@@ -19,7 +19,8 @@ const history = [
 ];
 
 const meta = preview.meta({
-  title: 'ABMEX/UI/MessageList',
+  title: 'ABMEX/AI/Chat/MessageList',
+  parameters: { docs: { subtitle: 'v1 (@abmex/ui); rebuild on @abmex/ui-v2 in @abmex/ai pending' } },
   component: MessageList,
   args: {
     scrollKey: history.length,
@@ -71,6 +72,12 @@ export const WithNotices = meta.story({
 });
 
 export const LongHistory = meta.story({
+  // Forty generated bubbles; the snippet shows the pattern instead of printing all.
+  parameters: { docs: { source: { code: `<MessageList scrollKey={messages.length}>
+  {messages.map((message) => (
+    <ChatBubble key={message.id} role={message.role}>{message.text}</ChatBubble>
+  ))}
+</MessageList>` } } },
   args: {
     scrollKey: 40,
     children: Array.from({ length: 40 }, (_, i) => (

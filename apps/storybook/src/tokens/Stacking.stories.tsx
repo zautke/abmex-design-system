@@ -4,7 +4,14 @@ import { TokenTable, page } from './TokenTable';
 
 const layers = Object.keys(scale).filter(name => name.startsWith('layer-'));
 
-const meta = preview.meta({ title: 'ABMEX/Tokens/Stacking', parameters: { layout: 'fullscreen' } });
+const meta = preview.meta({
+  title: 'ABMEX/Tokens/Stacking',
+  parameters: {
+    layout: 'fullscreen',
+    // The rendered token tables run to hundreds of lines of generated JSX; the story's own source is the code to read.
+    docs: { source: { type: 'code' } },
+  },
+});
 
 // Each card is placed with its own z-index token, later layers on top.
 export const Layers = meta.story({

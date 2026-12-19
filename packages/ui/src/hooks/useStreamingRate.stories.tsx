@@ -29,7 +29,8 @@ function Harness({ usage }: { usage?: StreamingRateUsage }) {
 }
 
 const meta = preview.meta({
-  title: 'ABMEX/UI/Hooks/useStreamingRate',
+  title: 'ABMEX/AI/Hooks/useStreamingRate',
+  parameters: { docs: { subtitle: 'v1 (@abmex/ui); rebuild on @abmex/ui-v2 in @abmex/ai pending' } },
   args: { usage: undefined as StreamingRateUsage | undefined },
   render: args => <Harness usage={args.usage} />,
 });

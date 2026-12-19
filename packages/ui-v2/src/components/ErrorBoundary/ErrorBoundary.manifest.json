@@ -1,0 +1,81 @@
+{
+  "$schema": "../../../../../specification/checks/manifest.schema.json",
+  "name": "ErrorBoundary",
+  "package": "@abmex/ui-v2",
+  "entry": "@abmex/ui-v2/ErrorBoundary",
+  "kind": "atom",
+  "composes": [],
+  "parts": [
+    "error-boundary"
+  ],
+  "partMap": {
+    "Root": "error-boundary"
+  },
+  "options": [
+    {
+      "prop": "unstyled",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "ABMEX-owned"
+    },
+    {
+      "prop": "fallback",
+      "values": "ReactNode | (error, reset) => ReactNode",
+      "default": "role=alert message",
+      "part": "Root",
+      "note": "replaces the default"
+    },
+    {
+      "prop": "onError",
+      "values": "(error, info) => void",
+      "default": "undefined",
+      "part": "Root",
+      "note": "report hook"
+    }
+  ],
+  "states": {
+    "declared": false,
+    "note": "error caught or not (React error boundary)"
+  },
+  "formParticipation": false,
+  "field": false,
+  "events": {
+    "declared": false,
+    "note": "none of its own"
+  },
+  "lifecycle": {
+    "status": "draft",
+    "a11yReviewed": null
+  },
+  "budget": {
+    "gzipBytes": 2048
+  },
+  "tokens": [
+    "--danger",
+    "--fg",
+    "--radius"
+  ],
+  "stories": [
+    "ABMEX/UI-v2/ErrorBoundary"
+  ],
+  "native": {
+    "swiftui": "pending"
+  },
+  "coverage": {
+    "exercises": [
+      "CF-01",
+      "CF-02",
+      "CF-05",
+      "CF-07",
+      "CF-12",
+      "CF-27"
+    ],
+    "exempt": {
+      "CF-15": "no parts",
+      "CF-21": "ui package",
+      "CF-26": "formParticipation=false",
+      "CF-29": "field=false"
+    }
+  }
+}

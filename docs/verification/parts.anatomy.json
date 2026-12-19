@@ -1,0 +1,817 @@
+{
+ "Autocomplete": {
+  "tags": [
+   "Autocomplete",
+   "SearchField",
+   "TextField",
+   "Menu",
+   "ListBox",
+   "TagGroup",
+   "GridList",
+   "Table"
+  ],
+  "heads": [
+   "Autocomplete"
+  ]
+ },
+ "Breadcrumbs": {
+  "tags": [
+   "Breadcrumbs",
+   "Breadcrumb",
+   "Link"
+  ],
+  "heads": [
+   "Breadcrumbs",
+   "Breadcrumb"
+  ]
+ },
+ "Button": {
+  "tags": [],
+  "heads": []
+ },
+ "Calendar": {
+  "tags": [
+   "Calendar",
+   "CalendarHeading",
+   "CalendarMonthPicker",
+   "CalendarYearPicker",
+   "Button[slot=previous]",
+   "Button[slot=next]",
+   "CalendarGrid",
+   "CalendarGridHeader",
+   "CalendarHeaderCell",
+   "CalendarGridBody",
+   "CalendarCell",
+   "Text[slot=errorMessage]"
+  ],
+  "heads": [
+   "Calendar",
+   "CalendarGrid",
+   "CalendarGridHeader",
+   "CalendarHeaderCell",
+   "CalendarGridBody",
+   "CalendarCell",
+   "CalendarHeading",
+   "CalendarMonthPicker",
+   "CalendarYearPicker"
+  ]
+ },
+ "Checkbox": {
+  "tags": [
+   "CheckboxField",
+   "CheckboxButton",
+   "Text[slot=description]",
+   "FieldError"
+  ],
+  "heads": [
+   "CheckboxField",
+   "CheckboxButton"
+  ]
+ },
+ "CheckboxGroup": {
+  "tags": [
+   "CheckboxGroup",
+   "Label",
+   "CheckboxField",
+   "Text[slot=description]",
+   "FieldError"
+  ],
+  "heads": [
+   "CheckboxGroup"
+  ]
+ },
+ "ColorArea": {
+  "tags": [
+   "ColorArea",
+   "ColorThumb"
+  ],
+  "heads": [
+   "ColorArea",
+   "ColorThumb"
+  ]
+ },
+ "ColorField": {
+  "tags": [
+   "ColorField",
+   "Label",
+   "Input",
+   "Text[slot=description]",
+   "FieldError"
+  ],
+  "heads": [
+   "ColorField"
+  ]
+ },
+ "ColorPicker": {
+  "tags": [],
+  "heads": []
+ },
+ "ColorSlider": {
+  "tags": [
+   "ColorSlider",
+   "Label",
+   "SliderOutput",
+   "SliderTrack",
+   "ColorThumb"
+  ],
+  "heads": [
+   "ColorSlider",
+   "ColorThumb"
+  ]
+ },
+ "ColorSwatch": {
+  "tags": [],
+  "heads": []
+ },
+ "ColorSwatchPicker": {
+  "tags": [
+   "ColorSwatchPicker",
+   "ColorSwatchPickerItem",
+   "ColorSwatch"
+  ],
+  "heads": [
+   "ColorSwatchPicker",
+   "ColorSwatchPickerItem"
+  ]
+ },
+ "ColorWheel": {
+  "tags": [
+   "ColorWheel",
+   "ColorWheelTrack",
+   "ColorThumb"
+  ],
+  "heads": [
+   "ColorWheel",
+   "ColorWheelTrack",
+   "ColorThumb"
+  ]
+ },
+ "ComboBox": {
+  "tags": [
+   "ComboBox",
+   "Label",
+   "Group",
+   "Input",
+   "Button",
+   "ComboBoxValue",
+   "Text[slot=description]",
+   "FieldError",
+   "Popover",
+   "ListBox"
+  ],
+  "heads": [
+   "ComboBox",
+   "ComboBoxValue"
+  ]
+ },
+ "DateField": {
+  "tags": [
+   "DateField",
+   "Label",
+   "DateInput",
+   "DateSegment",
+   "Text[slot=description]",
+   "FieldError"
+  ],
+  "heads": [
+   "DateField",
+   "DateInput",
+   "DateSegment"
+  ]
+ },
+ "DatePicker": {
+  "tags": [
+   "DatePicker",
+   "Label",
+   "Group",
+   "DateInput",
+   "Button",
+   "Text[slot=description]",
+   "FieldError",
+   "Popover",
+   "Calendar"
+  ],
+  "heads": [
+   "DatePicker"
+  ]
+ },
+ "DateRangePicker": {
+  "tags": [
+   "DateRangePicker",
+   "Label",
+   "Group",
+   "DateInput[slot=start]",
+   "DateInput[slot=end]",
+   "Button",
+   "Text[slot=description]",
+   "FieldError",
+   "Popover",
+   "RangeCalendar"
+  ],
+  "heads": [
+   "DateRangePicker"
+  ]
+ },
+ "Disclosure": {
+  "tags": [
+   "Disclosure",
+   "Heading",
+   "Button[slot=trigger]",
+   "DisclosurePanel"
+  ],
+  "heads": [
+   "Disclosure",
+   "DisclosurePanel"
+  ]
+ },
+ "DisclosureGroup": {
+  "tags": [
+   "DisclosureGroup",
+   "Disclosure"
+  ],
+  "heads": [
+   "DisclosureGroup"
+  ]
+ },
+ "DropZone": {
+  "tags": [
+   "DropZone",
+   "Text[slot=label]"
+  ],
+  "heads": [
+   "DropZone"
+  ]
+ },
+ "FileTrigger": {
+  "tags": [
+   "FileTrigger",
+   "Button"
+  ],
+  "heads": [
+   "FileTrigger"
+  ]
+ },
+ "FocusRing": {
+  "tags": [],
+  "heads": [
+   "FocusRing"
+  ]
+ },
+ "FocusScope": {
+  "tags": [],
+  "heads": [
+   "FocusScope",
+   "FocusManager Interface"
+  ]
+ },
+ "Form": {
+  "tags": [],
+  "heads": []
+ },
+ "GridList": {
+  "tags": [
+   "GridList",
+   "GridListItem",
+   "Button[slot=drag]",
+   "Checkbox[slot=selection]",
+   "SelectionIndicator",
+   "GridListLoadMoreItem"
+  ],
+  "heads": [
+   "GridList",
+   "GridListSection",
+   "GridListHeader",
+   "GridListItem",
+   "GridListLoadMoreItem"
+  ]
+ },
+ "Group": {
+  "tags": [],
+  "heads": []
+ },
+ "I18nProvider": {
+  "tags": [],
+  "heads": [
+   "I18nProvider"
+  ]
+ },
+ "Link": {
+  "tags": [],
+  "heads": []
+ },
+ "ListBox": {
+  "tags": [
+   "ListBox",
+   "ListBoxItem",
+   "Text[slot=label]",
+   "Text[slot=description]",
+   "SelectionIndicator",
+   "ListBoxSection",
+   "Header",
+   "ListBoxLoadMoreItem"
+  ],
+  "heads": [
+   "ListBox",
+   "ListBoxItem",
+   "ListBoxSection",
+   "ListBoxLoadMoreItem"
+  ]
+ },
+ "Menu": {
+  "tags": [
+   "MenuTrigger",
+   "Button",
+   "Popover",
+   "Menu",
+   "MenuItem",
+   "Text[slot=label]",
+   "Text[slot=description]",
+   "Keyboard",
+   "SelectionIndicator",
+   "Separator",
+   "MenuSection",
+   "Header",
+   "SubmenuTrigger",
+   "MenuLoadMoreItem"
+  ],
+  "heads": [
+   "MenuTrigger",
+   "Menu",
+   "MenuItem",
+   "MenuSection",
+   "SubmenuTrigger",
+   "MenuLoadMoreItem"
+  ]
+ },
+ "Meter": {
+  "tags": [
+   "Meter",
+   "Label"
+  ],
+  "heads": [
+   "Meter"
+  ]
+ },
+ "Modal": {
+  "tags": [
+   "DialogTrigger",
+   "Button",
+   "ModalOverlay",
+   "Modal",
+   "Dialog",
+   "Heading[slot=title]",
+   "Text[slot=description]",
+   "Button[slot=close]"
+  ],
+  "heads": [
+   "DialogTrigger",
+   "Modal",
+   "ModalOverlay",
+   "Dialog"
+  ]
+ },
+ "NavigationTree": {
+  "tags": [
+   "NavigationTree",
+   "NavigationTreeSection",
+   "NavigationTreeHeader",
+   "NavigationTreeItem",
+   "NavigationTreeItemContent",
+   "Link",
+   "Button[slot=chevron]"
+  ],
+  "heads": [
+   "NavigationTree",
+   "NavigationTreeItem",
+   "NavigationTreeItemContent",
+   "NavigationTreeSection",
+   "NavigationTreeHeader"
+  ]
+ },
+ "NumberField": {
+  "tags": [
+   "NumberField",
+   "Label",
+   "Group",
+   "Input",
+   "Button[slot=increment]",
+   "Button[slot=decrement]",
+   "Text[slot=description]",
+   "FieldError"
+  ],
+  "heads": [
+   "NumberField"
+  ]
+ },
+ "Popover": {
+  "tags": [
+   "DialogTrigger",
+   "Button",
+   "Popover",
+   "OverlayArrow"
+  ],
+  "heads": [
+   "DialogTrigger",
+   "Popover",
+   "OverlayArrow"
+  ]
+ },
+ "PortalProvider": {
+  "tags": [],
+  "heads": [
+   "PortalProvider"
+  ]
+ },
+ "PreviewTrigger": {
+  "tags": [
+   "PreviewTrigger",
+   "Link",
+   "Button",
+   "Focusable",
+   "Popover"
+  ],
+  "heads": [
+   "PreviewTrigger"
+  ]
+ },
+ "ProgressBar": {
+  "tags": [
+   "ProgressBar",
+   "Label"
+  ],
+  "heads": [
+   "ProgressBar"
+  ]
+ },
+ "ProgressList": {
+  "tags": [
+   "ProgressList",
+   "ProgressListItem",
+   "ProgressListItemContent"
+  ],
+  "heads": [
+   "ProgressList",
+   "ProgressListItem",
+   "ProgressListItemContent"
+  ]
+ },
+ "RadioGroup": {
+  "tags": [
+   "RadioGroup",
+   "Label",
+   "RadioField",
+   "RadioButton",
+   "SelectionIndicator",
+   "Text[slot=description]",
+   "FieldError"
+  ],
+  "heads": [
+   "RadioGroup",
+   "RadioField",
+   "RadioButton"
+  ]
+ },
+ "RangeCalendar": {
+  "tags": [
+   "RangeCalendar",
+   "CalendarHeading",
+   "CalendarMonthPicker",
+   "CalendarYearPicker",
+   "Button[slot=previous]",
+   "Button[slot=next]",
+   "CalendarGrid",
+   "CalendarGridHeader",
+   "CalendarHeaderCell",
+   "CalendarGridBody",
+   "CalendarCell",
+   "Text[slot=errorMessage]"
+  ],
+  "heads": [
+   "RangeCalendar",
+   "CalendarGrid",
+   "CalendarGridHeader",
+   "CalendarHeaderCell",
+   "CalendarGridBody",
+   "CalendarCell",
+   "CalendarHeading",
+   "CalendarMonthPicker",
+   "CalendarYearPicker"
+  ]
+ },
+ "SSRProvider": {
+  "tags": [],
+  "heads": [
+   "SSRProvider"
+  ]
+ },
+ "SearchField": {
+  "tags": [
+   "SearchField",
+   "Label",
+   "Input",
+   "Button",
+   "Text[slot=description]",
+   "FieldError"
+  ],
+  "heads": [
+   "SearchField"
+  ]
+ },
+ "Select": {
+  "tags": [
+   "Select",
+   "Label",
+   "Button",
+   "SelectValue",
+   "Text[slot=description]",
+   "FieldError",
+   "Popover",
+   "ListBox"
+  ],
+  "heads": [
+   "Select",
+   "SelectValue"
+  ]
+ },
+ "Separator": {
+  "tags": [],
+  "heads": []
+ },
+ "Sheet": {
+  "tags": [
+   "SheetTrigger",
+   "Button",
+   "SheetOverlay",
+   "SheetBackdrop",
+   "Sheet",
+   "SheetContent",
+   "Heading[slot=title]",
+   "Text[slot=description]",
+   "Button[slot=close]"
+  ],
+  "heads": [
+   "SheetTrigger",
+   "SheetOverlay",
+   "SheetBackdrop",
+   "Sheet",
+   "SheetContent"
+  ]
+ },
+ "Slider": {
+  "tags": [
+   "Slider",
+   "Label",
+   "SliderOutput",
+   "SliderTrack",
+   "SliderFill",
+   "SliderThumb",
+   "NumberField[slot=0]"
+  ],
+  "heads": [
+   "Slider",
+   "SliderOutput",
+   "SliderTrack",
+   "SliderFill",
+   "SliderThumb"
+  ]
+ },
+ "Switch": {
+  "tags": [
+   "SwitchField",
+   "SwitchButton",
+   "Text[slot=description]",
+   "FieldError"
+  ],
+  "heads": [
+   "SwitchField",
+   "SwitchButton"
+  ]
+ },
+ "Table": {
+  "tags": [
+   "ResizableTableContainer",
+   "Table",
+   "TableHeader",
+   "Column",
+   "Checkbox[slot=selection]",
+   "ColumnResizer",
+   "TableBody",
+   "Row",
+   "Cell",
+   "Button[slot=drag]",
+   "SelectionIndicator",
+   "Button[slot=chevron]",
+   "TableLoadMoreItem",
+   "TableFooter"
+  ],
+  "heads": [
+   "Table",
+   "TableHeader",
+   "Column",
+   "TableBody",
+   "Row",
+   "Cell",
+   "TableFooter",
+   "ResizableTableContainer",
+   "ColumnResizer",
+   "TableLoadMoreItem"
+  ]
+ },
+ "Tabs": {
+  "tags": [
+   "Tabs",
+   "TabList",
+   "Tab",
+   "SelectionIndicator",
+   "TabPanels",
+   "TabPanel"
+  ],
+  "heads": [
+   "Tabs",
+   "TabList",
+   "Tab",
+   "TabPanels",
+   "TabPanel"
+  ]
+ },
+ "TagGroup": {
+  "tags": [
+   "TagGroup",
+   "Label",
+   "TagList",
+   "Tag",
+   "SelectionIndicator",
+   "Button[slot=remove]",
+   "Text[slot=description]",
+   "Text[slot=errorMessage]"
+  ],
+  "heads": [
+   "TagGroup",
+   "TagList",
+   "Tag"
+  ]
+ },
+ "TextField": {
+  "tags": [
+   "TextField",
+   "Label",
+   "Input",
+   "TextArea",
+   "Text[slot=description]",
+   "FieldError"
+  ],
+  "heads": [
+   "TextField"
+  ]
+ },
+ "TimeField": {
+  "tags": [
+   "TimeField",
+   "Label",
+   "DateInput",
+   "DateSegment",
+   "Text[slot=description]",
+   "FieldError"
+  ],
+  "heads": [
+   "TimeField",
+   "DateInput",
+   "DateSegment"
+  ]
+ },
+ "Toast": {
+  "tags": [
+   "ToastRegion",
+   "Toast",
+   "ToastContent",
+   "Text[slot=title]",
+   "Text[slot=description]",
+   "Button[slot=close]"
+  ],
+  "heads": [
+   "ToastRegion",
+   "Toast",
+   "ToastContent",
+   "ToastQueue"
+  ]
+ },
+ "ToggleButton": {
+  "tags": [],
+  "heads": []
+ },
+ "ToggleButtonGroup": {
+  "tags": [
+   "ToggleButtonGroup",
+   "ToggleButton",
+   "SelectionIndicator"
+  ],
+  "heads": [
+   "ToggleButtonGroup"
+  ]
+ },
+ "TokenField": {
+  "tags": [
+   "TokenField",
+   "Label",
+   "TokenInput",
+   "Token",
+   "Text[slot=description]"
+  ],
+  "heads": [
+   "TokenField",
+   "TokenInput",
+   "Token",
+   "TokenFieldValue",
+   "Constructor"
+  ]
+ },
+ "Toolbar": {
+  "tags": [
+   "Toolbar",
+   "Button",
+   "ToggleButtonGroup",
+   "ToggleButton",
+   "Separator",
+   "Group",
+   "Select"
+  ],
+  "heads": [
+   "Toolbar"
+  ]
+ },
+ "Tooltip": {
+  "tags": [
+   "TooltipTrigger",
+   "Button",
+   "Tooltip",
+   "OverlayArrow"
+  ],
+  "heads": [
+   "TooltipTrigger",
+   "Tooltip",
+   "OverlayArrow"
+  ]
+ },
+ "Tree": {
+  "tags": [
+   "Tree",
+   "TreeItem",
+   "TreeItemContent",
+   "Button[slot=chevron]",
+   "Checkbox[slot=selection]",
+   "SelectionIndicator",
+   "Button[slot=drag]",
+   "Text[slot=description]",
+   "TreeSection",
+   "TreeHeader",
+   "TreeLoadMoreItem"
+  ],
+  "heads": [
+   "Tree",
+   "TreeItem",
+   "TreeItemContent",
+   "TreeSection",
+   "TreeHeader",
+   "TreeLoadMoreItem"
+  ]
+ },
+ "Virtualizer": {
+  "tags": [],
+  "heads": [
+   "Virtualizer",
+   "ListLayout",
+   "GridLayout",
+   "WaterfallLayout",
+   "TableLayout"
+  ]
+ },
+ "VisuallyHidden": {
+  "tags": [],
+  "heads": [
+   "VisuallyHidden",
+   "useVisuallyHidden"
+  ]
+ },
+ "Wizard": {
+  "tags": [
+   "Wizard",
+   "WizardStepList",
+   "WizardStep",
+   "WizardPanels",
+   "WizardPanel",
+   "Button[slot=previous]",
+   "Button[slot=next]"
+  ],
+  "heads": [
+   "Wizard",
+   "WizardStepList",
+   "WizardStep",
+   "WizardPanels",
+   "WizardPanel"
+  ]
+ },
+ "mergeProps": {
+  "tags": [],
+  "heads": []
+ }
+}

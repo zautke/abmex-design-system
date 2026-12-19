@@ -1,4 +1,5 @@
 import { defineMain } from '@storybook/react-vite/node';
+import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { loadEnv, type Plugin } from 'vite';
 
@@ -36,17 +37,52 @@ const kitLayer: Plugin = {
   },
 };
 
+// A hook story's Code panel shows the harness function that calls the hook
+// (`import source from '../_harness/x.tsx?raw'`, cut by `partSource`). The panel
+// shows an explicit `docs.source.code` as given, past any transform, so the raw
+// module is formatted here, at build time, with the options formatSnippet uses.
+const harnessRaw = /[\\/]hooks[\\/]_harness[\\/][^\\/]+\.tsx\?raw$/;
+const harnessSource: Plugin = {
+  name: 'abmex-harness-source',
+  enforce: 'pre',
+  async load(id) {
+    if (!harnessRaw.test(id)) return null;
+    const file = id.slice(0, id.indexOf('?'));
+    this.addWatchFile(file);
+    const { format } = await import('prettier');
+    const code = await format(readFileSync(file, 'utf8'), { parser: 'babel-ts', singleQuote: true, printWidth: 80 });
+    return `export default ${JSON.stringify(code)}`;
+  },
+};
+
+// Each ui-v2 root lists its subcomponents (ABMEX/UI-v2/<Root>/<Part>) after its own
+// docs and stories, in composition order, from the list the story-index test checks.
+// The sort needs every root named to order one root's children, so the roots are
+// listed by name, in the alphabetical order the sort gives unnamed entries.
+const v2 = `${repo}packages/ui-v2/src`;
+const v2Parts = JSON.parse(readFileSync(`${v2}/contract/__tests__/parts/parts.json`, 'utf8')) as Record<string, Record<string, string> | string>;
+const v2Order = (roots: string[]) => roots.sort((a, b) => a.localeCompare(b)).flatMap((root) => {
+  const parts = v2Parts[root];
+  return typeof parts === 'object' ? [root, ['*', ...Object.keys(parts)]] : [root];
+});
+
 export default defineMain({
   framework: '@storybook/react-vite',
   stories: [
+    // The repo's governance and decision documents, as root-level doc pages above every group.
+    '../src/docs/*.mdx',
     { directory: '../src/react-aria/components/stories', files: '*.stories.tsx', titlePrefix: 'React Aria/Components' },
     { directory: '../src/react-aria/hooks/stories', files: '*.stories.tsx', titlePrefix: 'React Aria/Hooks' },
     '../src/tokens/*.stories.tsx',
     '../src/theme/*.stories.tsx',
+    // Negative fixtures for tests/browser/storybook-controls.test.mjs (tagged !dev: never in the sidebar).
+    '../src/checks/*.stories.tsx',
     '../../../packages/ui/src/**/*.stories.tsx',
     '../../../packages/ui-v2/src/**/*.stories.tsx',
   ],
-  addons: ['@storybook/addon-docs', '@storybook/addon-themes', '@storybook/addon-a11y'],
+  // addon-mcp serves an MCP server (docs-list, docs-show, docs-show-story) on the
+  // dev server at the default endpoint /mcp.
+  addons: ['@storybook/addon-docs', '@storybook/addon-themes', '@storybook/addon-a11y', '@storybook/addon-mcp', '@storybook/addon-vitest'],
   core: { disableTelemetry: true },
   // react-docgen-typescript reads each component's props from its TypeScript
   // types, so every component story gets controls. Storybook 11's default
@@ -73,6 +109,8 @@ export default defineMain({
         if (!file || !file.includes('node_modules')) return true;
         if (prop.parent && ['GlobalDOMEvents', 'GlobalDOMAttributes'].includes(prop.parent.name)) return false;
         const pkg = file.slice(file.lastIndexOf('node_modules/') + 'node_modules/'.length);
+        // The Virtualizer layouts (ABMEX/UI-v2/Virtualizer/<Layout>) take their options from React Stately.
+        if (pkg.startsWith('react-stately/') && prop.parent && /^(List|Grid|Waterfall)LayoutOptions$|^TableLayoutProps$/.test(prop.parent.name)) return true;
         return /^(react-aria-components|react-aria|@react-aria|@react-types)\//.test(pkg);
       },
     },
@@ -81,13 +119,15 @@ export default defineMain({
     {
       method: 'alphabetical',
       order: [
+        'Design System', 'Onboarding', 'Terms', 'Principles', 'Governance', 'Styleguide', 'Tokens', 'Enforcement', 'Intake', 'Base Component Contract', 'Base Library',
         'React Aria', ['Components', 'Hooks'],
         'ABMEX', [
           'Tokens', ['Color', 'Typography', 'Motion', 'Scale', 'Stacking', 'Opacity'],
           'Theme', ['Modes', 'Families', 'Theme controller', 'Theme editor'],
           'UI', ['*', 'Hooks'],
-          'UI-v2',
-          'AI',
+          // Hooks (one story per hook, ABMEX/UI-v2/Hooks/<hookName>) sit below the components.
+          'UI-v2', [...v2Order(readdirSync(`${v2}/components`)), '*', 'Hooks', 'Experimental', v2Order(readdirSync(`${v2}/experimental`))],
+          'AI', ['Chat', 'Composer', 'Conversations', 'Settings', 'Status', 'Hooks'],
         ],
       ],
     },
@@ -97,7 +137,7 @@ export default defineMain({
     const tailwindcss = (await import('@tailwindcss/vite')).default;
     const local = (path: string) => `${repo}/${path}`;
     return mergeConfig(config, {
-      plugins: [tailwindcss(), kitLayer],
+      plugins: [tailwindcss(), kitLayer, harnessSource],
       resolve: {
         dedupe: ['react', 'react-dom'],
         alias: [
@@ -109,6 +149,9 @@ export default defineMain({
         ],
       },
       server: { host: env.ABMEX_STORYBOOK_HOST, port: Number(env.ABMEX_STORYBOOK_PORT), strictPort: true },
+      // The Code panel names each component by its function name; the minifier
+      // would turn <NavigationTree> into <_>. Keep names in the static build.
+      esbuild: { keepNames: true },
     });
   },
 });

@@ -1,0 +1,87 @@
+{
+  "$schema": "../../../../../specification/checks/manifest.schema.json",
+  "name": "ThemeToggle",
+  "package": "@abmex/ui-v2",
+  "entry": "@abmex/ui-v2/ThemeToggle",
+  "kind": "compound",
+  "composes": [
+    "ToggleButtonGroup",
+    "ToggleButton"
+  ],
+  "parts": [
+    "theme-toggle"
+  ],
+  "partMap": {
+    "Root": "theme-toggle"
+  },
+  "options": [
+    {
+      "prop": "unstyled",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "ABMEX-owned"
+    },
+    {
+      "prop": "value / defaultValue / onChange",
+      "values": "'light' | 'dark' | 'system'",
+      "default": "undefined",
+      "part": "Root",
+      "note": "controlled preference; no document or storage writes"
+    },
+    {
+      "prop": "labels",
+      "values": "Partial<Record<mode, ReactNode>>",
+      "default": "Light / Dark / System",
+      "part": "Root",
+      "note": "replaceable text"
+    },
+    {
+      "prop": "modes",
+      "values": "ThemePreference[]",
+      "default": "all three",
+      "part": "Root",
+      "note": "which modes to offer"
+    }
+  ],
+  "states": {
+    "declared": false,
+    "note": "the preference, owned by the consumer"
+  },
+  "formParticipation": false,
+  "field": false,
+  "events": {
+    "declared": false,
+    "note": "RAC selection events via ToggleButtonGroup"
+  },
+  "lifecycle": {
+    "status": "draft",
+    "a11yReviewed": null
+  },
+  "budget": {
+    "gzipBytes": 2048
+  },
+  "tokens": [],
+  "stories": [
+    "ABMEX/UI-v2/ThemeToggle"
+  ],
+  "native": {
+    "swiftui": "pending"
+  },
+  "coverage": {
+    "exercises": [
+      "CF-01",
+      "CF-02",
+      "CF-05",
+      "CF-07",
+      "CF-12",
+      "CF-27"
+    ],
+    "exempt": {
+      "CF-15": "no parts",
+      "CF-21": "ui package",
+      "CF-26": "formParticipation=false",
+      "CF-29": "field=false"
+    }
+  }
+}
