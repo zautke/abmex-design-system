@@ -19,8 +19,8 @@ const history = [
 ];
 
 const meta = preview.meta({
-  title: 'ABMEX/AI/Chat/MessageList',
-  parameters: { docs: { subtitle: 'v1 (@abmex/ui); rebuild on @abmex/ui-v2 in @abmex/ai pending' } },
+  title: 'ABMEX/UI/Chat/MessageList',
+  parameters: { docs: { subtitle: 'v1 (@abmex/ui), frozen; the current component is ABMEX/AI/Chat/MessageList in @abmex/ai' } },
   component: MessageList,
   args: {
     scrollKey: history.length,

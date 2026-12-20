@@ -23,3 +23,13 @@ Every composed component of the `ABMEX/AI` Storybook group (chat, composer, conv
   - 324 · docs(changelog): task header for feat/ai-components (phase E)
   - 325 · feat(ai): @abmex/ai/components entry on ui-v2 parts, with ConnectionIndicator
   - 326 · chore(git): union-merge CHANGELOG.md so parallel sub-branches never conflict on it
+  - 327 · feat(ai): StreamingCursor on ui-v2 parts
+  - 328 · feat(ai): ChatEmptyState on ui-v2 parts
+  - 329 · feat(ai): ModelBadgeRow on ui-v2 parts
+  - 330 · feat(ai): MessageViewToggle on ui-v2 parts
+  - 331 · feat(ai): ChatBubble on ui-v2 parts
+  - 332 · feat(ai): ToolResult on ui-v2 parts
+  - 333 · feat(ai): ChatColumnLayoutContainer on ui-v2 parts
+  - 334 · feat(ai): ChatMainLayoutContainer on ui-v2 parts
+  - 335 · feat(ai): MessageList on ui-v2 parts
+  - 336 · feat(ai): TransportLogPanel on ui-v2 parts
