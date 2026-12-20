@@ -26,3 +26,4 @@ Every composed component of the `ABMEX/AI` Storybook group (chat, composer, conv
   - 327 · feat(ai): useStreamingRate on ui-v2 parts
   - 328 · feat(ai): StreamingRate on ui-v2 parts
   - 329 · feat(ai): TokenCounter on ui-v2 parts
+  - 330 · feat(ai): ContextWindowTracker on ui-v2 parts

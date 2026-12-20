@@ -2,3 +2,4 @@
 export * from './ConnectionIndicator';
 export * from './StreamingRate';
 export * from './TokenCounter';
+export * from './ContextWindowTracker';
