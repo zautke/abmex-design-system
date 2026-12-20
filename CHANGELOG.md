@@ -16,9 +16,19 @@ One-time version re-slot, owner decision 2026-12-19: every npm version moves dow
   - 320 · chore(release): re-slot versions one place down and migrate to the org git workflow SSoT
   - 321 · fix(git): stamp hooks keep unstaged edits and the build number on amend
   - 322 · fix(git): rewrite HEAD from an isolated index so path-limited commits keep other staged files
+  - 351 · merge: development 0.0.20 into feat/sidebar
+
+## Task: feat/sidebar — Sidebar compound with persisted state and a browser test (PR #30, supersedes #27, #21, #15)
+
+Release 0.0.21 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, `@abmex/ui-v2` in lockstep; `@abmex/ai` unchanged. Adds `Sidebar`, `usePersistentState`, the Sidebar demo, and a Sidebar case in `pnpm test:browser`.
+  - 352 · chore(release): 0.0.21
+  - 353 · feat(ui-v2): port usePersistentState from v1 so the hooks coverage test holds
+  - 354 · fix(ui): name a collapsed Sidebar item by reference when its label is not a string
+  - 355 · chore(release): drop sed backup files committed with 0.0.21
 
 ## Task: docs/post-publish-records-0.0.19-0.0.20 — record the 0.0.19 and 0.0.20 publishes on development (folds PRs #40, #41)
 
 The post-publish routine opened #40 and #41 against `main`; under the org workflow `main` takes PRs only from `development`, so both records land here and the two PRs close.
   - 324 · docs(release): open task for post-publish records 0.0.19 and 0.0.20
   - 325 · docs(continuity): record publishes 0.0.19 and 0.0.20 (from #40, #41)
+  - 359 · merge: development 0.0.21 into docs/post-publish-records-0.0.19-0.0.20

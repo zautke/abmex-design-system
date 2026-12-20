@@ -4,7 +4,7 @@ Checked 2026-12-10 against the installed packages: `react-aria-components` 1.23.
 
 **Scope, derived, not listed by hand.** (1) Every `use*` export of `react-aria-components` (`Object.keys(require('react-aria-components'))`, declared in `dist/types/exports/index.d.ts`): 12 hooks. (2) Every generic `@abmex/ui` v1 hook: `packages/ui/src/hooks/use*.ts` and `packages/ui/src/primitives/foundation/use*.ts`: 7 hooks, of which 3 are AI-domain and out of this scope. Kept true by `packages/ui-v2/src/contract/hooks-rac-coverage.test.ts` (in `pnpm test`), which derives the same lists at test time and fails on any hook without a root export, a `src/hooks/<name>/` folder, a story titled `ABMEX/UI-v2/Hooks/<name>` and a row here; a negative case proves it fails.
 
-**Counts.** Items scanned: 19 (12 RAC, 7 v1). Covered: 16. Declined: 3 (AI domain). Missing: 0.
+**Counts.** Items scanned: 20 (12 RAC, 8 v1). Covered: 17. Declined: 3 (AI domain). Missing: 0.
 
 Storybook ids follow `abmex-ui-v2-hooks-<lowercase name>--docs` (docs page with controls) and `--default` (the story). All re-exports are React Aria's own function: the coverage test asserts identity with the package export.
 
@@ -33,6 +33,7 @@ Each was checked against React Aria first (principle 6). Tests ported: v1 had no
 |---|---|---|---|---|
 | `useButtonBehavior` | `packages/ui/src/primitives/foundation/useButtonBehavior.ts`. React Aria docs pages `Button` (useButton) and `Link` (useLink) do the same job | `packages/ui-v2/src/hooks/useButtonBehavior/useButtonBehavior.ts:26`: thin wrapper over React Aria `useButton` / `useLink` keeping v1's input names (principle 6: React Aria's hooks are the one implementation; new code calls `useButton`) | `abmex-ui-v2-hooks-usebuttonbehavior--docs`, `--default` | covered (thin wrapper) |
 | `useOverflowEdges` | `packages/ui/src/hooks/useOverflowEdges.ts`. No React Aria hook measures scroll overflow (React Aria MCP page list scanned) | `packages/ui-v2/src/hooks/useOverflowEdges/useOverflowEdges.ts:20`, same signature; now reads right-to-left `scrollLeft` | `abmex-ui-v2-hooks-useoverflowedges--docs`, `--default` | covered |
+| `usePersistentState` | `packages/ui/src/hooks/usePersistentState.ts`, added with the v1 Sidebar (PR #30). No React Aria hook keeps state in storage (React Aria MCP page list scanned) | `packages/ui-v2/src/hooks/usePersistentState/usePersistentState.ts`, same signature; `useControllableState`, which the v1 file also holds, is not part of the port; v1's test ported to `usePersistentState.test.tsx` | `abmex-ui-v2-hooks-usepersistentstate--docs`, `--default` | covered |
 | `useReadlineKeys` | `packages/ui/src/hooks/useReadlineKeys.ts`. No React Aria equivalent | `packages/ui-v2/src/hooks/useReadlineKeys/useReadlineKeys.ts:38`, same signature and key map; one fix: a backward kill is prepended to the kill buffer, as in readline | `abmex-ui-v2-hooks-usereadlinekeys--docs`, `--default` | covered |
 | `useTabIndent` | `packages/ui/src/hooks/useTabIndent.ts`. No React Aria equivalent | `packages/ui-v2/src/hooks/useTabIndent/useTabIndent.ts:12`, same signature | `abmex-ui-v2-hooks-usetabindent--docs`, `--default` | covered |
 | `useChatPaneController` | `packages/ui/src/hooks/useChatPaneController.ts` | none | none | declined: AI domain, belongs in `@abmex/ai` (STYLEGUIDE section 1, CF-20); out of this scope by the owner brief |
