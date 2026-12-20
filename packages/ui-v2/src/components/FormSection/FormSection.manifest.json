@@ -1,0 +1,93 @@
+{
+  "$schema": "../../../../../specification/checks/manifest.schema.json",
+  "name": "FormSection",
+  "package": "@abmex/ui-v2",
+  "entry": "@abmex/ui-v2/FormSection",
+  "kind": "compound",
+  "composes": [],
+  "parts": [
+    "form-section",
+    "form-section-title",
+    "form-section-description",
+    "form-section-content",
+    "form-section-actions"
+  ],
+  "partMap": {
+    "Root": "form-section",
+    "Title": "form-section-title",
+    "Description": "form-section-description",
+    "Content": "form-section-content",
+    "Actions": "form-section-actions"
+  },
+  "options": [
+    {
+      "prop": "unstyled",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "ABMEX-owned; reaches every part"
+    },
+    {
+      "prop": "disabled",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "native fieldset disabled; disables every native control inside"
+    }
+  ],
+  "states": {
+    "declared": false,
+    "note": "stateless; data-disabled mirrors disabled"
+  },
+  "formParticipation": false,
+  "field": false,
+  "events": {
+    "declared": false,
+    "note": "none of its own"
+  },
+  "lifecycle": {
+    "status": "draft",
+    "a11yReviewed": null
+  },
+  "budget": {
+    "gzipBytes": 2048
+  },
+  "tokens": [
+    "--border",
+    "--surface",
+    "--fg",
+    "--fg-strong",
+    "--fg-muted",
+    "--font-display",
+    "--opacity-disabled"
+  ],
+  "stories": [
+    "ABMEX/UI-v2/FormSection"
+  ],
+  "native": {
+    "swiftui": "pending"
+  },
+  "coverage": {
+    "exercises": [
+      "CF-01",
+      "CF-02",
+      "CF-05",
+      "CF-07",
+      "CF-12",
+      "CF-15",
+      "CF-27"
+    ],
+    "exempt": {
+      "CF-21": "ui package",
+      "CF-26": "formParticipation=false",
+      "CF-29": "field=false"
+    }
+  },
+  "errors": [
+    {
+      "code": "ABMEX_ORPHAN_PART",
+      "name": "OrphanPartError",
+      "when": "any part rendered outside Root"
+    }
+  ]
+}

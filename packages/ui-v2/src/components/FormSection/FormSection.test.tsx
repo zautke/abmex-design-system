@@ -1,0 +1,56 @@
+// @vitest-environment jsdom
+import { afterEach, describe, expect, it } from 'vitest';
+import { cleanup, render, screen } from '@testing-library/react';
+import { createRef } from 'react';
+import { expectAnatomy } from '../../contract/__tests__/anatomy';
+import { ORPHAN_PART } from '../../contract/contract';
+import { FormSection } from './index';
+import manifest from './FormSection.manifest.json';
+
+afterEach(cleanup);
+
+function Section(props: { disabled?: boolean; unstyled?: boolean }) {
+  return (
+    <FormSection {...props}>
+      <FormSection.Title>Profile</FormSection.Title>
+      <FormSection.Description>Shown on your public page.</FormSection.Description>
+      <FormSection.Content><input aria-label="Name" /></FormSection.Content>
+      <FormSection.Actions><button type="button">Save</button></FormSection.Actions>
+    </FormSection>
+  );
+}
+
+describe('FormSection (structural compound, native fieldset)', () => {
+  it('renders every part with its data-slot; the legend names the group and the description describes it', () => {
+    const { container } = render(<Section />);
+    expectAnatomy(container, manifest, { all: true });
+    const group = screen.getByRole('group', { name: 'Profile' });
+    expect(group.tagName).toBe('FIELDSET');
+    const description = screen.getByText('Shown on your public page.');
+    expect(group.getAttribute('aria-describedby')).toBe(description.id);
+  });
+
+  it('sets no aria-describedby without a Description', () => {
+    render(<FormSection><FormSection.Title>T</FormSection.Title></FormSection>);
+    expect(screen.getByRole('group', { name: 'T' }).hasAttribute('aria-describedby')).toBe(false);
+  });
+
+  it('disabled disables the native controls inside and mirrors data-disabled', () => {
+    render(<Section disabled />);
+    const group = screen.getByRole('group', { name: 'Profile' }) as HTMLFieldSetElement;
+    expect(group.disabled).toBe(true);
+    expect(group.dataset.disabled).toBe('true');
+    expect((screen.getByRole('textbox', { name: 'Name' }) as HTMLInputElement).matches(':disabled')).toBe(true);
+  });
+
+  it('unstyled on the root reaches every part; identity classes stay; ref reaches the fieldset', () => {
+    const ref = createRef<HTMLFieldSetElement>();
+    const { container } = render(<FormSection unstyled ref={ref} className="mine"><FormSection.Title>T</FormSection.Title></FormSection>);
+    expect(ref.current?.className).toBe('abmex-FormSection mine');
+    expect(container.querySelector('legend')?.className).toBe('abmex-FormSection-Title');
+  });
+
+  it('a part outside the root throws OrphanPartError (CF-15)', () => {
+    expect(() => render(<FormSection.Title>Alone</FormSection.Title>)).toThrow(expect.objectContaining({ code: ORPHAN_PART }));
+  });
+});

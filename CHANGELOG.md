@@ -21,3 +21,4 @@ One-time version re-slot, owner decision 2026-12-19: every npm version moves dow
 
 Owner decision 2026-12-20: the Braisenly form controls land in `@abmex/ui-v2`, not in frozen v1 `@abmex/ui`, so the governance baseline does not grow. ui-v2 already covers eight of the nine donor controls; this task adds the missing one, `FormSection`, and records the donor-to-ui-v2 mapping in `INTAKE.md`.
   - 324 · feat(ui-v2): open task for FormSection and the Braisenly form-control mapping
+  - 325 · feat(ui-v2): FormSection, a titled fieldset compound for form groups
