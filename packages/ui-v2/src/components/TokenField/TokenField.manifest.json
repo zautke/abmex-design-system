@@ -1,0 +1,117 @@
+{
+  "$schema": "../../../../../specification/checks/manifest.schema.json",
+  "name": "TokenField",
+  "package": "@abmex/ui-v2",
+  "entry": "@abmex/ui-v2/TokenField",
+  "kind": "compound",
+  "composes": [
+    "Label",
+    "Text"
+  ],
+  "engine": {
+    "library": "react-aria-components@1.23.0",
+    "export": "TokenField",
+    "underlying": "react-aria-components/TokenField"
+  },
+  "parts": [
+    "token-field",
+    "token-field-label",
+    "token-field-input",
+    "token-field-token",
+    "token-field-description"
+  ],
+  "partMap": {
+    "Root": "token-field",
+    "Label": "token-field-label",
+    "Input": "token-field-input",
+    "Token": "token-field-token",
+    "Description": "token-field-description"
+  },
+  "focusable": "Input",
+  "options": [
+    {
+      "prop": "unstyled",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "ABMEX-owned; reaches every part"
+    },
+    {
+      "prop": "value / defaultValue / onChange",
+      "values": "TokenFieldValue",
+      "default": "empty",
+      "part": "Root",
+      "note": "RAC prop"
+    },
+    {
+      "prop": "allowsNewlines",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "RAC prop"
+    },
+    {
+      "prop": "isReadOnly / isDisabled",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "RAC prop"
+    }
+  ],
+  "states": {
+    "declared": false,
+    "note": "RAC token field state"
+  },
+  "formParticipation": false,
+  "field": false,
+  "events": {
+    "declared": false,
+    "note": "RAC events, RAC order (context handler, then local)"
+  },
+  "lifecycle": {
+    "status": "draft",
+    "a11yReviewed": null
+  },
+  "budget": {
+    "gzipBytes": 6144
+  },
+  "tokens": [
+    "--border",
+    "--surface",
+    "--fg",
+    "--focus",
+    "--primary-soft",
+    "--primary-soft-fg",
+    "--radius"
+  ],
+  "stories": [
+    "ABMEX/UI-v2/TokenField"
+  ],
+  "native": {
+    "swiftui": "pending"
+  },
+  "coverage": {
+    "exercises": [
+      "CF-01",
+      "CF-02",
+      "CF-05",
+      "CF-07",
+      "CF-08",
+      "CF-12",
+      "CF-15",
+      "CF-27"
+    ],
+    "exempt": {
+      "CF-21": "ui package",
+      "CF-26": "formParticipation=false",
+      "CF-29": "field=false"
+    }
+  },
+  "errors": [
+    {
+      "code": "ABMEX_ORPHAN_PART",
+      "name": "OrphanPartError",
+      "when": "any part rendered outside Root"
+    }
+  ]
+}

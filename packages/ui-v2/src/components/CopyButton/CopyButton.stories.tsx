@@ -1,0 +1,12 @@
+import preview from '@abmex/storybook/preview';
+import { fn } from 'storybook/test';
+import { CopyButton } from './CopyButton';
+
+const meta = preview.meta({
+  title: 'ABMEX/UI-v2/CopyButton',
+  component: CopyButton,
+  args: { value: 'pnpm add @abmex/ui-v2', label: 'Copy', copiedLabel: 'Copied', resetAfter: 2000, variant: 'outline', size: 'sm', unstyled: false, onCopyError: fn() },
+  argTypes: { onCopy: { control: false }, variant: { control: 'inline-radio', options: ['solid', 'outline', 'ghost'] }, size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] }, className: { control: false }, style: { control: false } },
+});
+
+export const Default = meta.story({});

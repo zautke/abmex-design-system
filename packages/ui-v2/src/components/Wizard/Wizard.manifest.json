@@ -1,0 +1,101 @@
+{
+  "$schema": "../../../../../specification/checks/manifest.schema.json",
+  "name": "Wizard",
+  "package": "@abmex/ui-v2",
+  "entry": "@abmex/ui-v2/Wizard",
+  "kind": "compound",
+  "composes": [
+    "Button"
+  ],
+  "engine": {
+    "library": "react-aria-components@1.23.0",
+    "export": "Wizard",
+    "underlying": "react-aria-components/Wizard"
+  },
+  "parts": [
+    "wizard",
+    "wizard-step-list",
+    "wizard-step",
+    "wizard-panels",
+    "wizard-panel",
+    "wizard-previous",
+    "wizard-next"
+  ],
+  "partMap": {
+    "Root": "wizard",
+    "StepList": "wizard-step-list",
+    "Step": "wizard-step",
+    "Panels": "wizard-panels",
+    "Panel": "wizard-panel",
+    "Previous": "wizard-previous",
+    "Next": "wizard-next"
+  },
+  "focusable": "Next",
+  "options": [
+    {
+      "prop": "unstyled",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "ABMEX-owned; reaches every part"
+    },
+    {
+      "prop": "selectedKey / defaultSelectedKey / onSelectionChange",
+      "values": "Key",
+      "default": "first step",
+      "part": "Root",
+      "note": "RAC prop"
+    }
+  ],
+  "states": {
+    "declared": false,
+    "note": "RAC wizard state"
+  },
+  "formParticipation": false,
+  "field": false,
+  "events": {
+    "declared": false,
+    "note": "RAC events, RAC order (context handler, then local)"
+  },
+  "lifecycle": {
+    "status": "draft",
+    "a11yReviewed": null
+  },
+  "budget": {
+    "gzipBytes": 6144
+  },
+  "tokens": [
+    "--fg",
+    "--fg-muted"
+  ],
+  "stories": [
+    "ABMEX/UI-v2/Wizard"
+  ],
+  "native": {
+    "swiftui": "pending"
+  },
+  "coverage": {
+    "exercises": [
+      "CF-01",
+      "CF-02",
+      "CF-05",
+      "CF-07",
+      "CF-08",
+      "CF-12",
+      "CF-15",
+      "CF-27"
+    ],
+    "exempt": {
+      "CF-21": "ui package",
+      "CF-26": "formParticipation=false",
+      "CF-29": "field=false"
+    }
+  },
+  "errors": [
+    {
+      "code": "ABMEX_ORPHAN_PART",
+      "name": "OrphanPartError",
+      "when": "any part rendered outside Root"
+    }
+  ]
+}

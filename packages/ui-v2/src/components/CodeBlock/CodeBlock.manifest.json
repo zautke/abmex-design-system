@@ -1,0 +1,35 @@
+{
+  "$schema": "../../../../../specification/checks/manifest.schema.json",
+  "name": "CodeBlock",
+  "package": "@abmex/ui-v2",
+  "entry": "@abmex/ui-v2/CodeBlock",
+  "kind": "compound",
+  "composes": ["CopyButton"],
+  "parts": ["code-block", "code-block-header", "code-block-language", "code-block-copy", "code-block-body"],
+  "partMap": {
+    "Root": "code-block",
+    "Header": "code-block-header",
+    "Language": "code-block-language",
+    "Copy": "code-block-copy",
+    "Body": "code-block-body"
+  },
+  "options": [
+    { "prop": "unstyled", "values": "boolean", "default": "false", "part": "Root", "note": "ABMEX-owned; reaches the CopyButton" },
+    { "prop": "value", "values": "string", "default": "required", "part": "Root", "note": "the code" },
+    { "prop": "language", "values": "Prism language name", "default": "'text'", "part": "Root", "note": "shown in the header; unknown names highlight as plain text" },
+    { "prop": "slotProps", "values": "{ header, language, copy, body }", "default": "undefined", "part": "Root", "note": "OD-2: props for the internally rendered parts; copy takes CopyButton props including the onCopy seam" }
+  ],
+  "states": { "declared": false, "note": "stateless; CopyButton holds its copied state" },
+  "formParticipation": false,
+  "field": false,
+  "events": { "declared": false, "note": "CopyButton onCopy / onCopyError through slotProps.copy" },
+  "lifecycle": { "status": "draft", "a11yReviewed": null },
+  "budget": { "gzipBytes": 2048, "note": "own code only; react-syntax-highlighter is a dependency behind this subpath" },
+  "tokens": ["--code-bg", "--surface", "--border", "--fg", "--fg-muted", "--font-mono", "--emphasis", "--link", "--primary", "--warning", "--info", "--success"],
+  "stories": ["ABMEX/UI-v2/CodeBlock"],
+  "native": { "swiftui": "pending" },
+  "coverage": {
+    "exercises": ["CF-01", "CF-02", "CF-07", "CF-10", "CF-27"],
+    "exempt": { "CF-15": "no dot parts", "CF-21": "ui package", "CF-26": "formParticipation=false", "CF-29": "field=false" }
+  }
+}

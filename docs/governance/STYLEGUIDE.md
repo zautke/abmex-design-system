@@ -26,7 +26,7 @@ packages/ui/src/components/CodeBlock/
 ```
 
 - No grouping folders. Not by rank (`primitives`, `core`), and not by the screen of one app (`chat`, `settings`, `status`). A reader finds a component by its name. [CF-04]
-- Hooks that are public on their own go in `src/hooks/`, one file per hook. Pure helpers go in `src/utils/`.
+- Hooks that are public on their own go in `src/hooks/`, one file per hook. Pure helpers go in `src/utils/`. In `@abmex/ui-v2`, one folder per hook: `src/hooks/<hookName>/index.ts` (the export, re-exported through one aggregate file `src/hooks/<group>.ts` that `src/index.ts` re-exports) and `<hookName>.stories.tsx` titled `ABMEX/UI-v2/Hooks/<hookName>`; React Aria hooks keep their React Aria names (OD-4).
 - Code that several components share but that is not public (shared parts, render plumbing) goes in `src/internal/`, one file per concern. Nothing outside `src/` imports it, and it has no subpath export.
 - Each component is importable as `@abmex/ui/<Name>`. [CF-32]
 
@@ -46,6 +46,8 @@ packages/ui/src/components/CodeBlock/
 | Hooks | `use<Thing>` | `useAnnounce` |
 | Props type | `<Name>Props`, `<Name><Part>Props` | `CodeBlockHeaderProps` |
 | Files | match the export they hold | `CodeBlock.tsx` |
+
+Components that wrap a React Aria component keep React Aria's prop names and signatures unchanged (`isDisabled`, `isExpanded`, `onExpandedChange`); the rules above apply to ABMEX-owned props and to components with no React Aria counterpart (Base Component Contract 1.0, OD-4).
 
 Forbidden in any name: `Base`, `Abstract`, `Core`, `Primitive`, `Generic`, `Common`, a rank word, a consumer's or product's name, and `light`/`dark` in a token name. [CCC-4, principle 7]
 
@@ -69,7 +71,7 @@ export const CodeBlock = Object.assign(Root, { Header, Title, Actions, Content }
 
 **Refs.** Every part forwards its ref to its own element. An atom's root is its focusable element; a compound's root is its wrapper. [CF-12]
 
-**Element choice, part replacement and unstyled mode** are under decision D1. Until it is ruled: existing foundation components keep `as`, `slots`, `slotProps` and `unstyled`; components wrapping the engine keep the engine's `render` prop; no new mechanism is introduced, and nothing uses `asChild`.
+**Element choice, part replacement and unstyled mode** follow the [Base Component Contract 1.0](../decisions/base-component-contract-1.0.md) section 9 (owner, 2026-12-08) in `@abmex/ui-v2`: RAC `render` for same-element swaps, exported recipes for a component's look on another element, `as` only on structural components with no RAC behaviour, `slots` / `slotProps` only for internally rendered parts, `unstyled` on the root. `@abmex/ui` v1 keeps revision 0.9 until cutover. Nothing uses `asChild`.
 
 **Ids** come from `useId` or the engine, never hand-written, so server and client output match. [CF-25]
 
@@ -78,13 +80,13 @@ export const CodeBlock = Object.assign(Root, { Header, Title, Actions, Content }
 1. **Semantic tokens only.** No literal colour, size in pixels, shadow, duration, easing or z-index in a component. Allowed literals: `0`, `transparent`, `currentColor`, `inherit`, and percentages for layout. [CF-10]
 2. **Semantic utilities, not palette utilities.** `bg-surface`, `text-fg-muted`, `border-border`. Never `bg-slate-800`, `text-[#c1c497]` or `text-[11px]`. An arbitrary value in square brackets is a sign that a token is missing; add the token.
 3. **Which token layer.** Components use role tokens (second token layer). A component token (third token layer, such as `--color-code-block-bg`) is created only when a consumer needs to restyle that one surface independently, and it must alias a role token. See [TOKENS.md](TOKENS.md).
-4. **Style state through attributes.** `aria-*` is the truth about state; `data-*` mirrors it for CSS. Use the engine's vocabulary (`data-hovered`, `data-pressed`, `data-focus-visible`, `data-disabled`, `data-selected`, `data-invalid`, `data-expanded`). Do not invent a synonym. [CF-08]
+4. **Style state through attributes.** `aria-*` is the truth about state; `data-*` mirrors it for CSS. Use the engine's vocabulary (`data-hovered`, `data-pressed`, `data-focus-visible`, `data-disabled`, `data-selected`, `data-invalid`, `data-expanded`). Do not invent a synonym. In `@abmex/ui-v2` recipes, write the state as the unprefixed variant of the React Aria layer (`hover:`, `pressed:`, `selected:`, `focus-visible:`, `orientation-vertical:`, `placement-top:`; owner ruling 2026-12-10), not as `data-*:` or a render-prop class. `data-[…]:` remains only for an attribute the plugin has no variant for (`data-[position=top]:` on Sheet, `data-completed:`). A part that mirrors RAC state onto its own element also sets `data-rac`, so `hover:`, `disabled:` and the other names Tailwind shares match the attribute, not the native pseudo-class. Where the plugin's variant order would change which of two states wins, the recipe keeps the old winner with a `not-<state>:` guard; a consumer overriding that class repeats the same variant chain. [CF-08]
 5. **Variants are defined once at the root** and reach parts through context. Parts do not take variant props. [CF-09]
 6. **Consumer classes win.** `className` merges last. No bespoke `headerClassName`-style props; parts are addressed through the parts API. [CF-07, D1]
 7. **Logical properties.** `ps-4`, `me-2`, `inset-inline-start`, never left and right, so right-to-left works. [CF-30]
 8. **No global selectors.** Components do not depend on global classes (`.icon-btn-32`, `.splash-*`) or element selectors. Theme CSS is scoped by attribute inside a cascade layer. [CF-31]
 9. **Text is never smaller than 11px.** If the text does not fit, change the layout.
-10. **Motion uses motion tokens and respects reduced motion.** Every animation is behind `motion-safe:` or uses a duration token that collapses under `prefers-reduced-motion`. Enter and exit are driven by `data-entering` and `data-exiting`. [CF-22]
+10. **Motion uses motion tokens and respects reduced motion.** Every animation is behind `motion-safe:` or uses a duration token that collapses under `prefers-reduced-motion`. Enter and exit are driven by `data-entering` and `data-exiting`: `entering:animate-in exiting:animate-out` with tw-animate-css steps (`fade-in`, `zoom-in-90`, `slide-in-from-top-1`), timed by `animation-duration-<name>` and `ease-<name>` from the motion tokens. [CF-22]
 11. **Focus is always visible.** Never remove an outline without replacing it. Focus rings use the focus token.
 12. **Stacking uses the stacking-layer tokens (`layer-*`).** No bare `z-50`.
 13. **Targets are at least 24 by 24 CSS pixels**, and controls that appear on hover are also reachable by focus and visible on touch devices.

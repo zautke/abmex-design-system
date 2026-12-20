@@ -50,7 +50,7 @@ export function McpServerRow({ server }: McpServerRowProps) {
               </span>
             ) : null}
             {server.error ? (
-              <span className="max-w-[160px] truncate text-conn-disconnected" title={server.error}>
+              <span className="max-w-[10rem] truncate text-conn-disconnected" title={server.error}>
                 {server.error}
               </span>
             ) : null}
