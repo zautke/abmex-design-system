@@ -16,3 +16,8 @@ One-time version re-slot, owner decision 2026-12-19: every npm version moves dow
   - 320 · chore(release): re-slot versions one place down and migrate to the org git workflow SSoT
   - 321 · fix(git): stamp hooks keep unstaged edits and the build number on amend
   - 322 · fix(git): rewrite HEAD from an isolated index so path-limited commits keep other staged files
+
+## Task: feat/ai-components — phase E: the AI-domain components rebuilt in `@abmex/ai` on `@abmex/ui-v2` parts
+
+Every composed component of the `ABMEX/AI` Storybook group (chat, composer, conversations, settings, status) and its controller hooks, rebuilt in `packages/ai/src/components/` from `@abmex/ui-v2` parts and shipped as `@abmex/ai/components`. Components take data through props; they do not import the persistence code. `@abmex/ui` v1 is unchanged.
+  - 324 · docs(changelog): task header for feat/ai-components (phase E)
