@@ -34,7 +34,7 @@
       "values": "boolean",
       "default": "false",
       "part": "Root",
-      "note": "native fieldset disabled; disables every native control inside"
+      "note": "native fieldset disabled for native controls; isDisabled through RAC field contexts for the rest"
     }
   ],
   "states": {

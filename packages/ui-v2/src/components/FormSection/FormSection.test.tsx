@@ -4,6 +4,8 @@ import { cleanup, render, screen } from '@testing-library/react';
 import { createRef } from 'react';
 import { expectAnatomy } from '../../contract/__tests__/anatomy';
 import { ORPHAN_PART } from '../../contract/contract';
+import { Slider } from '../Slider/Slider';
+import { TextField } from '../TextField/TextField';
 import { FormSection } from './index';
 import manifest from './FormSection.manifest.json';
 
@@ -41,6 +43,33 @@ describe('FormSection (structural compound, native fieldset)', () => {
     expect(group.disabled).toBe(true);
     expect(group.dataset.disabled).toBe('true');
     expect((screen.getByRole('textbox', { name: 'Name' }) as HTMLInputElement).matches(':disabled')).toBe(true);
+  });
+
+  it('disabled reaches RAC controls that are not native (Slider) through their contexts, keeping their own props', () => {
+    render(
+      <FormSection disabled>
+        <FormSection.Title>Volume</FormSection.Title>
+        <FormSection.Content>
+          <Slider aria-label="Level" defaultValue={30}><Slider.Track><Slider.Thumb /></Slider.Track></Slider>
+          <TextField defaultValue="x"><TextField.Label>Name</TextField.Label><TextField.Input /></TextField>
+        </FormSection.Content>
+      </FormSection>,
+    );
+    const slider = screen.getByRole('slider', { name: 'Level' }) as HTMLInputElement;
+    expect(slider.disabled).toBe(true);
+    expect(slider.closest('[data-slot="slider"]')?.hasAttribute('data-disabled')).toBe(true);
+    expect(screen.getByRole('textbox', { name: 'Name' }).closest('[data-slot="text-field"]')?.hasAttribute('data-disabled')).toBe(true);
+  });
+
+  it('an enabled section hands nothing to RAC controls', () => {
+    render(<FormSection><FormSection.Content><Slider aria-label="Level" defaultValue={30}><Slider.Track><Slider.Thumb /></Slider.Track></Slider></FormSection.Content></FormSection>);
+    expect((screen.getByRole('slider', { name: 'Level' }) as HTMLInputElement).disabled).toBe(false);
+  });
+
+  it('keeps an explicit Description id and points aria-describedby at it', () => {
+    render(<FormSection><FormSection.Title>T</FormSection.Title><FormSection.Description id="section-help">Help</FormSection.Description></FormSection>);
+    expect(screen.getByText('Help').id).toBe('section-help');
+    expect(screen.getByRole('group', { name: 'T' }).getAttribute('aria-describedby')).toBe('section-help');
   });
 
   it('unstyled on the root reaches every part; identity classes stay; ref reaches the fieldset', () => {

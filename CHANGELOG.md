@@ -46,3 +46,4 @@ Release 0.0.23 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 360 · feat(ui-v2): FormSection part stories and docgen; map Braisenly form controls to ui-v2 in INTAKE
   - 366 · Merge remote-tracking branch 'origin/development' into feat/ui-v2-form-section
   - 367 · chore(release): 0.0.23
+  - 368 · fix(ui-v2): FormSection disables RAC controls through their contexts and keeps an explicit Description id
