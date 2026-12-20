@@ -30,3 +30,4 @@ Every composed component of the `ABMEX/AI` Storybook group (chat, composer, conv
   - 331 · feat(ai): ChatBubble on ui-v2 parts
   - 332 · feat(ai): ToolResult on ui-v2 parts
   - 333 · feat(ai): ChatColumnLayoutContainer on ui-v2 parts
+  - 334 · feat(ai): ChatMainLayoutContainer on ui-v2 parts
