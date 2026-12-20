@@ -1,5 +1,17 @@
 # @abmex/ui
 
+## 0.20.0
+
+Adds `SearchComboBox` to `@abmex/ui-v2`. `@abmex/ui` (v1) and `@abmex/themes` carry no code change and move in lockstep.
+
+### Added
+
+- `@abmex/ui-v2`: `SearchComboBox`, a search field with an inline result list, on React Aria Autocomplete. It is composed from the ABMEX `SearchField`, `ListBox` and `Text`.
+  - Parts: `SearchComboBox.Field`, `SearchComboBox.Status` (a polite live region) and `SearchComboBox.List` (an inline `ListBox` that sets `aria-busy` while loading).
+  - Root props: `onQueryChange` receives the trimmed query after `debounce` ms (default 200); `loading` drives `aria-busy` and `data-loading`. `disableAutoFocusFirst` defaults to `true`, so Enter with nothing highlighted submits the field.
+  - `Field` calls `onSubmit` only when no list item is highlighted. React Aria runs the highlighted item on Enter but does not stop the field's own submit.
+  - Manifest, docgen parts, RAC prop-parity mapping, and stories for the root and each part. Fills governance intake wave 2, row 11.
+
 ## 0.19.0
 
 Adds `@abmex/ui-v2`, the current head of the component library, and the Storybook that documents it. `@abmex/ui` (v1) is frozen and carries no code change; it stays for consumers until the cutover.
