@@ -2,3 +2,4 @@
 export * from './useStreamingRate';
 export * from './useInputBarController';
 export * from './AdapterProvider';
+export * from './useChatPaneController';
