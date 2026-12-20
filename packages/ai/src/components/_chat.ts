@@ -8,3 +8,4 @@ export * from './ToolResult';
 export * from './ChatColumnLayoutContainer';
 export * from './ChatMainLayoutContainer';
 export * from './MessageList';
+export * from './TransportLogPanel';
