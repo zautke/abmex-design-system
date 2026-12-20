@@ -4,8 +4,8 @@ import { SettingsList } from './SettingsLayout';
 
 // A row is an <li>; it renders inside the list it belongs to.
 const meta = preview.meta({
-  title: 'ABMEX/AI/Settings/McpServerRow',
-  parameters: { docs: { subtitle: 'v1 (@abmex/ui); rebuild on @abmex/ui-v2 in @abmex/ai pending' } },
+  title: 'ABMEX/UI/Settings/McpServerRow',
+  parameters: { docs: { subtitle: 'v1 (@abmex/ui), frozen; the current component is ABMEX/AI/Settings/McpServerRow in @abmex/ai' } },
   component: McpServerRow,
   args: { server: { id: 'server-a', name: 'server-a', status: 'ready', toolCount: 3 } },
   render: args => (

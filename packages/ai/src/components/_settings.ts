@@ -1,2 +1,2 @@
 // settings family: one export line per component folder. Owned by the settings work; other families do not edit it.
-export {};
+export * from './McpServerRow';
