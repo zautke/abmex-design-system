@@ -37,7 +37,7 @@ export function ButtonGroup({ className, children, variant = 'joined', ...rest }
                 'items-stretch overflow-hidden rounded-[var(--radius)] bg-field ring-1 ring-border',
                 '*:rounded-none [&>*+*]:border-l [&>*+*]:border-border',
                 // overflow-hidden would clip the kit's offset focus outline; draw it inside instead.
-                '[&_:focus-visible]:outline-offset-[-2px]!',
+                '[&_:focus-visible]:outline-offset-[-0.125rem]!',
                 'forced-colors:border forced-colors:border-[ButtonBorder]',
               ]
             : 'items-center gap-2',

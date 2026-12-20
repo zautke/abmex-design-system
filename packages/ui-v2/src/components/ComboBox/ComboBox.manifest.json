@@ -1,0 +1,147 @@
+{
+  "$schema": "../../../../../specification/checks/manifest.schema.json",
+  "name": "ComboBox",
+  "package": "@abmex/ui-v2",
+  "entry": "@abmex/ui-v2/ComboBox",
+  "kind": "compound",
+  "composes": [
+    "Label",
+    "Input",
+    "Button",
+    "Popover",
+    "ListBox",
+    "Text",
+    "FieldError"
+  ],
+  "engine": {
+    "library": "react-aria-components@1.23.0",
+    "export": "ComboBox",
+    "underlying": "react-aria-components/ComboBox"
+  },
+  "parts": [
+    "combo-box",
+    "combo-box-label",
+    "combo-box-input",
+    "combo-box-button",
+    "combo-box-value",
+    "combo-box-popover",
+    "combo-box-list-box",
+    "combo-box-description",
+    "combo-box-field-error"
+  ],
+  "partMap": {
+    "Root": "combo-box",
+    "Label": "combo-box-label",
+    "Input": "combo-box-input",
+    "Button": "combo-box-button",
+    "Value": "combo-box-value",
+    "Popover": "combo-box-popover",
+    "ListBox": "combo-box-list-box",
+    "Description": "combo-box-description",
+    "FieldError": "combo-box-field-error"
+  },
+  "focusable": "Input",
+  "options": [
+    {
+      "prop": "unstyled",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "ABMEX-owned; reaches every part"
+    },
+    {
+      "prop": "inputValue / defaultInputValue / onInputChange",
+      "values": "string",
+      "default": "''",
+      "part": "Root",
+      "note": "RAC prop"
+    },
+    {
+      "prop": "selectedKey / defaultSelectedKey / onSelectionChange",
+      "values": "Key | null",
+      "default": "null",
+      "part": "Root",
+      "note": "RAC prop"
+    },
+    {
+      "prop": "defaultFilter",
+      "values": "(text, input) => boolean",
+      "default": "contains",
+      "part": "Root",
+      "note": "RAC prop"
+    },
+    {
+      "prop": "menuTrigger",
+      "values": "'input' | 'focus' | 'manual'",
+      "default": "'input'",
+      "part": "Root",
+      "note": "RAC prop"
+    },
+    {
+      "prop": "allowsCustomValue",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "RAC prop"
+    },
+    {
+      "prop": "name",
+      "values": "string",
+      "default": "undefined",
+      "part": "Root",
+      "note": "RAC prop; form participation"
+    }
+  ],
+  "states": {
+    "declared": false,
+    "note": "RAC useComboBoxState"
+  },
+  "formParticipation": true,
+  "field": {
+    "wiring": "rac"
+  },
+  "events": {
+    "declared": false,
+    "note": "RAC events, RAC order (context handler, then local)"
+  },
+  "lifecycle": {
+    "status": "draft",
+    "a11yReviewed": null
+  },
+  "budget": {
+    "gzipBytes": 6144
+  },
+  "tokens": [
+    "--fg"
+  ],
+  "stories": [
+    "ABMEX/UI-v2/ComboBox"
+  ],
+  "native": {
+    "swiftui": "pending"
+  },
+  "coverage": {
+    "exercises": [
+      "CF-01",
+      "CF-02",
+      "CF-05",
+      "CF-07",
+      "CF-08",
+      "CF-12",
+      "CF-27",
+      "CF-15",
+      "CF-26",
+      "CF-29"
+    ],
+    "exempt": {
+      "CF-21": "ui package"
+    }
+  },
+  "errors": [
+    {
+      "code": "ABMEX_ORPHAN_PART",
+      "name": "OrphanPartError",
+      "when": "any part rendered outside Root"
+    }
+  ]
+}

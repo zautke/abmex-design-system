@@ -1,0 +1,140 @@
+{
+  "$schema": "../../../../../specification/checks/manifest.schema.json",
+  "name": "Select",
+  "package": "@abmex/ui-v2",
+  "entry": "@abmex/ui-v2/Select",
+  "kind": "compound",
+  "composes": [
+    "Label",
+    "Button",
+    "Popover",
+    "ListBox",
+    "Text",
+    "FieldError"
+  ],
+  "engine": {
+    "library": "react-aria-components@1.23.0",
+    "export": "Select",
+    "underlying": "react-aria-components/Select"
+  },
+  "parts": [
+    "select",
+    "select-label",
+    "select-trigger",
+    "select-value",
+    "select-indicator",
+    "select-popover",
+    "select-list-box",
+    "select-description",
+    "select-field-error"
+  ],
+  "partMap": {
+    "Root": "select",
+    "Label": "select-label",
+    "Trigger": "select-trigger",
+    "Value": "select-value",
+    "Indicator": "select-indicator",
+    "Popover": "select-popover",
+    "ListBox": "select-list-box",
+    "Description": "select-description",
+    "FieldError": "select-field-error"
+  },
+  "focusable": "Trigger",
+  "options": [
+    {
+      "prop": "unstyled",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "ABMEX-owned; drops token classes only"
+    },
+    {
+      "prop": "selectedKey / defaultSelectedKey / onSelectionChange",
+      "values": "Key | null",
+      "default": "null",
+      "part": "Root",
+      "note": "RAC props"
+    },
+    {
+      "prop": "selectionMode",
+      "values": "'single' | 'multiple'",
+      "default": "'single'",
+      "part": "Root",
+      "note": "RAC prop"
+    },
+    {
+      "prop": "placeholder",
+      "values": "string",
+      "default": "'Select an item'",
+      "part": "Root",
+      "note": "RAC prop (localized default)"
+    },
+    {
+      "prop": "isRequired / isInvalid / isDisabled",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "RAC props"
+    },
+    {
+      "prop": "name",
+      "values": "string",
+      "default": "undefined",
+      "part": "Root",
+      "note": "RAC prop; hidden native select"
+    }
+  ],
+  "states": {
+    "declared": false,
+    "note": "RAC useSelectState owns selection and open state"
+  },
+  "formParticipation": true,
+  "field": {
+    "wiring": "rac"
+  },
+  "events": {
+    "declared": false,
+    "note": "RAC events, RAC order (context handler, then local)"
+  },
+  "lifecycle": {
+    "status": "draft",
+    "a11yReviewed": null
+  },
+  "budget": {
+    "gzipBytes": 6144
+  },
+  "tokens": [
+    "--fg-muted",
+    "--duration-fast"
+  ],
+  "stories": [
+    "ABMEX/UI-v2/Select"
+  ],
+  "native": {
+    "swiftui": "pending"
+  },
+  "coverage": {
+    "exercises": [
+      "CF-01",
+      "CF-02",
+      "CF-05",
+      "CF-07",
+      "CF-08",
+      "CF-12",
+      "CF-27",
+      "CF-15",
+      "CF-26",
+      "CF-29"
+    ],
+    "exempt": {
+      "CF-21": "ui package"
+    }
+  },
+  "errors": [
+    {
+      "code": "ABMEX_ORPHAN_PART",
+      "name": "OrphanPartError",
+      "when": "any part rendered outside Root"
+    }
+  ]
+}

@@ -1,5 +1,97 @@
 # @abmex/ui
 
+## 0.20.0
+
+Adds `SearchComboBox` to `@abmex/ui-v2`. `@abmex/ui` (v1) and `@abmex/themes` carry no code change and move in lockstep.
+
+### Added
+
+- `@abmex/ui-v2`: `SearchComboBox`, a search field with an inline result list, on React Aria Autocomplete. It is composed from the ABMEX `SearchField`, `ListBox` and `Text`.
+  - Parts: `SearchComboBox.Field`, `SearchComboBox.Status` (a polite live region) and `SearchComboBox.List` (an inline `ListBox` that sets `aria-busy` while loading).
+  - Root props: `onQueryChange` receives the trimmed query after `debounce` ms (default 200); `loading` drives `aria-busy` and `data-loading`. `disableAutoFocusFirst` defaults to `true`, so Enter with nothing highlighted submits the field.
+  - `Field` calls `onSubmit` only when no list item is highlighted. React Aria runs the highlighted item on Enter but does not stop the field's own submit.
+  - Manifest, docgen parts, RAC prop-parity mapping, and stories for the root and each part. Fills governance intake wave 2, row 11.
+
+## 0.19.0
+
+Adds `@abmex/ui-v2`, the current head of the component library, and the Storybook that documents it. `@abmex/ui` (v1) is frozen and carries no code change; it stays for consumers until the cutover.
+
+### Added
+
+- New package `@abmex/ui-v2`, in lockstep with `ui` and `themes`: Base Component Contract 1.0 on React Aria Components (RAC) 1.23.0.
+  - Every value export of `react-aria-components` 1.23.0 (311) and of `react-aria` 3.54.0 (160) imports from the package root under React Aria's own name. 170 RAC names are the identical object, 77 are ABMEX wrappers, and 64 are parts also reachable by dot notation (`ListBoxItem` is `ListBox.Item`).
+  - Components emit `abmex-*` identity classes and pass RAC render state, `className`, `style` and `render` through.
+  - Hooks: RAC's 12 hooks, every `react-aria` hook, and ports of the v1 generic hooks.
+  - Dependency components behind their own subpaths: `CodeBlock`, `MarkdownRenderer`, `ColorSystem`, `ThemeEditor`. Toast is alpha at `@abmex/ui-v2/experimental/Toast`.
+  - ListBox, GridList, Tree, Menu and Table scroll inside `Virtualizer` with no class override.
+- `@abmex/themes`: `react-aria.tailwind.css`, a generated Tailwind layer with the `tailwindcss-react-aria-components` 2.2.0 variants (unprefixed: `selected:`, `pressed:`, `focus-visible:` and the rest) and `tw-animate-css` 1.4.0. It is a separate file; the existing Tailwind theme file and v1's compiled CSS are unchanged.
+- Storybook: the group `ABMEX/UI-v2` with one entry per component, every part nested under its root, a `Hooks` group of 138 hook stories and a "Contexts and utilities" page. Docs pages render the ABMEX `CodeBlock` with formatted snippets. Add-ons: MCP (`/mcp`) and Vitest.
+
+### Internal
+
+- New script `pnpm test:stories` (every story as a browser test, run by hand). `pnpm check` and `pnpm test:storybook` are unchanged in scope; `ENFORCEMENT.md` lists all three.
+- The governance ratchet also covers `packages/ui-v2/src`, with the new rule `px-length`.
+- `docs/verification/` holds one generated coverage matrix per area and an independent audit with its resolution.
+- `@abmex/ai` stays at 0.1.0 on its own version line.
+
+## 0.18.0
+
+Ships the `@abmex/ai` work first stamped 0.16.0 on its branch; 0.16.0 was never released, and the release follows 0.17.0.
+
+### Added
+
+- New package `@abmex/ai` 0.1.0 (versioned on its own, outside the `ui`/`themes` lockstep): durable AI-chat persistence as a per-origin, append-only event log.
+  - Root entry: event catalogue v1 (valibot, `type@v`), envelope with canonical sha256 hashing, `clientConfigSchema`/`gatewayConfigSchema` with `parseConfig` (names the missing key and its source), and a pure `TurnFolder`/`foldTurn`.
+  - `@abmex/ai/client`: IndexedDB log (`idb`, strict transactions), fold-on-read projections, BroadcastChannel hints, `sweepInterrupted` under per-turn Web Locks, and `push()` under one Web Lock with byte-capped batches.
+  - `@abmex/ai/react`: `useConversation`, `useConversationList`, `useKv`, `usePending`.
+  - `@abmex/ai/gateway`: Hono server with `/v1/events`, `/v1/digest` and `/v1/health`, SQLite (`better-sqlite3`) and Postgres (`pg`) stores, an upstream forwarder, and the `abmex-ai-gateway` CLI.
+
+### Fixed
+
+- `@abmex/ai/gateway`: CORS preflight on `/v1` is answered before bearer auth. A Postgres insert that loses a concurrent conflict re-reads the stored hash and raises `DivergedError` on mismatch instead of acknowledging a lost event.
+- `@abmex/ai/client`: the log's ack and divergence cache follows broadcasts from other contexts; `sweepInterrupted` re-folds after taking each turn lock.
+- `@abmex/ai/react`: every hook (`useConversation`, `useConversationList`, `useKv`, `usePending`) serializes its refolds through one queue, so an older read never overwrites a newer view, and `useConversation` still refolds on appends that arrive after the first fold.
+- `@abmex/ai/client`: `Log.append` aborts its transaction when a row cannot be stored (for example a `DataCloneError`), so no earlier row of the batch commits.
+- `@abmex/ai/client`: `push()` advances the cursor only on an explicit integer `ackedSeq`; a 200 without one (`{}`, an HTML page) is a `decode` error. `Log.append` recomputes every hash and refuses a supplied hash that does not match. Folds skip a `type@v` outside the catalogue (a conversation records it as an anomaly) instead of reading it as v1.
+- `@abmex/ai`: wire normalization and `fromWireValue` keep an own `__proto__` property, so replication and event hashes no longer drop it. `@abmex/ai/client`: a `kv.set` for the key `__proto__` is stored as an own setting instead of changing the folded object's prototype. Without Web Locks, `sweepInterrupted` skips a turn that `withTurnLock` holds in the same context instead of interrupting it mid-stream.
+- `@abmex/ai/gateway`: the `abmex-ai-gateway` bin starts when invoked through the `node_modules/.bin` symlink. The Postgres store binds `x-abmex-ctx` per request, so overlapping requests no longer mislabel each other's rows.
+- `@abmex/ai/client`: folds validate a known event's payload against its catalogue schema; a stored row that fails it (for example `conversation.created@1` with a `null` payload) is skipped and recorded as an anomaly instead of making every refold throw. A `conversation.snapshot` or `kv.snapshot` older than the state already folded (its `throughSeq` below the folded cursor) is not adopted, so rows written between capture and append are no longer erased. A `part.appended`, `part.delta` or `part.state` after its turn's `turn.finished` or `turn.interrupted` is recorded as an anomaly instead of changing the ended message.
+- `@abmex/ai/react`: `useConversation` publishes a new view per update and never mutates an earlier one; `foldConversationFrom` no longer mutates its input, and a message or part it changes is replaced, so `React.memo` and `[view.messages]` dependencies see updates while untouched messages keep their identity.
+- `@abmex/ai/client`: `foldConversationList` takes an optional `ConversationListCache` and reads only rows newer than each conversation's cached cursor; `useConversationList` keeps one, so a streamed delta no longer rereads every conversation's history.
+- `@abmex/ai/client`: `Log.append` clones the whole batch before its first await, so a payload the caller mutates while hashing runs is stored as hashed instead of under a stale hash that the gateway would refuse on every push. `push()` checks for an already-aborted `signal` before each request, so a cancel before the call or between batches stops replication.
+- `@abmex/ai/gateway`: `POST /v1/events` validates each row's envelope (positive integer `seq`, integer `v >= 1`, non-negative integer `ts`, non-empty `aggregate` and `type`, hex `hash`) before the store, so a hash-valid row with a negative or fractional `seq` is refused with 400 instead of being stored where no read returns it; an unknown `type@v` payload is still accepted. The upstream forwarder honours `push()`'s byte budget (a prefix that fits, or one oversized row alone) instead of sending up to 500 rows of blob chunks in one request.
+- `@abmex/ai/react`: `useKv`, `useConversationList` and `usePending` reset to their empty state when `client` becomes `undefined`, as `useConversation` already did, instead of rendering the previous client's data.
+
+### Internal
+
+- `@abmex/ai` tests live in `packages/ai/tests` and run in the root `pnpm check`. The workspace denies the `better-sqlite3` install script; the package ships prebuilt binaries.
+- `@abmex/ui` and `@abmex/themes` carry no code change in this release; they move to 0.18.0 in lockstep.
+
+## 0.17.0
+
+### Changed
+
+- `@abmex/themes`: every length token is in rem (16px = 1rem): type sizes and line heights, spacing, radius, border and ring widths, tab geometry, shadow offsets and blurs, keyframe distances. Computed values are unchanged at a 16px root (31,054 values compared in headless Chrome); a reader who changes the browser's root font size now scales the system with it. The one px exception is the `--border-width` hairline, recorded in `TOKENS.md` ("Units"). Native Swift output is unchanged.
+- `@abmex/ui`: its arbitrary px values and literal px lengths are rem; the package source carries no px literal.
+
+### Added
+
+- Storybook: controls on every story (react-docgen-typescript; 0 of 457 stories without controls, checked by `pnpm test:storybook`), Docs pages for every component, and the `ABMEX/UI` group for `@abmex/ui` stories beside Tokens and Theme. The vendored React Aria kit's px lengths are rewritten to rem at build time; its files stay unedited.
+
+### Internal
+
+- `tests/package-css.test.mjs` fails on any px length in the built theme CSS except listed exceptions, and on any literal px in `@abmex/ui` source. The governance ratchet's text-below-11px rule counts rem sizes as well as px.
+
+## 0.15.0
+
+### Added
+
+- Storybook 11 site in `apps/storybook` (private workspace app): Adobe's React Aria starter kits (Vanilla CSS and Hooks) skinned with ABMEX role tokens, token pages, theme pages, and a story file for every component and public hook exported by `@abmex/ui`. Mode and family toolbars; the accessibility panel on every story. Served locally, as a static build, and on adagio.
+
+### Internal
+
+- `packages/ui/tsconfig.json` excludes `*.stories.tsx`; the package build output is unchanged.
+
 ## 0.14.0
 
 ### Added

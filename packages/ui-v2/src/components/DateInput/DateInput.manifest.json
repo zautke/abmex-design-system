@@ -1,0 +1,97 @@
+{
+  "$schema": "../../../../../specification/checks/manifest.schema.json",
+  "name": "DateInput",
+  "package": "@abmex/ui-v2",
+  "entry": "@abmex/ui-v2/DateInput",
+  "kind": "atom",
+  "composes": [],
+  "engine": {
+    "library": "react-aria-components@1.23.0",
+    "export": "DateInput",
+    "underlying": "react-aria-components/DateInput"
+  },
+  "parts": [
+    "date-input",
+    "date-input-segment"
+  ],
+  "partMap": {
+    "Root": "date-input",
+    "Segment": "date-input-segment"
+  },
+  "focusable": "Segment",
+  "options": [
+    {
+      "prop": "unstyled",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "ABMEX-owned; reaches every part"
+    },
+    {
+      "prop": "children",
+      "values": "(segment) => ReactElement",
+      "default": "required",
+      "part": "Root",
+      "note": "RAC render function"
+    }
+  ],
+  "states": {
+    "declared": false,
+    "note": "segments from the RAC field around it"
+  },
+  "formParticipation": false,
+  "field": false,
+  "events": {
+    "declared": false,
+    "note": "RAC events, RAC order (context handler, then local)"
+  },
+  "lifecycle": {
+    "status": "draft",
+    "a11yReviewed": null
+  },
+  "budget": {
+    "gzipBytes": 8192
+  },
+  "tokens": [
+    "--border",
+    "--border-strong",
+    "--surface",
+    "--fg",
+    "--fg-muted",
+    "--focus",
+    "--danger",
+    "--primary",
+    "--primary-fg",
+    "--radius"
+  ],
+  "stories": [
+    "ABMEX/UI-v2/DateInput"
+  ],
+  "native": {
+    "swiftui": "pending"
+  },
+  "coverage": {
+    "exercises": [
+      "CF-01",
+      "CF-02",
+      "CF-05",
+      "CF-07",
+      "CF-08",
+      "CF-12",
+      "CF-15",
+      "CF-27"
+    ],
+    "exempt": {
+      "CF-21": "ui package",
+      "CF-26": "formParticipation=false",
+      "CF-29": "field=false"
+    }
+  },
+  "errors": [
+    {
+      "code": "ABMEX_ORPHAN_PART",
+      "name": "OrphanPartError",
+      "when": "any part rendered outside Root"
+    }
+  ]
+}

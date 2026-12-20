@@ -41,12 +41,12 @@ SHADOW = fam('SHADOW', {
  'dark': {
    'shadow-surface': 'none',
    'shadow-field':   'none',
-   'shadow-overlay': '0 0 0 1px rgba(168, 191, 174, 0.06), 0 16px 40px -12px rgba(0, 0, 0, 0.7)',
+   'shadow-overlay': '0 0 0 0.0625rem rgba(168, 191, 174, 0.06), 0 1rem 2.5rem -0.75rem rgba(0, 0, 0, 0.7)',
  },
  'light': {
-   'shadow-surface': '0 1px 2px 0 rgba(9, 27, 19, 0.06), 0 0 0 1px rgba(9, 27, 19, 0.03)',
-   'shadow-field':   '0 1px 2px 0 rgba(9, 27, 19, 0.05)',
-   'shadow-overlay': '0 2px 8px 0 rgba(9, 27, 19, 0.08), 0 14px 32px -6px rgba(9, 27, 19, 0.14)',
+   'shadow-surface': '0 0.0625rem 0.125rem 0 rgba(9, 27, 19, 0.06), 0 0 0 0.0625rem rgba(9, 27, 19, 0.03)',
+   'shadow-field':   '0 0.0625rem 0.125rem 0 rgba(9, 27, 19, 0.05)',
+   'shadow-overlay': '0 0.125rem 0.5rem 0 rgba(9, 27, 19, 0.08), 0 0.875rem 2rem -0.375rem rgba(9, 27, 19, 0.14)',
  },
 })
 ORDER = (['bg','bg-sunken','surface','surface-2','surface-3','overlay','field','border','border-strong',
@@ -69,7 +69,7 @@ USAGE = {
  'fg-strong': 'Headings, active labels, values on every ground.',
  'fg-muted': 'Secondary text, captions, placeholders: 4.5:1 on every ground up to `surface-2`.',
  'fg-disabled': 'Disabled labels only (WCAG-exempt).',
- 'focus': 'Focus ring, 2px solid with 2px offset; 3:1 on every ground.',
+ 'focus': 'Focus ring, 0.125rem (2px) solid with 0.125rem offset; 3:1 on every ground.',
  'link': 'Inline links on any ground.',
  'selection': 'Text selection and highlighted search matches.',
  'code-bg': 'Code surface: blends toward app bg, bordered by `border`.',
@@ -173,10 +173,10 @@ ROOT_BLOCK = fam('ROOT_BLOCK', '''/* Non-color tokens (theme-independent) */
 :root {
   --theme-attribute: data-mode;     /* how this theme is scoped; read by createThemeController */
   --radius: 0.25rem;          /* crisp instrument corners; every radius derives from this */
-  --tab-flare: 6px;           /* folder tab: top radius and the outward flare at its foot */
-  --border-width: 1px;
-  --ring-width: 2px;
-  --ring-offset: 2px;
+  --tab-flare: 0.375rem;      /* folder tab: top radius and the outward flare at its foot */
+  --border-width: 1px;        /* hairline: stays px at any root size (TOKENS.md, px exceptions) */
+  --ring-width: 0.125rem;
+  --ring-offset: 0.125rem;
   --font-sans: "Rethink Sans", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Rethink Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Victor Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
@@ -220,6 +220,34 @@ tokens_css = tokens_css.replace(_scope, ROLES_MARKER + '\n' + _scope, 1) + '/* t
 open(f'{OUT}/{FAMILY}.tokens.css','w',encoding='utf-8',newline=chr(10)).write(tokens_css)
 
 # ---------------------------------------------------------------- tailwind layer
+# Every motion token reaches a utility (TOKENS.md, Motion): duration-<name> per
+# duration (the unnamed --duration is duration-default) and ease-<name> per
+# easing (--ease is ease-base; --x-ease and --ease-x are ease-x).
+MOTION = json.load(open(os.path.join(HERE, '..', '..', 'motion.tokens.json'), encoding='utf-8'))
+DURATIONS = [('default' if n == 'duration' else n, 'duration' if n == 'duration' else f'duration-{n}') for n, t in MOTION.items() if t['$type'] == 'duration']
+# @abmex/ui declares --ease-pop-in / --ease-pop-out in its own @theme; the same keys here
+# would reorder its compiled output, so they live in the React Aria layer instead.
+V1_EASES = ('pop-in', 'pop-out')
+EASES = [('base' if n == 'ease' else n.removeprefix('ease-').removesuffix('-ease'), n) for n, t in MOTION.items() if t['$type'] == 'cubicBezier']
+# The type scale (tokens.json type.groups), one text-<name> utility per style.
+TYPE_GROUPS = [
+     {'name':'Display','family':'display','styles':[
+       {'name':'display-xl','fontSize':'2.5rem','lineHeight':'2.75rem','fontWeight':600,'letterSpacing':'-0.025em','usage':'Page and hero titles, one per view.','sample':'Conversation initiation'},
+       {'name':'display-lg','fontSize':'1.75rem','lineHeight':'2.125rem','fontWeight':600,'letterSpacing':'-0.02em','usage':'Section titles.'},
+       {'name':'display-md','fontSize':'1.25rem','lineHeight':'1.625rem','fontWeight':600,'letterSpacing':'-0.015em','usage':'Panel and dialog titles.'}]},
+     {'name':'Text','family':'sans','styles':[
+       {'name':'title','fontSize':'1rem','lineHeight':'1.5rem','fontWeight':600,'usage':'Card titles, table headers in prose layouts.'},
+       {'name':'body','fontSize':'0.9375rem','lineHeight':'1.375rem','fontWeight':400,'usage':'Default UI and prose text in `fg`.'},
+       {'name':'body-sm','fontSize':'0.8125rem','lineHeight':'1.25rem','fontWeight':400,'usage':'Dense UI, helper text in `fg-muted`.'},
+       {'name':'label','fontSize':'0.75rem','lineHeight':'1rem','fontWeight':500,'letterSpacing':'0.01em','usage':'Form labels, badges, button text at sm size.'}]},
+     {'name':'Data','family':'mono','styles':[
+       {'name':'mono','fontSize':'0.8125rem','lineHeight':'1.25rem','fontWeight':400,'usage':'Code, terminal output, token counts, hex values, IDs.','sample':'158,029 tokens · 15% used'},
+       {'name':'mono-sm','fontSize':'0.75rem','lineHeight':'1.125rem','fontWeight':400,'usage':'Status lines, key hints (ctrl+p), table numerics.'},
+       {'name':'mono-emphasis','fontSize':'0.8125rem','lineHeight':'1.25rem','fontWeight':400,'fontStyle':'italic','usage':'Victor Mono cursive italic in `emphasis-soft-fg` for emphasis inside data.'}]}]
+TYPE_SCALE = [l for g in TYPE_GROUPS for t in g['styles'] for l in
+              [f"  --text-{t['name']}: {t['fontSize']};", f"  --text-{t['name']}--line-height: {t['lineHeight']};",
+               f"  --text-{t['name']}--font-weight: {t['fontWeight']};"]
+              + ([f"  --text-{t['name']}--letter-spacing: {t['letterSpacing']};"] if 'letterSpacing' in t else [])]
 SEL = ':root,\n[data-theme],\n[data-mode]'
 colors = ORDER + ['backdrop']
 _D, _L = ', '.join(PHOS_DARK.split(',\n')[1:]), ', '.join(PHOS_LIGHT.split(',\n'))  # :root is the default, not a scope
@@ -267,14 +295,29 @@ tw = HEADER.format(title='Tailwind v4 layer') + '''
 
   --radius-base: var(--radius);
   --radius-field: calc(var(--radius) * 1.5);
-  --ease-base: var(--ease);
-  --ease-overshoot: var(--ease-overshoot);
-  --ease-anticipate: var(--ease-anticipate);
-  --ease-bounce: var(--ease-bounce);
+  --radius-tab-flare: var(--tab-flare);
+''' + '\n'.join(f'  --ease-{n}: var(--{t});' for n, t in EASES if n not in V1_EASES) + '''
 
-  /* The smallest text step is 11px. */
+  /* Shape: hairline borders and the focus ring, under names no colour role uses
+   * (`outline-focus` stays the focus colour). */
+  --border-width-hairline: var(--border-width);
+  --outline-width-focus-ring: var(--ring-width);
+  --outline-offset-focus-ring: var(--ring-offset);
+  --ring-width-focus-ring: var(--ring-width);
+  --ring-offset-width-focus-ring: var(--ring-offset);
+
+  /* Display type: font-display-weight, tracking-display. */
+  --font-weight-display-weight: var(--display-weight);
+  --tracking-display: var(--display-tracking);
+
+  /* The smallest text step is 0.6875rem (11px at a 16px root). */
   --text-2xs: 0.6875rem;
   --text-2xs--line-height: 1rem;
+
+  /* The type scale (tokens.json type.groups): text-display-xl … text-mono-sm,
+   * each with its line height, weight and tracking. Font family stays a
+   * separate utility (font-display, font-sans, font-mono). */
+''' + '\n'.join(TYPE_SCALE) + '''
 }
 
 /* Named animations, usable as animate-<name>. Durations and easings are tokens,
@@ -304,7 +347,7 @@ tw = HEADER.format(title='Tailwind v4 layer') + '''
   @keyframes shimmer { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
   @keyframes pulse-subtle { 0%, 100% { opacity: 1; } 50% { opacity: 0.8; } }
   @keyframes progress-indeterminate { 0% { transform: translateX(-100%); } 100% { transform: translateX(300%); } }
-  @keyframes shake { 0%, 100% { transform: translateX(0); } 10%, 30%, 50%, 70%, 90% { transform: translateX(-4px); } 20%, 40%, 60%, 80% { transform: translateX(4px); } }
+  @keyframes shake { 0%, 100% { transform: translateX(0); } 10%, 30%, 50%, 70%, 90% { transform: translateX(-0.25rem); } 20%, 40%, 60%, 80% { transform: translateX(0.25rem); } }
 }
 
 /* A looping animation with a 1ms duration would flicker, so the loops stop
@@ -313,9 +356,10 @@ tw = HEADER.format(title='Tailwind v4 layer') + '''
   .animate-shimmer, .animate-pulse-subtle, .animate-progress-indeterminate { animation: none; }
 }
 
-/* Categories Tailwind has no theme namespace for: one utility per token. */
+/* Durations, stacking layers and opacities: one utility per token. A duration
+ * utility sets both the transition and the animation duration. */
 ''' + '\n'.join(
-    [f'@utility duration-{n} {{ transition-duration: var(--duration-{n}); animation-duration: var(--duration-{n}); }}' for n in ('instant', 'fast', 'base', 'slow', 'slower')]
+    [f'@utility duration-{n} {{ transition-duration: var(--{t}); animation-duration: var(--{t}); }}' for n, t in DURATIONS]
     + [f'@utility z-layer-{n} {{ z-index: var(--layer-{n}); }}' for n in ('base', 'sticky', 'dropdown', 'overlay', 'modal', 'toast', 'tooltip')]
     + [f'@utility opacity-{n} {{ opacity: var(--opacity-{n}); }}' for n in ('disabled', 'muted', 'scrim')]) + '''
 
@@ -346,6 +390,41 @@ tw = HEADER.format(title='Tailwind v4 layer') + '''
 }
 '''
 emit(f'{OUT}/phosphor.tailwind.css', tw)
+
+# ---------------------------------------------------------------- React Aria layer
+# A separate entry so @abmex/ui (v1), which imports phosphor.tailwind.css, keeps
+# its compiled output: the plugin redefines hover:, disabled:, focus-visible: …
+rac = HEADER.format(title='React Aria layer (Tailwind v4)') + '''
+/* React Aria Components' Tailwind scheme (react-aria.adobe.com/styling, checked
+ * 2026-12-10), for @abmex/ui-v2 and any app styling RAC components:
+ *   @import "tailwindcss";
+ *   @import "@abmex/themes/phosphor/phosphor.tailwind.css";
+ *   @import "@abmex/themes/phosphor/react-aria.tailwind.css";
+ *   @source "../node_modules/@abmex/ui-v2/dist";
+ *
+ * - tailwindcss-react-aria-components, unprefixed: one variant per RAC state
+ *   attribute (selected:, pressed:, entering:, orientation-vertical:,
+ *   placement-top: …). Where a name is also a native Tailwind variant (hover:,
+ *   focus-visible:, disabled:, invalid:, open: …) the variant matches RAC's
+ *   data attribute on an element marked [data-rac] and the native pseudo-class
+ *   anywhere else. A part that mirrors RAC state onto its own element carries
+ *   data-rac too.
+ * - tw-animate-css: entering:animate-in / exiting:animate-out with fade-, zoom-
+ *   and slide- steps. Its timing reads --tw-animation-duration and --tw-ease,
+ *   so overlays take animation-duration-<name> and ease-<name> from the motion
+ *   tokens below and collapse under reduced motion with every other duration.
+ * - CSS variables RAC sets (--trigger-width, --trigger-anchor-point …) are
+ *   used with the variable shorthand: w-(--trigger-width).
+ */
+@import "tw-animate-css";
+@plugin "tailwindcss-react-aria-components";
+
+@theme inline {
+''' + '\n'.join(f'  --animation-duration-{n}: var(--{t});' for n, t in DURATIONS) + '''
+''' + '\n'.join(f'  --ease-{n}: var(--{t});' for n, t in EASES if n in V1_EASES) + '''
+}
+'''
+emit(f'{OUT}/react-aria.tailwind.css', rac)
 
 # ---------------------------------------------------------------- adapters
 def adapter(name, desc, mapping, theme_inline=None, extra_root=''):
@@ -511,28 +590,15 @@ tokens = {
    'families': {'sans': '"Rethink Sans", ui-sans-serif, system-ui, sans-serif',
                 'display': '"Rethink Sans", ui-sans-serif, system-ui, sans-serif',
                 'mono': '"Victor Mono", ui-monospace, SFMono-Regular, Menlo, monospace'},
-   'groups': [
-     {'name':'Display','family':'display','styles':[
-       {'name':'display-xl','fontSize':'40px','lineHeight':'44px','fontWeight':600,'letterSpacing':'-0.025em','usage':'Page and hero titles, one per view.','sample':'Conversation initiation'},
-       {'name':'display-lg','fontSize':'28px','lineHeight':'34px','fontWeight':600,'letterSpacing':'-0.02em','usage':'Section titles.'},
-       {'name':'display-md','fontSize':'20px','lineHeight':'26px','fontWeight':600,'letterSpacing':'-0.015em','usage':'Panel and dialog titles.'}]},
-     {'name':'Text','family':'sans','styles':[
-       {'name':'title','fontSize':'16px','lineHeight':'24px','fontWeight':600,'usage':'Card titles, table headers in prose layouts.'},
-       {'name':'body','fontSize':'15px','lineHeight':'22px','fontWeight':400,'usage':'Default UI and prose text in `fg`.'},
-       {'name':'body-sm','fontSize':'13px','lineHeight':'20px','fontWeight':400,'usage':'Dense UI, helper text in `fg-muted`.'},
-       {'name':'label','fontSize':'12px','lineHeight':'16px','fontWeight':500,'letterSpacing':'0.01em','usage':'Form labels, badges, button text at sm size.'}]},
-     {'name':'Data','family':'mono','styles':[
-       {'name':'mono','fontSize':'13px','lineHeight':'20px','fontWeight':400,'usage':'Code, terminal output, token counts, hex values, IDs.','sample':'158,029 tokens · 15% used'},
-       {'name':'mono-sm','fontSize':'12px','lineHeight':'18px','fontWeight':400,'usage':'Status lines, key hints (ctrl+p), table numerics.'},
-       {'name':'mono-emphasis','fontSize':'13px','lineHeight':'20px','fontWeight':400,'fontStyle':'italic','usage':'Victor Mono cursive italic in `emphasis-soft-fg` for emphasis inside data.'}]}]},
- 'spacing': {'tokens': [{'name': f'space-{n}', 'value': f'{n*4}px', 'usage': u} for n,u in
+   'groups': TYPE_GROUPS},
+ 'spacing': {'tokens': [{'name': f'space-{n}', 'value': f'{n/4:g}rem', 'usage': u} for n,u in
    ((1,'Icon-to-label gap, badge padding-y.'),(2,'Control padding-y, tight stacks.'),(3,'Control padding-x, table cell padding.'),
     (4,'Card padding (dense), form row gap.'),(6,'Card padding, section gap inside panels.'),(8,'Panel gutters.'),(12,'Page section spacing.'))]},
  'radius': {'tokens': [
-   {'name':'radius-sm','value':'2px','usage':'Badges, kbd, checkboxes (shadcn radius-sm ≈ 0.6×).'},
-   {'name':'radius','value':'4px','usage':'Base: buttons, cards, menus (--radius, shadcn radius-lg).'},
-   {'name':'radius-field','value':'6px','usage':'Inputs and selects (HeroUI field-radius = 1.5×).'},
-   {'name':'radius-full','value':'9999px','usage':'Status dots, avatars, switches.'}]},
+   {'name':'radius-sm','value':'0.125rem','usage':'Badges, kbd, checkboxes (shadcn radius-sm ≈ 0.6×).'},
+   {'name':'radius','value':'0.25rem','usage':'Base: buttons, cards, menus (--radius, shadcn radius-lg).'},
+   {'name':'radius-field','value':'0.375rem','usage':'Inputs and selects (HeroUI field-radius = 1.5×).'},
+   {'name':'radius-full','value':'624.9375rem','usage':'Status dots, avatars, switches.'}]},
  'shadow': {'tokens': [{'name': f'{k}', 'value': {'dark': SHADOW['dark'][k], 'light': SHADOW['light'][k]},
    'usage': {'shadow-surface':'Cards: none in dark (hairline does the work), a faint lift on paper.',
              'shadow-field':'Inputs.','shadow-overlay':'Popovers, menus, dialogs.'}[k]} for k in SHADOW['dark']]},

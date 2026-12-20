@@ -37,15 +37,15 @@ A design system needs every row below. "Status" is the state of the web output t
 | Colour: intents | `primary`, `danger`, `success`, `warning`, `info`, `emphasis`, each with `-fg`, `-hover`, `-soft`, `-soft-fg` | Present |
 | Colour: utility | `border`, `focus`, `link`, `selection`, `scrollbar`, `code-bg`, `chart-1` to `chart-5` | Present |
 | Colour: syntax | `code-token-<kind>` (comment, keyword, string, number, function, tag, attribute, punctuation, inserted, deleted) | Missing as tokens; held in a script object today |
-| Spacing | `space-<n>` on one scale of 4px steps | Present: on the web the scale is Tailwind's `--spacing` unit (4px), so `p-4` is `space-4`; the generator emits the named steps for Swift |
+| Spacing | `space-<n>` on one scale of 0.25rem (4px) steps | Present: on the web the scale is Tailwind's `--spacing` unit (0.25rem), so `p-4` is `space-4`; the generator emits the named steps for Swift, in points |
 | Size | control heights, icon sizes, icon-button sizes, measure (reading width) | Missing |
-| Radius | `radius` (utility `rounded-base`), `radius-field` (`rounded-field`), `rounded-full` | Present. The names `radius-sm`, `-md`, `-lg` are not used: they are Tailwind's stock names with other values (see the rule below) |
-| Border and ring | `border-width`, `ring-width`, `ring-offset` | Present |
-| Typography | families; a type scale of `text-<step>` with size and line height; weights; tracking | Families, and `text-2xs` (11px) below Tailwind's stock scale, which is used unchanged above it |
+| Radius | `radius` (utility `rounded-base`), `radius-field` (`rounded-field`), `tab-flare` (`rounded-tab-flare`), `rounded-full` | Present. The names `radius-sm`, `-md`, `-lg` are not used: they are Tailwind's stock names with other values (see the rule below) |
+| Border and ring | `border-width`, `ring-width`, `ring-offset` | Present; utilities `border-hairline`, `outline-focus-ring`, `outline-offset-focus-ring`, `ring-focus-ring`, `ring-offset-focus-ring` (named so they never shadow the `focus` colour) |
+| Typography | families; a type scale of `text-<step>` with size and line height; weights; tracking | Present. Families (`font-sans`, `font-display`, `font-mono`), `font-display-weight`, `tracking-display`, `text-2xs` (0.6875rem, 11px) below Tailwind's stock scale, which is used unchanged above it, and the named scale from `tokens.json`: `text-display-xl`, `-lg`, `-md`, `text-title`, `text-body`, `text-body-sm`, `text-label`, `text-mono`, `text-mono-sm`, `text-mono-emphasis`, each with its line height, weight and tracking |
 | Shadow and elevation | `shadow-<level>`, `overlay-shadow` | Partial |
 | Stacking layers | `layer-base`, `layer-sticky`, `layer-dropdown`, `layer-overlay`, `layer-modal`, `layer-toast`, `layer-tooltip` | Present (`scale.tokens.json`); utilities `z-layer-<name>` |
 | Opacity | `opacity-disabled`, `opacity-muted`, `opacity-scrim` | Present (`scale.tokens.json`); utilities of the same names |
-| Motion | `duration-<name>` (scale: `instant`, `fast`, `base`, `slow`, `slower`), `ease-<name>`, named animations `animate-<name>` | Present. `--duration-<name>` is the one name; `--<name>-duration` is a deprecated alias until the next promotion to `main`. Stagger steps missing |
+| Motion | `duration-<name>` (scale: `instant`, `fast`, `base`, `slow`, `slower`), `ease-<name>`, named animations `animate-<name>` | Present: every motion token has a utility. `duration-<name>` for all twelve durations (the unnamed `--duration` is `duration-default`), `ease-<name>` for all eight easings (`--ease` is `ease-base`, `--tab-enter-ease` is `ease-tab-enter`); the React Aria layer adds `animation-duration-<name>` for tw-animate-css and `ease-pop-in`/`ease-pop-out`. `--duration-<name>` is the one name; `--<name>-duration` is a deprecated alias until the next promotion to `main`. Stagger steps missing |
 | Breakpoints and containers | Tailwind's stock breakpoints and container sizes, unchanged | Present as stock; no system token |
 | Effects | glass surface (blur, tint, border) with fallbacks | Missing |
 
@@ -53,9 +53,21 @@ Rules for categories:
 
 - **One scale per category, one name per value.** The duplicated motion tokens (`--pop-duration` and `--duration-pop`) collapse to one name with the other kept as a deprecated alias for one release.
 - **System scales do not occupy Tailwind's stock names with different values.** A donor project's `--text-xs: 14px` would silently resize every existing `text-xs`. System steps either keep Tailwind's meaning or use their own names.
-- **The smallest text step is 11px.** No `3xs` at 10px.
+- **The smallest text step is 0.6875rem (11px).** No `3xs` at 0.625rem (10px).
 - **Reduced motion is handled in the motion tokens.** Under `prefers-reduced-motion`, duration tokens collapse to near zero in one place, so no component needs its own guard for token-driven motion.
 - **Colour contrast is a build gate.** Every role pair that is meant to be used together is audited at generation time and the build fails under 4.5:1 for text and 3:1 for control boundaries. A new role declares its pairs.
+
+### Units
+
+Every length is `rem`, with 16px = 1rem, so computed values are unchanged at the browser's default 16px root and the whole system scales when a user enlarges the root font size (owner ruling 2026-12-07). This covers type sizes and line heights, spacing, radius, border and ring widths, tab geometry, shadow offsets and blurs, and distances in keyframes, in token sources, generators and built CSS, and every literal length in `@abmex/ui`. Native outputs (Swift) keep points: the generator multiplies rem by 16. Fluid sizing with `clamp()` is ruled for later and is not used.
+
+**px exceptions.** A px length is allowed only when it is listed here; `tests/package-css.test.mjs` fails on any other px length in the built theme CSS (zero lengths aside) and on any literal px length in `@abmex/ui` source.
+
+| Token or place | Value | Why it stays px |
+|---|---|---|
+| `--border-width` (`phosphor.tokens.css`) | `1px` | Hairline. In rem it would grow with the root font size and render as two device pixels on high-density screens. Components route hairlines through this token, never a literal `1px`. |
+
+Measurements read at run time (such as an element's `scrollHeight`) are px by nature and are not lengths the system defines.
 
 ## 4. Themes: three independent axes
 
@@ -86,7 +98,7 @@ Rules:
 - **Everything else** is authored in the Design Tokens Community Group (DTCG) format, version 2025.10, like the existing `motion.tokens.json`: `$type`, `$value`, `$description`, `$deprecated`. New categories from section 3 are added as DTCG files and compiled to CSS, TypeScript and Swift by the existing `generate-platforms.mjs`.
 - **A DTCG export of the full token set** is emitted for design tools and other consumers.
 - **A file that claims DTCG is validated as DTCG.** One donor project declares the 2025.10 format and uses string colours that the format does not allow.
-- **Outputs per platform:** CSS custom properties, the Tailwind theme file (`@theme inline`, Tailwind v4), TypeScript constants, Swift. The web and Swift outputs come from the same sources and contain the same categories.
+- **Outputs per platform:** CSS custom properties, the Tailwind theme file (`@theme inline`, Tailwind v4, `phosphor.tailwind.css`), the React Aria layer (`react-aria.tailwind.css`: the `tailwindcss-react-aria-components` plugin unprefixed, `tw-animate-css` and their motion keys; a separate entry so `@abmex/ui`'s compiled CSS does not change), TypeScript constants, Swift. Both Tailwind files are generated by `build.py`. One Tailwind theme file serves every family: families overlay the same role names under `data-theme`, so `bg-surface` resolves to CEV's surface inside `[data-theme="cev"]`; `test_build.py` fails if a CEV role has no utility. The web and Swift outputs come from the same sources and contain the same categories.
 - **Vendor adapters** (HeroUI, shadcn, MUI) map vendor variables onto roles. They add no values of their own.
 
 State of the ecosystem, checked 2026-12-03: DTCG 2025.10 (published 2025-10-28) is still the latest stable report. Style Dictionary's own documentation says 2025.10 "does not have full support yet". Terrazzo 2.x documents resolver and theming support. That is why no new build tool is adopted now.

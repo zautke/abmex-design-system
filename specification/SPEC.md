@@ -32,6 +32,8 @@ Depth is emergent from composition and is never declared. Acyclicity replaces ra
 
 HeroUI v3 (React Aria Components underneath, Tailwind v4) is the fixed base library. abmex components wrap HeroUI parts and emit **abmex's own contract**: the conventions below are chosen for the seam, not the engine. HeroUI already emits `data-slot="<component>-<part>"`, RAC `data-*` state attributes, `tv` slot recipes fanned through context, and preserves `className` as a render-prop function — the spec leans on those facts rather than fighting them. Base-library churn is a diagnosed failure mode; this spec does not reopen it.
 
+*Superseded 2026-12-06 (ruling D9, [`base-library.md`](../docs/decisions/base-library.md)):* React Aria Components is the base library and HeroUI a replaceable styled layer. `@abmex/ui-v2` follows [Base Component Contract 1.0](../docs/decisions/base-component-contract-1.0.md).
+
 ### 0.4 Enforcement doctrine
 
 A principle written as prose is advisory; a principle expressed as a check that fails CI is binding. **Every feature below names a mechanical check.** Rows scoped by a manifest flag report an explicit `exempt` verdict on components where the flag is absent — never silence. The prototype proves the exemption path.
@@ -76,6 +78,7 @@ One commit per layer: `spec(<layer-lead-id>): …`. Each commit contains the lay
 ### CF-02 Anatomy before code (data-slot)
 
 **Contract.** Parts are declared in the manifest first. Every part renders exactly one element carrying `data-slot="<component>-<part>"` (Root carries `data-slot="<component>"`). This is the HeroUI/shadcn convention, so engine parts and abmex parts share one vocabulary. *Amended R1:* the check is state-matrix aware — per rendered state, rendered `data-slot` set ⊆ manifest parts; the **union across the state matrix == manifest parts** (parts may mount conditionally).
+*Amended 2026-12-08 (owner, [Base Component Contract 1.0](../docs/decisions/base-component-contract-1.0.md), OD-6):* every part also carries the class `abmex-<Component>` / `abmex-<Component>-<Part>` beside `data-slot`; RAC's `react-aria-*` classes are never emitted.
 **Scope.** common.
 **Check.** `checks/cf02-anatomy.test.tsx` — renders the component in every declared state; asserts per-state subset, union equality, and one element per slot.
 **Status on prototype.** landed layer 1.
@@ -101,6 +104,7 @@ One commit per layer: `spec(<layer-lead-id>): …`. Each commit contains the lay
 ### CF-05 Dot-notation parts only
 
 **Contract.** A compound's parts are reachable only as `Compound.Part`. No part is exported flat beside its root. The compound is the single runtime export of its entry.
+*Amended 2026-12-08 (owner, [Base Component Contract 1.0](../docs/decisions/base-component-contract-1.0.md), OD-1):* the entry exports the compound **and its recipe** `<name>Variants` (tailwind-variants); parts are still never exported flat.
 **Scope.** common.
 **Check.** `checks/cf05-exports.test.ts` — entry has exactly one runtime export; every manifest part is a function on it; no `<Name><Part>` or bare `<Part>` export.
 **Status on prototype.** landed layer 1.
@@ -110,6 +114,7 @@ One commit per layer: `spec(<layer-lead-id>): …`. Each commit contains the lay
 ### CF-06 Dual styling: import-level unstyled
 
 **Contract.** With no abmex/HeroUI CSS imported, every component renders, is interactive and axe-clean. Styled defaults are a **separate CSS entry per theme**. *Amended R1:* class-name emission (tv recipes) may remain in unstyled mode — structure and state live in `data-slot`/`data-*`; **the styled seam is the per-theme CSS entry, not classes.** There is **no per-part `unstyled` prop** (the Panda partial-unstyled trap).
+*Amended 2026-12-06 (D1) and 2026-12-08 (owner, [Base Component Contract 1.0](../docs/decisions/base-component-contract-1.0.md)):* a per-component `unstyled` prop exists on the root and reaches every part; it removes ABMEX token classes only. `@abmex/ui-v2` ships no stylesheet, so the import-level reading also holds.
 **Scope.** common.
 **Check.** `checks/cf06-unstyled.test.tsx` — CI job renders each component with all style entries stripped: render ok, `data-*` fire on interaction, axe passes.
 **Status on prototype.** pending layer 5.
@@ -118,6 +123,7 @@ One commit per layer: `spec(<layer-lead-id>): …`. Each commit contains the lay
 ### CF-07 Styling surface
 
 **Contract.** Consumer styling surfaces are exactly: `className` (string **or** `(state) => string`, RAC/HeroUI-native), `style` (object or `(state) => object`), and `classNames<Part>` on Root. State is addressed via `data-*` only. No bespoke `*ClassName`/`*Style` props. Consumer classes merge last.
+*Amended 2026-12-08 (owner, [Base Component Contract 1.0](../docs/decisions/base-component-contract-1.0.md), OD-2):* no `classNames` map on compounds; each dot part takes its own RAC-form `className` / `style`. Parts a component renders by itself are styled through `slotProps.<part>` (object or function of render state; `className` and `style` merge, other keys from `slotProps` win).
 **Scope.** common.
 **Check.** `checks/cf07-styling-surface.test.tsx` — type-level lint on prop names; merge-order test (consumer wins).
 **Status on prototype.** pending layer 5.
@@ -134,6 +140,7 @@ One commit per layer: `spec(<layer-lead-id>): …`. Each commit contains the lay
 ### CF-09 Variants at Root via `tv`, fanned by slots
 
 **Contract.** Variants and sizes are defined once with a `tailwind-variants` slot recipe on Root; parts read their slot through context; variant props exist **only on Root**; every anatomy part has a recipe slot (silent drift is a known failure: Chakra).
+*Amended 2026-12-08 (owner, [Base Component Contract 1.0](../docs/decisions/base-component-contract-1.0.md), OD-1):* the recipe is exported as `<name>Variants` so the component's look can be applied to any element.
 **Scope.** common.
 **Check.** `checks/cf09-variants.test.tsx` — tsd: part props exclude variant keys; validator: manifest parts ⊆ recipe slots.
 **Status on prototype.** pending layer 5.
@@ -150,6 +157,7 @@ One commit per layer: `spec(<layer-lead-id>): …`. Each commit contains the lay
 ### CF-11 Polymorphism = `render` only
 
 **Contract.** `render?: ReactElement | (props, state) => ReactElement` with the RAC contract: single root, the expected element type, all domProps forwarded. **No `asChild`.** Dev warning when `children` and `render` are both set (the overwrite footgun).
+*Amended 2026-12-08 (owner, [Base Component Contract 1.0](../docs/decisions/base-component-contract-1.0.md), OD-1):* RAC `render` is the same-element replacement on RAC-wrapped components (it is not polymorphism: RAC requires the expected element type). Visual polymorphism is the exported recipe. `as` exists only on structural components with no RAC behaviour (`Text`, layout containers).
 **Scope.** common.
 **Check.** `checks/cf11-render.test.tsx` — tagName unchanged, props/ref forwarded, `data-slot` present on the rendered element, warning fires.
 **Status on prototype.** pending layer 4.
@@ -166,6 +174,7 @@ One commit per layer: `spec(<layer-lead-id>): …`. Each commit contains the lay
 ### CF-13 Controllable state with details
 
 **Contract.** Every state exposes the triple `value` / `defaultValue` / `onValueChange(value, details)` where `details = { reason, nativeEvent, cancel() }`. `reason` is `'unknown'` where RAC cannot supply one. `cancel()` is the only supported way to veto a change (wrapper-gated commit over RAC callbacks).
+*Amended 2026-12-08 (owner, [Base Component Contract 1.0](../docs/decisions/base-component-contract-1.0.md), OD-4):* on RAC-wrapped components the state triple is RAC's, names and signatures unchanged (`isExpanded` / `defaultExpanded` / `onExpandedChange(isExpanded)`); there is no `details` argument; the veto path is controlled mode.
 **Scope.** common.
 **Check.** `checks/cf13-controllable.test.tsx` — per-reason interaction tests (e.g. Escape → `'escape-key'`); controlled vs uncontrolled parity.
 **Status on prototype.** pending layer 3.
@@ -174,6 +183,7 @@ One commit per layer: `spec(<layer-lead-id>): …`. Each commit contains the lay
 ### CF-14 Root provider escape hatch
 
 **Contract.** Each compound offers `use<Name>(options)` + `<Name.RootProvider value>` so state and methods are reachable outside the tree (required by `ai` drop-in plumbing). Declarative and provider-driven renders produce identical DOM.
+*Amended 2026-12-08 (owner, [Base Component Contract 1.0](../docs/decisions/base-component-contract-1.0.md), OD-4):* not required for RAC-wrapped components: controlled props drive state from outside and RAC's state contexts expose it to descendants.
 **Scope.** common.
 **Check.** `checks/cf14-root-provider.test.tsx` — twin render diff.
 **Status on prototype.** pending layer 7.
@@ -254,13 +264,14 @@ One commit per layer: `spec(<layer-lead-id>): …`. Each commit contains the lay
 ### CF-24 Declared state machine
 
 **Contract.** *Amended R2:* the manifest `states` block (states, events, transitions) is machine-readable; **`details.reason` is a closed-world enum declared in the manifest** and the TS union derives from it; no undeclared transition is reachable. Components without a `states` block pass vacuously.
+*Amended 2026-12-08 (owner, [Base Component Contract 1.0](../docs/decisions/base-component-contract-1.0.md), OD-4):* no manifest reason enum for RAC-wrapped components; RAC's state hooks are the state machine.
 **Scope.** common (flag: `states`).
 **Check.** `checks/cf24-state-machine.test.tsx` — model-based walk covers 100 % of manifest transitions; undeclared DOM state fails. Harness shared with CF-28.
 **Status on prototype.** pending layer 3.
 
 ### CF-25 SSR & id determinism
 
-**Contract.** All generated ids via `useId`; *amended R2:* **static HTML ≡ hydrated DOM before any interaction (full serialisation diff)** including initial `data-*`; aria id pairs (`aria-controls`, `aria-labelledby`, `aria-owns`) resolve in static HTML. The "no client-only effects in first paint" intent is covered by this gate.
+**Contract.** All generated ids via `useId`; *amended R2:* **static HTML ≡ hydrated DOM before any interaction (full serialisation diff)** including initial `data-*`; aria id pairs (`aria-controls`, `aria-labelledby`, `aria-owns`) resolve in static HTML. The "no client-only effects in first paint" intent is covered by this gate. *Amended 2026-12-08 (`@abmex/ui-v2` on RAC, lead ruling):* two **upstream exceptions** to the id-pair clause are accepted, because fixing them in ABMEX would re-implement RAC behaviour, which Base Component Contract 1.0 forbids. Both are declared with exact values in `packages/ui-v2/src/contract/ssr.test.tsx`, together with RAC's other post-hydration changes, and an upstream issue draft is in PR #34. (1) `dangling-idrefs` and `item-labelledby-without-description`: `useSlotId` returns its id during the server render and resolves it to `undefined` in a layout effect when no element carries it, so server HTML names unrendered Description, FieldError or item-description slots in `aria-describedby` / `aria-labelledby` (react-aria 3.54.0 `dist/private/utils/useId.mjs:97-117`, source `packages/@react-aria/utils/src/useId.ts` `useSlotId`; consumers such as `dist/private/gridlist/useGridListItem.mjs:281`). (2) `date-segment-self-label`: a date segment's `aria-labelledby` names a provisional id from `useLabels` that `mergeIds` replaces with the segment's own `useId` after mount (react-aria 3.54.0 `dist/private/datepicker/useDateSegment.mjs:311-318`, source `packages/@react-aria/datepicker/src/useDateSegment.ts`).
 **Scope.** common.
 **Check.** `checks/cf25-ssr.test.tsx` — hydration diff per story; static-HTML aria-pair lint.
 **Status on prototype.** gate landed layer 2; re-run after layer 6 (motion) and at layer 7.
@@ -287,6 +298,7 @@ One commit per layer: `spec(<layer-lead-id>): …`. Each commit contains the lay
 ### CF-28 Event composition order
 
 **Contract.** Consumer handlers are always invoked; *amended R2:* the manifest declares **`eventOrder` per part (`internal-first | consumer-first`)** and the implementation must match; `details.cancel()` is the only suppression path; consumer `preventDefault` must not desync internal state (state after consumer `preventDefault` ≡ state with no handler unless `cancel()` was called).
+*Amended 2026-12-08 (owner, [Base Component Contract 1.0](../docs/decisions/base-component-contract-1.0.md), OD-4):* no per-part `eventOrder` for RAC-wrapped components; order is RAC's (context handler, then local; both run).
 **Scope.** common (flag: `events`).
 **Check.** `checks/cf28-event-order.test.tsx` — spy-order test vs manifest; preventDefault-desync test.
 **Status on prototype.** pending layer 3.

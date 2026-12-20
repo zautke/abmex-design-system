@@ -9,17 +9,16 @@
 - `pnpm check` starts with `node scripts/check-governance.mjs`, a ratchet: existing violations are counted in `scripts/governance-baseline.json` and may only decrease. Never edit the baseline to admit a new violation; after fixing one, run `node scripts/check-governance.mjs --update`.
 - A pull request that edits `package.json` scripts or a workflow says so in its description and keeps `ENFORCEMENT.md` true. Gates are never dropped as a side effect of a merge.
 
-## ⛔ Versions and dist-tags (user correction 2026-10-26, restated 2026-11-07)
+## ⛔ Versions, branches and release (org SSoT, effective 2026-12-19)
 
-Protocol: `docs/protocols/RELEASE_PROTOCOL.md` (Merlyn-derived). Read it before every bump, commit, merge, tag or publish.
+The rules are kb `protocols/release/protocol-org-wide-branch-and-version-policy-development-and-main`. Read it before every branch, commit, merge, version bump, tag or publish. It supersedes `docs/protocols/RELEASE_PROTOCOL.md`.
 
-| Branch | Version | npm dist-tag |
-|---|---|---|
-| `development` | exactly `MAJOR.MINOR.PATCH`; merge bumps MINOR | `latest` |
-| `main` | exactly `MAJOR.MINOR.PATCH`; promotion bumps MAJOR | `latest` |
-| other branches | `MAJOR.MINOR.PATCH.BUILD-<branchLabel>` (npm field: `MAJOR.MINOR.PATCH-<branchLabel>.BUILD`) | `<branchLabel>`, release event only |
-
-No `next` dist-tag exists. `publish.yml` fails a trunk publish whose version is not three numbers.
+- Version `major.minor.patch.build`; package.json carries the npm projection `MAJOR.MINOR.PATCH+BUILD` (npm drops `+BUILD` on publish).
+- **patch** bumps on every task merge into `development` (agents, automatic); **build** = commit number, written by `.githooks/pre-commit` (`scripts/git_build_stamp.py`, wired by `pnpm install`); **minor** and **major** only on the owner's request.
+- `.githooks/post-commit` appends `N · <subject>` to the root `CHANGELOG.md` under the current task header (append-only).
+- Worktrees only in the git-ignored `.worktrees/` inside this repo.
+- One-time re-slot of 2026-12-19: every npm version moved down one slot (`X.Y.Z` → `0.X.Y`); mapping in `CHANGELOG.md`.
+- `@abmex/themes`, `@abmex/ui` and `@abmex/ui-v2` move in lockstep; `@abmex/ai` has its own line. `scripts/check_packed_packages.py` (in `pnpm check`) fails when packed ui-v2 points at a themes version that lacks a file it or its consumers need.
 
 ## Publish
 

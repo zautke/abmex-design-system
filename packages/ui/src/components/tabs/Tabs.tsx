@@ -436,7 +436,7 @@ function Rail({
     <nav
       className={cn(
         'flex shrink-0 flex-col bg-folder',
-        collapsed ? 'w-12' : 'w-[280px]',
+        collapsed ? 'w-12' : 'w-[17.5rem]',
         className,
       )}
       {...rest}
@@ -555,7 +555,7 @@ function TabRoot({ value, color, dirty, disabled, className, style, children, on
     const el = node.current;
     const m = resolveMotion(motionPref);
     if (!el || typeof el.animate !== 'function' || m === 'none' || !ready?.current) return;
-    const from = horizontal ? 'translateY(4px) scale(0.92)' : 'translateX(-4px) scale(0.92)';
+    const from = horizontal ? 'translateY(0.25rem) scale(0.92)' : 'translateX(-0.25rem) scale(0.92)';
     const animation = el.animate(m === 'standard' ? [{ opacity: 0, transform: from }, { opacity: 1, transform: 'none' }] : [{ opacity: 0 }, { opacity: 1 }], tabTiming(root.current, 'tab-enter'));
     return cancelOnReducedMotion(animation);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- mount only
@@ -617,7 +617,7 @@ function TabRoot({ value, color, dirty, disabled, className, style, children, on
                 !disabled && 'hover:bg-[color-mix(in_oklab,var(--paper)_50%,var(--folder))] hover:text-fg',
               ),
           // Active indicator: inset top edge (sheets) / left edge (rail).
-          selected && (horizontal ? 'shadow-[inset_0_2px_0_0_var(--tab-ind)]' : 'shadow-[inset_2px_0_0_0_var(--tab-ind)]'),
+          selected && (horizontal ? 'shadow-[inset_0_0.125rem_0_0_var(--tab-ind)]' : 'shadow-[inset_0.125rem_0_0_0_var(--tab-ind)]'),
           // Folder tab: the selected sheet sits on top of its neighbours and flares out at its foot
           // into the pane (concave quarter-circles in --tab-bg), so tab and paper read as one sheet.
           selected &&
@@ -625,9 +625,9 @@ function TabRoot({ value, color, dirty, disabled, className, style, children, on
             cn(
               'z-10',
               'before:absolute before:bottom-0 before:left-[calc(-1_*_var(--tab-flare))] before:size-[var(--tab-flare)]',
-              'before:bg-[radial-gradient(circle_at_0_0,transparent_calc(var(--tab-flare)_-_0.5px),var(--tab-bg)_var(--tab-flare))]',
+              'before:bg-[radial-gradient(circle_at_0_0,transparent_calc(var(--tab-flare)_-_0.03125rem),var(--tab-bg)_var(--tab-flare))]',
               'after:absolute after:bottom-0 after:right-[calc(-1_*_var(--tab-flare))] after:size-[var(--tab-flare)]',
-              'after:bg-[radial-gradient(circle_at_100%_0,transparent_calc(var(--tab-flare)_-_0.5px),var(--tab-bg)_var(--tab-flare))]',
+              'after:bg-[radial-gradient(circle_at_100%_0,transparent_calc(var(--tab-flare)_-_0.03125rem),var(--tab-bg)_var(--tab-flare))]',
             ),
           // Inactive sheets: hairline divider on the left, except first and right after the selected tab.
           !selected &&
@@ -757,7 +757,7 @@ function TabChip({ className, style, ...rest }: TabsTabChipProps) {
     <span
       data-slot="chip"
       className={cn(
-        'shrink-0 rounded-[var(--radius)] px-1 text-[10px] leading-4 font-medium uppercase',
+        'shrink-0 rounded-[var(--radius)] px-1 text-[0.625rem] leading-4 font-medium uppercase',
         mono,
         !color && 'bg-surface-3 text-fg-sage',
         className,
@@ -929,7 +929,7 @@ function OrientationToggle({
           onClick={() => onValueChange(o)}
           className={cn(
             'grid size-9 place-items-center text-sm',
-            !grouped && 'first:rounded-l-[calc(var(--radius)-1px)] last:rounded-r-[calc(var(--radius)-1px)]',
+            !grouped && 'first:rounded-l-[calc(var(--radius)-var(--border-width))] last:rounded-r-[calc(var(--radius)-var(--border-width))]',
             motion,
             focusRing,
             value === o ? 'bg-primary-soft text-primary-soft-fg' : 'text-fg-sage hover:bg-surface-2 hover:text-fg',
