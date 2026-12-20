@@ -1,5 +1,9 @@
 # Session log
 
+## 2026-12-20
+
+- publish 0.0.20 (tag `@abmex/ui@0.0.20+322`; npm strips build metadata, registry version is `0.0.20`) success https://github.com/zautke/abmex-design-system/actions/runs/50594629993 — registry ok (ui+themes 0.0.20, `latest`=0.0.20, provenance slsa.dev/provenance/v1)
+
 ## 2026-10-21 — donor extraction and base contract
 
 - Captured user-approved Maximum Flexibility Axiom, replaceable defaults, token authority, additive-only extensions, named public parts, independent instances, persistence capabilities, and two-composition verification.
