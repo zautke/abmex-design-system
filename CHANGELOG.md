@@ -21,3 +21,4 @@ One-time version re-slot, owner decision 2026-12-19: every npm version moves dow
 
 The post-publish routine opened #40 and #41 against `main`; under the org workflow `main` takes PRs only from `development`, so both records land here and the two PRs close.
   - 324 · docs(release): open task for post-publish records 0.0.19 and 0.0.20
+  - 325 · docs(continuity): record publishes 0.0.19 and 0.0.20 (from #40, #41)
