@@ -22,3 +22,4 @@ One-time version re-slot, owner decision 2026-12-19: every npm version moves dow
 Every composed component of the `ABMEX/AI` Storybook group (chat, composer, conversations, settings, status) and its controller hooks, rebuilt in `packages/ai/src/components/` from `@abmex/ui-v2` parts and shipped as `@abmex/ai/components`. Components take data through props; they do not import the persistence code. `@abmex/ui` v1 is unchanged.
   - 324 · docs(changelog): task header for feat/ai-components (phase E)
   - 325 · feat(ai): @abmex/ai/components entry on ui-v2 parts, with ConnectionIndicator
+  - 326 · chore(git): union-merge CHANGELOG.md so parallel sub-branches never conflict on it
