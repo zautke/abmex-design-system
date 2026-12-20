@@ -1,6 +1,6 @@
 {
   "name": "@abmex/ui-v2",
-  "version": "0.20.0",
+  "version": "0.0.20+322",
   "description": "ABMEX components on React Aria Components, Base Component Contract 1.0. Replaces @abmex/ui at cutover.",
   "type": "module",
   "private": false,
@@ -38,7 +38,7 @@
     "react-dom": "^19.2.0"
   },
   "dependencies": {
-    "@abmex/themes": "^1.0.0",
+    "@abmex/themes": "workspace:^",
     "clsx": "2.1.1",
     "culori": "4.0.2",
     "react-aria": "3.54.0",

@@ -8,3 +8,6 @@ coverage/
 .DS_Store
 __pycache__/
 pnpm-publish-summary.json
+
+# Worktrees live inside the project root (org git workflow SSoT, 2026-12-19)
+.worktrees/

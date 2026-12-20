@@ -107,10 +107,12 @@ jobs:
       - name: Verify packages
         run: pnpm check
 
-      # Release trunks (main, development) publish exactly MAJOR.MINOR.PATCH
-      # under "latest". Anything else is a branch build x.y.z-<branchLabel>.N
-      # and goes under the dist-tag <branchLabel> (only reachable through a
-      # deliberate release event). Rule: docs/protocols/RELEASE_PROTOCOL.md.
+      # Org version major.minor.patch.build is carried in package.json as the npm
+      # projection MAJOR.MINOR.PATCH+BUILD (npm drops +BUILD on publish). Release
+      # trunks (main, development) publish under "latest"; an in-flight
+      # x.y.z-<branch>+N goes under the dist-tag <branch>, only through a
+      # deliberate release event. Rule: kb protocols/release/
+      # protocol-org-wide-branch-and-version-policy-development-and-main.
       - name: Resolve dist-tag
         run: |
           set -euo pipefail
@@ -127,22 +129,22 @@ jobs:
           fi
           REF="${GITHUB_REF#refs/heads/}"
           if [ "$REF" = main ] || [ "$REF" = development ]; then
-            if ! echo "$VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
-              echo "::error::$REF requires exactly MAJOR.MINOR.PATCH, got $VERSION"; exit 1
+            if ! echo "$VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+(\+[0-9]+)?$'; then
+              echo "::error::$REF requires MAJOR.MINOR.PATCH with an optional +BUILD, got $VERSION"; exit 1
             fi
           fi
-          PRE="${VERSION#*-}"
-          if [ "$PRE" = "$VERSION" ]; then TAG=latest; else TAG="${PRE%%.*}"; fi
+          CORE="${VERSION%%+*}"   # npm drops +BUILD; the dist-tag comes from the rest
+          PRE="${CORE#*-}"
+          if [ "$PRE" = "$CORE" ]; then TAG=latest; else TAG="${PRE%%.*}"; fi
           echo "DIST_TAG=$TAG" >> $GITHUB_ENV
           echo "Version $VERSION -> dist-tag $TAG"
         shell: bash
 
       # OIDC Trusted Publishing: no NODE_AUTH_TOKEN needed.
-      # Skip versions already on the registry: @abmex/ai ships on its own
-      # version line, so an unqualified `pnpm publish -r` would fail the whole
-      # run re-publishing it. Publishes are recorded to
-      # pnpm-publish-summary.json in pnpm's format so the release/tag step
-      # keeps working.
+      # Publishes in dependency order (themes → ui/ui-v2 → ai), skips versions
+      # already on the registry, treats only E404 view failures as "missing",
+      # and rewrites pnpm-publish-summary.json after every publish so a
+      # partial run still gets tags/releases. See scripts/publish-workspace.mjs.
       - name: Publish to npm (OIDC)
         run: |
           set -euo pipefail
@@ -150,30 +152,7 @@ jobs:
           unset NODE_AUTH_TOKEN
           unset NPM_TOKEN
           unset NPM_CONFIG_USERCONFIG
-          node <<'NODE'
-          const { execFileSync, execSync } = require('child_process');
-          const fs = require('fs');
-          const registry = process.env.REGISTRY_URL;
-          const tag = process.env.DIST_TAG;
-          const published = [];
-          for (const entry of fs.readdirSync('packages', { withFileTypes: true })) {
-            if (!entry.isDirectory()) continue;
-            const pkgPath = `packages/${entry.name}/package.json`;
-            if (!fs.existsSync(pkgPath)) continue;
-            const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'));
-            if (pkg.private) { console.log(`skip ${pkg.name} (private)`); continue; }
-            let exists = false;
-            try {
-              execFileSync('npm', ['view', `${pkg.name}@${pkg.version}`, 'version', '--registry', registry], { stdio: 'pipe' });
-              exists = true;
-            } catch { exists = false; }
-            if (exists) { console.log(`skip ${pkg.name}@${pkg.version} (already on registry)`); continue; }
-            console.log(`publishing ${pkg.name}@${pkg.version}`);
-            execSync(`pnpm --filter "${pkg.name}" publish --no-git-checks --access public --tag "${tag}" --registry "${registry}"`, { stdio: 'inherit' });
-            published.push({ name: pkg.name, version: pkg.version });
-          }
-          fs.writeFileSync('pnpm-publish-summary.json', JSON.stringify({ publishedPackages: published }, null, 2));
-          NODE
+          node scripts/publish-workspace.mjs
         shell: bash
 
       - name: Upload publish summary
@@ -184,7 +163,7 @@ jobs:
           path: pnpm-publish-summary.json
 
       - name: Create tags and GitHub releases for published packages
-        if: hashFiles('pnpm-publish-summary.json') != ''
+        if: always() && hashFiles('pnpm-publish-summary.json') != ''
         run: pnpm ci:postpublish:github
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
