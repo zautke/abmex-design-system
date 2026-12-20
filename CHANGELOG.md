@@ -47,3 +47,4 @@ Release 0.0.23 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 366 · Merge remote-tracking branch 'origin/development' into feat/ui-v2-form-section
   - 367 · chore(release): 0.0.23
   - 368 · fix(ui-v2): FormSection disables RAC controls through their contexts and keeps an explicit Description id
+  - 369 · test(ui-v2): tailwind coverage skips context-only RAC imports when finding a use site
