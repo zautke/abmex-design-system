@@ -7,8 +7,8 @@ the project file in the same commit; npm carries it as SemVer build metadata (0.
 Every commit also appends "N · <subject>" to CHANGELOG.md under the current task header.
 
 Git includes files staged by pre-commit only, and the message is not known yet there,
-so the CHANGELOG line is added by post-commit with one guarded `--amend` (same parent,
-so N is unchanged). Standard library only (Windows, macOS, Linux).
+so the CHANGELOG line is added by post-commit, which rewrites HEAD once from an isolated
+index (same parent, so N is unchanged). Standard library only (Windows, macOS, Linux).
 """
 import argparse
 import json
@@ -19,7 +19,6 @@ import sys
 from pathlib import Path
 
 PACKAGES = ["packages/themes", "packages/ui", "packages/ui-v2", "packages/ai"]
-GUARD = "ABMEX_BUILD_STAMP_AMENDING"
 VERSION = re.compile(r'("version"\s*:\s*")([^"+]+)(?:\+\d+)?(")')
 
 
@@ -27,23 +26,22 @@ def Usage():
     return """git_build_stamp.py -m|--mode pre-commit|post-commit|self-test [-r|--root <repo>] [-h|--help]
 
   pre-commit   write build N (= parent commit count + 1) into every package version as +N, stage it
-  post-commit  set the real N (fixes amend), append "  - N · <subject>" to CHANGELOG.md, amend once
+  post-commit  set the real N (fixes amend), append "  - N · <subject>" to CHANGELOG.md, rewrite HEAD once
   self-test    check the version rewrite"""
 
 
-def git(root, *args, raw=False, stdin=None):
-    out = subprocess.run(["git", *args], cwd=root, check=True, capture_output=True, text=True, input=stdin).stdout
+def git(root, *args, raw=False, stdin=None, env=None):
+    out = subprocess.run(["git", *args], cwd=root, check=True, capture_output=True, text=True, input=stdin,
+                         env=env).stdout
     return out if raw else out.strip()
 
 
-def rewrite(root, rel, fn):
-    """Apply fn to the indexed blob and to the working-tree file separately, so unrelated unstaged
-    or partially staged edits to the same file are neither committed nor lost."""
-    idx = git(root, "show", f":{rel}", raw=True)
-    new = fn(idx)
-    if new != idx:
-        sha = git(root, "hash-object", "-w", "--stdin", stdin=new)
-        git(root, "update-index", "--cacheinfo", f"100644,{sha},{rel}")
+def blob(root, text):
+    return git(root, "hash-object", "-w", "--stdin", stdin=text)
+
+
+def edit_worktree(root, rel, fn):
+    """Edit the working-tree file only where fn changes it, so unrelated unstaged edits survive."""
     f = root / rel
     old = f.read_text(encoding="utf-8")
     if fn(old) != old:
@@ -62,34 +60,49 @@ def add_line(text, n, subject):
     return "\n".join(lines) + f"\n  - {n} · {subject}\n"
 
 
+def stamp_edits(root, n):
+    return [(f"{pkg}/package.json", lambda t: stamp(t, n)) for pkg in PACKAGES if (root / pkg / "package.json").is_file()]
+
+
 def pre_commit(root):
     # N = parent count + 1. An amend adds no commit, so N is one too high there; post-commit corrects it.
     try:
         n = int(git(root, "rev-list", "--count", "HEAD")) + 1
     except subprocess.CalledProcessError:  # first commit of the repository
         n = 1
-    restamp(root, n)
+    for rel, fn in stamp_edits(root, n):  # the hook's index: stamp the staged blob, not the working tree
+        sha = blob(root, fn(git(root, "show", f":{rel}", raw=True)))
+        git(root, "update-index", "--cacheinfo", f"100644,{sha},{rel}")
+        edit_worktree(root, rel, fn)
     return 0
 
 
-def restamp(root, n):
-    for pkg in PACKAGES:
-        if (root / pkg / "package.json").is_file():
-            rewrite(root, f"{pkg}/package.json", lambda t: stamp(t, n))
-
-
 def post_commit(root):
-    if os.environ.get(GUARD):
-        return 0
-    log = root / "CHANGELOG.md"
-    if not log.is_file():
+    """Re-stamp with the real N and add the CHANGELOG line by rewriting HEAD from an isolated index
+    (HEAD + these edits only), so other staged changes, e.g. excluded by `git commit -- <path>`, stay staged."""
+    if not (root / "CHANGELOG.md").is_file():
         return 0
     n = git(root, "rev-list", "--count", "HEAD")
     subject = git(root, "log", "-1", "--format=%s")
-    restamp(root, n)  # n is the real commit number; fixes the amend case
-    rewrite(root, "CHANGELOG.md", lambda t: add_line(t, n, subject))
-    subprocess.run(["git", "commit", "--amend", "--no-edit", "--no-verify", "-q"], cwd=root, check=True,
-                   env={**os.environ, GUARD: "1"})
+    edits = stamp_edits(root, n) + [("CHANGELOG.md", lambda t: add_line(t, n, subject))]
+    tmp = root / git(root, "rev-parse", "--git-path", "build-stamp-index")
+    env = {**os.environ, "GIT_INDEX_FILE": str(tmp)}
+    try:
+        git(root, "read-tree", "HEAD", env=env)
+        for rel, fn in edits:
+            sha = blob(root, fn(git(root, "show", f"HEAD:{rel}", raw=True)))
+            git(root, "update-index", "--cacheinfo", f"100644,{sha},{rel}", env=env)
+            git(root, "update-index", "--cacheinfo", f"100644,{sha},{rel}")  # real index follows the new HEAD
+            edit_worktree(root, rel, fn)
+        tree = git(root, "write-tree", env=env)
+    finally:
+        tmp.unlink(missing_ok=True)
+    meta = git(root, "log", "-1", "--format=%an%x00%ae%x00%aI%x00%cn%x00%ce").split("\0")
+    cenv = {**os.environ, "GIT_AUTHOR_NAME": meta[0], "GIT_AUTHOR_EMAIL": meta[1], "GIT_AUTHOR_DATE": meta[2],
+            "GIT_COMMITTER_NAME": meta[3], "GIT_COMMITTER_EMAIL": meta[4]}
+    parents = [x for p in git(root, "rev-list", "--parents", "-n1", "HEAD").split()[1:] for x in ("-p", p)]
+    new = git(root, "commit-tree", tree, *parents, stdin=git(root, "log", "-1", "--format=%B", raw=True), env=cenv)
+    git(root, "update-ref", "-m", "commit (amend): build stamp", "HEAD", new)
     return 0
 
 

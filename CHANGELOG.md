@@ -15,3 +15,4 @@ One-time version re-slot, owner decision 2026-12-19: every npm version moves dow
 | `0.7.0-next.N` prereleases | | `0.0.7-next.N` | history only, nothing republished |
   - 320 · chore(release): re-slot versions one place down and migrate to the org git workflow SSoT
   - 321 · fix(git): stamp hooks keep unstaged edits and the build number on amend
+  - 322 · fix(git): rewrite HEAD from an isolated index so path-limited commits keep other staged files
