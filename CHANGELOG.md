@@ -29,3 +29,4 @@ Every composed component of the `ABMEX/AI` Storybook group (chat, composer, conv
   - 330 · feat(ai): ContextWindowTracker on ui-v2 parts
   - 331 · feat(ai): ModelPicker on ui-v2 parts
   - 332 · feat(ai): useInputBarController on ui-v2 parts
+  - 333 · feat(ai): AdapterProvider, v1 MerlynUIProvider on ui-v2 parts
