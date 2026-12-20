@@ -24,3 +24,4 @@ Release 0.0.21 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 352 · chore(release): 0.0.21
   - 353 · feat(ui-v2): port usePersistentState from v1 so the hooks coverage test holds
   - 354 · fix(ui): name a collapsed Sidebar item by reference when its label is not a string
+  - 355 · chore(release): drop sed backup files committed with 0.0.21
