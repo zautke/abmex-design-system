@@ -58,3 +58,4 @@ Every composed component of the `ABMEX/AI` Storybook group (chat, composer, conv
   - 333 · feat(ai): AdapterProvider, v1 MerlynUIProvider on ui-v2 parts
   - 334 · feat(ai): useChatPaneController on ui-v2 parts
   - 362 · Merge remote-tracking branch 'origin/feat/ai-components--status-hooks' into feat/ai-components
+  - 363 · feat(ai): role tokens instead of v1 alias classes, coverage test, AdapterProvider story title

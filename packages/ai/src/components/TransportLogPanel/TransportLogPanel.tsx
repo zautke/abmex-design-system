@@ -112,7 +112,7 @@ export function TransportLogPanel({ entries, onClear, title = 'Transport buffer'
                 variant="ghost"
                 size="sm"
                 onPress={() => setPendingClear(false)}
-                className="text-xs uppercase tracking-[0.14em] text-chat-clearbtn-text"
+                className="text-xs uppercase tracking-[0.14em] text-fg-muted"
               >
                 Cancel
               </Button>
@@ -122,7 +122,7 @@ export function TransportLogPanel({ entries, onClear, title = 'Transport buffer'
               variant="ghost"
               size="sm"
               onPress={() => setPendingClear(true)}
-              className="text-xs uppercase tracking-[0.14em] text-chat-clearbtn-text hover:text-chat-clearbtn-text-hover"
+              className="text-xs uppercase tracking-[0.14em] text-fg-muted hover:text-danger-soft-fg"
             >
               Clear buffer
             </Button>

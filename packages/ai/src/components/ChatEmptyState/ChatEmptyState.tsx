@@ -18,7 +18,7 @@ export function ChatEmptyState({ children = 'Send a message to start chatting.',
     <div
       data-slot="chat-empty-state"
       {...props}
-      className={cn('abmex-ChatEmptyState flex flex-1 items-center justify-center text-sm text-chat-empty-text', className)}
+      className={cn('abmex-ChatEmptyState flex flex-1 items-center justify-center text-sm text-fg-muted', className)}
     >
       {children}
     </div>

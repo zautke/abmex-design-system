@@ -43,8 +43,8 @@ export function ChatBubble({ role, children, streaming = false, error, footer, c
         className={cn(
           'min-w-0 max-w-[85%] overflow-hidden rounded-2xl px-3 py-2 text-sm leading-relaxed [overflow-wrap:anywhere]',
           isUser
-            ? 'rounded-br-sm bg-chat-bubble-user-bg text-chat-bubble-user-text'
-            : 'rounded-bl-sm border border-chat-bubble-ai-border bg-chat-bubble-ai-bg text-chat-bubble-ai-text',
+            ? 'rounded-br-sm bg-surface-2 text-fg'
+            : 'rounded-bl-sm border border-border bg-surface text-fg',
           error ? 'opacity-70' : '',
         )}
       >
@@ -53,7 +53,7 @@ export function ChatBubble({ role, children, streaming = false, error, footer, c
               rather than collapsing the bubble to nothing. */}
           {isEmpty(children) ? (streaming ? null : '…') : children}
           {streaming && <StreamingCursor />}
-          {error && <span role="alert" className="mt-1 block text-xs text-chat-error-text">{error}</span>}
+          {error && <span role="alert" className="mt-1 block text-xs text-danger-soft-fg">{error}</span>}
         </div>
       </div>
       {footer}

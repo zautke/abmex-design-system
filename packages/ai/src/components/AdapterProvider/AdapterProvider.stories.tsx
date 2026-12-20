@@ -19,10 +19,10 @@ const webContext: NonNullable<RuntimeAdapters['webContext']> = {
   getActivePageHash: async () => null,
 };
 
-// The story id keeps the v1 title (ABMEX/AI/Hooks/MerlynUIProvider) so existing links keep working; the
+// The story id keeps the v1 title (ABMEX/AI/Hooks/AdapterProvider) so existing links keep working; the
 // export is AdapterProvider because governance forbids naming a consumer in system source.
 const meta = preview.meta({
-  title: 'ABMEX/AI/Hooks/MerlynUIProvider',
+  title: 'ABMEX/AI/Hooks/AdapterProvider',
   component: AdapterProvider,
   args: { value: { webContext }, children: null },
   argTypes: { children: { control: false } },

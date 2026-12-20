@@ -40,7 +40,7 @@ export function ConnectionIndicator({ connectedCount, isLoading, label, classNam
       className={cn('abmex-ConnectionIndicator flex items-center gap-2', className)}
     >
       <StatusDot tone={tone} pulse={pulse} className="size-2.5" />
-      <span className="text-xs font-medium text-conn-label">{text}</span>
+      <span className="text-xs font-medium text-fg-muted">{text}</span>
     </div>
   );
 }
