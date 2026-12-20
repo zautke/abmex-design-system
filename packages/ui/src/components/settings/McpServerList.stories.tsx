@@ -21,8 +21,8 @@ const MANY: McpServerView[] = Array.from({ length: 12 }, (_, i) => {
 });
 
 const meta = preview.meta({
-  title: 'ABMEX/AI/Settings/McpServerList',
-  parameters: { docs: { subtitle: 'v1 (@abmex/ui); rebuild on @abmex/ui-v2 in @abmex/ai pending' } },
+  title: 'ABMEX/UI/Settings/McpServerList',
+  parameters: { docs: { subtitle: 'v1 (@abmex/ui), frozen; the current component is ABMEX/AI/Settings/McpServerList in @abmex/ai' } },
   component: McpServerList,
   args: { servers: SERVERS, emptyMessage: 'No servers connected yet.' },
   render: args => (
