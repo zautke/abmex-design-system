@@ -385,7 +385,11 @@ export function SidebarItem({ label, icon, active = false, disabled = false, hre
   const itemDefaults: Record<string, unknown> = href
     ? { href, 'aria-current': active ? 'page' : undefined, 'aria-disabled': disabled || undefined, tabIndex: disabled ? -1 : undefined }
     : { type: 'button', 'aria-current': active ? 'page' : undefined, disabled };
+  // A collapsed label is hidden; a string becomes aria-label, any other node is named by reference (hidden text still names).
+  const labelId = useId();
+  const nameByReference = isCollapsed && label != null && typeof label !== 'string' && children == null;
   if (isCollapsed && typeof label === 'string') itemDefaults['aria-label'] = label;
+  if (nameByReference) itemDefaults['aria-labelledby'] = labelId;
   const item = mergePartProps(itemDefaults, props as Record<string, unknown>, stateValue(context.slotProps?.itemAction as SidebarSlotValue<Record<string, unknown>> | undefined, state), slotProps?.action as Record<string, unknown> | undefined, {
     'data-slot': slotName('itemAction'), className: cn(sidebarStructure.itemAction, context.unstyled ? undefined : sidebarClasses.itemAction, stateValue(context.classNames?.itemAction, state)),
     style: stateValue(context.styles?.itemAction, state), onClick: disabled ? (event: React.MouseEvent<HTMLElement>) => event.preventDefault() : onClick, ref,
@@ -397,7 +401,7 @@ export function SidebarItem({ label, icon, active = false, disabled = false, hre
   }
   const Body = slots?.body ?? context.slots?.itemBody ?? 'span';
   const Primary = slots?.action ?? context.slots?.itemAction ?? Component;
-  const body = children ?? <IconLabel icon={icon} label={label} collapsed={isCollapsed} unstyled={context.unstyled} />;
+  const body = children ?? <IconLabel icon={icon} label={label} collapsed={isCollapsed} unstyled={context.unstyled} slotProps={{ label: { id: labelId } }} />;
   const bodyProps = mergePartProps({ 'data-slot': slotName('itemBody'), className: cn(context.unstyled ? undefined : sidebarClasses.itemBody, stateValue(context.classNames?.itemBody, state)), style: stateValue(context.styles?.itemBody, state), title: isCollapsed && typeof label === 'string' ? label : undefined }, stateValue(context.slotProps?.itemBody as SidebarSlotValue<Record<string, unknown>> | undefined, state), slotProps?.body as Record<string, unknown> | undefined);
   const row = mergePartProps({ 'data-slot': slotName('item'), className: itemClass, style: stateValue(context.styles?.item, state) }, stateValue(context.slotProps?.item as SidebarSlotValue<Record<string, unknown>> | undefined, state));
   const Interactive = slots?.interactiveContent ?? context.slots?.interactiveContent ?? 'span';

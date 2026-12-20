@@ -200,6 +200,15 @@ describe('Sidebar', () => {
     await waitFor(() => expect(screen.getByLabelText('restored state').textContent).toBe('true|480|left'));
   });
 
+  it('keeps an accessible name for a collapsed item whose label is not a string', () => {
+    render(<Sidebar collapseToIcons defaultCollapsed>
+      <Sidebar.Item href="/projects" label={<span>Projects</span>} icon={<span>P</span>} />
+      <Sidebar.Item href="/home" label="Home" icon={<span>H</span>} />
+    </Sidebar>);
+    expect(screen.getByRole('link', { name: 'Projects' }).getAttribute('href')).toBe('/projects');
+    expect(screen.getByRole('link', { name: 'Home' }).getAttribute('href')).toBe('/home');
+  });
+
   it('supports as/ref, named part styling and replaceable item body beside separate controls', () => {
     const ref = createRef<HTMLElement>();
     const itemRef = createRef<HTMLAnchorElement>();
