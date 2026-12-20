@@ -76,8 +76,8 @@ function Harness({ value: initialValue, attachments: initialAttachments = [], on
 }
 
 const meta = preview.meta({
-  title: 'ABMEX/AI/Composer/PromptComposer',
-  parameters: { docs: { subtitle: 'v1 (@abmex/ui); rebuild on @abmex/ui-v2 in @abmex/ai pending' } },
+  title: 'ABMEX/UI/Composer/PromptComposer',
+  parameters: { docs: { subtitle: 'v1 (@abmex/ui), frozen; the current component is ABMEX/AI/Composer/PromptComposer in @abmex/ai' } },
   component: PromptComposer,
   args: {
     value: '',
