@@ -25,3 +25,7 @@
 - Run 37655997174 failed on `ERR_PNPM_IGNORED_BUILDS` (esbuild); fixed with `allowBuilds`. Run 37656509966 passed install/check and failed at publish: OIDC token exchange 404 because neither package exists on npm or has a trusted publisher.
 - Added `repository` metadata (npm requires `repository.url` to match the publishing repo).
 - Release events SSoT: kb `ABMEX Release Ledger (append-only)`; procedure: kb `Runbook — bootstrap and operate npm OIDC trusted publishing (pnpm workspace)`.
+
+## 2026-12-20
+
+- publish 0.0.19 success https://github.com/zautke/abmex-design-system/actions/runs/50593976458 — registry ok (ui+themes 0.0.19, latest=0.0.19, provenance slsa v1)
