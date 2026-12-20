@@ -63,3 +63,8 @@ Read latest CEV board including report and baseline PR#3 decision; posted XT-MSG
 
 - PR #6 merged to `main` (`4ad2569`): `publish.yml` gains final `always()` step `Notify publish webhook` (POST status/version/dist-tag/published/sha/run_url to secret `PUBLISH_WEBHOOK_URL`, optional bearer `PUBLISH_WEBHOOK_TOKEN`, routine `/fire` body shape). Consumer modes documented in repo `CLAUDE.md` (local: `gh run watch --exit-status` + registry retry; cloud: routine API trigger, prompt `docs/routines/post-publish.md`).
 - Lockstep bump 0.7.0-next.6 published by run 38294594198 (success). Webhook delivered once to the webhook.site catcher currently in `PUBLISH_WEBHOOK_URL`; swap to the routine `/fire` URL + token once created on claude.ai/code/routines (CLI cannot mint tokens). Claude Code routine GitHub triggers support only PR and Release events, not `workflow_run`, hence the outgoing step.
+
+## 2026-12-20
+
+- publish 0.0.19 success https://github.com/zautke/abmex-design-system/actions/runs/50593976458 — registry ok (ui+themes 0.0.19, latest=0.0.19, provenance slsa v1)
+- publish 0.0.20 (tag `@abmex/ui@0.0.20+322`; npm strips build metadata, registry version is `0.0.20`) success https://github.com/zautke/abmex-design-system/actions/runs/50594629993 — registry ok (ui+themes 0.0.20, `latest`=0.0.20, provenance slsa.dev/provenance/v1)

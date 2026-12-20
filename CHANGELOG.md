@@ -25,3 +25,13 @@ Release 0.0.21 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 353 · feat(ui-v2): port usePersistentState from v1 so the hooks coverage test holds
   - 354 · fix(ui): name a collapsed Sidebar item by reference when its label is not a string
   - 355 · chore(release): drop sed backup files committed with 0.0.21
+
+## Task: docs/post-publish-records-0.0.19-0.0.20 — record the 0.0.19 and 0.0.20 publishes on development (folds PRs #40, #41)
+
+The post-publish routine opened #40 and #41 against `main`; under the org workflow `main` takes PRs only from `development`, so both records land here and the two PRs close.
+
+Release 0.0.22 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, `@abmex/ui-v2` in lockstep; `@abmex/ai` unchanged. Records only, no package change.
+  - 324 · docs(release): open task for post-publish records 0.0.19 and 0.0.20
+  - 325 · docs(continuity): record publishes 0.0.19 and 0.0.20 (from #40, #41)
+  - 359 · merge: development 0.0.21 into docs/post-publish-records-0.0.19-0.0.20
+  - 360 · chore(release): 0.0.22
