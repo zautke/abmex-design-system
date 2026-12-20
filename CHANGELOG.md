@@ -26,3 +26,4 @@ Every composed component of the `ABMEX/AI` Storybook group (chat, composer, conv
   - 327 · feat(ai): McpServerRow on ui-v2 parts
   - 328 · feat(ai): McpServerList on ui-v2 parts
   - 329 · feat(ai): ToolsPanel on ui-v2 parts
+  - 330 · feat(ai): ProviderSettingsPanel on ui-v2 parts

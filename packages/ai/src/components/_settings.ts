@@ -2,3 +2,4 @@
 export * from './McpServerRow';
 export * from './McpServerList';
 export * from './ToolsPanel';
+export * from './ProviderSettingsPanel';
