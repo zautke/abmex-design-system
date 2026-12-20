@@ -59,3 +59,4 @@ Every composed component of the `ABMEX/AI` Storybook group (chat, composer, conv
   - 334 · feat(ai): useChatPaneController on ui-v2 parts
   - 362 · Merge remote-tracking branch 'origin/feat/ai-components--status-hooks' into feat/ai-components
   - 363 · feat(ai): role tokens instead of v1 alias classes, coverage test, AdapterProvider story title
+  - 364 · docs(verification): regenerate tailwind matrix for the blink animation token
