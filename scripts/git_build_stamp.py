@@ -27,32 +27,55 @@ def Usage():
     return """git_build_stamp.py -m|--mode pre-commit|post-commit|self-test [-r|--root <repo>] [-h|--help]
 
   pre-commit   write build N (= parent commit count + 1) into every package version as +N, stage it
-  post-commit  append "  - N · <subject>" to CHANGELOG.md and amend the commit once
+  post-commit  set the real N (fixes amend), append "  - N · <subject>" to CHANGELOG.md, amend once
   self-test    check the version rewrite"""
 
 
-def git(root, *args):
-    return subprocess.run(["git", *args], cwd=root, check=True, capture_output=True, text=True).stdout.strip()
+def git(root, *args, raw=False, stdin=None):
+    out = subprocess.run(["git", *args], cwd=root, check=True, capture_output=True, text=True, input=stdin).stdout
+    return out if raw else out.strip()
+
+
+def rewrite(root, rel, fn):
+    """Apply fn to the indexed blob and to the working-tree file separately, so unrelated unstaged
+    or partially staged edits to the same file are neither committed nor lost."""
+    idx = git(root, "show", f":{rel}", raw=True)
+    new = fn(idx)
+    if new != idx:
+        sha = git(root, "hash-object", "-w", "--stdin", stdin=new)
+        git(root, "update-index", "--cacheinfo", f"100644,{sha},{rel}")
+    f = root / rel
+    old = f.read_text(encoding="utf-8")
+    if fn(old) != old:
+        f.write_text(fn(old), encoding="utf-8")
 
 
 def stamp(text, n):
     return VERSION.sub(lambda m: f"{m[1]}{m[2]}+{n}{m[3]}", text, count=1)
 
 
+def add_line(text, n, subject):
+    """Append the commit line; an amend (same n as the last line) replaces that line."""
+    lines = text.rstrip("\n").split("\n")
+    if lines[-1].startswith(f"  - {n} · "):
+        lines.pop()
+    return "\n".join(lines) + f"\n  - {n} · {subject}\n"
+
+
 def pre_commit(root):
+    # N = parent count + 1. An amend adds no commit, so N is one too high there; post-commit corrects it.
     try:
         n = int(git(root, "rev-list", "--count", "HEAD")) + 1
     except subprocess.CalledProcessError:  # first commit of the repository
         n = 1
-    for pkg in PACKAGES:
-        f = root / pkg / "package.json"
-        if f.is_file():
-            old = f.read_text(encoding="utf-8")
-            new = stamp(old, n)
-            if new != old:
-                f.write_text(new, encoding="utf-8")
-            git(root, "add", str(f.relative_to(root)))
+    restamp(root, n)
     return 0
+
+
+def restamp(root, n):
+    for pkg in PACKAGES:
+        if (root / pkg / "package.json").is_file():
+            rewrite(root, f"{pkg}/package.json", lambda t: stamp(t, n))
 
 
 def post_commit(root):
@@ -63,9 +86,8 @@ def post_commit(root):
         return 0
     n = git(root, "rev-list", "--count", "HEAD")
     subject = git(root, "log", "-1", "--format=%s")
-    text = log.read_text(encoding="utf-8")
-    log.write_text(text.rstrip("\n") + f"\n  - {n} · {subject}\n", encoding="utf-8")
-    git(root, "add", "CHANGELOG.md")
+    restamp(root, n)  # n is the real commit number; fixes the amend case
+    rewrite(root, "CHANGELOG.md", lambda t: add_line(t, n, subject))
     subprocess.run(["git", "commit", "--amend", "--no-edit", "--no-verify", "-q"], cwd=root, check=True,
                    env={**os.environ, GUARD: "1"})
     return 0
@@ -75,6 +97,8 @@ def self_test():
     assert stamp('{"name":"x","version": "0.0.20"}', 7) == '{"name":"x","version": "0.0.20+7"}'
     assert stamp('{"version":"0.0.20+6"}', 7) == '{"version":"0.0.20+7"}'
     assert stamp('{"version":"0.0.20-feat-x+6"}', 8) == '{"version":"0.0.20-feat-x+8"}'
+    assert add_line("a\n  - 4 · x\n", 5, "y") == "a\n  - 4 · x\n  - 5 · y\n"
+    assert add_line("a\n  - 5 · x\n", 5, "y") == "a\n  - 5 · y\n"
     print("self-test ok")
     return 0
 
