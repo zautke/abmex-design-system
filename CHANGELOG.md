@@ -17,3 +17,8 @@ One-time version re-slot, owner decision 2026-12-19: every npm version moves dow
   - 321 · fix(git): stamp hooks keep unstaged edits and the build number on amend
   - 322 · fix(git): rewrite HEAD from an isolated index so path-limited commits keep other staged files
   - 351 · merge: development 0.0.20 into feat/sidebar
+
+## Task: feat/sidebar — Sidebar compound with persisted state and a browser test (PR #30, supersedes #27, #21, #15)
+
+Release 0.0.21 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, `@abmex/ui-v2` in lockstep; `@abmex/ai` unchanged. Adds `Sidebar`, `usePersistentState`, the Sidebar demo, and a Sidebar case in `pnpm test:browser`.
+  - 352 · chore(release): 0.0.21
