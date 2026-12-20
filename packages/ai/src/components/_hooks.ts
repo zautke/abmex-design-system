@@ -1,2 +1,2 @@
 // hooks family: one export line per component folder. Owned by the hooks work; other families do not edit it.
-export {};
+export * from './useStreamingRate';
