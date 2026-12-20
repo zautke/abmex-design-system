@@ -3,3 +3,14 @@
 Append-only, newest last. Format and rules: kb `protocols/release/protocol-org-wide-branch-and-version-policy-development-and-main` (effective 2026-12-19). History before that date lives in `packages/ui/CHANGELOG.md`.
 
 ## Task: chore/version-reslot-and-protocol-migration — one-time version re-slot and migration to the org git workflow SSoT
+
+One-time version re-slot, owner decision 2026-12-19: every npm version moves down one slot, `X.Y.Z` → `0.X.Y`, so old merge bumps (MINOR) become patches and the old promotion (MAJOR) becomes a minor release.
+
+| Package | Old | New | npm action |
+|---|---|---|---|
+| `@abmex/themes`, `@abmex/ui` | `1.0.0` | (`0.1.0`) | drop: unpublish `1.0.0`, not republished; `0.1.0` is left for the next promotion |
+| `@abmex/themes`, `@abmex/ui`, `@abmex/ui-v2` | `0.19.0` | `0.0.19` | republish `0.0.19` in lockstep from release commit `854d244` with ui-v2 depending on themes `workspace:^`; unpublish ui-v2 `0.19.0` |
+| `@abmex/themes`, `@abmex/ui`, `@abmex/ui-v2` | `0.20.0` (development) | `0.0.20` | first publish on the new scheme |
+| `@abmex/ai` | `0.1.0` | `0.0.1` | unpublish `0.1.0`, republish as `0.0.1` |
+| `0.7.0-next.N` prereleases | | `0.0.7-next.N` | history only, nothing republished |
+  - 320 · chore(release): re-slot versions one place down and migrate to the org git workflow SSoT
