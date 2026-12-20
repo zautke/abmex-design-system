@@ -1,5 +1,11 @@
 # @abmex/ui
 
+## 0.12.0
+
+### Documentation
+
+- Record the six-primitives verification, component contract appendix, and theme property inventory for the design-system handoff.
+
 ## 0.11.0
 
 ### Fixed
