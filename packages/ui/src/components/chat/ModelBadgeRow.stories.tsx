@@ -4,8 +4,8 @@ import { ModelBadgeRow } from './ModelBadgeRow';
 const listStyle = { listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column' as const, gap: 'calc(var(--spacing) * 2)', maxWidth: '40rem' };
 
 const meta = preview.meta({
-  title: 'ABMEX/AI/Chat/ModelBadgeRow',
-  parameters: { docs: { subtitle: 'v1 (@abmex/ui); rebuild on @abmex/ui-v2 in @abmex/ai pending' } },
+  title: 'ABMEX/UI/Chat/ModelBadgeRow',
+  parameters: { docs: { subtitle: 'v1 (@abmex/ui), frozen; the current component is ABMEX/AI/Chat/ModelBadgeRow in @abmex/ai' } },
   component: ModelBadgeRow,
   args: { label: 'model-a' },
   decorators: [Story => <ul style={listStyle}><Story /></ul>],

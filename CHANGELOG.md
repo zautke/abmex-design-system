@@ -25,3 +25,4 @@ Every composed component of the `ABMEX/AI` Storybook group (chat, composer, conv
   - 326 · chore(git): union-merge CHANGELOG.md so parallel sub-branches never conflict on it
   - 327 · feat(ai): StreamingCursor on ui-v2 parts
   - 328 · feat(ai): ChatEmptyState on ui-v2 parts
+  - 329 · feat(ai): ModelBadgeRow on ui-v2 parts
