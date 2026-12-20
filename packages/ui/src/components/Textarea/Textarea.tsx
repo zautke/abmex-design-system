@@ -20,7 +20,7 @@ export interface TextareaProps extends TextFieldOwnProps {
 }
 
 function Root({ ref, rows, ...props }: TextareaProps) {
-  return <TextFieldRoot {...props} slot="textarea" name="Textarea" rows={rows} control={<Control />} controlRef={ref as Ref<HTMLInputElement | HTMLTextAreaElement>} />;
+  return <TextFieldRoot {...props} slot="textarea" rootName="Textarea" rows={rows} control={<Control />} controlRef={ref as Ref<HTMLInputElement | HTMLTextAreaElement>} />;
 }
 
 export interface TextareaControlProps extends PartProps, Omit<ComponentPropsWithRef<'textarea'>, 'className' | 'style' | 'value' | 'defaultValue' | 'onChange'> {}

@@ -11,11 +11,12 @@
 // opens the list on Enter, Space, Arrow Up and Arrow Down; type-ahead selects
 // while it is closed. `ref` on the root reaches the trigger <button>.
 
-import { useState } from 'react';
+import { cloneElement, isValidElement, useState } from 'react';
 import type { ComponentPropsWithRef, ReactNode, Ref } from 'react';
 import { ListBox as EngineListBox, Select as EngineSelect } from '@heroui/react';
 import { ChevronDown } from 'lucide-react';
 import { cn } from '../../utils/cn';
+import { composeRefs } from '../../primitives/foundation/contract';
 import { FIELD_BOX, FIELD_ROOT, FOCUS_RING, FieldContext, FieldDescription, FieldError, renderElement, renderRoot, splitChildren, useField, useUnstyled } from '../../internal/field';
 import type { FieldState, PartProps, RootContractProps } from '../../internal/field';
 import { Label } from '../Label';
@@ -77,7 +78,9 @@ function Root({
     >
       <FieldContext value={{ slot: 'select', name: 'Select', state }}>
         {labels}
-        {trigger.length ? trigger : <Trigger ref={ref} />}
+        {trigger.length
+          ? trigger.map(part => isValidElement<SelectTriggerProps>(part) ? cloneElement(part, { ref: composeRefs(ref, part.props.ref) }) : part)
+          : <Trigger ref={ref} />}
         {others}
         <EngineSelect.Popover
           render={renderElement({

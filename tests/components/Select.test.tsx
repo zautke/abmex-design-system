@@ -93,6 +93,14 @@ describe('Select', () => {
     expect(ref.current).toBe(screen.getByRole('button'));
   });
 
+  it('forwards the root ref to a custom trigger and keeps the trigger own ref', () => {
+    const root = createRef<HTMLButtonElement>();
+    const own = createRef<HTMLButtonElement>();
+    render(<Select ref={root} aria-label="Fruit"><Select.Trigger ref={own}>Pick</Select.Trigger>{fruit}</Select>);
+    expect(root.current).toBe(screen.getByRole('button'));
+    expect(own.current).toBe(screen.getByRole('button'));
+  });
+
   it('mirrors invalid and required and links the error', () => {
     const { container } = render(
       <Select invalid required>

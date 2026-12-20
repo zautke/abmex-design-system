@@ -30,7 +30,7 @@ export interface InputProps extends TextFieldOwnProps {
 }
 
 function Root({ ref, ...props }: InputProps) {
-  return <TextFieldRoot {...props} slot="input" name="Input" control={<Control />} controlRef={ref as Ref<HTMLInputElement | HTMLTextAreaElement>} />;
+  return <TextFieldRoot {...props} slot="input" rootName="Input" control={<Control />} controlRef={ref as Ref<HTMLInputElement | HTMLTextAreaElement>} />;
 }
 
 export interface InputControlProps extends PartProps, Omit<ComponentPropsWithRef<'input'>, 'className' | 'style' | 'value' | 'defaultValue' | 'onChange'> {}

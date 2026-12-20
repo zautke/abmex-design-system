@@ -232,12 +232,12 @@ export const FOCUS_RING = 'outline-none data-focus-visible:outline-2 data-focus-
 export const FIELD_ROOT = 'flex w-full flex-col gap-1.5 data-disabled:opacity-disabled';
 
 export function TextFieldRoot({
-  slot, name: rootName, control, controlRef, rows, type,
+  slot, rootName, control, controlRef, rows, type,
   as, unstyled = false, slots, slotProps, className, style,
   value, defaultValue, onValueChange, disabled = false, readOnly = false, invalid = false, required = false,
   placeholder, children, ...rest
 }: TextFieldOwnProps & {
-  slot: string; name: string; control: ReactNode; controlRef?: Ref<HTMLInputElement | HTMLTextAreaElement>; rows?: number; type?: string;
+  slot: string; rootName: string; control: ReactNode; controlRef?: Ref<HTMLInputElement | HTMLTextAreaElement>; rows?: number; type?: string;
 }) {
   const state: FieldState = { unstyled, disabled, readOnly, invalid, required };
   return (

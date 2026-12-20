@@ -17,3 +17,4 @@ One-time version re-slot, owner decision 2026-12-19: every npm version moves dow
   - 321 · fix(git): stamp hooks keep unstaged edits and the build number on amend
   - 322 · fix(git): rewrite HEAD from an isolated index so path-limited commits keep other staged files
   - 330 · merge: development 0.0.20 into feat/intake-form-components
+  - 331 · fix(ui): keep the consumer name on Input and Textarea, forward the Select root ref to a custom trigger

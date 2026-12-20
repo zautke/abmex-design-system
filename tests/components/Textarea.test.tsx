@@ -10,6 +10,12 @@ afterEach(cleanup);
 const Box = ({ ref, ...props }: Record<string, unknown> & { ref?: Ref<HTMLDivElement> }) => <div ref={ref} data-box="" {...props} />;
 
 describe('Textarea', () => {
+  it('submits the consumer name with the native form', () => {
+    const { container } = render(<form><Textarea aria-label="Notes" name="field" defaultValue="x" /></form>);
+    const data = new FormData(container.querySelector('form')!);
+    expect(data.get('field')).toBe('x');
+  });
+
   it('renders a native textarea with three rows by default', () => {
     const { container } = render(<Textarea aria-label="Notes" placeholder="Write" />);
     const area = screen.getByRole<HTMLTextAreaElement>('textbox', { name: 'Notes' });

@@ -10,6 +10,12 @@ afterEach(cleanup);
 const Box = ({ ref, ...props }: Record<string, unknown> & { ref?: Ref<HTMLDivElement> }) => <div ref={ref} data-box="" {...props} />;
 
 describe('Input', () => {
+  it('submits the consumer name with the native form', () => {
+    const { container } = render(<form><Input aria-label="Name" name="field" defaultValue="x" /></form>);
+    const data = new FormData(container.querySelector('form')!);
+    expect(data.get('field')).toBe('x');
+  });
+
   it('renders a bare control that takes the root aria-label', () => {
     const { container } = render(<Input aria-label="Search" placeholder="Find" />);
     const input = screen.getByRole('textbox', { name: 'Search' });
