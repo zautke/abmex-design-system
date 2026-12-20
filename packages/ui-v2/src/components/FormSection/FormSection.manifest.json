@@ -4,7 +4,9 @@
   "package": "@abmex/ui-v2",
   "entry": "@abmex/ui-v2/FormSection",
   "kind": "compound",
-  "composes": [],
+  "composes": [
+    "Text"
+  ],
   "parts": [
     "form-section",
     "form-section-title",

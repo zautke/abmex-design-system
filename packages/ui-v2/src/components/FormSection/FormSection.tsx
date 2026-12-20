@@ -6,12 +6,13 @@
 //
 // Parts (CCC-5, dot notation only):
 // - Title       the <legend>
-// - Description copy under the title; the fieldset's aria-describedby points at it
+// - Description the ABMEX Text (as <p>) under the title; the fieldset's aria-describedby points at it, so this is a compound
 // - Content     the fields
 // - Actions     buttons that act on the section, at its end
 import { Children, isValidElement, useId, type FieldsetHTMLAttributes, type HTMLAttributes, type Ref } from 'react';
 import { tv } from 'tailwind-variants';
-import { createCompoundContext, mergeClassName, useDefaults, type StyleContract } from '../../contract/contract';
+import { createCompoundContext, mergeClassName, partOf, useDefaults, type StyleContract } from '../../contract/contract';
+import { Text, type TextProps } from '../Text/Text';
 
 /** FormSection's look as a recipe, one function per part (OD-1). */
 export const formSectionVariants = tv({
@@ -51,7 +52,7 @@ interface PartProps<E extends HTMLElement> extends HTMLAttributes<E>, StyleContr
 }
 
 export type FormSectionTitleProps = PartProps<HTMLLegendElement>;
-export type FormSectionDescriptionProps = PartProps<HTMLParagraphElement>;
+export type FormSectionDescriptionProps = TextProps;
 export type FormSectionContentProps = PartProps<HTMLDivElement>;
 export type FormSectionActionsProps = PartProps<HTMLDivElement>;
 
@@ -83,9 +84,11 @@ function Title({ unstyled, className, ...props }: FormSectionTitleProps) {
   return <legend data-slot="form-section-title" {...props} className={mergeClassName(className, unstyled ?? scope.unstyled, 'abmex-FormSection-Title', styles.title())} />;
 }
 
-function Description({ unstyled, className, ...props }: FormSectionDescriptionProps) {
-  const scope = usePart('Description');
-  return <p id={scope.descriptionId} data-slot="form-section-description" {...props} className={mergeClassName(className, unstyled ?? scope.unstyled, 'abmex-FormSection-Description', styles.description())} />;
+const DescriptionText = partOf<TextProps>(usePart, 'FormSection', 'Description', Text, { preset: { as: 'p' }, defaults: styles.description() });
+
+function Description(props: FormSectionDescriptionProps) {
+  const { descriptionId } = usePart('Description');
+  return <DescriptionText {...props} id={descriptionId} />;
 }
 
 function Content({ unstyled, className, ...props }: FormSectionContentProps) {
