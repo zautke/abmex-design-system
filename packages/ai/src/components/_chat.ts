@@ -4,3 +4,4 @@ export * from './ChatEmptyState';
 export * from './ModelBadgeRow';
 export * from './MessageViewToggle';
 export * from './ChatBubble';
+export * from './ToolResult';
