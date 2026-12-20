@@ -2,3 +2,4 @@
 export * from './ConversationEmptyState';
 export * from './ConversationSearchField';
 export * from './ConversationListItem';
+export * from './ConversationsDrawer';
