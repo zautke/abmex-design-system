@@ -3,8 +3,8 @@ import { fn } from 'storybook/test';
 import { SendButton } from './SendButton';
 
 const meta = preview.meta({
-  title: 'ABMEX/AI/Composer/SendButton',
-  parameters: { docs: { subtitle: 'v1 (@abmex/ui); rebuild on @abmex/ui-v2 in @abmex/ai pending' } },
+  title: 'ABMEX/UI/Composer/SendButton',
+  parameters: { docs: { subtitle: 'v1 (@abmex/ui), frozen; the current component is ABMEX/AI/Composer/SendButton in @abmex/ai' } },
   component: SendButton,
   args: { onSend: fn(), disabled: false },
   argTypes: { disabled: { control: 'boolean' } },
