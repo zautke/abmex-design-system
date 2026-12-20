@@ -49,3 +49,12 @@ Every composed component of the `ABMEX/AI` Storybook group (chat, composer, conv
   - 329 · feat(ai): ToolsPanel on ui-v2 parts
   - 330 · feat(ai): ProviderSettingsPanel on ui-v2 parts
   - 353 · Merge remote-tracking branch 'origin/feat/ai-components--settings' into feat/ai-components
+  - 327 · feat(ai): useStreamingRate on ui-v2 parts
+  - 328 · feat(ai): StreamingRate on ui-v2 parts
+  - 329 · feat(ai): TokenCounter on ui-v2 parts
+  - 330 · feat(ai): ContextWindowTracker on ui-v2 parts
+  - 331 · feat(ai): ModelPicker on ui-v2 parts
+  - 332 · feat(ai): useInputBarController on ui-v2 parts
+  - 333 · feat(ai): AdapterProvider, v1 MerlynUIProvider on ui-v2 parts
+  - 334 · feat(ai): useChatPaneController on ui-v2 parts
+  - 362 · Merge remote-tracking branch 'origin/feat/ai-components--status-hooks' into feat/ai-components
