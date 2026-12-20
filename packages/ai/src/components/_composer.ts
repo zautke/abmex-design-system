@@ -1,2 +1,3 @@
 // composer family: one export line per component folder. Owned by the composer work; other families do not edit it.
 export * from './SendButton';
+export * from './StopButton';
