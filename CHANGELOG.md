@@ -22,3 +22,4 @@ One-time version re-slot, owner decision 2026-12-19: every npm version moves dow
 
 Release 0.0.21 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, `@abmex/ui-v2` in lockstep; `@abmex/ai` unchanged. Adds `Sidebar`, `usePersistentState`, the Sidebar demo, and a Sidebar case in `pnpm test:browser`.
   - 352 · chore(release): 0.0.21
+  - 353 · feat(ui-v2): port usePersistentState from v1 so the hooks coverage test holds
