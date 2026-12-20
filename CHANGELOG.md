@@ -33,3 +33,4 @@ Every composed component of the `ABMEX/AI` Storybook group (chat, composer, conv
   - 334 · feat(ai): ChatMainLayoutContainer on ui-v2 parts
   - 335 · feat(ai): MessageList on ui-v2 parts
   - 336 · feat(ai): TransportLogPanel on ui-v2 parts
+  - 338 · feat(themes): blink animation token; StreamingCursor uses it instead of v1 keyframes

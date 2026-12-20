@@ -1,5 +1,5 @@
 // StreamingCursor: the blinking block caret at the tail of a message that is still streaming.
-// Decorative: hidden from assistive technology. The `blink` keyframes come from the consumer's Tailwind theme.
+// Decorative: hidden from assistive technology. The `blink` animation is a token in @abmex/themes.
 import type { HTMLAttributes, Ref } from 'react';
 import { cn } from '../cn';
 
@@ -18,7 +18,7 @@ export function StreamingCursor({ className, ...props }: StreamingCursorProps) {
       aria-hidden
       data-slot="streaming-cursor"
       {...props}
-      className={cn('abmex-StreamingCursor ml-0.5 inline-block animate-[blink_1s_step-end_infinite]', className)}
+      className={cn('abmex-StreamingCursor ml-0.5 inline-block motion-safe:animate-blink', className)}
     >
       ▋
     </span>
