@@ -22,7 +22,7 @@ function usage() {
 }
 
 // @abmex/ui (v1, frozen) and @abmex/ui-v2 (contract 1.0) share the component rules.
-const UI_SRC = /^packages\/ui(-v2)?\/src\//;
+const UI_SRC = /^packages\/(ui(-v2)?\/src|ai\/src\/components)\//;
 const SOURCE = /\.(ts|tsx|css)$/;
 const TEST = /(\.test\.|\.stories\.|type-tests|__tests__)/;
 
@@ -58,7 +58,7 @@ const RULES = {
   // Owner ruling 2026-12-07: sizes are rem. @abmex/ui-v2 starts at zero px
   // lengths; v1 is frozen and counted by the rem phase, not here.
   'px-length': {
-    only: (file) => file.startsWith('packages/ui-v2/src/'),
+    only: (file) => file.startsWith('packages/ui-v2/src/') || file.startsWith('packages/ai/src/components/'),
     count: (text) => (text.match(/\b\d*\.?\d+px\b/g) ?? []).length,
   },
   // Governance: the system never names a consumer.

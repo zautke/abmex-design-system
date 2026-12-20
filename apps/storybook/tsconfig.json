@@ -33,6 +33,12 @@
       "@abmex/ui": [
         "../../packages/ui/src/index.ts"
       ],
+      "@abmex/ui-v2": [
+        "../../packages/ui-v2/src/index.ts"
+      ],
+      "@abmex/ui-v2/*": [
+        "../../packages/ui-v2/src/components/*/index.ts"
+      ],
       "storybook/test": [
         "./node_modules/storybook/dist/test/index.d.ts"
       ]
@@ -44,6 +50,7 @@
     "src/theme/**/*",
     "../../packages/ui/src/**/*.stories.tsx",
     "../../packages/ui-v2/src/**/*.stories.tsx",
+    "../../packages/ai/src/components/**/*.stories.tsx",
     "../../packages/ui/src/types/*.d.ts"
   ]
 }
