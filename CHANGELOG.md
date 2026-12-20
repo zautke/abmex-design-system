@@ -16,9 +16,19 @@ One-time version re-slot, owner decision 2026-12-19: every npm version moves dow
   - 320 · chore(release): re-slot versions one place down and migrate to the org git workflow SSoT
   - 321 · fix(git): stamp hooks keep unstaged edits and the build number on amend
   - 322 · fix(git): rewrite HEAD from an isolated index so path-limited commits keep other staged files
+  - 351 · merge: development 0.0.20 into feat/sidebar
+
+## Task: feat/sidebar — Sidebar compound with persisted state and a browser test (PR #30, supersedes #27, #21, #15)
+
+Release 0.0.21 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, `@abmex/ui-v2` in lockstep; `@abmex/ai` unchanged. Adds `Sidebar`, `usePersistentState`, the Sidebar demo, and a Sidebar case in `pnpm test:browser`.
+  - 352 · chore(release): 0.0.21
+  - 353 · feat(ui-v2): port usePersistentState from v1 so the hooks coverage test holds
+  - 354 · fix(ui): name a collapsed Sidebar item by reference when its label is not a string
+  - 355 · chore(release): drop sed backup files committed with 0.0.21
 
 ## Task: feat/ui-v2-form-section — FormSection in @abmex/ui-v2; Braisenly form controls mapped to ui-v2 (retargets PR #32)
 
 Owner decision 2026-12-20: the Braisenly form controls land in `@abmex/ui-v2`, not in frozen v1 `@abmex/ui`, so the governance baseline does not grow. ui-v2 already covers eight of the nine donor controls; this task adds the missing one, `FormSection`, and records the donor-to-ui-v2 mapping in `INTAKE.md`.
   - 324 · feat(ui-v2): open task for FormSection and the Braisenly form-control mapping
   - 325 · feat(ui-v2): FormSection, a titled fieldset compound for form groups
+  - 359 · Merge remote-tracking branch 'origin/development' into feat/ui-v2-form-section
