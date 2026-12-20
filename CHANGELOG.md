@@ -30,3 +30,4 @@ Every composed component of the `ABMEX/AI` Storybook group (chat, composer, conv
   - 331 · feat(ai): PromptComposer on ui-v2 parts
   - 332 · feat(ai): ConversationEmptyState on ui-v2 parts
   - 333 · feat(ai): ConversationSearchField on ui-v2 parts
+  - 334 · feat(ai): ConversationListItem on ui-v2 parts
