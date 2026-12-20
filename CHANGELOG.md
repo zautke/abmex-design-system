@@ -23,3 +23,4 @@ Every composed component of the `ABMEX/AI` Storybook group (chat, composer, conv
   - 324 · docs(changelog): task header for feat/ai-components (phase E)
   - 325 · feat(ai): @abmex/ai/components entry on ui-v2 parts, with ConnectionIndicator
   - 326 · chore(git): union-merge CHANGELOG.md so parallel sub-branches never conflict on it
+  - 327 · feat(ai): StreamingCursor on ui-v2 parts
