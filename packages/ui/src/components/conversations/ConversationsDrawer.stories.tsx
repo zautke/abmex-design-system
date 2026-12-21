@@ -80,8 +80,8 @@ function Harness(props: ConversationsDrawerProps) {
 }
 
 const meta = preview.meta({
-  title: 'ABMEX/AI/Conversations/ConversationsDrawer',
-  parameters: { docs: { subtitle: 'v1 (@abmex/ui); rebuild on @abmex/ui-v2 in @abmex/ai pending' } },
+  title: 'ABMEX/UI/Conversations/ConversationsDrawer',
+  parameters: { docs: { subtitle: 'v1 (@abmex/ui), frozen; the current component is ABMEX/AI/Conversations/ConversationsDrawer in @abmex/ai' } },
   component: ConversationsDrawer,
   args: {
     isOpen: true,

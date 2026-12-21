@@ -173,6 +173,7 @@
   --animate-pulse-subtle: pulse-subtle calc(var(--duration-slower) * 3) var(--ease) infinite;
   --animate-progress-indeterminate: progress-indeterminate calc(var(--duration-slower) * 2) var(--ease) infinite;
   --animate-shake: shake var(--duration-slow) var(--ease) both;
+  --animate-blink: blink 1s step-end infinite;
 
   @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
   @keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
@@ -186,6 +187,7 @@
   @keyframes pulse-subtle { 0%, 100% { opacity: 1; } 50% { opacity: 0.8; } }
   @keyframes progress-indeterminate { 0% { transform: translateX(-100%); } 100% { transform: translateX(300%); } }
   @keyframes shake { 0%, 100% { transform: translateX(0); } 10%, 30%, 50%, 70%, 90% { transform: translateX(-0.25rem); } 20%, 40%, 60%, 80% { transform: translateX(0.25rem); } }
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
 }
 
 /* A looping animation with a 1ms duration would flicker, so the loops stop

@@ -3,8 +3,8 @@ import { ChatMainLayoutContainer } from './LayoutContainer';
 
 // Fixed-region alias of LayoutContainer: region="chat-main".
 const meta = preview.meta({
-  title: 'ABMEX/AI/Chat/ChatMainLayoutContainer',
-  parameters: { docs: { subtitle: 'v1 (@abmex/ui); rebuild on @abmex/ui-v2 in @abmex/ai pending' } },
+  title: 'ABMEX/UI/Chat/ChatMainLayoutContainer',
+  parameters: { docs: { subtitle: 'v1 (@abmex/ui), frozen; the current component is ABMEX/AI/Chat/ChatMainLayoutContainer in @abmex/ai' } },
   component: ChatMainLayoutContainer,
   args: { options: { display: 'flex', direction: 'column', gap: 'calc(var(--spacing) * 2)' } },
   render: args => (
