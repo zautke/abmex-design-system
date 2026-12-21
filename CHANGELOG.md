@@ -6,7 +6,7 @@ Append-only, newest last. Format and rules: kb `protocols/release/protocol-org-w
 
 Owner rule 2026-12-21: `@abmex/ai` holds the AI components and AI primitives; `@abmex/ui-v2` holds the general base and primitive UI components. Phase E had inlined generic parts in ai (settings layout, segmented control, secret input, corner remove button, danger button styling, a dozen glyphs); they move to ui-v2 or are replaced by existing ui-v2 parts.
 
-Release 0.0.30 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, `@abmex/ui-v2` in lockstep (ui-v2 gains Button `danger`, `Glyph`, `SecretField`, `RemoveButton`); `@abmex/ai` 0.0.4 (`CornerRemoveButton` removed; settings panels on ui-v2 parts).
+Release 0.0.31 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, `@abmex/ui-v2` in lockstep (ui-v2 gains Button `danger`, `Glyph`, `SecretField`, `RemoveButton`); `@abmex/ai` 0.0.4 (`CornerRemoveButton` removed; settings panels on ui-v2 parts).
 
 ## Task: docs/ai-consumer-setup — `@abmex/ai/components` consumer setup that works under pnpm
 
@@ -167,3 +167,13 @@ Release 0.0.29 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 452 · chore(release): 0.0.30
   - 453 · fix: SecretField passes unstyled to its toggle; segmented fields keep an explicit ariaLabel
   - 454 · fix(ui-v2): RemoveButton drops its glyph size under unstyled
+
+## Task: docs/intake-chatgpt-index-renderers — chatgpt-index added as a donor to the CodeBlock, MarkdownRenderer, CopyButton, MermaidDiagram and Markdown math intake rows
+
+Disposition pass, on the owner's direction (2026-12-21), over the renderers chatgpt-index still keeps natively after its search moved to `@abmex/ui-v2`. No new rows: each of its items already has one. The rows gain chatgpt-index as a donor and the features only it carries.
+
+Release 0.0.30 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, `@abmex/ui-v2` in lockstep; `@abmex/ai` unchanged. Docs only, no package change.
+  - 442 · docs(changelog): open task for the chatgpt-index renderer intake pass
+  - 443 · docs(intake): chatgpt-index as donor to the CodeBlock, MarkdownRenderer, CopyButton, MermaidDiagram and math rows
+  - 444 · chore(release): 0.0.30
+  - 459 · chore(release): 0.0.31
