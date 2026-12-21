@@ -79,6 +79,15 @@ describe('MermaidDiagram', () => {
     await drawn();
   });
 
+  it("binds the source's click handlers to the inserted drawing, once per drawing", async () => {
+    const bindFunctions = vi.fn((element: Element) => { expect(element.querySelector('svg')).not.toBeNull(); });
+    mermaid.render.mockResolvedValue({ svg: '<svg/>', bindFunctions });
+    const { rerender } = render(<MermaidDiagram value="graph A" securityLevel="loose" />);
+    await drawn();
+    rerender(<MermaidDiagram value="graph A" securityLevel="loose" label="Flow" />);
+    expect(bindFunctions).toHaveBeenCalledTimes(1);
+  });
+
   it('a re-render keeps the drawing and its accessible name', async () => {
     const { rerender } = render(<MermaidDiagram value="graph A" label="Flow" title="a" />);
     const image = await drawn();

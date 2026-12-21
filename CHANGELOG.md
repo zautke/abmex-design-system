@@ -166,3 +166,4 @@ Intake Wave 1 rows 1, 2 and 6 and Wave 2 row 4. Owner ruling 2026-12-21: where a
   - 448 · feat(ui-v2): opt-in CodeBlock and MarkdownRenderer options, and /light entries without a bundled highlighter
   - 449 · feat(ui-v2): MermaidDiagram, with mermaid as an optional peer dependency
   - 450 · fix(ui-v2): MermaidDiagram keeps its accessible name on re-render and draws in theme colours
+  - 451 · fix(ui-v2): MermaidDiagram binds the interactions mermaid returns

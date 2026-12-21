@@ -49,8 +49,9 @@ export interface MermaidDiagramProps extends Omit<HTMLAttributes<HTMLElement>, '
   /** The colours to draw with. @default the nearest `data-mode`, followed as it changes */
   mode?: 'light' | 'dark';
   /**
-   * Mermaid's `securityLevel`. `loose` lets the source put HTML and click handlers in the page:
-   * only for sources you trust.
+   * Mermaid's `securityLevel`. `loose` lets the source put HTML in the page and, with
+   * mermaid 11, call global functions from its `click` lines: only for sources you trust.
+   * Mermaid 13 does that only with `@mermaid-js/plugin-interactions` registered.
    * @default 'strict'
    */
   securityLevel?: 'strict' | 'loose';
@@ -63,16 +64,18 @@ export interface MermaidDiagramProps extends Omit<HTMLAttributes<HTMLElement>, '
   slotProps?: { caption?: PartProps; drawing?: PartProps; source?: PartProps };
 }
 
+type Drawn = { svg: string; bindFunctions?: (element: Element) => void };
+
 /** `mermaid.initialize` is global, so one diagram at a time configures and draws. */
 let queue: Promise<unknown> = Promise.resolve();
 
-function draw(id: string, value: string, config: { theme: 'default' | 'dark'; securityLevel: 'strict' | 'loose'; fontFamily: string }): Promise<string> {
+function draw(id: string, value: string, config: { theme: 'default' | 'dark'; securityLevel: 'strict' | 'loose'; fontFamily: string }): Promise<Drawn> {
   const result = queue.then(async () => {
     const { default: mermaid } = await import('mermaid');
     mermaid.initialize({ startOnLoad: false, ...config });
     // Parse first: a render that fails can leave its measuring element in the page.
     await mermaid.parse(value);
-    return (await mermaid.render(id, value)).svg;
+    return mermaid.render(id, value);
   });
   queue = result.catch(() => {});
   return result;
@@ -87,7 +90,7 @@ export function MermaidDiagram(input: MermaidDiagramProps) {
   const root = useObjectRef(ref);
   const [found, setFound] = useState<'light' | 'dark'>();
   // `html` is kept as one object: React 19 writes innerHTML again whenever its identity changes, dropping the attributes set below.
-  const [drawing, setDrawing] = useState<{ value: string; html: { __html: string } }>();
+  const [drawing, setDrawing] = useState<{ value: string; html: { __html: string }; bind?: Drawn['bindFunctions'] }>();
   const active = mode ?? found;
   const drawingRef = useRef<HTMLDivElement>(null);
   const reportError = useRef(onRenderError);
@@ -112,7 +115,7 @@ export function MermaidDiagram(input: MermaidDiagramProps) {
       // Resolved: mermaid measures labels outside this element, where a custom property or an inherited font differs.
       fontFamily: getComputedStyle(root.current!).fontFamily,
     }).then(
-      (svg) => { if (!stale) setDrawing({ value, html: { __html: svg } }); },
+      ({ svg, bindFunctions }) => { if (!stale) setDrawing({ value, html: { __html: svg }, bind: bindFunctions }); },
       (error: unknown) => {
         if (stale) return;
         setDrawing(undefined);
@@ -121,6 +124,9 @@ export function MermaidDiagram(input: MermaidDiagramProps) {
     );
     return () => { stale = true; };
   }, [value, active, securityLevel, id]);
+
+  // Mermaid returns the diagram's interactions, such as `click` callbacks, for the host to bind once the SVG is in the page.
+  useEffect(() => { if (drawingRef.current) drawing?.bind?.(drawingRef.current); }, [drawing]);
 
   const sourceId = `${id}-source`;
   // On mermaid's own <svg>, not a wrapper with role="img": that would hide the diagram's links from assistive technology.
