@@ -3,11 +3,13 @@
 // (`onConfigChange`, `onTest`). The consumer probes, owns the test-flash timer, and knows the providers.
 import { useCallback, useEffect, useState, type HTMLAttributes, type ReactNode, type Ref } from 'react';
 import { Button } from '@abmex/ui-v2/Button';
+import { ExternalLinkGlyph } from '@abmex/ui-v2/Glyph';
+import { Link } from '@abmex/ui-v2/Link';
+import { SecretField } from '@abmex/ui-v2/SecretField';
 import { StatusDot } from '@abmex/ui-v2/StatusDot';
 import { Switch } from '@abmex/ui-v2/Switch';
 import { TextField } from '@abmex/ui-v2/TextField';
 import { cn } from '../cn';
-import { SecretKeyInput, type SecretKeyHelpLink } from '../_settingsParts';
 
 export interface ProviderModel {
   /** Composite key: "provider-a::model-small". */
@@ -71,7 +73,7 @@ export interface ProviderSettingsPanelProps extends Omit<HTMLAttributes<HTMLDivE
   /** WIRING: e.g. "sk-…", or "From .env.local" when a seed exists. */
   apiKeyPlaceholder?: string;
   /** WIRING: per-provider console URL. The panel has no link table. */
-  apiKeyHelpLink?: SecretKeyHelpLink;
+  apiKeyHelpLink?: { label: string; url: string };
   /** WIRING: provider-specific callouts, rendered under the URL field. Keeps the panel ignorant of any one provider. */
   children?: ReactNode;
   /**
@@ -126,7 +128,6 @@ export function ProviderSettingsPanel({
   const defaultBaseUrl = state.defaultBaseUrl ?? '';
   const [apiKeyDraft, setApiKeyDraft] = useState(state.config.apiKey ?? '');
   const [baseUrlDraft, setBaseUrlDraft] = useState(state.config.baseUrl ?? defaultBaseUrl);
-  const [revealed, setRevealed] = useState(false);
 
   // The config can change under us (another surface saved, a probe rewrote the URL): drafts follow it.
   useEffect(() => setApiKeyDraft(state.config.apiKey ?? ''), [state.config.apiKey]);
@@ -167,17 +168,22 @@ export function ProviderSettingsPanel({
       {children}
 
       {showKeyField ? (
-        <SecretKeyInput
-          label={apiKeyLabel}
-          {...(apiKeyPlaceholder ? { placeholder: apiKeyPlaceholder } : {})}
-          value={apiKeyDraft}
-          onChange={setApiKeyDraft}
-          onBlur={commitApiKey}
-          revealed={revealed}
-          onToggleReveal={() => setRevealed((v) => !v)}
-          {...(apiKeyHelpLink ? { helpLink: apiKeyHelpLink } : {})}
-          isDisabled={!enabled}
-        />
+        <div className="flex flex-col gap-1">
+          <SecretField
+            label={apiKeyLabel}
+            {...(apiKeyPlaceholder ? { placeholder: apiKeyPlaceholder } : {})}
+            value={apiKeyDraft}
+            onChange={setApiKeyDraft}
+            onBlur={commitApiKey}
+            isDisabled={!enabled}
+          />
+          {apiKeyHelpLink ? (
+            <Link href={apiKeyHelpLink.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-0.5 self-end text-xs text-fg-muted hover:text-fg">
+              {apiKeyHelpLink.label}
+              <ExternalLinkGlyph className="size-2.5" />
+            </Link>
+          ) : null}
+        </div>
       ) : null}
 
       <div className="flex items-center justify-between border-t border-border pt-1">
