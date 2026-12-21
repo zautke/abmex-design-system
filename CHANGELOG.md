@@ -199,3 +199,4 @@ Release 0.0.31 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 458 · chore(release): storybook receipt after the ThemeToggle fix
   - 475 · chore(release): 0.0.32
   - 476 · chore(release): storybook receipt for 0.0.32
+  - 477 · fix(ui-v2): SecretField lets the consumer set autoComplete and spellCheck

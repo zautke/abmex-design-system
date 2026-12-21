@@ -41,6 +41,8 @@ export function SecretField(input: SecretFieldProps) {
   return (
     <TextField
       data-slot="secret-field"
+      autoComplete="off"
+      spellCheck="false"
       unstyled={unstyled}
       {...props}
       className={(state) => cn('abmex-SecretField', !unstyled && 'w-full', typeof className === 'function' ? className(state) : className)}
@@ -50,8 +52,6 @@ export function SecretField(input: SecretFieldProps) {
         <TextField.Input
           type={revealed ? 'text' : 'password'}
           {...(placeholder ? { placeholder } : {})}
-          spellCheck={false}
-          autoComplete="off"
           className={cn(!unstyled && 'pr-9 font-mono')}
         />
         <Button

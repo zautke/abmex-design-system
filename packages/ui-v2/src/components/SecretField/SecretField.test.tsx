@@ -44,6 +44,14 @@ describe('SecretField (compound on TextField)', () => {
     expect((screen.getByLabelText('Key') as HTMLInputElement).type).toBe('password');
   });
 
+  it('autofill and spellcheck are off by default; the consumer value wins', () => {
+    const { container, rerender } = render(<SecretField label="Key" />);
+    const input = () => container.querySelector('input')!;
+    expect([input().autocomplete, input().getAttribute('spellcheck')]).toEqual(['off', 'false']);
+    rerender(<SecretField label="Key" autoComplete="current-password" />);
+    expect(input().autocomplete).toBe('current-password');
+  });
+
   it('unstyled reaches the reveal toggle and its glyph, and drops the internal layout classes', () => {
     render(<SecretField label="Key" unstyled />);
     const toggle = screen.getByRole('button', { name: 'Show Key' });
