@@ -6,6 +6,8 @@ Append-only, newest last. Format and rules: kb `protocols/release/protocol-org-w
 
 Owner rule 2026-12-21: `@abmex/ai` holds the AI components and AI primitives; `@abmex/ui-v2` holds the general base and primitive UI components. Phase E had inlined generic parts in ai (settings layout, segmented control, secret input, corner remove button, danger button styling, a dozen glyphs); they move to ui-v2 or are replaced by existing ui-v2 parts.
 
+Release 0.0.30 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, `@abmex/ui-v2` in lockstep (ui-v2 gains Button `danger`, `Glyph`, `SecretField`, `RemoveButton`); `@abmex/ai` 0.0.4 (`CornerRemoveButton` removed; settings panels on ui-v2 parts).
+
 ## Task: docs/ai-consumer-setup — `@abmex/ai/components` consumer setup that works under pnpm
 
 A fresh `pnpm add @abmex/ai` does not put `@abmex/ui-v2` or `@abmex/themes` in the top-level `node_modules`, so the README's `@source` and `@import` lines failed. The README now installs all three and was checked against the published 0.0.2.
@@ -153,3 +155,13 @@ Release 0.0.28 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 445 · refactor(ai): settings panels on ui-v2 FormSection, ToggleButtonGroup and SecretField
   - 446 · docs(governance): placement — AI components and primitives in @abmex/ai, general UI in @abmex/ui-v2
   - 447 · fix(ui-v2): Glyph Set story passes no children to the ready-made glyphs
+
+## Task: docs/post-publish-records-0.0.25-0.0.28 — record the 0.0.25 to 0.0.28 publishes on development (folds PRs #50, #52, #56, #58)
+
+The post-publish routine opened one record PR per publish against `main`, which takes PRs only from `development`; the four records land here and the four PRs close.
+
+Release 0.0.29 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, `@abmex/ui-v2` in lockstep; `@abmex/ai` unchanged. Records only, no package change.
+  - 438 · docs(release): open task for post-publish records 0.0.25 to 0.0.28
+  - 439 · docs(continuity): record publishes 0.0.25 to 0.0.28 (from #50, #52, #56, #58)
+  - 440 · chore(release): 0.0.29
+  - 452 · chore(release): 0.0.30

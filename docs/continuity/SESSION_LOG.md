@@ -68,3 +68,11 @@ Read latest CEV board including report and baseline PR#3 decision; posted XT-MSG
 
 - publish 0.0.19 success https://github.com/zautke/abmex-design-system/actions/runs/50593976458 — registry ok (ui+themes 0.0.19, latest=0.0.19, provenance slsa v1)
 - publish 0.0.20 (tag `@abmex/ui@0.0.20+322`; npm strips build metadata, registry version is `0.0.20`) success https://github.com/zautke/abmex-design-system/actions/runs/50594629993 — registry ok (ui+themes 0.0.20, `latest`=0.0.20, provenance slsa.dev/provenance/v1)
+
+## 2026-12-21
+
+- publish 0.0.25+423 success https://github.com/zautke/abmex-design-system/actions/runs/50794662483 — registry ok (`@abmex/ui@0.0.25` published 11:58:39Z, `@abmex/themes@0.0.25` published 12:00:29Z; provenance slsa.dev/provenance/v1 ok). An earlier themes E404 was a premature one-shot check, not a publish failure. Note: version carries `+423` build metadata on a trunk release (npm strips it).
+- publish 0.0.26 (tag `@abmex/ui@0.0.26+427`, npm normalizes build metadata away) success https://github.com/zautke/abmex-design-system/actions/runs/50800158154 — registry ok (ui+themes 0.0.26, `latest`=0.0.26, provenance slsa v1)
+- publish 0.0.27+432 success https://github.com/zautke/abmex-design-system/actions/runs/50856858764 — registry ok (npm normalises to 0.0.27: ui and themes present, `latest` = 0.0.27, provenance https://slsa.dev/provenance/v1). Note: tag/package.json carry build metadata `+432`, which CLAUDE.md says trunk versions must not have.
+- publish 0.0.28+436 success https://github.com/zautke/abmex-design-system/actions/runs/50870468380 — registry ok (npm resolves build metadata to 0.0.28; ui+themes present, latest=0.0.28, provenance slsa.dev/provenance/v1)
+- correction to the 0.0.25 and 0.0.27 lines above: the `+N` build metadata on trunk versions is correct under the org workflow SSoT (effective 2026-12-19; `CLAUDE.md` § Versions); the routine judged it against the superseded release protocol.
