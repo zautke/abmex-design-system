@@ -125,3 +125,4 @@ Release 0.0.26 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 426 · fix(ui-v2): SearchResultCard.Score hides its explanation with VisuallyHidden, not a Tailwind class
   - 427 · chore(release): 0.0.26
   - 429 · docs(changelog): task header for docs/ai-consumer-setup
+  - 430 · docs(ai): install @abmex/ui-v2 and @abmex/themes alongside @abmex/ai

@@ -18,6 +18,14 @@ Semantics in one line: an event is **pending** once its strict IndexedDB transac
 The AI-domain components (chat, composer, conversations, settings, status) and their hooks, built on
 `@abmex/ui-v2` parts and styled with `@abmex/themes` role tokens. React and `react-dom` 19 are peers.
 
+Install the three packages side by side. Package managers that do not hoist (pnpm) keep `@abmex/ui-v2`
+and `@abmex/themes` out of your top-level `node_modules` when only `@abmex/ai` is added, and the CSS
+below needs both there:
+
+```sh
+pnpm add @abmex/ai @abmex/ui-v2 @abmex/themes react react-dom
+```
+
 ```tsx
 import { PromptComposer, MessageList, ModelPicker } from '@abmex/ai/components';
 ```
