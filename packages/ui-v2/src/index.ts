@@ -62,6 +62,7 @@ export * from './components/ProgressBar';
 export * from './components/ProgressList';
 export * from './components/RadioGroup';
 export * from './components/RangeCalendar';
+export * from './components/RemoveButton';
 export * from './components/ResizableTableContainer';
 export * from './components/SearchComboBox';
 export * from './components/SearchResultCard';

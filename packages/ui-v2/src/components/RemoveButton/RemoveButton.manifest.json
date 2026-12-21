@@ -1,0 +1,84 @@
+{
+  "$schema": "../../../../../specification/checks/manifest.schema.json",
+  "name": "RemoveButton",
+  "package": "@abmex/ui-v2",
+  "entry": "@abmex/ui-v2/RemoveButton",
+  "kind": "compound",
+  "composes": [
+    "Button",
+    "Glyph"
+  ],
+  "parts": [
+    "remove-button"
+  ],
+  "partMap": {
+    "Root": "remove-button"
+  },
+  "focusable": "Root",
+  "options": [
+    {
+      "prop": "unstyled",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "ABMEX-owned"
+    },
+    {
+      "prop": "label",
+      "values": "string",
+      "default": "required",
+      "part": "Root",
+      "note": "accessible name"
+    },
+    {
+      "prop": "variant / size",
+      "values": "Button's",
+      "default": "'ghost' / 'sm'",
+      "part": "Root",
+      "note": "Button props, passed through"
+    }
+  ],
+  "states": {
+    "declared": false,
+    "note": "stateless; RAC owns hover, press, focus"
+  },
+  "formParticipation": false,
+  "field": false,
+  "events": {
+    "declared": false,
+    "note": "RAC press via the ABMEX Button"
+  },
+  "lifecycle": {
+    "status": "draft",
+    "a11yReviewed": null
+  },
+  "budget": {
+    "gzipBytes": 2048
+  },
+  "tokens": [
+    "--fg-muted",
+    "--fg"
+  ],
+  "stories": [
+    "ABMEX/UI-v2/RemoveButton"
+  ],
+  "native": {
+    "swiftui": "pending"
+  },
+  "coverage": {
+    "exercises": [
+      "CF-01",
+      "CF-02",
+      "CF-05",
+      "CF-07",
+      "CF-12",
+      "CF-27"
+    ],
+    "exempt": {
+      "CF-15": "no parts",
+      "CF-21": "ui package",
+      "CF-26": "formParticipation=false",
+      "CF-29": "field=false"
+    }
+  }
+}
