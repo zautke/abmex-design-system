@@ -7,6 +7,8 @@ name: ci
 on:
   pull_request:
     branches: [development, main]
+    # ready_for_review: a draft is in flight; the Storybook receipt is required once the work is finished.
+    types: [opened, synchronize, reopened, ready_for_review]
   push:
     branches: [development]
 
@@ -36,3 +38,8 @@ jobs:
 
       - name: Governance ratchet, build, typecheck, unit tests, spec checks, package tests, generator gates
         run: pnpm check
+
+      # The served Storybook must show these sources before they can merge and publish.
+      - name: Storybook release receipt
+        if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+        run: pnpm check:storybook-release
