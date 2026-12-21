@@ -1,5 +1,9 @@
 # Session log
 
+## 2026-12-21
+
+- publish 0.0.27+432 success https://github.com/zautke/abmex-design-system/actions/runs/50856858764 — registry ok (npm normalises to 0.0.27: ui and themes present, `latest` = 0.0.27, provenance https://slsa.dev/provenance/v1). Note: tag/package.json carry build metadata `+432`, which CLAUDE.md says trunk versions must not have.
+
 ## 2026-10-21 — donor extraction and base contract
 
 - Captured user-approved Maximum Flexibility Axiom, replaceable defaults, token authority, additive-only extensions, named public parts, independent instances, persistence capabilities, and two-composition verification.
