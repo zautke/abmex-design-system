@@ -20,6 +20,15 @@ The rules are kb `protocols/release/protocol-org-wide-branch-and-version-policy-
 - One-time re-slot of 2026-12-19: every npm version moved down one slot (`X.Y.Z` → `0.X.Y`); mapping in `CHANGELOG.md`.
 - `@abmex/themes`, `@abmex/ui` and `@abmex/ui-v2` move in lockstep; `@abmex/ai` has its own line. `scripts/check_packed_packages.py` (in `pnpm check`) fails when packed ui-v2 points at a themes version that lacks a file it or its consumers need.
 
+## ⛔ Storybook before every release (owner, 2026-12-21)
+
+A release depends on the Storybook step: `docs/governance/GOVERNANCE.md`, "The Storybook step". Published packages had moved on while the served Storybook stayed behind.
+
+- Every change to a component, part, variant, state, hook, token or theme carries its stories in the same pull request.
+- When the implementation is complete, delegate to the **`storybook-curator`** agent: worktree path, branch, changed items. It writes and tests the stories, deploys, verifies the live site and commits the receipt.
+- Order: implementation, release commit (`development` merged in), Storybook step, ready pull request, merge, publish.
+- `pnpm check:storybook-release` blocks ready pull requests and `publish.yml` while `apps/storybook/storybook-release.json` is stale. Never edit the receipt by hand.
+
 ## Publish
 
 - Publishing runs on push to `main` and on `release: published` via `.github/workflows/publish.yml`. Both packages are versioned in lockstep; bump `packages/ui/package.json` and `packages/themes/package.json` together or only one ships.

@@ -153,5 +153,6 @@ Tests select by role and accessible name first, then by `data-slot`; never by cl
 - [ ] Keyboard map tested; Tab leaves; state changes announced
 - [ ] Renders with no provider; no storage, network or document writes
 - [ ] Manifest, tests, stories and docs updated
+- [ ] Storybook step done: stories tested, live site deployed and verified, receipt committed ([GOVERNANCE.md](GOVERNANCE.md#the-storybook-step))
 - [ ] `pnpm check` green, including the governance ratchet
 - [ ] Nothing published was removed or renamed without a deprecation

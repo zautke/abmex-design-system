@@ -26,7 +26,7 @@ The organization is one person working with many agents, so roles describe respo
 
 ## Classes of change
 
-Every pull request states its change class. The change class sets what is required before merge. All classes need green CI and review-bot findings addressed.
+Every pull request states its change class. The change class sets what is required before merge. All classes need green CI, review-bot findings addressed and the [Storybook step](#the-storybook-step) done.
 
 | Class | Examples | Required before merge |
 |---|---|---|
@@ -47,6 +47,16 @@ Put this in the pull request description or a knowledge-base note linked from it
 4. **Contract.** Props, states, events, keyboard behaviour, tokens used.
 5. **Dependencies.** Anything new, with size and licence.
 6. **Not doing.** What was left out and when it would be added.
+
+## The Storybook step
+
+Owner ruling, 2026-12-21: updating the Storybook is a mandatory step that every release depends on. A package version is not released until the served Storybook shows the same sources.
+
+1. **Stories land with the change.** A pull request that adds or changes a component, part, variant, state, hook, token or theme carries its new or updated stories. "Stories later" is not an option, for frozen `@abmex/ui` either.
+2. **Delegate it.** When the implementation is complete, the implementing agent hands the step to the `storybook-curator` agent (`~/.agents/agents/storybook-curator.md`) with the worktree path, the branch and the list of changed items. An agent that cannot spawn it follows the skills `storybook-story-authoring` and `storybook-release-gate` itself.
+3. **Deploy and verify before the merge.** After the release commit has merged `development` in, `pnpm release:storybook` builds the Storybook, deploys it to the address in `apps/storybook/.env`, checks what the live site serves and writes the receipt `apps/storybook/storybook-release.json`. The receipt is committed on the task branch.
+4. **The gate.** `pnpm check:storybook-release` fails when the receipt does not match the sources. It runs on every ready pull request, on every push to `development` and before every publish. The receipt is never edited by hand, and there is no exemption for a small change: if the sources a Storybook build reads are unchanged, the receipt is still valid and nothing needs redoing.
+5. **After the merge**, `python3 -B scripts/storybook_release.py --verify` on `development` confirms that no other branch has replaced the live site; if one has, deploy again from `development`.
 
 ## Donor intake
 

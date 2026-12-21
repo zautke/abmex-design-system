@@ -164,3 +164,4 @@ Owner directive 2026-12-21: packages were published repeatedly while the served 
   - 446 · docs(changelog): open task feat/storybook-release-gate
   - 447 · feat(storybook): stories for Sidebar, IconLabel and the uncovered v1 hooks; coverage read from real exports
   - 448 · feat(release): storybook_release.py and the receipt gate in ci and publish
+  - 449 · docs(governance): the Storybook step is mandatory before every release (owner ruling 2026-12-21)
