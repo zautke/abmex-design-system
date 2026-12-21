@@ -11,6 +11,7 @@ import { useMemo, type HTMLAttributes, type ReactNode, type Ref } from 'react';
 import { tv } from 'tailwind-variants';
 import { cn, createCompoundContext, useDefaults, type StyleContract } from '../../contract/contract';
 import { StatusDot, type StatusDotProps } from '../StatusDot/StatusDot';
+import { VisuallyHidden } from '../VisuallyHidden';
 
 /** SearchResultCard's look as a recipe, one function per part (OD-1); `density` is a root variant. */
 export const searchResultCardVariants = tv({
@@ -127,7 +128,9 @@ function Score({ className, explanation, children, ...props }: SearchResultCardS
       {explanation ? (
         <>
           <span aria-hidden>{children}</span>
-          <span className="sr-only">{explanation}</span>
+          {/* VisuallyHidden hides with inline styles: no consumer stylesheet is needed (a Tailwind
+              `sr-only` class is not compiled in consumers that do not scan ui-v2). */}
+          <VisuallyHidden>{explanation}</VisuallyHidden>
         </>
       ) : (
         children

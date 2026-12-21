@@ -111,3 +111,12 @@ Release 0.0.25 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 376 · chore(release): 0.0.24 (superseded: development took 0.0.24 for feat/ai-components)
   - 422 · merge: origin/development (0.0.24, feat/ai-components) into feat/ui-v2-search-result-card
   - 423 · chore(release): 0.0.25
+
+## Task: fix/ui-v2-search-result-score-hidden — SearchResultCard.Score hides its explanation without consumer CSS
+
+Live demo 2026-12-21 (chatgpt-index on ui-v2 0.0.25): in a consumer that does not compile Tailwind over ui-v2, `SearchResultCard.Score`'s explanation (`className="sr-only"`) rendered as visible text and pushed the compact title out. The explanation now uses the system's `VisuallyHidden` (inline styles), so it is hidden in every consumer.
+
+Release 0.0.26 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, `@abmex/ui-v2` in lockstep; `@abmex/ai` unchanged.
+  - 425 · docs(changelog): open task fix/ui-v2-search-result-score-hidden
+  - 426 · fix(ui-v2): SearchResultCard.Score hides its explanation with VisuallyHidden, not a Tailwind class
+  - 427 · chore(release): 0.0.26

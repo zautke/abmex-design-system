@@ -98,7 +98,12 @@ describe('SearchResultCard (compound on StatusDot)', () => {
     const [explained, plain] = [...container.querySelectorAll<HTMLElement>('[data-slot="search-result-card-score"]')];
     expect(explained!.title).toBe('Cosine similarity 0.812');
     expect(explained!.querySelector('[aria-hidden]')!.textContent).toBe('0.81');
-    expect(explained!.querySelector('.sr-only')!.textContent).toBe('Cosine similarity 0.812');
+    // Hidden by inline styles, never by a class a consumer's stylesheet may lack.
+    const hidden = [...explained!.children].find((el) => el.textContent === 'Cosine similarity 0.812') as HTMLElement;
+    expect(hidden.className).toBe('');
+    expect(hidden.style.position).toBe('absolute');
+    expect(hidden.style.clip || hidden.style.clipPath).not.toBe('');
+    expect(hidden.style.width).toBe('1px');
     expect(plain!.hasAttribute('title')).toBe(false);
     expect(plain!.textContent).toBe('72%');
   });
