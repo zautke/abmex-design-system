@@ -153,3 +153,4 @@ Release 0.0.29 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
 
 Disposition pass, on the owner's direction (2026-12-21), over the renderers chatgpt-index still keeps natively after its search moved to `@abmex/ui-v2`. No new rows: each of its items already has one. The rows gain chatgpt-index as a donor and the features only it carries.
   - 442 · docs(changelog): open task for the chatgpt-index renderer intake pass
+  - 443 · docs(intake): chatgpt-index as donor to the CodeBlock, MarkdownRenderer, CopyButton, MermaidDiagram and math rows
