@@ -78,6 +78,8 @@ New components. Each is a class 2 change and needs a proposal.
 | 15 | Glass surface tokens | Blur, tint and border with fallbacks for missing `backdrop-filter` and reduced transparency; a candidate for the reserved style axis | donor-braisenly-ui | 5 | S | — |
 | 16 | `Stepper`, `SaveState`, `InlineCode`, `ReloadScope`, typed token-name union | Small pieces; `Stepper` is a rewrite, the donor item has about ten defects | donor-braisenly-ui, Merlyn, blogg, donor-design-system | 5 | S each | H5, H9 |
 | 17 | `ProgressiveBlur`, splitter handle | Low priority | blogg, donor-braisenly-ui | 3–4 | S | — |
+| 18 | `HighlightedText` | Renders a server snippet's highlight markers (`<b>…</b>` by default, configurable) as `<mark>` text without HTML injection. **Imported 2026-12-21** into `@abmex/ui-v2` (branch `feat/ui-v2-search-result-card`) from chatgpt-index's `Highlight` | chatgpt-index | 7 | S | H1 |
+| 19 | `SearchResultCard` | Compound search hit: `Header`, `Marker`, `Title`, `Score`, `Snippet`, `Meta`, `MetaItem`, with compact and verbose density. **Imported 2026-12-21** into `@abmex/ui-v2` (branch `feat/ui-v2-search-result-card`) from chatgpt-index's `MessageCard`; chatgpt-index then deletes its copies | chatgpt-index | 7 | M | H1 |
 
 ## Gaps no donor project fills
 
@@ -137,3 +139,4 @@ Step 0 and the ratchet work need no ruling and can start now. Everything that ch
 
 - 2026-12-06: the `forest` and `ocean` families of `@braisenly/design-tokens` are declined. They are not carried into the system.
 - 2026-12-06: general-purpose components the Braisenly package has and the system lacks are rebuilt as compounds over the styled layer under [`docs/decisions/base-library.md`](../decisions/base-library.md); the donor source supplies the contract and the look, not the code. The export-by-export comparison is in the knowledge base note `projects/shared-design-system/phase-1a-braisenly-package-vs-abmex-export-comparison-2026-12-06`.
+- 2026-12-21: the owner directed that the generic search component lives in `@abmex/ui-v2` and that chatgpt-index removes its native copies and imports it. Dispositions: `Highlight` becomes `HighlightedText` (Wave 2 row 18); `MessageCard` becomes `SearchResultCard` (row 19); `ModeToggle` is declined as a new component because `ToggleButtonGroup` with `TooltipTrigger` already covers it (a test in `ToggleButtonGroup.test.tsx` shows the pattern), so chatgpt-index composes those instead.

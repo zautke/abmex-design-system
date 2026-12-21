@@ -98,3 +98,16 @@ Release 0.0.23 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 369 · test(ui-v2): tailwind coverage skips context-only RAC imports when finding a use site
   - 370 · fix(ui-v2): FormSection keeps fields mounted when disabled toggles and keeps symbol default slots
   - 415 · chore(release): 0.0.24
+
+## Task: feat/ui-v2-search-result-card — HighlightedText and SearchResultCard in @abmex/ui-v2 from chatgpt-index (donor intake)
+
+Owner directive 2026-12-21: chatgpt-index's generic search UI moves into `@abmex/ui-v2`. Imports `HighlightedText` (from `Highlight.tsx`) and `SearchResultCard` (from `MessageCard.tsx`); `ModeToggle.tsx` declined, `ToggleButtonGroup` covers it.
+
+Release 0.0.25 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, `@abmex/ui-v2` in lockstep; `@abmex/ai` unchanged. Adds `HighlightedText` and `SearchResultCard` to `@abmex/ui-v2` (entries `@abmex/ui-v2/HighlightedText`, `@abmex/ui-v2/SearchResultCard`).
+  - 362 · docs(changelog): open task feat/ui-v2-search-result-card
+  - 363 · feat(ui-v2): HighlightedText and SearchResultCard from chatgpt-index
+  - 364 · docs(intake): record the chatgpt-index search dispositions; parity test keys SearchResultCard parts by path
+  - 375 · merge: origin/development into feat/ui-v2-search-result-card
+  - 376 · chore(release): 0.0.24 (superseded: development took 0.0.24 for feat/ai-components)
+  - 422 · merge: origin/development (0.0.24, feat/ai-components) into feat/ui-v2-search-result-card
+  - 423 · chore(release): 0.0.25
