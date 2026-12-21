@@ -10,9 +10,11 @@ Answer these in order. Each has one answer; if it does not, file a rules defect.
 
 **Which package?**
 
-1. It is a token, a theme, a font or the theme controller, and has no React in it: `@abmex/themes`.
-2. Its exported names or default text use the AI lexicon (model, provider, token usage, tool call, prompt, MCP and so on), or it needs a model, a transport or persistence to be useful: `@abmex/ai`. Split it first: the generic shell goes to `ui`, the wiring to `ai`. [CF-20, CF-21]
-3. Everything else: `@abmex/ui`.
+1. It is a token, a theme, a font, an animation or the theme controller, and has no React in it: `@abmex/themes`.
+2. Its exported names or default text use the AI lexicon (model, provider, token usage, tool call, prompt, MCP, streaming, conversation and so on), or it needs a model, a transport or persistence to be useful: `@abmex/ai`. This covers the AI components **and the AI primitives** (StreamingCursor, model badge, token glyphs). Split it first: the generic shell goes to `ui-v2`, the AI wiring to `ai`. [CF-20, CF-21]
+3. Everything else, the general base and primitive UI components, generic glyphs and generic hooks: `@abmex/ui-v2`. `@abmex/ui` (v1) is frozen; nothing new goes there.
+
+A generic part that an AI component needs but `@abmex/ui-v2` lacks is added to `@abmex/ui-v2` (folder, story, test, manifest, export) and imported; it is never inlined privately in `@abmex/ai`. `@abmex/ui-v2` never imports `@abmex/ai`. (Owner rule 2026-12-21; kb `protocols/design-system/protocol-abmex-package-placement-ai-in-abmex-ai-general-ui-in-abmex-ui-v2-owner-2026-12-21`.)
 
 **Which folder?** One folder per root component, named exactly as the component, directly under `src/components/`:
 

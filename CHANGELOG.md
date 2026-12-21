@@ -151,3 +151,4 @@ Release 0.0.28 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 443 · refactor(ai): AttachmentStrip uses ui-v2 RemoveButton; drop CornerRemoveButton
   - 444 · feat(ui-v2): SecretField, a TextField with a Show/Hide reveal toggle
   - 445 · refactor(ai): settings panels on ui-v2 FormSection, ToggleButtonGroup and SecretField
+  - 446 · docs(governance): placement — AI components and primitives in @abmex/ai, general UI in @abmex/ui-v2
