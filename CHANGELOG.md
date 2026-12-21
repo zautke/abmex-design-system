@@ -157,3 +157,8 @@ Release 0.0.30 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 442 · docs(changelog): open task for the chatgpt-index renderer intake pass
   - 443 · docs(intake): chatgpt-index as donor to the CodeBlock, MarkdownRenderer, CopyButton, MermaidDiagram and math rows
   - 444 · chore(release): 0.0.30
+
+## Task: feat/storybook-release-gate — Storybook is a mandatory step before every release
+
+Owner directive 2026-12-21: packages were published repeatedly while the served Storybook stayed behind. Every exported component of `@abmex/ui` and `@abmex/ai` now needs a story (`@abmex/ui-v2` already had the check), and a release needs a receipt that proves the Storybook built from the same sources is live.
+  - 446 · docs(changelog): open task feat/storybook-release-gate
