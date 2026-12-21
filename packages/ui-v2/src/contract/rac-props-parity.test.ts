@@ -24,7 +24,7 @@ const ROLE: Record<string, string> = {
   // SearchComboBox names its parts by role: the field, the live status line, the result list.
   'SearchComboBox.Field': 'SearchField', 'SearchComboBox.Status': 'Text', 'SearchComboBox.List': 'ListBox',
 };
-/** Labels with no RAC counterpart (ABMEX-drawn icons), with the reason. */
+/** Labels (or `Root.Part` paths) with no RAC counterpart, with the reason. */
 const LAYOUT_CLASS = 'a Virtualizer layout class (RAC\'s object, held identical by exports-coverage.test.ts), not a component with props';
 const NOT_RAC: Record<string, string> = {
   Indicator: 'an ABMEX Icon, not a RAC component',
@@ -32,6 +32,15 @@ const NOT_RAC: Record<string, string> = {
   GridLayout: LAYOUT_CLASS,
   TableLayout: LAYOUT_CLASS,
   WaterfallLayout: LAYOUT_CLASS,
+  // SearchResultCard has no RAC counterpart: its parts are ABMEX elements, keyed by path because
+  // Header and Title are also RAC names (Header, and Heading by role) that these parts are not.
+  'SearchResultCard.Header': 'an ABMEX <div>, not RAC Header',
+  'SearchResultCard.Marker': 'the ABMEX StatusDot, which has no RAC counterpart',
+  'SearchResultCard.Title': 'an ABMEX <span>, not RAC Heading',
+  'SearchResultCard.Score': 'an ABMEX <span>',
+  'SearchResultCard.Snippet': 'an ABMEX <p>',
+  'SearchResultCard.Meta': 'an ABMEX <dl>',
+  'SearchResultCard.MetaItem': 'an ABMEX <dt> and <dd> pair',
 };
 /** Roots that live under src/experimental and are not in the package root. */
 const EXPERIMENTAL = new Set(['Toast']);
@@ -45,9 +54,9 @@ function pairs(rootExports: Record<string, unknown>, map: Record<string, Record<
   for (const name of Object.keys(rootExports).sort()) if (racComponents.has(name) && isComponent(rootExports[name])) out.push({ ui: `UI.${name}`, rac: name });
   for (const [folder, labels] of Object.entries(map)) {
     for (const [label, path] of Object.entries(labels)) {
-      const rac = racName(label, path);
+      const rac = NOT_RAC[path] ? undefined : racName(label, path);
       if (rac) out.push({ ui: `${EXPERIMENTAL.has(folder) ? folder : 'UI'}.${path}`, rac });
-      else if (!NOT_RAC[label]) problems.push(`${path}: label ${label} names no RAC component and no reason`);
+      else if (!NOT_RAC[label] && !NOT_RAC[path]) problems.push(`${path}: label ${label} names no RAC component and no reason`);
     }
   }
   return { out, problems };
@@ -98,5 +107,7 @@ describe('RAC props parity (type-level, G8)', () => {
   it('negative: a part label that names no RAC component needs a recorded reason', () => {
     expect(pairs({}, { Root: { Sparkle: 'Root.Sparkle' } }).problems).toEqual(['Root.Sparkle: label Sparkle names no RAC component and no reason']);
     expect(pairs({}, { Root: { Indicator: 'Root.Indicator', Close: 'Root.Close' } })).toEqual({ out: [{ ui: 'UI.Root.Close', rac: 'Button' }], problems: [] });
+    // A path recorded as not RAC is not paired, even when its label is a RAC name (Header).
+    expect(pairs({}, { SearchResultCard: { Header: 'SearchResultCard.Header' }, Root: { Header: 'Root.Header' } })).toEqual({ out: [{ ui: 'UI.Root.Header', rac: 'Header' }], problems: [] });
   });
 });

@@ -41,3 +41,4 @@ Release 0.0.22 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
 Owner directive 2026-12-21: chatgpt-index's generic search UI moves into `@abmex/ui-v2`. Imports `HighlightedText` (from `Highlight.tsx`) and `SearchResultCard` (from `MessageCard.tsx`); `ModeToggle.tsx` declined, `ToggleButtonGroup` covers it.
   - 362 · docs(changelog): open task feat/ui-v2-search-result-card
   - 363 · feat(ui-v2): HighlightedText and SearchResultCard from chatgpt-index
+  - 364 · docs(intake): record the chatgpt-index search dispositions; parity test keys SearchResultCard parts by path
