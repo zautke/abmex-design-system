@@ -110,3 +110,4 @@ Release 0.0.25 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 375 · merge: origin/development into feat/ui-v2-search-result-card
   - 376 · chore(release): 0.0.24 (superseded: development took 0.0.24 for feat/ai-components)
   - 422 · merge: origin/development (0.0.24, feat/ai-components) into feat/ui-v2-search-result-card
+  - 423 · chore(release): 0.0.25
