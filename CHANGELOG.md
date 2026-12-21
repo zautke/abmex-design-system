@@ -139,3 +139,12 @@ Release 0.0.28 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 434 · docs(continuity): open task to keep the theme research from the parked dirty branch
   - 435 · docs(continuity): add the 2026-10-22 theme normalization plan, Tailwind 4.3 reference and theme property audit
   - 436 · chore(release): 0.0.28
+
+## Task: docs/post-publish-records-0.0.25-0.0.28 — record the 0.0.25 to 0.0.28 publishes on development (folds PRs #50, #52, #56, #58)
+
+The post-publish routine opened one record PR per publish against `main`, which takes PRs only from `development`; the four records land here and the four PRs close.
+
+Release 0.0.29 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, `@abmex/ui-v2` in lockstep; `@abmex/ai` unchanged. Records only, no package change.
+  - 438 · docs(release): open task for post-publish records 0.0.25 to 0.0.28
+  - 439 · docs(continuity): record publishes 0.0.25 to 0.0.28 (from #50, #52, #56, #58)
+  - 440 · chore(release): 0.0.29
