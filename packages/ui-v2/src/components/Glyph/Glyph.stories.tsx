@@ -12,10 +12,11 @@ const meta = preview.meta({
 export const Default = meta.story({});
 
 export const Set = meta.story({
-  render: (args) => (
+  // The ready-made glyphs draw their own shapes and take no children.
+  render: ({ children: _shapes, ...args }) => (
     <div className="flex flex-wrap gap-4 text-fg">
       {[XGlyph, PlusGlyph, SearchGlyph, PencilGlyph, TrashGlyph, MoreVerticalGlyph, MessageSquareGlyph, EyeGlyph, EyeOffGlyph, ExternalLinkGlyph, ArrowUpGlyph, SquareGlyph].map((Item) => (
-        <Item key={Item.name} {...args} children={undefined} />
+        <Item key={Item.name} {...args} />
       ))}
     </div>
   ),

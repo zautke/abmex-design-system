@@ -152,3 +152,4 @@ Release 0.0.28 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 444 · feat(ui-v2): SecretField, a TextField with a Show/Hide reveal toggle
   - 445 · refactor(ai): settings panels on ui-v2 FormSection, ToggleButtonGroup and SecretField
   - 446 · docs(governance): placement — AI components and primitives in @abmex/ai, general UI in @abmex/ui-v2
+  - 447 · fix(ui-v2): Glyph Set story passes no children to the ready-made glyphs
