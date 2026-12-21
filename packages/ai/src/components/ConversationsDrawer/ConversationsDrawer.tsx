@@ -9,6 +9,7 @@
 import { useEffect } from 'react';
 import type { HTMLAttributes, Ref } from 'react';
 import { Button } from '@abmex/ui-v2/Button';
+import { PlusGlyph, XGlyph } from '@abmex/ui-v2/Glyph';
 import { ConversationEmptyState } from '../ConversationEmptyState';
 import { ConversationListItem, type ConversationSummary } from '../ConversationListItem';
 import { ConversationSearchField } from '../ConversationSearchField';
@@ -38,24 +39,6 @@ export interface ConversationsDrawerProps extends Omit<HTMLAttributes<HTMLDivEle
    */
   className?: string;
   ref?: Ref<HTMLDivElement>;
-}
-
-function Plus() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="size-4" aria-hidden>
-      <path d="M5 12h14" />
-      <path d="M12 5v14" />
-    </svg>
-  );
-}
-
-function X() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="size-4" aria-hidden>
-      <path d="M18 6 6 18" />
-      <path d="m6 6 12 12" />
-    </svg>
-  );
 }
 
 export function ConversationsDrawer({
@@ -117,11 +100,11 @@ export function ConversationsDrawer({
               if (closeOnSelect) onClose();
             }}
           >
-            <Plus />
+            <PlusGlyph />
             New Chat
           </Button>
           <Button variant="ghost" size="sm" aria-label="Close conversations" onPress={onClose}>
-            <X />
+            <XGlyph />
           </Button>
         </div>
 
