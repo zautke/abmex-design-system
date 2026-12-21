@@ -1,7 +1,7 @@
-import { FileText, FolderOpen, Settings, Star } from 'lucide-react';
+import { Boxes, FileText, FolderOpen, Settings, Star } from 'lucide-react';
 import preview from '@abmex/storybook/preview';
 import { expect, fn } from 'storybook/test';
-import { Sidebar, useSidebar } from './index';
+import { IconLabel, Sidebar, useSidebar } from './index';
 import type { SidebarOwnProps } from './Sidebar';
 
 const icon = 'size-4';
@@ -9,22 +9,32 @@ const icon = 'size-4';
 /** Reads the sidebar's state from inside it with `useSidebar()`. */
 function WidthReadout() {
   const { collapsed, width } = useSidebar();
-  return <span className="text-xs text-fg-muted">{collapsed ? 'Collapsed' : `${width} pixels wide`}</span>;
+  return <span hidden={collapsed} className="text-xs text-fg-muted">{width} pixels wide</span>;
+}
+
+// Items hide their own label when the sidebar collapses to icons. Text a caller puts in the
+// header, a group label or the footer is the caller's to hide: `IconLabel` or `useSidebar()`.
+function Title({ children }: { children: string }) {
+  return <IconLabel icon={<Boxes className={icon} />} label={children} collapsed={useSidebar().collapsed} />;
+}
+
+function GroupTitle({ children }: { children: string }) {
+  return <span hidden={useSidebar().collapsed}>{children}</span>;
 }
 
 function Workspace(props: SidebarOwnProps) {
   const sidebar = (
     <Sidebar aria-label="Workspace" {...props}>
-      <Sidebar.Header>Workspace</Sidebar.Header>
+      <Sidebar.Header><Title>Workspace</Title></Sidebar.Header>
       <Sidebar.Content>
         <Sidebar.Group aria-label="Library">
-          <Sidebar.GroupLabel>Library</Sidebar.GroupLabel>
+          <Sidebar.GroupLabel><GroupTitle>Library</GroupTitle></Sidebar.GroupLabel>
           <Sidebar.Item href="#projects" label="Projects" icon={<FolderOpen className={icon} />} active />
           <Sidebar.Item href="#documents" label="Documents" icon={<FileText className={icon} />} />
           <Sidebar.Item label="Favourites" icon={<Star className={icon} />} disabled />
         </Sidebar.Group>
         <Sidebar.Group aria-label="Account">
-          <Sidebar.GroupLabel>Account</Sidebar.GroupLabel>
+          <Sidebar.GroupLabel><GroupTitle>Account</GroupTitle></Sidebar.GroupLabel>
           <Sidebar.Item label="Settings" icon={<Settings className={icon} />} />
         </Sidebar.Group>
       </Sidebar.Content>
@@ -58,7 +68,13 @@ export const Default = meta.story({
   },
 });
 
-export const CollapsedToIcons = meta.story({ args: { defaultCollapsed: true } });
+export const CollapsedToIcons = meta.story({
+  args: { defaultCollapsed: true },
+  play: async ({ canvas }) => {
+    for (const text of ['Workspace', 'Library', 'Account']) await expect(canvas.getByText(text)).not.toBeVisible();
+    await expect(canvas.getByRole('link', { name: 'Projects' })).toBeVisible();
+  },
+});
 
 export const RightSide = meta.story({ args: { side: 'right' } });
 
