@@ -87,8 +87,8 @@ function Harness(props: HarnessProps) {
 }
 
 const meta = preview.meta({
-  title: 'ABMEX/AI/Composer/InputBarKeyboardHandler',
-  parameters: { docs: { subtitle: 'v1 (@abmex/ui); rebuild on @abmex/ui-v2 in @abmex/ai pending' } },
+  title: 'ABMEX/UI/Composer/InputBarKeyboardHandler',
+  parameters: { docs: { subtitle: 'v1 (@abmex/ui), frozen; the current component is ABMEX/AI/Composer/InputBarKeyboardHandler in @abmex/ai' } },
   component: InputBarKeyboardHandler,
   args: {
     streaming: false,

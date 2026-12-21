@@ -12,3 +12,24 @@ Design: ADR-008 (kb `projects/merlyn/adr/adr-008-…`), plan `projects/merlyn/pl
 | `@abmex/ai/gateway` | Node ≥ 22 | Hono `/v1/events`, `/v1/digest`, `/v1/health`; SQLite (better-sqlite3) and Postgres stores; upstream forwarder; CLI — step S2 |
 
 Semantics in one line: an event is **pending** once its strict IndexedDB transaction commits and **saved** once the gateway appends it to its fsynced WAL and acks `(origin, seq)`. The UI never blocks or reverts.
+
+## Components (`@abmex/ai/components`)
+
+The AI-domain components (chat, composer, conversations, settings, status) and their hooks, built on
+`@abmex/ui-v2` parts and styled with `@abmex/themes` role tokens. React and `react-dom` 19 are peers.
+
+```tsx
+import { PromptComposer, MessageList, ModelPicker } from '@abmex/ai/components';
+```
+
+The components carry Tailwind classes, so the consumer's Tailwind build has to scan this package as
+well as `@abmex/ui-v2`; without it, classes used only here produce no CSS:
+
+```css
+@import '@abmex/themes/phosphor/react-aria.tailwind.css';
+@source '../node_modules/@abmex/ui-v2/dist';
+@source '../node_modules/@abmex/ai/dist/components';
+```
+
+The v1 `MerlynUIProvider` is `AdapterProvider` here (readers `useRuntimeAdapters` and
+`useRuntimeAdaptersOptional`); the v1 components stay in `@abmex/ui`, frozen.

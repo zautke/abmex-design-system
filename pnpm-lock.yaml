@@ -161,12 +161,18 @@ importers:
 
   packages/ai:
     dependencies:
+      '@abmex/ui-v2':
+        specifier: workspace:^
+        version: link:../ui-v2
       '@hono/node-server':
         specifier: 2.1.5
         version: 2.1.5(hono@4.13.13)
       ai:
         specifier: ^7.0.0
         version: 7.1.2(zod@4.6.7)
+      clsx:
+        specifier: 2.1.1
+        version: 2.1.1
       dotenv:
         specifier: 18.0.8
         version: 18.0.8
@@ -179,6 +185,12 @@ importers:
       idb:
         specifier: 8.0.4
         version: 8.0.4
+      react-dom:
+        specifier: ^19.2.0
+        version: 19.2.6(react@19.2.6)
+      tailwind-merge:
+        specifier: 3.6.0
+        version: 3.6.0
       valibot:
         specifier: 1.5.0
         version: 1.5.0(typescript@5.9.3)

@@ -16,6 +16,53 @@ One-time version re-slot, owner decision 2026-12-19: every npm version moves dow
   - 320 · chore(release): re-slot versions one place down and migrate to the org git workflow SSoT
   - 321 · fix(git): stamp hooks keep unstaged edits and the build number on amend
   - 322 · fix(git): rewrite HEAD from an isolated index so path-limited commits keep other staged files
+
+## Task: feat/ai-components — phase E: the AI-domain components rebuilt in `@abmex/ai` on `@abmex/ui-v2` parts
+
+Every composed component of the `ABMEX/AI` Storybook group (chat, composer, conversations, settings, status) and its controller hooks, rebuilt in `packages/ai/src/components/` from `@abmex/ui-v2` parts and shipped as `@abmex/ai/components`. Components take data through props; they do not import the persistence code. `@abmex/ui` v1 is unchanged.
+
+Release 0.0.24 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, `@abmex/ui-v2` in lockstep; `@abmex/ai` 0.0.2 (new `@abmex/ai/components` entry: 32 AI-domain components and hooks on ui-v2 parts).
+  - 324 · docs(changelog): task header for feat/ai-components (phase E)
+  - 325 · feat(ai): @abmex/ai/components entry on ui-v2 parts, with ConnectionIndicator
+  - 326 · chore(git): union-merge CHANGELOG.md so parallel sub-branches never conflict on it
+  - 327 · feat(ai): StreamingCursor on ui-v2 parts
+  - 328 · feat(ai): ChatEmptyState on ui-v2 parts
+  - 329 · feat(ai): ModelBadgeRow on ui-v2 parts
+  - 330 · feat(ai): MessageViewToggle on ui-v2 parts
+  - 331 · feat(ai): ChatBubble on ui-v2 parts
+  - 332 · feat(ai): ToolResult on ui-v2 parts
+  - 333 · feat(ai): ChatColumnLayoutContainer on ui-v2 parts
+  - 334 · feat(ai): ChatMainLayoutContainer on ui-v2 parts
+  - 335 · feat(ai): MessageList on ui-v2 parts
+  - 336 · feat(ai): TransportLogPanel on ui-v2 parts
+  - 338 · feat(themes): blink animation token; StreamingCursor uses it instead of v1 keyframes
+  - 327 · feat(ai): SendButton on ui-v2 parts
+  - 328 · feat(ai): StopButton on ui-v2 parts
+  - 329 · feat(ai): AttachmentStrip on ui-v2 parts
+  - 330 · feat(ai): InputBarKeyboardHandler on ui-v2 parts
+  - 331 · feat(ai): PromptComposer on ui-v2 parts
+  - 332 · feat(ai): ConversationEmptyState on ui-v2 parts
+  - 333 · feat(ai): ConversationSearchField on ui-v2 parts
+  - 334 · feat(ai): ConversationListItem on ui-v2 parts
+  - 335 · feat(ai): ConversationsDrawer on ui-v2 parts
+  - 348 · Merge remote-tracking branch 'origin/feat/ai-components--composer-conversations' into feat/ai-components
+  - 327 · feat(ai): McpServerRow on ui-v2 parts
+  - 328 · feat(ai): McpServerList on ui-v2 parts
+  - 329 · feat(ai): ToolsPanel on ui-v2 parts
+  - 330 · feat(ai): ProviderSettingsPanel on ui-v2 parts
+  - 353 · Merge remote-tracking branch 'origin/feat/ai-components--settings' into feat/ai-components
+  - 327 · feat(ai): useStreamingRate on ui-v2 parts
+  - 328 · feat(ai): StreamingRate on ui-v2 parts
+  - 329 · feat(ai): TokenCounter on ui-v2 parts
+  - 330 · feat(ai): ContextWindowTracker on ui-v2 parts
+  - 331 · feat(ai): ModelPicker on ui-v2 parts
+  - 332 · feat(ai): useInputBarController on ui-v2 parts
+  - 333 · feat(ai): AdapterProvider, v1 MerlynUIProvider on ui-v2 parts
+  - 334 · feat(ai): useChatPaneController on ui-v2 parts
+  - 362 · Merge remote-tracking branch 'origin/feat/ai-components--status-hooks' into feat/ai-components
+  - 363 · feat(ai): role tokens instead of v1 alias classes, coverage test, AdapterProvider story title
+  - 364 · docs(verification): regenerate tailwind matrix for the blink animation token
+  - 365 · fix(storybook): scan packages/ai for Tailwind classes; document the consumer @source line
   - 351 · merge: development 0.0.20 into feat/sidebar
 
 ## Task: feat/sidebar — Sidebar compound with persisted state and a browser test (PR #30, supersedes #27, #21, #15)
@@ -35,6 +82,7 @@ Release 0.0.22 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 325 · docs(continuity): record publishes 0.0.19 and 0.0.20 (from #40, #41)
   - 359 · merge: development 0.0.21 into docs/post-publish-records-0.0.19-0.0.20
   - 360 · chore(release): 0.0.22
+  - 404 · chore(release): 0.0.23
 ## Task: feat/ui-v2-form-section — FormSection in @abmex/ui-v2; Braisenly form controls mapped to ui-v2 (retargets PR #32)
 
 Owner decision 2026-12-20: the Braisenly form controls land in `@abmex/ui-v2`, not in frozen v1 `@abmex/ui`, so the governance baseline does not grow. ui-v2 already covers eight of the nine donor controls; this task adds the missing one, `FormSection`, and records the donor-to-ui-v2 mapping in `INTAKE.md`.
@@ -49,3 +97,4 @@ Release 0.0.23 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 368 · fix(ui-v2): FormSection disables RAC controls through their contexts and keeps an explicit Description id
   - 369 · test(ui-v2): tailwind coverage skips context-only RAC imports when finding a use site
   - 370 · fix(ui-v2): FormSection keeps fields mounted when disabled toggles and keeps symbol default slots
+  - 415 · chore(release): 0.0.24

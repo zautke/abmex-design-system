@@ -2,8 +2,8 @@ import preview from '@abmex/storybook/preview';
 import { ToolResult } from './RichContent';
 
 const meta = preview.meta({
-  title: 'ABMEX/AI/Chat/ToolResult',
-  parameters: { docs: { subtitle: 'v1 (@abmex/ui); rebuild on @abmex/ui-v2 in @abmex/ai pending' } },
+  title: 'ABMEX/UI/Chat/ToolResult',
+  parameters: { docs: { subtitle: 'v1 (@abmex/ui), frozen; the current component is ABMEX/AI/Chat/ToolResult in @abmex/ai' } },
   component: ToolResult,
   args: {
     summary: 'Searched notes for "release plan"',

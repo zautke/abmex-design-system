@@ -21,8 +21,8 @@ const webContext: NonNullable<MerlynUIAdapters['webContext']> = {
 };
 
 const meta = preview.meta({
-  title: 'ABMEX/AI/Hooks/MerlynUIProvider',
-  parameters: { docs: { subtitle: 'v1 (@abmex/ui); rebuild on @abmex/ui-v2 in @abmex/ai pending' } },
+  title: 'ABMEX/UI/Hooks/MerlynUIProvider',
+  parameters: { docs: { subtitle: 'v1 (@abmex/ui), frozen; the current component is ABMEX/AI/Hooks/AdapterProvider in @abmex/ai' } },
   component: MerlynUIProvider,
   args: { value: { webContext }, children: null },
   argTypes: { children: { control: false } },

@@ -4,6 +4,7 @@
     ".storybook/**/*",
     "src/**/*",
     "../../packages/ui/src/**/*",
-    "../../packages/ui-v2/src/**/*"
+    "../../packages/ui-v2/src/**/*",
+    "../../packages/ai/src/components/**/*"
   ]
 }

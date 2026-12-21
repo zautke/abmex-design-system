@@ -1,6 +1,6 @@
 {
   "name": "@abmex/ai",
-  "version": "0.0.1+370",
+  "version": "0.0.2+415",
   "description": "Durable AI-chat persistence: per-origin append-only event log in IndexedDB, WAL-acked local gateway (SQLite/Postgres), fold-on-read projections, one-way replication idempotent by (origin, seq).",
   "type": "module",
   "private": false,
@@ -36,6 +36,10 @@
       "types": "./dist/gateway/index.d.ts",
       "node": "./dist/gateway/index.js"
     },
+    "./components": {
+      "types": "./dist/components/index.d.ts",
+      "import": "./dist/components/index.js"
+    },
     "./package.json": "./package.json"
   },
   "scripts": {
@@ -47,18 +51,22 @@
     "prepack": "pnpm build"
   },
   "dependencies": {
+    "@abmex/ui-v2": "workspace:^",
     "@hono/node-server": "2.1.5",
+    "clsx": "2.1.1",
     "dotenv": "18.0.8",
     "dotenv-expand": "1000.0.0",
     "hono": "4.13.13",
     "idb": "8.0.4",
+    "tailwind-merge": "3.6.0",
     "valibot": "1.5.0"
   },
   "peerDependencies": {
     "ai": "^7.0.0",
     "better-sqlite3": "^13.0.0",
     "pg": "^8.0.0",
-    "react": "^19.2.0"
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
   },
   "peerDependenciesMeta": {
     "ai": {
@@ -71,6 +79,9 @@
       "optional": true
     },
     "react": {
+      "optional": true
+    },
+    "react-dom": {
       "optional": true
     }
   },

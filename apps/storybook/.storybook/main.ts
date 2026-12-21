@@ -79,6 +79,7 @@ export default defineMain({
     '../src/checks/*.stories.tsx',
     '../../../packages/ui/src/**/*.stories.tsx',
     '../../../packages/ui-v2/src/**/*.stories.tsx',
+    '../../../packages/ai/src/components/**/*.stories.tsx',
   ],
   // addon-mcp serves an MCP server (docs-list, docs-show, docs-show-story) on the
   // dev server at the default endpoint /mcp.
@@ -97,7 +98,7 @@ export default defineMain({
       // component source (the typecheck project covers stories only).
       // (`app` and `repo` end in a slash; a doubled slash makes the globs miss.)
       tsconfigPath: `${app}tsconfig.docgen.json`,
-      include: [`${app}src/**/*.tsx`, `${repo}packages/ui/src/**/*.tsx`, `${repo}packages/ui-v2/src/**/*.tsx`],
+      include: [`${app}src/**/*.tsx`, `${repo}packages/ui/src/**/*.tsx`, `${repo}packages/ui-v2/src/**/*.tsx`, `${repo}packages/ai/src/components/**/*.tsx`],
       shouldExtractLiteralValuesFromEnum: true,
       shouldRemoveUndefinedFromOptional: true,
       // Keep the system's own props and React Aria's public props on the
@@ -146,6 +147,9 @@ export default defineMain({
           { find: /^@abmex\/themes\/motion$/, replacement: local('packages/themes/src/motion.ts') },
           { find: /^@abmex\/themes\/(phosphor|cev)\/(.*)$/, replacement: local('packages/themes/src/$1/$2') },
           { find: /^@abmex\/ui$/, replacement: local('packages/ui/src/index.ts') },
+          { find: /^@abmex\/ui-v2$/, replacement: local('packages/ui-v2/src/index.ts') },
+          { find: /^@abmex\/ui-v2\/experimental\/(.*)$/, replacement: local('packages/ui-v2/src/experimental/$1/index.ts') },
+          { find: /^@abmex\/ui-v2\/(.*)$/, replacement: local('packages/ui-v2/src/components/$1/index.ts') },
         ],
       },
       server: { host: env.ABMEX_STORYBOOK_HOST, port: Number(env.ABMEX_STORYBOOK_PORT), strictPort: true },

@@ -11,7 +11,8 @@
  * the pseudo-class on every element that is not a RAC element. */
 @import '../../../packages/themes/src/phosphor/react-aria.tailwind.css';
 @source '../../../packages/ui-v2/src';
-@source inline("animate-{fade-in,fade-out,slide-in-up,slide-in-down,slide-in-left,slide-in-right,scale-in,scale-out,shimmer,pulse-subtle,progress-indeterminate,shake}");
+@source '../../../packages/ai/src/components';
+@source inline("animate-{fade-in,fade-out,slide-in-up,slide-in-down,slide-in-left,slide-in-right,scale-in,scale-out,shimmer,pulse-subtle,progress-indeterminate,shake,blink}");
 
 /* Governance doc pages (src/docs): code blocks take the light scope's own text token. */
 .abmex-governance-doc pre,

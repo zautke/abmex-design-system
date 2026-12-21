@@ -2,8 +2,8 @@ import preview from '@abmex/storybook/preview';
 import { ChatEmptyState } from './ChatEmptyState';
 
 const meta = preview.meta({
-  title: 'ABMEX/AI/Chat/ChatEmptyState',
-  parameters: { docs: { subtitle: 'v1 (@abmex/ui); rebuild on @abmex/ui-v2 in @abmex/ai pending' } },
+  title: 'ABMEX/UI/Chat/ChatEmptyState',
+  parameters: { docs: { subtitle: 'v1 (@abmex/ui), frozen; the current component is ABMEX/AI/Chat/ChatEmptyState in @abmex/ai' } },
   component: ChatEmptyState,
   args: {},
   argTypes: { children: { control: 'text' } },
