@@ -1,0 +1,31 @@
+{
+  "$schema": "../../../../../specification/checks/manifest.schema.json",
+  "name": "HighlightedText",
+  "package": "@abmex/ui-v2",
+  "entry": "@abmex/ui-v2/HighlightedText",
+  "kind": "atom",
+  "composes": [],
+  "parts": ["highlighted-text", "highlighted-text-mark"],
+  "partMap": { "Root": "highlighted-text", "Mark": "highlighted-text-mark" },
+  "options": [
+    { "prop": "unstyled", "values": "boolean", "default": "false", "part": "Root", "note": "ABMEX-owned; reaches the mark" },
+    { "prop": "value", "values": "string | null", "default": "undefined", "part": "Root", "note": "the text with delimited matches; never parsed as HTML" },
+    { "prop": "startSel", "values": "string", "default": "'<b>'", "part": "Root", "note": "ts_headline StartSel" },
+    { "prop": "stopSel", "values": "string", "default": "'</b>'", "part": "Root", "note": "ts_headline StopSel" },
+    { "prop": "fallback", "values": "string | null", "default": "undefined", "part": "Root", "note": "plain text shown when value is empty or missing" },
+    { "prop": "slotProps", "values": "{ mark }", "default": "undefined", "part": "Root", "note": "OD-2: props for each match's <mark>" }
+  ],
+  "states": { "declared": false, "note": "stateless" },
+  "formParticipation": false,
+  "field": false,
+  "events": { "declared": false, "note": "none of its own" },
+  "lifecycle": { "status": "draft", "a11yReviewed": null },
+  "budget": { "gzipBytes": 1024 },
+  "tokens": ["--emphasis-soft", "--emphasis-soft-fg", "--radius"],
+  "stories": ["ABMEX/UI-v2/HighlightedText"],
+  "native": { "swiftui": "pending" },
+  "coverage": {
+    "exercises": ["CF-01", "CF-02", "CF-07", "CF-10", "CF-25", "CF-27"],
+    "exempt": { "CF-15": "no dot parts", "CF-21": "ui package", "CF-26": "formParticipation=false", "CF-29": "field=false" }
+  }
+}
