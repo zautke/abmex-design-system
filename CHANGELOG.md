@@ -145,3 +145,4 @@ Release 0.0.28 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 436 · chore(release): 0.0.28
   - 438 · docs(changelog): task header for refactor/ai-generic-parts-to-ui-v2
   - 439 · feat(ui-v2): Button danger variant; StopButton uses it
+  - 440 · feat(ui-v2): Glyph, the base 24x24 stroke SVG and twelve generic glyphs
