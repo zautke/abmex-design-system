@@ -42,7 +42,6 @@ export interface CodeHighlighterProps {
   wrapLines?: boolean;
   wrapLongLines?: boolean;
   showLineNumbers?: boolean;
-  lineNumberStyle?: CSSProperties | ((line: number) => CSSProperties);
   PreTag?: ElementType;
   tabIndex?: number;
 }
@@ -97,7 +96,6 @@ const lookup = (table: Readonly<Record<string, string>> | undefined, name: strin
 const highlighterStyle = { margin: 0, padding: 0, background: 'transparent', fontFamily: 'var(--font-mono)', maxWidth: '100%' } as const;
 const WRAP = { whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' } as const;
 const SCROLL = { whiteSpace: 'pre', overflowWrap: 'normal' } as const;
-const lineNumberStyle = { color: 'var(--fg-muted)' } as const;
 
 /** Renders a CodeBlock; `defaultHighlighter` is what the entry supplies. */
 export function useCodeBlock(input: CodeBlockProps, defaultHighlighter?: ComponentType<CodeHighlighterProps>) {
@@ -137,7 +135,6 @@ export function useCodeBlock(input: CodeBlockProps, defaultHighlighter?: Compone
             wrapLines
             wrapLongLines={wrap}
             showLineNumbers={showLineNumbers}
-            lineNumberStyle={lineNumberStyle}
             PreTag="pre"
             {...scrollFocus}
           >

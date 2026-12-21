@@ -13,8 +13,13 @@ export const mermaidDiagramVariants = tv({
   slots: {
     root: 'my-4 min-w-0 max-w-full rounded-base border border-border bg-surface p-4 text-fg',
     caption: 'mb-2 text-xs text-fg-muted',
-    // The labels are mermaid's to lay out: prose rules around the diagram must not reach them.
-    drawing: '[&>svg]:mx-auto [&>svg]:max-w-full [&_p]:whitespace-[inherit]',
+    drawing: [
+      // The labels are mermaid's to lay out: prose rules around the diagram must not reach them.
+      '[&>svg]:mx-auto [&>svg]:max-w-full [&_p]:whitespace-[inherit]',
+      // mermaid 13 reads its colours from these; 11 keeps those of its own light or dark theme.
+      '[--mermaid-background:var(--surface)] [--mermaid-mainBkg:var(--surface-2)] [--mermaid-nodeBorder:var(--border-strong)] [--mermaid-lineColor:var(--fg-muted)]',
+      '[--mermaid-nodeTextColor:var(--fg)] [--mermaid-textColor:var(--fg)] [--mermaid-flowchartEdgeLabelColor:var(--fg)] [--mermaid-dropShadow:none]',
+    ],
     source: 'overflow-x-auto font-mono text-xs leading-relaxed',
   },
 });
@@ -81,7 +86,8 @@ export function MermaidDiagram(input: MermaidDiagramProps) {
   const id = useId();
   const root = useObjectRef(ref);
   const [found, setFound] = useState<'light' | 'dark'>();
-  const [drawing, setDrawing] = useState<{ value: string; svg: string }>();
+  // `html` is kept as one object: React 19 writes innerHTML again whenever its identity changes, dropping the attributes set below.
+  const [drawing, setDrawing] = useState<{ value: string; html: { __html: string } }>();
   const active = mode ?? found;
   const drawingRef = useRef<HTMLDivElement>(null);
   const reportError = useRef(onRenderError);
@@ -106,7 +112,7 @@ export function MermaidDiagram(input: MermaidDiagramProps) {
       // Resolved: mermaid measures labels outside this element, where a custom property or an inherited font differs.
       fontFamily: getComputedStyle(root.current!).fontFamily,
     }).then(
-      (svg) => { if (!stale) setDrawing({ value, svg }); },
+      (svg) => { if (!stale) setDrawing({ value, html: { __html: svg } }); },
       (error: unknown) => {
         if (stale) return;
         setDrawing(undefined);
@@ -136,7 +142,7 @@ export function MermaidDiagram(input: MermaidDiagramProps) {
             ref={drawingRef}
             {...mergeSlotProps(part('mermaid-diagram-drawing', 'abmex-MermaidDiagram-Drawing', styles.drawing()), slotProps?.drawing, undefined)}
             // Mermaid's own output, sanitised by it under `securityLevel: 'strict'`.
-            dangerouslySetInnerHTML={{ __html: drawing.svg }}
+            dangerouslySetInnerHTML={drawing.html}
           />
           <div id={sourceId} hidden>{value}</div>
         </>

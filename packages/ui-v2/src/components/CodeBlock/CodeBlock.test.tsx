@@ -75,7 +75,7 @@ describe('CodeBlock (compound on CopyButton, Prism highlighting)', () => {
     const { container } = render(<CodeBlock language="ts" value="const a = 1;" />);
     expect(container.querySelector('[data-slot="code-block-copy"]')!.classList).toContain('opacity-0');
     expect(container.querySelector('pre')!.hasAttribute('tabindex')).toBe(false);
-    expect(container.querySelector('.linenumber')).toBeNull();
+    expect(container.querySelector('.react-syntax-highlighter-line-number')).toBeNull();
   });
 
   it('copyVisibility="always" shows the copy button without hover', () => {
@@ -97,7 +97,9 @@ describe('CodeBlock (compound on CopyButton, Prism highlighting)', () => {
 
   it('showLineNumbers numbers the lines', () => {
     const { container } = render(<CodeBlock language="ts" value={'a;\nb;'} showLineNumbers />);
-    expect([...container.querySelectorAll('.linenumber')].map((n) => n.textContent)).toEqual(['1', '2']);
+    expect([...container.querySelectorAll('.react-syntax-highlighter-line-number')].map((n) => n.textContent)).toEqual(['1', '2']);
+    const { color, fontStyle } = container.querySelector<HTMLElement>('.react-syntax-highlighter-line-number')!.style;
+    expect([color, fontStyle]).toEqual(['var(--fg-muted)', 'normal']);
   });
 
   it('languageAliases highlight under another name and keep the label; C++ needs none; an inherited key is no alias', () => {

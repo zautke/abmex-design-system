@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expectAnatomy } from '../../contract/__tests__/anatomy';
 import { CopyButton, type CopyButtonProps } from './index';
@@ -45,22 +45,25 @@ describe('CopyButton (compound on Button)', () => {
 
     it('by default the copy fails and says so', async () => {
       const copied = execCommand(true);
-      expect(await press({})).toHaveBeenCalled();
+      const onCopyError = await press({});
+      await waitFor(() => expect(onCopyError).toHaveBeenCalled());
       expect(copied).toEqual([]);
     });
 
     it('insecureFallback copies, confirms, returns focus and leaves nothing behind', async () => {
       const copied = execCommand(true);
-      expect(await press({ insecureFallback: true })).not.toHaveBeenCalled();
-      expect(copied).toEqual(['npm i']);
+      const onCopyError = await press({ insecureFallback: true });
       expect(await screen.findByText('Copied')).toBeTruthy();
+      expect(onCopyError).not.toHaveBeenCalled();
+      expect(copied).toEqual(['npm i']);
       expect(document.activeElement).toBe(screen.getByRole('button'));
       expect(document.querySelector('textarea')).toBeNull();
     });
 
     it('a refused fallback reaches onCopyError', async () => {
       execCommand(false);
-      expect(await press({ insecureFallback: true })).toHaveBeenCalled();
+      const onCopyError = await press({ insecureFallback: true });
+      await waitFor(() => expect(onCopyError).toHaveBeenCalled());
       expect(screen.getByText('Copy')).toBeTruthy();
     });
   });

@@ -79,6 +79,13 @@ describe('MermaidDiagram', () => {
     await drawn();
   });
 
+  it('a re-render keeps the drawing and its accessible name', async () => {
+    const { rerender } = render(<MermaidDiagram value="graph A" label="Flow" title="a" />);
+    const image = await drawn();
+    rerender(<MermaidDiagram value="graph A" label="Flow" title="b" />);
+    expect(screen.getByRole('img', { name: 'Flow' })).toBe(image);
+  });
+
   it('diagrams configure and draw one at a time', async () => {
     const order: string[] = [];
     mermaid.initialize.mockImplementation(({ securityLevel }) => { order.push(securityLevel); });
