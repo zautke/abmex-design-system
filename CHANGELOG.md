@@ -116,3 +116,4 @@ Release 0.0.25 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
 
 Live demo 2026-12-21 (chatgpt-index on ui-v2 0.0.25): in a consumer that does not compile Tailwind over ui-v2, `SearchResultCard.Score`'s explanation (`className="sr-only"`) rendered as visible text and pushed the compact title out. The explanation now uses the system's `VisuallyHidden` (inline styles), so it is hidden in every consumer.
   - 425 · docs(changelog): open task fix/ui-v2-search-result-score-hidden
+  - 426 · fix(ui-v2): SearchResultCard.Score hides its explanation with VisuallyHidden, not a Tailwind class
