@@ -2,6 +2,10 @@
 
 Append-only, newest last. Format and rules: kb `protocols/release/protocol-org-wide-branch-and-version-policy-development-and-main` (effective 2026-12-19). History before that date lives in `packages/ui/CHANGELOG.md`.
 
+## Task: refactor/ai-generic-parts-to-ui-v2 — generic parts move from `@abmex/ai` to `@abmex/ui-v2`
+
+Owner rule 2026-12-21: `@abmex/ai` holds the AI components and AI primitives; `@abmex/ui-v2` holds the general base and primitive UI components. Phase E had inlined generic parts in ai (settings layout, segmented control, secret input, corner remove button, danger button styling, a dozen glyphs); they move to ui-v2 or are replaced by existing ui-v2 parts.
+
 ## Task: docs/ai-consumer-setup — `@abmex/ai/components` consumer setup that works under pnpm
 
 A fresh `pnpm add @abmex/ai` does not put `@abmex/ui-v2` or `@abmex/themes` in the top-level `node_modules`, so the README's `@source` and `@import` lines failed. The README now installs all three and was checked against the published 0.0.2.
@@ -139,3 +143,4 @@ Release 0.0.28 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 434 · docs(continuity): open task to keep the theme research from the parked dirty branch
   - 435 · docs(continuity): add the 2026-10-22 theme normalization plan, Tailwind 4.3 reference and theme property audit
   - 436 · chore(release): 0.0.28
+  - 438 · docs(changelog): task header for refactor/ai-generic-parts-to-ui-v2
