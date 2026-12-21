@@ -148,3 +148,4 @@ Release 0.0.28 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 440 · feat(ui-v2): Glyph, the base 24x24 stroke SVG and twelve generic glyphs
   - 441 · refactor(ai): use ui-v2 Glyph for the generic inline SVGs
   - 442 · feat(ui-v2): RemoveButton, a small round X button with a required label
+  - 443 · refactor(ai): AttachmentStrip uses ui-v2 RemoveButton; drop CornerRemoveButton

@@ -1,7 +1,7 @@
 // AttachmentStrip: pending image chips above the composer's textarea. Presentation only: the host
-// owns ingest, storage and the object URLs (and revokes them). The × is a ui-v2 Button.
-import type { HTMLAttributes, ReactNode, Ref } from 'react';
-import { Button } from '@abmex/ui-v2/Button';
+// owns ingest, storage and the object URLs (and revokes them). The × is a ui-v2 RemoveButton.
+import type { HTMLAttributes, Ref } from 'react';
+import { RemoveButton } from '@abmex/ui-v2/RemoveButton';
 import { cn } from '../cn';
 
 export interface ComposerAttachment {
@@ -76,50 +76,19 @@ export function AttachmentStrip({ attachments, onRemove, className, ...props }: 
             )}
             {a.status === 'pending' && <div className="absolute inset-0 animate-pulse rounded-lg bg-backdrop" aria-hidden />}
           </div>
-          {onRemove && <CornerRemoveButton label={`Remove ${a.name}`} onClick={() => onRemove(a.id)} />}
+          {onRemove && (
+            // The badge: a disc with a × whose centre sits on the tile's rounded corner. Shown only while the tile
+            // (a `group`) is hovered, or while the button itself has keyboard focus; the opaque overlay disc keeps
+            // it legible on dark thumbnails when it does appear.
+            <RemoveButton
+              label={`Remove ${a.name}`}
+              onPress={() => onRemove(a.id)}
+              className="absolute -top-1.5 -right-1.5 z-10 size-4 border border-border-strong bg-overlay text-fg-strong shadow-overlay opacity-0 transition-[opacity,transform] group-hover:opacity-100 hover:bg-overlay hover:text-fg-strong pressed:bg-overlay hovered:scale-110 focus:outline-none focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-focus"
+            />
+          )}
         </li>
       ))}
     </ul>
-  );
-}
-
-export interface CornerRemoveButtonProps {
-  label: string;
-  onClick: () => void;
-  /** Swap the × for another glyph (e.g. a restore arrow). */
-  children?: ReactNode;
-  pressed?: boolean;
-  className?: string;
-}
-
-function X() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" className="size-3" aria-hidden>
-      <path d="M18 6 6 18" />
-      <path d="m6 6 12 12" />
-    </svg>
-  );
-}
-
-/**
- * The remove badge: a disc with a × whose centre sits on the tile's rounded corner. Shown only
- * while the tile (a `group` ancestor) is hovered, or while the button itself has keyboard focus;
- * the opaque overlay disc keeps it legible on dark thumbnails when it does appear.
- */
-export function CornerRemoveButton({ label, onClick, children, pressed, className }: CornerRemoveButtonProps) {
-  return (
-    <Button
-      unstyled
-      aria-label={label}
-      {...(pressed !== undefined ? { 'aria-pressed': pressed } : {})}
-      onPress={onClick}
-      className={cn(
-        'absolute -right-1.5 -top-1.5 z-10 flex size-4 items-center justify-center rounded-full border border-border-strong bg-overlay text-fg-strong shadow-overlay opacity-0 transition-[opacity,transform] group-hover:opacity-100 hovered:scale-110 focus:outline-none focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-focus',
-        className,
-      )}
-    >
-      {children ?? <X />}
-    </Button>
   );
 }
 
