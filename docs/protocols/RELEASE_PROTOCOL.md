@@ -1,6 +1,8 @@
 # Release protocol — abmex-design-system
 
 > **Superseded 2026-12-19.** The org git workflow, versioning and release SSoT (kb `protocols/release/protocol-org-wide-branch-and-version-policy-development-and-main`) replaces the version table and bump rules below. Kept for history.
+>
+> **Before every release (owner, 2026-12-21):** the Storybook step in [`GOVERNANCE.md`](../governance/GOVERNANCE.md#the-storybook-step). No receipt, no publish.
 
 Copied from the Merlyn (wxt-prompt) release protocol on 2026-11-07 and adapted
 for two npm packages published in lockstep. Canonical rule source:

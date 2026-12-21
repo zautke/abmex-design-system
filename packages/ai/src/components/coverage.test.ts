@@ -15,6 +15,13 @@ const AI_NAMES = [
   'AdapterProvider', 'useChatPaneController', 'useInputBarController', 'useStreamingRate',
 ];
 
+// Exports shown inside another name's story, with the name whose story shows them.
+const SHOWN_IN: Record<string, string> = {
+  CornerRemoveButton: 'AttachmentStrip',
+  useRuntimeAdapters: 'AdapterProvider',
+  useRuntimeAdaptersOptional: 'AdapterProvider',
+};
+
 function storyTitles(dir: string): string[] {
   return readdirSync(dir, { recursive: true, encoding: 'utf8' })
     .filter((file) => file.endsWith('.stories.tsx'))
@@ -26,6 +33,11 @@ describe('@abmex/ai components coverage', () => {
   it('exports every AI-domain name', () => {
     const missing = AI_NAMES.filter((name) => !(name in components));
     expect(missing).toEqual([]);
+  });
+
+  it('lists every exported component and hook, so a new export cannot skip its story', () => {
+    const exported = Object.keys(components).filter((name) => /^(use[A-Z]|[A-Z]\w*[a-z])/.test(name) && typeof components[name as keyof typeof components] !== 'string');
+    expect(exported.filter((name) => !AI_NAMES.includes(name) && !AI_NAMES.includes(SHOWN_IN[name] ?? ''))).toEqual([]);
   });
 
   it('has one ABMEX/AI story per name, all in @abmex/ai', () => {
