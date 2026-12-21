@@ -73,7 +73,7 @@
     },
     {
       "prop": "variant",
-      "values": "'solid' | 'outline' | 'ghost'",
+      "values": "'solid' | 'outline' | 'ghost' | 'danger'",
       "default": "'ghost'",
       "part": "Trigger",
       "note": "Button prop; Trigger is the ABMEX Button"

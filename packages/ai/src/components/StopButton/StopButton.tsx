@@ -1,5 +1,5 @@
 // StopButton: the stop affordance, shown in place of SendButton while streaming. An IconButton
-// (ui-v2) in the danger colours, with a filled square.
+// (ui-v2, danger variant), with a filled square.
 import type { Ref } from 'react';
 import { IconButton } from '@abmex/ui-v2/IconButton';
 import { cn } from '../cn';
@@ -23,21 +23,18 @@ function Square() {
   );
 }
 
-// ui-v2 Button has no danger variant; the danger tokens replace the solid (primary) colours.
-const DANGER = 'bg-danger text-danger-fg hover:bg-danger-hover pressed:bg-danger-hover';
-
 export function StopButton({ onStop, disabled = false, className, ...props }: StopButtonProps) {
   return (
     <IconButton
       {...props}
       data-slot="stop-button"
-      variant="solid"
+      variant="danger"
       size="md"
       label="Stop generation"
       icon={<Square />}
       isDisabled={disabled}
       onPress={onStop}
-      className={cn('abmex-StopButton rounded-lg', DANGER, className)}
+      className={cn('abmex-StopButton rounded-lg', className)}
     />
   );
 }

@@ -144,3 +144,4 @@ Release 0.0.28 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 435 · docs(continuity): add the 2026-10-22 theme normalization plan, Tailwind 4.3 reference and theme property audit
   - 436 · chore(release): 0.0.28
   - 438 · docs(changelog): task header for refactor/ai-generic-parts-to-ui-v2
+  - 439 · feat(ui-v2): Button danger variant; StopButton uses it

@@ -20,6 +20,7 @@ export const buttonVariants = tv({
       solid: 'bg-primary text-primary-fg hover:bg-primary-hover pressed:bg-primary-hover',
       outline: 'border border-border text-fg hover:bg-surface-2 pressed:bg-surface-3',
       ghost: 'text-fg hover:bg-surface-2 pressed:bg-surface-3',
+      danger: 'bg-danger text-danger-fg hover:bg-danger-hover pressed:bg-danger-hover',
     },
     size: {
       sm: 'h-7 px-2 text-sm',
@@ -33,7 +34,7 @@ export const buttonVariants = tv({
 /** The props ABMEX adds to RAC Button. All of them can be set by ComponentDefaultsProvider. */
 export interface ButtonOwnProps extends StyleContract {
   /** @default 'solid' */
-  variant?: 'solid' | 'outline' | 'ghost';
+  variant?: 'solid' | 'outline' | 'ghost' | 'danger';
   /** @default 'md' */
   size?: 'sm' | 'md' | 'lg';
 }
