@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expectAnatomy } from '../../contract/__tests__/anatomy';
-import { CopyButton } from './index';
+import { CopyButton, type CopyButtonProps } from './index';
 import manifest from './CopyButton.manifest.json';
 
 afterEach(cleanup);
@@ -24,5 +24,44 @@ describe('CopyButton (compound on Button)', () => {
     await user.click(screen.getByRole('button', { name: 'Copy' }));
     expect(onCopyError).toHaveBeenCalled();
     expect(screen.getByText('Copy')).toBeTruthy();
+  });
+
+  describe('on a plain-HTTP origin (no Clipboard API)', () => {
+    const press = async (props: Partial<CopyButtonProps>) => {
+      const user = userEvent.setup();
+      const onCopyError = vi.fn();
+      render(<CopyButton value="npm i" onCopyError={onCopyError} {...props} />);
+      Object.defineProperty(navigator, 'clipboard', { value: undefined, configurable: true });
+      await user.click(screen.getByRole('button'));
+      return onCopyError;
+    };
+    // jsdom has no execCommand.
+    const execCommand = (result: boolean) => {
+      const copied: string[] = [];
+      document.execCommand = vi.fn(() => { copied.push((document.activeElement as HTMLTextAreaElement).value); return result; });
+      return copied;
+    };
+    afterEach(() => { delete (navigator as Partial<Record<'clipboard', unknown>>).clipboard; delete (document as Partial<Document>).execCommand; });
+
+    it('by default the copy fails and says so', async () => {
+      const copied = execCommand(true);
+      expect(await press({})).toHaveBeenCalled();
+      expect(copied).toEqual([]);
+    });
+
+    it('insecureFallback copies, confirms, returns focus and leaves nothing behind', async () => {
+      const copied = execCommand(true);
+      expect(await press({ insecureFallback: true })).not.toHaveBeenCalled();
+      expect(copied).toEqual(['npm i']);
+      expect(await screen.findByText('Copied')).toBeTruthy();
+      expect(document.activeElement).toBe(screen.getByRole('button'));
+      expect(document.querySelector('textarea')).toBeNull();
+    });
+
+    it('a refused fallback reaches onCopyError', async () => {
+      execCommand(false);
+      expect(await press({ insecureFallback: true })).toHaveBeenCalled();
+      expect(screen.getByText('Copy')).toBeTruthy();
+    });
   });
 });
