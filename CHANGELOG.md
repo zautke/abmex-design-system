@@ -35,3 +35,8 @@ Release 0.0.22 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 325 · docs(continuity): record publishes 0.0.19 and 0.0.20 (from #40, #41)
   - 359 · merge: development 0.0.21 into docs/post-publish-records-0.0.19-0.0.20
   - 360 · chore(release): 0.0.22
+
+## Task: feat/ui-v2-search-result-card — HighlightedText and SearchResultCard in @abmex/ui-v2 from chatgpt-index (donor intake)
+
+Owner directive 2026-12-21: chatgpt-index's generic search UI moves into `@abmex/ui-v2`. Imports `HighlightedText` (from `Highlight.tsx`) and `SearchResultCard` (from `MessageCard.tsx`); `ModeToggle.tsx` declined, `ToggleButtonGroup` covers it.
+  - 362 · docs(changelog): open task feat/ui-v2-search-result-card
