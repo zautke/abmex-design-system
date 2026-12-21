@@ -67,6 +67,7 @@ export * from './components/ResizableTableContainer';
 export * from './components/SearchComboBox';
 export * from './components/SearchResultCard';
 export * from './components/SearchField';
+export * from './components/SecretField';
 export * from './components/Select';
 export * from './components/SelectionIndicator';
 export * from './components/Separator';

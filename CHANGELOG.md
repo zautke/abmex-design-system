@@ -149,3 +149,4 @@ Release 0.0.28 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 441 · refactor(ai): use ui-v2 Glyph for the generic inline SVGs
   - 442 · feat(ui-v2): RemoveButton, a small round X button with a required label
   - 443 · refactor(ai): AttachmentStrip uses ui-v2 RemoveButton; drop CornerRemoveButton
+  - 444 · feat(ui-v2): SecretField, a TextField with a Show/Hide reveal toggle
