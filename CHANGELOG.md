@@ -126,3 +126,4 @@ Release 0.0.26 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 427 · chore(release): 0.0.26
   - 429 · docs(changelog): task header for docs/ai-consumer-setup
   - 430 · docs(ai): install @abmex/ui-v2 and @abmex/themes alongside @abmex/ai
+  - 431 · docs(ai): consumer CSS that works without @abmex/ui, and the pnpm release-age exemption
