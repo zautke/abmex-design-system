@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import preview from '@abmex/storybook/preview';
-import { fn } from 'storybook/test';
+import { expect, fn, waitFor } from 'storybook/test';
+import { useThemeController } from './controller';
 import { ThemeToggle } from './ThemeToggle';
 
 const meta = preview.meta({
@@ -27,5 +28,19 @@ export const Interactive = meta.story({
   render: args => {
     const [theme, setTheme] = useState<'dark' | 'light'>('dark');
     return <ThemeToggle {...args} theme={theme} onToggle={() => { setTheme(t => (t === 'dark' ? 'light' : 'dark')); args.onToggle(); }} />;
+  },
+});
+
+// `useThemeController` owns the mode and writes it on the document. This story writes a demo attribute,
+// so the Storybook toolbar keeps control of the real `data-mode`.
+export const WithController = meta.story({
+  render: args => {
+    const { resolved, isTransitioning, toggle } = useThemeController({ attribute: 'data-demo-mode', initial: 'dark' });
+    return <ThemeToggle {...args} theme={resolved} isTransitioning={isTransitioning} onToggle={toggle} />;
+  },
+  play: async ({ canvas, userEvent }) => {
+    await waitFor(() => expect(document.documentElement).toHaveAttribute('data-demo-mode', 'dark'));
+    await userEvent.click(canvas.getByRole('button'));
+    await waitFor(() => expect(document.documentElement).toHaveAttribute('data-demo-mode', 'light'));
   },
 });
