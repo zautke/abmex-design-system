@@ -36,12 +36,6 @@ Release 0.0.22 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 359 · merge: development 0.0.21 into docs/post-publish-records-0.0.19-0.0.20
   - 360 · chore(release): 0.0.22
 
-## Task: feat/ui-v2-search-result-card — HighlightedText and SearchResultCard in @abmex/ui-v2 from chatgpt-index (donor intake)
-
-Owner directive 2026-12-21: chatgpt-index's generic search UI moves into `@abmex/ui-v2`. Imports `HighlightedText` (from `Highlight.tsx`) and `SearchResultCard` (from `MessageCard.tsx`); `ModeToggle.tsx` declined, `ToggleButtonGroup` covers it.
-  - 362 · docs(changelog): open task feat/ui-v2-search-result-card
-  - 363 · feat(ui-v2): HighlightedText and SearchResultCard from chatgpt-index
-  - 364 · docs(intake): record the chatgpt-index search dispositions; parity test keys SearchResultCard parts by path
 ## Task: feat/ui-v2-form-section — FormSection in @abmex/ui-v2; Braisenly form controls mapped to ui-v2 (retargets PR #32)
 
 Owner decision 2026-12-20: the Braisenly form controls land in `@abmex/ui-v2`, not in frozen v1 `@abmex/ui`, so the governance baseline does not grow. ui-v2 already covers eight of the nine donor controls; this task adds the missing one, `FormSection`, and records the donor-to-ui-v2 mapping in `INTAKE.md`.
@@ -56,4 +50,14 @@ Release 0.0.23 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 368 · fix(ui-v2): FormSection disables RAC controls through their contexts and keeps an explicit Description id
   - 369 · test(ui-v2): tailwind coverage skips context-only RAC imports when finding a use site
   - 370 · fix(ui-v2): FormSection keeps fields mounted when disabled toggles and keeps symbol default slots
+
+## Task: feat/ui-v2-search-result-card — HighlightedText and SearchResultCard in @abmex/ui-v2 from chatgpt-index (donor intake)
+
+Owner directive 2026-12-21: chatgpt-index's generic search UI moves into `@abmex/ui-v2`. Imports `HighlightedText` (from `Highlight.tsx`) and `SearchResultCard` (from `MessageCard.tsx`); `ModeToggle.tsx` declined, `ToggleButtonGroup` covers it.
+
+Release 0.0.24 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, `@abmex/ui-v2` in lockstep; `@abmex/ai` unchanged. Adds `HighlightedText` and `SearchResultCard` to `@abmex/ui-v2` (entries `@abmex/ui-v2/HighlightedText`, `@abmex/ui-v2/SearchResultCard`).
+  - 362 · docs(changelog): open task feat/ui-v2-search-result-card
+  - 363 · feat(ui-v2): HighlightedText and SearchResultCard from chatgpt-index
+  - 364 · docs(intake): record the chatgpt-index search dispositions; parity test keys SearchResultCard parts by path
   - 375 · merge: origin/development into feat/ui-v2-search-result-card
+  - 376 · chore(release): 0.0.24
