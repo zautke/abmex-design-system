@@ -163,3 +163,4 @@ Release 0.0.30 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
 Intake Wave 1 rows 1, 2 and 6 and Wave 2 row 4. Owner ruling 2026-12-21: where a donor overlaps an existing component, its functionality is built into that component as additive, optional functionality; defaults do not change. `MermaidDiagram` has no counterpart and is a new component behind its own subpath.
   - 446 · docs(changelog): open task for the renderer options
   - 447 · feat(ui-v2): CopyButton insecureFallback copies on plain-HTTP origins
+  - 448 · feat(ui-v2): opt-in CodeBlock and MarkdownRenderer options, and /light entries without a bundled highlighter

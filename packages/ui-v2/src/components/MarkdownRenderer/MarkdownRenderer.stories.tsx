@@ -1,4 +1,5 @@
 import preview from '@abmex/storybook/preview';
+import { MermaidDiagram } from '../MermaidDiagram/MermaidDiagram';
 import { MarkdownRenderer } from './MarkdownRenderer';
 
 const meta = preview.meta({
@@ -33,6 +34,11 @@ const meta = preview.meta({
     renderLink: { control: false },
     components: { control: false },
     allowedUrlSchemes: { control: false },
+    linkRel: { control: 'text' },
+    codeBlockProps: { control: 'object' },
+    fences: { control: false },
+    remarkPlugins: { control: false },
+    rehypePlugins: { control: false },
   },
 });
 
@@ -47,4 +53,18 @@ export const HostLinks = meta.story({
     renderLink: ({ href, children }) =>
       href?.startsWith('vfs:') ? <a href={href} onClick={(event) => event.preventDefault()} style={{ color: 'var(--primary)' }}>{children}</a> : null,
   },
+});
+
+const fences = { mermaid: MermaidDiagram };
+
+/** A `mermaid` fence drawn by MermaidDiagram; other languages stay a CodeBlock. */
+export const DiagramFence = meta.story({
+  args: { content: '```mermaid\nflowchart LR\n  Draft --> Review --> Merged\n```\n\n```sh\npnpm build\n```', fences },
+});
+
+const untrustedCode = { copyVisibility: 'always', wrap: false } as const;
+
+/** Text from others: links that pass no endorsement, and options for every code block. */
+export const UntrustedText = meta.story({
+  args: { content: 'See [the source](https://example.com).\n\n```sh\npnpm --filter @abmex/ui-v2 exec vitest run --reporter=verbose src/components/MarkdownRenderer\n```', linkRel: 'noopener noreferrer nofollow', codeBlockProps: untrustedCode },
 });
