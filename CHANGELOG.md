@@ -2,6 +2,10 @@
 
 Append-only, newest last. Format and rules: kb `protocols/release/protocol-org-wide-branch-and-version-policy-development-and-main` (effective 2026-12-19). History before that date lives in `packages/ui/CHANGELOG.md`.
 
+## Task: docs/ai-consumer-setup — `@abmex/ai/components` consumer setup that works under pnpm
+
+A fresh `pnpm add @abmex/ai` does not put `@abmex/ui-v2` or `@abmex/themes` in the top-level `node_modules`, so the README's `@source` and `@import` lines failed. The README now installs all three and was checked against the published 0.0.2.
+
 ## Task: chore/version-reslot-and-protocol-migration — one-time version re-slot and migration to the org git workflow SSoT
 
 One-time version re-slot, owner decision 2026-12-19: every npm version moves down one slot, `X.Y.Z` → `0.X.Y`, so old merge bumps (MINOR) become patches and the old promotion (MAJOR) becomes a minor release.
@@ -120,3 +124,4 @@ Release 0.0.26 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 425 · docs(changelog): open task fix/ui-v2-search-result-score-hidden
   - 426 · fix(ui-v2): SearchResultCard.Score hides its explanation with VisuallyHidden, not a Tailwind class
   - 427 · chore(release): 0.0.26
+  - 429 · docs(changelog): task header for docs/ai-consumer-setup
