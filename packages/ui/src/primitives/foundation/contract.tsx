@@ -7,9 +7,10 @@ import type { ButtonProps } from './Button';
 import type { IconButtonProps } from './IconButton';
 import type { BaseLayoutContainerProps } from './BaseLayoutContainer';
 import type { LayoutContainerProps } from '../../components/layout/LayoutContainer';
+import type { SidebarOptions, SidebarProps } from '../../components/sidebar/Sidebar';
 
 export type StateValue<T, S> = T | ((state: S) => T);
-export type PrimitiveName = 'Text' | 'Icon' | 'Button' | 'IconButton' | 'BaseLayoutContainer' | 'LayoutContainer';
+export type PrimitiveName = 'Text' | 'Icon' | 'Button' | 'IconButton' | 'BaseLayoutContainer' | 'LayoutContainer' | 'Sidebar';
 export interface PrimitiveState { unstyled: boolean }
 export interface PartAppearance<S, P extends string = 'root'> {
   unstyled?: boolean;
@@ -93,10 +94,11 @@ export interface ComponentDefaultOptions {
   IconButton: ComponentDefaultOptions['Button'];
   BaseLayoutContainer: { display?: 'block' | 'flex' | 'grid'; direction?: 'row' | 'column'; gap?: CSSProperties['gap']; overflow?: CSSProperties['overflow']; contain?: CSSProperties['contain'] };
   LayoutContainer: ComponentDefaultOptions['BaseLayoutContainer'];
+  Sidebar: SidebarOptions;
 }
 export interface ComponentPropMap {
   Text: TextProps; Icon: IconProps; Button: ButtonProps; IconButton: IconButtonProps;
-  BaseLayoutContainer: BaseLayoutContainerProps; LayoutContainer: LayoutContainerProps;
+  BaseLayoutContainer: BaseLayoutContainerProps; LayoutContainer: LayoutContainerProps; Sidebar: SidebarProps;
 }
 export type ComponentDefaults = { [K in PrimitiveName]?: Partial<ComponentPropMap[K]> };
 

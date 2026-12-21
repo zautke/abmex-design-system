@@ -20,6 +20,8 @@ One-time version re-slot, owner decision 2026-12-19: every npm version moves dow
 ## Task: feat/ai-components — phase E: the AI-domain components rebuilt in `@abmex/ai` on `@abmex/ui-v2` parts
 
 Every composed component of the `ABMEX/AI` Storybook group (chat, composer, conversations, settings, status) and its controller hooks, rebuilt in `packages/ai/src/components/` from `@abmex/ui-v2` parts and shipped as `@abmex/ai/components`. Components take data through props; they do not import the persistence code. `@abmex/ui` v1 is unchanged.
+
+Release 0.0.23 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, `@abmex/ui-v2` in lockstep; `@abmex/ai` 0.0.2 (new `@abmex/ai/components` entry: 32 AI-domain components and hooks on ui-v2 parts).
   - 324 · docs(changelog): task header for feat/ai-components (phase E)
   - 325 · feat(ai): @abmex/ai/components entry on ui-v2 parts, with ConnectionIndicator
   - 326 · chore(git): union-merge CHANGELOG.md so parallel sub-branches never conflict on it
@@ -61,3 +63,23 @@ Every composed component of the `ABMEX/AI` Storybook group (chat, composer, conv
   - 363 · feat(ai): role tokens instead of v1 alias classes, coverage test, AdapterProvider story title
   - 364 · docs(verification): regenerate tailwind matrix for the blink animation token
   - 365 · fix(storybook): scan packages/ai for Tailwind classes; document the consumer @source line
+  - 351 · merge: development 0.0.20 into feat/sidebar
+
+## Task: feat/sidebar — Sidebar compound with persisted state and a browser test (PR #30, supersedes #27, #21, #15)
+
+Release 0.0.21 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, `@abmex/ui-v2` in lockstep; `@abmex/ai` unchanged. Adds `Sidebar`, `usePersistentState`, the Sidebar demo, and a Sidebar case in `pnpm test:browser`.
+  - 352 · chore(release): 0.0.21
+  - 353 · feat(ui-v2): port usePersistentState from v1 so the hooks coverage test holds
+  - 354 · fix(ui): name a collapsed Sidebar item by reference when its label is not a string
+  - 355 · chore(release): drop sed backup files committed with 0.0.21
+
+## Task: docs/post-publish-records-0.0.19-0.0.20 — record the 0.0.19 and 0.0.20 publishes on development (folds PRs #40, #41)
+
+The post-publish routine opened #40 and #41 against `main`; under the org workflow `main` takes PRs only from `development`, so both records land here and the two PRs close.
+
+Release 0.0.22 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, `@abmex/ui-v2` in lockstep; `@abmex/ai` unchanged. Records only, no package change.
+  - 324 · docs(release): open task for post-publish records 0.0.19 and 0.0.20
+  - 325 · docs(continuity): record publishes 0.0.19 and 0.0.20 (from #40, #41)
+  - 359 · merge: development 0.0.21 into docs/post-publish-records-0.0.19-0.0.20
+  - 360 · chore(release): 0.0.22
+  - 404 · chore(release): 0.0.23
