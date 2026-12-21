@@ -175,3 +175,4 @@ Release 0.0.31 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 455 · fix(storybook): SearchResultCard stories get a density control; the controls gate names a story without a Controls tab
   - 456 · chore(release): storybook receipt for the final 0.0.31 sources
   - 457 · fix(storybook): the ThemeToggle controller story themes its own element, not the page (Codex P2)
+  - 458 · chore(release): storybook receipt after the ThemeToggle fix
