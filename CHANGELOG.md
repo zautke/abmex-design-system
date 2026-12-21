@@ -168,3 +168,4 @@ Release 0.0.31 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 448 · feat(release): storybook_release.py and the receipt gate in ci and publish
   - 449 · docs(governance): the Storybook step is mandatory before every release (owner ruling 2026-12-21)
   - 450 · chore(release): 0.0.31
+  - 451 · chore(release): storybook receipt for 0.0.31
