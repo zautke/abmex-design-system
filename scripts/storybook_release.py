@@ -13,8 +13,11 @@ deployment leaves the receipt stale and the check fails. Standard library only.
 import argparse
 import hashlib
 import json
+import os
+import shutil
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -104,6 +107,24 @@ def check(root):
     return 1
 
 
+def compose_up(root, context):
+    """Build and start the container. The image comes from a public registry, so a configured
+    credential helper that is not installed (Docker fails on it) is left out for this one call."""
+    home = Path(os.environ.get("DOCKER_CONFIG") or Path.home() / ".docker")
+    conf = json.loads((home / "config.json").read_text(encoding="utf-8")) if (home / "config.json").exists() else {}
+    store = conf.get("credsStore")
+    command = ["docker", "--context", context, "compose", "up", "-d", "--build"]
+    if not store or shutil.which(f"docker-credential-{store}"):
+        return subprocess.run(command, cwd=root / APP).returncode
+    with tempfile.TemporaryDirectory() as temporary:
+        for name in ("contexts", "cli-plugins", "buildx"):
+            if (home / name).exists():
+                os.symlink(home / name, Path(temporary) / name)
+        del conf["credsStore"]
+        (Path(temporary) / "config.json").write_text(json.dumps(conf), encoding="utf-8")
+        return subprocess.run(command, cwd=root / APP, env={**os.environ, "DOCKER_CONFIG": temporary}).returncode
+
+
 def deploy(root, context):
     changes = dirty(root)
     if changes:
@@ -112,7 +133,9 @@ def deploy(root, context):
     conf = env(root)
     url, context = conf["ABMEX_STORYBOOK_URL"], context or conf["ABMEX_STORYBOOK_DOCKER_CONTEXT"]
     want = fingerprint(root)
-    subprocess.run(["pnpm", "build-storybook"], cwd=root, check=True, shell=sys.platform == "win32")
+    if subprocess.run(["pnpm", "build-storybook"], cwd=root, shell=sys.platform == "win32").returncode:
+        print("FAIL the Storybook did not build; its error is above", file=sys.stderr)
+        return 1
     if dirty(root) or fingerprint(root) != want:
         print("FAIL the sources changed while the Storybook was building", file=sys.stderr)
         return 1
@@ -124,7 +147,9 @@ def deploy(root, context):
         "stories": sum(entry["type"] == "story" for entry in json.loads(index)["entries"].values()),
     }
     (root / STATIC / "storybook-release.json").write_text(json.dumps(stamp, indent=2) + "\n", encoding="utf-8")
-    subprocess.run(["docker", "--context", context, "compose", "up", "-d", "--build"], cwd=root / APP, check=True)
+    if compose_up(root, context):
+        print(f"FAIL docker compose on context {context}; its error is above. The live site was not verified.", file=sys.stderr)
+        return 1
     problem = "not checked"
     for _ in range(12):
         problem = live_problem(url, want, index)
