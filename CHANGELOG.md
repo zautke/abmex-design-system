@@ -152,5 +152,8 @@ Release 0.0.29 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
 ## Task: docs/intake-chatgpt-index-renderers — chatgpt-index added as a donor to the CodeBlock, MarkdownRenderer, CopyButton, MermaidDiagram and Markdown math intake rows
 
 Disposition pass, on the owner's direction (2026-12-21), over the renderers chatgpt-index still keeps natively after its search moved to `@abmex/ui-v2`. No new rows: each of its items already has one. The rows gain chatgpt-index as a donor and the features only it carries.
+
+Release 0.0.30 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, `@abmex/ui-v2` in lockstep; `@abmex/ai` unchanged. Docs only, no package change.
   - 442 · docs(changelog): open task for the chatgpt-index renderer intake pass
   - 443 · docs(intake): chatgpt-index as donor to the CodeBlock, MarkdownRenderer, CopyButton, MermaidDiagram and math rows
+  - 444 · chore(release): 0.0.30
