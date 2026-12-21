@@ -177,3 +177,4 @@ Release 0.0.30 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 443 · docs(intake): chatgpt-index as donor to the CodeBlock, MarkdownRenderer, CopyButton, MermaidDiagram and math rows
   - 444 · chore(release): 0.0.30
   - 459 · chore(release): 0.0.31
+  - 460 · fix(storybook): SearchResultCard stories get a density control; the controls gate names a story without a Controls tab

@@ -61,9 +61,9 @@ const MODES = [
 // a SearchComboBox whose inline result list renders each ListBox.Item as a SearchResultCard,
 // with the ts_headline snippet in a HighlightedText. A card holds no control, so it can be
 // an option's content; the option's isFocused becomes the card's highlighted.
-function SearchPanel({ onAction }: { onAction?: (key: unknown) => void }) {
+function SearchPanel({ onAction, initialDensity = 'compact' }: { onAction?: (key: unknown) => void; initialDensity?: SearchResultCardDensity }) {
   const [mode, setMode] = useState('hybrid');
-  const [density, setDensity] = useState<SearchResultCardDensity>('compact');
+  const [density, setDensity] = useState<SearchResultCardDensity>(initialDensity);
   const [query, setQuery] = useState('search');
   const { items, loading } = useFakeSearch(query);
   return (
@@ -112,14 +112,15 @@ function SearchPanel({ onAction }: { onAction?: (key: unknown) => void }) {
 
 /** The donor's composition: a search-mode row, then SearchComboBox with a SearchResultCard per ListBox.Item and the matches marked by HighlightedText. */
 export const InSearchComboBox = meta.story({
-  parameters: { controls: { disable: true }, longSnippet: 'a whole search panel: mode row, combobox and result cards' },
-  render: () => <SearchPanel onAction={fn()} />,
+  args: { density: 'compact' },
+  parameters: { longSnippet: 'a whole search panel: mode row, combobox and result cards' },
+  render: ({ density = 'compact' }) => <SearchPanel key={density} initialDensity={density} onAction={fn()} />,
 });
 
 /** A materially different composition: a static results page of verbose cards, each marker coloured by its source with a token. */
 export const ResultsPage = meta.story({
-  parameters: { controls: { disable: true } },
-  render: () => (
+  args: { density: 'verbose' },
+  render: ({ density = 'verbose' }) => (
     <ol className="m-0 flex max-w-xl list-none flex-col p-0" aria-label="Results">
       {[
         { marker: 'bg-primary', result: sample },
@@ -127,7 +128,7 @@ export const ResultsPage = meta.story({
         { marker: 'bg-warning', result: { ...sample, title: 'Docker on a remote host', headline: 'Use an ssh context, never a local engine.', author: 'Tool', score: '0.52', explanation: 'Cosine similarity 0.523' } },
       ].map(({ marker, result }) => (
         <li key={result.title}>
-          <SampleCard result={result} density="verbose" markerClass={marker} />
+          <SampleCard result={result} density={density} markerClass={marker} />
         </li>
       ))}
     </ol>
