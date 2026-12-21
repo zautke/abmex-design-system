@@ -6,6 +6,8 @@ Append-only, newest last. Format and rules: kb `protocols/release/protocol-org-w
 
 A fresh `pnpm add @abmex/ai` does not put `@abmex/ui-v2` or `@abmex/themes` in the top-level `node_modules`, so the README's `@source` and `@import` lines failed. The README now installs all three and was checked against the published 0.0.2.
 
+Release 0.0.27 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, `@abmex/ui-v2` in lockstep, no code change; `@abmex/ai` 0.0.3 (README only).
+
 ## Task: chore/version-reslot-and-protocol-migration — one-time version re-slot and migration to the org git workflow SSoT
 
 One-time version re-slot, owner decision 2026-12-19: every npm version moves down one slot, `X.Y.Z` → `0.X.Y`, so old merge bumps (MINOR) become patches and the old promotion (MAJOR) becomes a minor release.
@@ -127,3 +129,4 @@ Release 0.0.26 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 429 · docs(changelog): task header for docs/ai-consumer-setup
   - 430 · docs(ai): install @abmex/ui-v2 and @abmex/themes alongside @abmex/ai
   - 431 · docs(ai): consumer CSS that works without @abmex/ui, and the pnpm release-age exemption
+  - 432 · chore(release): 0.0.27
