@@ -163,3 +163,4 @@ Release 0.0.30 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
 Owner directive 2026-12-21: packages were published repeatedly while the served Storybook stayed behind. Every exported component of `@abmex/ui` and `@abmex/ai` now needs a story (`@abmex/ui-v2` already had the check), and a release needs a receipt that proves the Storybook built from the same sources is live.
   - 446 · docs(changelog): open task feat/storybook-release-gate
   - 447 · feat(storybook): stories for Sidebar, IconLabel and the uncovered v1 hooks; coverage read from real exports
+  - 448 · feat(release): storybook_release.py and the receipt gate in ci and publish
