@@ -135,3 +135,4 @@ Release 0.0.26 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
 
 The theme normalization plan, the pinned Tailwind 4.3.0 default-theme reference, and the theme property audit and inventory existed only on `dirty/20261220T0232-continuity-catchup-version-edits`. They move into `docs/continuity/` unchanged (their links are relative to it); the rest of that branch is superseded and the branch is removed (owner decision 2026-12-21).
   - 434 · docs(continuity): open task to keep the theme research from the parked dirty branch
+  - 435 · docs(continuity): add the 2026-10-22 theme normalization plan, Tailwind 4.3 reference and theme property audit
