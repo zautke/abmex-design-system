@@ -130,3 +130,8 @@ Release 0.0.26 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 430 · docs(ai): install @abmex/ui-v2 and @abmex/themes alongside @abmex/ai
   - 431 · docs(ai): consumer CSS that works without @abmex/ui, and the pnpm release-age exemption
   - 432 · chore(release): 0.0.27
+
+## Task: docs/theme-research-from-dirty — keep the 2026-10-22 theme research from a parked dirty branch
+
+The theme normalization plan, the pinned Tailwind 4.3.0 default-theme reference, and the theme property audit and inventory existed only on `dirty/20261220T0232-continuity-catchup-version-edits`. They move into `docs/continuity/` unchanged (their links are relative to it); the rest of that branch is superseded and the branch is removed (owner decision 2026-12-21).
+  - 434 · docs(continuity): open task to keep the theme research from the parked dirty branch
