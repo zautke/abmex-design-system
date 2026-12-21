@@ -34,7 +34,7 @@ export function RemoveButton(input: RemoveButtonProps) {
       {...props}
       className={(state) => cn('abmex-RemoveButton', !unstyled && 'size-6 rounded-full p-0 text-fg-muted hover:text-fg', typeof className === 'function' ? className(state) : className)}
     >
-      <XGlyph className="size-3" strokeWidth={2.5} unstyled={unstyled} />
+      <XGlyph className={cn(!unstyled && 'size-3')} strokeWidth={2.5} unstyled={unstyled} />
     </Button>
   );
 }

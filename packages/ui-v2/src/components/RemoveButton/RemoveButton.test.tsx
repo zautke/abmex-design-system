@@ -22,6 +22,12 @@ describe('RemoveButton (compound on Button)', () => {
     expect(onPress).toHaveBeenCalledTimes(1);
   });
 
+  it('unstyled also drops the glyph size', () => {
+    render(<RemoveButton label="Remove file" unstyled />);
+    const svg = screen.getByRole('button', { name: 'Remove file' }).querySelector('svg')!;
+    expect(svg.getAttribute('class') ?? '').not.toMatch(/size-/);
+  });
+
   it('a caller class wins the default size; isDisabled blocks the press; unstyled drops the defaults', async () => {
     const user = userEvent.setup();
     const onPress = vi.fn();

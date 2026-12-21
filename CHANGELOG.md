@@ -166,3 +166,4 @@ Release 0.0.29 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 440 · chore(release): 0.0.29
   - 452 · chore(release): 0.0.30
   - 453 · fix: SecretField passes unstyled to its toggle; segmented fields keep an explicit ariaLabel
+  - 454 · fix(ui-v2): RemoveButton drops its glyph size under unstyled
