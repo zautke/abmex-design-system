@@ -42,3 +42,18 @@ Owner directive 2026-12-21: chatgpt-index's generic search UI moves into `@abmex
   - 362 · docs(changelog): open task feat/ui-v2-search-result-card
   - 363 · feat(ui-v2): HighlightedText and SearchResultCard from chatgpt-index
   - 364 · docs(intake): record the chatgpt-index search dispositions; parity test keys SearchResultCard parts by path
+## Task: feat/ui-v2-form-section — FormSection in @abmex/ui-v2; Braisenly form controls mapped to ui-v2 (retargets PR #32)
+
+Owner decision 2026-12-20: the Braisenly form controls land in `@abmex/ui-v2`, not in frozen v1 `@abmex/ui`, so the governance baseline does not grow. ui-v2 already covers eight of the nine donor controls; this task adds the missing one, `FormSection`, and records the donor-to-ui-v2 mapping in `INTAKE.md`.
+
+Release 0.0.23 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, `@abmex/ui-v2` in lockstep; `@abmex/ai` unchanged. Adds `FormSection` to `@abmex/ui-v2` (entry `@abmex/ui-v2/FormSection`). PR #32 closed unmerged, kept as tag `archive/2026-12-20/feat-intake-form-components`.
+  - 324 · feat(ui-v2): open task for FormSection and the Braisenly form-control mapping
+  - 325 · feat(ui-v2): FormSection, a titled fieldset compound for form groups
+  - 359 · Merge remote-tracking branch 'origin/development' into feat/ui-v2-form-section
+  - 360 · feat(ui-v2): FormSection part stories and docgen; map Braisenly form controls to ui-v2 in INTAKE
+  - 366 · Merge remote-tracking branch 'origin/development' into feat/ui-v2-form-section
+  - 367 · chore(release): 0.0.23
+  - 368 · fix(ui-v2): FormSection disables RAC controls through their contexts and keeps an explicit Description id
+  - 369 · test(ui-v2): tailwind coverage skips context-only RAC imports when finding a use site
+  - 370 · fix(ui-v2): FormSection keeps fields mounted when disabled toggles and keeps symbol default slots
+  - 375 · merge: origin/development into feat/ui-v2-search-result-card

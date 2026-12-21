@@ -21,6 +21,8 @@ const ROLE: Record<string, string> = {
   Description: 'Text', ErrorMessage: 'Text', Title: 'Heading', Start: 'DateInput', End: 'DateInput',
   // A toast's title is RAC's Text in the `title` slot, not a Heading.
   'Toast.Title': 'Text',
+  // A form section's title is the fieldset's native <legend>, not a RAC Heading.
+  'FormSection.Title': '',
   // SearchComboBox names its parts by role: the field, the live status line, the result list.
   'SearchComboBox.Field': 'SearchField', 'SearchComboBox.Status': 'Text', 'SearchComboBox.List': 'ListBox',
 };
@@ -41,6 +43,10 @@ const NOT_RAC: Record<string, string> = {
   'SearchResultCard.Snippet': 'an ABMEX <p>',
   'SearchResultCard.Meta': 'an ABMEX <dl>',
   'SearchResultCard.MetaItem': 'an ABMEX <dt> and <dd> pair',
+  // FormSection is a native <fieldset>; RAC has no fieldset, legend or section layout.
+  'FormSection.Title': 'the native <legend> of a <fieldset>; RAC has no fieldset',
+  'FormSection.Content': 'a layout <div> inside a <fieldset>; RAC has no fieldset',
+  'FormSection.Actions': 'a layout <div> inside a <fieldset>; RAC has no fieldset',
 };
 /** Roots that live under src/experimental and are not in the package root. */
 const EXPERIMENTAL = new Set(['Toast']);
@@ -56,7 +62,7 @@ function pairs(rootExports: Record<string, unknown>, map: Record<string, Record<
     for (const [label, path] of Object.entries(labels)) {
       const rac = NOT_RAC[path] ? undefined : racName(label, path);
       if (rac) out.push({ ui: `${EXPERIMENTAL.has(folder) ? folder : 'UI'}.${path}`, rac });
-      else if (!NOT_RAC[label] && !NOT_RAC[path]) problems.push(`${path}: label ${label} names no RAC component and no reason`);
+      else if (!(NOT_RAC[path] ?? NOT_RAC[label])) problems.push(`${path}: label ${label} names no RAC component and no reason`);
     }
   }
   return { out, problems };
