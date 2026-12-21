@@ -92,7 +92,9 @@ export function findUse(files: Source[], variants: string[]): string | null {
   }
   return null;
 }
-const filesFor = (module: string) => sources.filter((s) => s.lines.some((l) => l.includes(`from 'react-aria-components/${module}'`)));
+/** An import of RAC contexts only (FormSection hands `isDisabled` through them) does not render the component. */
+const contextsOnly = (line: string) => /^import \{([^}]*)\}/.exec(line)?.[1]!.split(',').map((n) => n.trim()).filter(Boolean).every((n) => /Context$/.test(n)) ?? false;
+const filesFor = (module: string) => sources.filter((s) => s.lines.some((l) => l.includes(`from 'react-aria-components/${module}'`) && !contextsOnly(l)));
 function storyId(file: string): string {
   const dir = dirname(resolve(ROOT, file));
   const story = readdirSync(dir).find((f) => f.endsWith('.stories.tsx'));

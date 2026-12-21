@@ -15,6 +15,7 @@
   "DateRangePicker": { "Label": "DateRangePicker.Label", "Group": "DateRangePicker.Group", "Start": "DateRangePicker.Start", "End": "DateRangePicker.End", "Button": "DateRangePicker.Button", "Popover": "DateRangePicker.Popover", "Dialog": "DateRangePicker.Dialog", "RangeCalendar": "DateRangePicker.RangeCalendar", "Description": "DateRangePicker.Description", "FieldError": "DateRangePicker.FieldError" },
   "Dialog": { "DialogTrigger": "DialogTrigger", "Title": "Dialog.Title", "Description": "Dialog.Description", "Close": "Dialog.Close" },
   "Disclosure": { "Heading": "Disclosure.Heading", "Trigger": "Disclosure.Trigger", "Indicator": "Disclosure.Indicator", "DisclosurePanel": "Disclosure.Panel" },
+  "FormSection": { "Title": "FormSection.Title", "Description": "FormSection.Description", "Content": "FormSection.Content", "Actions": "FormSection.Actions" },
   "GridList": { "GridListItem": "GridList.Item", "GridListSection": "GridList.Section", "GridListHeader": "GridList.Header", "GridListLoadMoreItem": "GridList.LoadMoreItem", "DropIndicator": "GridList.DropIndicator" },
   "ListBox": { "ListBoxItem": "ListBox.Item", "ListBoxSection": "ListBox.Section", "ListBoxLoadMoreItem": "ListBox.LoadMoreItem", "DropIndicator": "ListBox.DropIndicator" },
   "Menu": { "MenuTrigger": "MenuTrigger", "SubmenuTrigger": "SubmenuTrigger", "MenuItem": "Menu.Item", "MenuSection": "Menu.Section", "MenuLoadMoreItem": "Menu.LoadMoreItem" },
