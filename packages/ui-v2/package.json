@@ -1,6 +1,6 @@
 {
   "name": "@abmex/ui-v2",
-  "version": "0.0.30+448",
+  "version": "0.0.30+449",
   "description": "ABMEX components on React Aria Components, Base Component Contract 1.0. Replaces @abmex/ui at cutover.",
   "type": "module",
   "private": false,
@@ -34,8 +34,14 @@
     "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {
+    "mermaid": "^11.16.0 || ^13.0.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
+  },
+  "peerDependenciesMeta": {
+    "mermaid": {
+      "optional": true
+    }
   },
   "dependencies": {
     "@abmex/themes": "workspace:^",
@@ -58,6 +64,7 @@
     "@types/react-dom": "19.2.3",
     "@types/react-syntax-highlighter": "15.5.13",
     "axe-core": "4.14.1",
+    "mermaid": "13.0.0",
     "react": "19.2.6",
     "react-dom": "19.2.6",
     "react-stately": "3.52.0",
