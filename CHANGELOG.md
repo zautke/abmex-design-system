@@ -198,3 +198,4 @@ Release 0.0.31 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 457 · fix(storybook): the ThemeToggle controller story themes its own element, not the page (Codex P2)
   - 458 · chore(release): storybook receipt after the ThemeToggle fix
   - 475 · chore(release): 0.0.32
+  - 476 · chore(release): storybook receipt for 0.0.32
