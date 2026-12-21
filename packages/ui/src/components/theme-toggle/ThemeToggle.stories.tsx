@@ -2,7 +2,7 @@ import { useState } from 'react';
 import preview from '@abmex/storybook/preview';
 import { expect, fn, waitFor } from 'storybook/test';
 import { useThemeController } from './controller';
-import { ThemeToggle } from './ThemeToggle';
+import { ThemeToggle, type ThemeToggleProps } from './ThemeToggle';
 
 const meta = preview.meta({
   title: 'ABMEX/UI/ThemeToggle',
@@ -31,16 +31,26 @@ export const Interactive = meta.story({
   },
 });
 
-// `useThemeController` owns the mode and writes it on the document. This story writes a demo attribute,
-// so the Storybook toolbar keeps control of the real `data-mode`.
+function ControlledToggle({ target, ...args }: ThemeToggleProps & { target: HTMLElement }) {
+  const { resolved, isTransitioning, toggle } = useThemeController({ target, initial: 'dark' });
+  return <ThemeToggle {...args} theme={resolved} isTransitioning={isTransitioning} onToggle={toggle} />;
+}
+
+// `useThemeController` owns the mode and writes it on its target: the document by default, here a
+// local element, so the story never fights the Storybook toolbar.
 export const WithController = meta.story({
   render: args => {
-    const { resolved, isTransitioning, toggle } = useThemeController({ attribute: 'data-demo-mode', initial: 'dark' });
-    return <ThemeToggle {...args} theme={resolved} isTransitioning={isTransitioning} onToggle={toggle} />;
+    const [target, setTarget] = useState<HTMLElement | null>(null);
+    return (
+      <div ref={setTarget} data-testid="theme-scope" className="inline-block bg-bg p-4">
+        {target && <ControlledToggle {...args} target={target} />}
+      </div>
+    );
   },
   play: async ({ canvas, userEvent }) => {
-    await waitFor(() => expect(document.documentElement).toHaveAttribute('data-demo-mode', 'dark'));
-    await userEvent.click(canvas.getByRole('button'));
-    await waitFor(() => expect(document.documentElement).toHaveAttribute('data-demo-mode', 'light'));
+    const scope = canvas.getByTestId('theme-scope');
+    await waitFor(() => expect(scope).toHaveAttribute('data-mode', 'dark'));
+    await userEvent.click(await canvas.findByRole('button'));
+    await waitFor(() => expect(scope).toHaveAttribute('data-mode', 'light'));
   },
 });
