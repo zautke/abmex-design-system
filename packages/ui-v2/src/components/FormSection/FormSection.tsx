@@ -90,17 +90,26 @@ const FIELD_CONTEXTS = [
   SearchFieldContext, SelectContext, SliderContext, SwitchContext, TextFieldContext, TimeFieldContext, ToggleButtonContext, ToggleButtonGroupContext,
 ] as unknown as Context<unknown>[];
 
-type Slotted = { slots?: Record<string, object> } & Record<string, unknown>;
+type Slotted = { slots?: Record<PropertyKey, object> } & Record<string, unknown>;
 function disable(outer: unknown): object {
   const value = (outer ?? {}) as Slotted;
-  if (value.slots) return { ...value, slots: Object.fromEntries(Object.entries(value.slots).map(([slot, props]) => [slot, { ...props, isDisabled: true }])) };
-  return { ...value, isDisabled: true };
+  if (!value.slots) return { ...value, isDisabled: true };
+  // Reflect.ownKeys keeps RAC's DEFAULT_SLOT, a symbol that Object.entries drops.
+  const slots: Record<PropertyKey, object> = {};
+  for (const slot of Reflect.ownKeys(value.slots)) slots[slot] = { ...value.slots[slot], isDisabled: true };
+  return { ...value, slots };
 }
 
-/** Rendered only while the section is disabled, so its hooks always run in the same order. */
-function DisabledFields({ children }: { children: ReactNode }) {
+/**
+ * Always rendered, so toggling `disabled` updates context values and never remounts the fields (their typed
+ * state survives). Enabled, it re-provides each outer value unchanged.
+ */
+function FieldContexts({ disabled, children }: { disabled: boolean | undefined; children: ReactNode }) {
   // FIELD_CONTEXTS is a constant list, so these useContext calls keep their order.
-  const values = FIELD_CONTEXTS.map((context) => [context, disable(useContext(context))] as [Context<unknown>, object]);
+  const values = FIELD_CONTEXTS.map((context) => {
+    const outer = useContext(context);
+    return [context, disabled ? disable(outer) : outer] as [Context<unknown>, unknown];
+  });
   return <Provider values={values as never}>{children}</Provider>;
 }
 
@@ -120,7 +129,7 @@ function Root(input: FormSectionProps) {
         data-disabled={disabled || undefined}
         className={mergeClassName(className, unstyled, 'abmex-FormSection', styles.root())}
       >
-        {disabled ? <DisabledFields>{children}</DisabledFields> : children}
+        <FieldContexts disabled={disabled}>{children}</FieldContexts>
       </fieldset>
     </Scope>
   );

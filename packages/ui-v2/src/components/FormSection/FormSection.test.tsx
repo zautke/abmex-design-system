@@ -1,7 +1,10 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
-import { createRef } from 'react';
+import { createRef, useState } from 'react';
+import { userEvent } from '@testing-library/user-event';
+import { DEFAULT_SLOT } from 'react-aria-components/slots';
+import { SliderContext } from 'react-aria-components/Slider';
 import { expectAnatomy } from '../../contract/__tests__/anatomy';
 import { ORPHAN_PART } from '../../contract/contract';
 import { Slider } from '../Slider/Slider';
@@ -64,6 +67,33 @@ describe('FormSection (structural compound, native fieldset)', () => {
   it('an enabled section hands nothing to RAC controls', () => {
     render(<FormSection><FormSection.Content><Slider aria-label="Level" defaultValue={30}><Slider.Track><Slider.Thumb /></Slider.Track></Slider></FormSection.Content></FormSection>);
     expect((screen.getByRole('slider', { name: 'Level' }) as HTMLInputElement).disabled).toBe(false);
+  });
+
+  it('toggling disabled keeps the fields mounted, so typed input survives', async () => {
+    function Toggle() {
+      const [off, setOff] = useState(false);
+      return (
+        <>
+          <button type="button" onClick={() => setOff((v) => !v)}>toggle</button>
+          <FormSection disabled={off}><FormSection.Content><TextField defaultValue=""><TextField.Label>Name</TextField.Label><TextField.Input /></TextField></FormSection.Content></FormSection>
+        </>
+      );
+    }
+    render(<Toggle />);
+    await userEvent.type(screen.getByRole('textbox', { name: 'Name' }), 'Ada');
+    await userEvent.click(screen.getByRole('button', { name: 'toggle' }));
+    expect((screen.getByRole('textbox', { name: 'Name' }) as HTMLInputElement).value).toBe('Ada');
+    await userEvent.click(screen.getByRole('button', { name: 'toggle' }));
+    expect((screen.getByRole('textbox', { name: 'Name' }) as HTMLInputElement).value).toBe('Ada');
+  });
+
+  it('keeps an outer provider\'s symbol DEFAULT_SLOT when disabling', () => {
+    render(
+      <SliderContext.Provider value={{ slots: { [DEFAULT_SLOT]: {} } }}>
+        <FormSection disabled><FormSection.Content><Slider aria-label="Level" defaultValue={30}><Slider.Track><Slider.Thumb /></Slider.Track></Slider></FormSection.Content></FormSection>
+      </SliderContext.Provider>,
+    );
+    expect((screen.getByRole('slider', { name: 'Level' }) as HTMLInputElement).disabled).toBe(true);
   });
 
   it('keeps an explicit Description id and points aria-describedby at it', () => {
