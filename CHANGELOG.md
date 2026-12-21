@@ -144,3 +144,4 @@ Release 0.0.28 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
 
 The post-publish routine opened one record PR per publish against `main`, which takes PRs only from `development`; the four records land here and the four PRs close.
   - 438 · docs(release): open task for post-publish records 0.0.25 to 0.0.28
+  - 439 · docs(continuity): record publishes 0.0.25 to 0.0.28 (from #50, #52, #56, #58)
