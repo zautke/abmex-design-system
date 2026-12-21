@@ -2,7 +2,7 @@
 
 ## 2026-12-21
 
-- publish 0.0.25+423 success https://github.com/zautke/abmex-design-system/actions/runs/50794662483 — registry FAIL: `@abmex/themes@0.0.25` not found on npm (themes latest=0.0.20, E404); `@abmex/ui@0.0.25` ok, dist-tag latest=0.0.25, provenance slsa.dev/provenance/v1 ok. All workflow steps success (incl. "Publish to npm (OIDC)"). Note: version carries `+423` build metadata on a trunk release (npm strips it).
+- publish 0.0.25+423 success https://github.com/zautke/abmex-design-system/actions/runs/50794662483 — registry ok (`@abmex/ui@0.0.25` published 11:58:39Z, `@abmex/themes@0.0.25` published 12:00:29Z; provenance slsa.dev/provenance/v1 ok). An earlier themes E404 was a premature one-shot check, not a publish failure. Note: version carries `+423` build metadata on a trunk release (npm strips it).
 
 ## 2026-10-21 — donor extraction and base contract
 
