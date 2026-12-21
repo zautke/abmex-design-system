@@ -35,6 +35,7 @@ export * from './components/FieldError';
 export * from './components/FileTrigger';
 export * from './components/Focusable';
 export * from './components/Form';
+export * from './components/FormSection';
 export * from './components/GridList';
 export * from './components/Group';
 export * from './components/Header';

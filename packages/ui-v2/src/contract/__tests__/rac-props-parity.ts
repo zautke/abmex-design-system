@@ -254,6 +254,7 @@ export type Pairs = [
   Same<Gaps<typeof RAC.Heading, typeof UI.Disclosure.Heading>>,
   Same<Gaps<typeof RAC.Button, typeof UI.Disclosure.Trigger>>,
   Same<Gaps<typeof RAC.DisclosurePanel, typeof UI.Disclosure.Panel>>,
+  Same<Gaps<typeof RAC.Text, typeof UI.FormSection.Description>>,
   Same<Gaps<typeof RAC.GridListItem, typeof UI.GridList.Item>>,
   Same<Gaps<typeof RAC.GridListSection, typeof UI.GridList.Section>>,
   Same<Gaps<typeof RAC.GridListHeader, typeof UI.GridList.Header>>,

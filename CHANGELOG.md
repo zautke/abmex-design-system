@@ -21,7 +21,7 @@ One-time version re-slot, owner decision 2026-12-19: every npm version moves dow
 
 Every composed component of the `ABMEX/AI` Storybook group (chat, composer, conversations, settings, status) and its controller hooks, rebuilt in `packages/ai/src/components/` from `@abmex/ui-v2` parts and shipped as `@abmex/ai/components`. Components take data through props; they do not import the persistence code. `@abmex/ui` v1 is unchanged.
 
-Release 0.0.23 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, `@abmex/ui-v2` in lockstep; `@abmex/ai` 0.0.2 (new `@abmex/ai/components` entry: 32 AI-domain components and hooks on ui-v2 parts).
+Release 0.0.24 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, `@abmex/ui-v2` in lockstep; `@abmex/ai` 0.0.2 (new `@abmex/ai/components` entry: 32 AI-domain components and hooks on ui-v2 parts).
   - 324 · docs(changelog): task header for feat/ai-components (phase E)
   - 325 · feat(ai): @abmex/ai/components entry on ui-v2 parts, with ConnectionIndicator
   - 326 · chore(git): union-merge CHANGELOG.md so parallel sub-branches never conflict on it
@@ -83,3 +83,18 @@ Release 0.0.22 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 359 · merge: development 0.0.21 into docs/post-publish-records-0.0.19-0.0.20
   - 360 · chore(release): 0.0.22
   - 404 · chore(release): 0.0.23
+## Task: feat/ui-v2-form-section — FormSection in @abmex/ui-v2; Braisenly form controls mapped to ui-v2 (retargets PR #32)
+
+Owner decision 2026-12-20: the Braisenly form controls land in `@abmex/ui-v2`, not in frozen v1 `@abmex/ui`, so the governance baseline does not grow. ui-v2 already covers eight of the nine donor controls; this task adds the missing one, `FormSection`, and records the donor-to-ui-v2 mapping in `INTAKE.md`.
+
+Release 0.0.23 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, `@abmex/ui-v2` in lockstep; `@abmex/ai` unchanged. Adds `FormSection` to `@abmex/ui-v2` (entry `@abmex/ui-v2/FormSection`). PR #32 closed unmerged, kept as tag `archive/2026-12-20/feat-intake-form-components`.
+  - 324 · feat(ui-v2): open task for FormSection and the Braisenly form-control mapping
+  - 325 · feat(ui-v2): FormSection, a titled fieldset compound for form groups
+  - 359 · Merge remote-tracking branch 'origin/development' into feat/ui-v2-form-section
+  - 360 · feat(ui-v2): FormSection part stories and docgen; map Braisenly form controls to ui-v2 in INTAKE
+  - 366 · Merge remote-tracking branch 'origin/development' into feat/ui-v2-form-section
+  - 367 · chore(release): 0.0.23
+  - 368 · fix(ui-v2): FormSection disables RAC controls through their contexts and keeps an explicit Description id
+  - 369 · test(ui-v2): tailwind coverage skips context-only RAC imports when finding a use site
+  - 370 · fix(ui-v2): FormSection keeps fields mounted when disabled toggles and keeps symbol default slots
+  - 415 · chore(release): 0.0.24
