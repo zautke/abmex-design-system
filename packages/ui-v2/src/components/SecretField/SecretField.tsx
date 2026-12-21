@@ -46,7 +46,7 @@ export function SecretField(input: SecretFieldProps) {
       className={(state) => cn('abmex-SecretField', !unstyled && 'w-full', typeof className === 'function' ? className(state) : className)}
     >
       <TextField.Label>{label}</TextField.Label>
-      <div className="relative">
+      <div className={cn(!unstyled && 'relative')}>
         <TextField.Input
           type={revealed ? 'text' : 'password'}
           {...(placeholder ? { placeholder } : {})}
@@ -55,6 +55,7 @@ export function SecretField(input: SecretFieldProps) {
           className={cn(!unstyled && 'pr-9 font-mono')}
         />
         <Button
+          unstyled={unstyled}
           variant="ghost"
           size="sm"
           isDisabled={props.isDisabled ?? false}
@@ -63,9 +64,9 @@ export function SecretField(input: SecretFieldProps) {
             setInner(!revealed);
             onRevealChange?.(!revealed);
           }}
-          className="absolute inset-y-0 right-0 h-full w-8 px-0"
+          className={cn(!unstyled && 'absolute inset-y-0 right-0 h-full w-8 px-0')}
         >
-          {revealed ? <EyeOffGlyph className="size-3" /> : <EyeGlyph className="size-3" />}
+          {revealed ? <EyeOffGlyph unstyled={unstyled} className={cn(!unstyled && 'size-3')} /> : <EyeGlyph unstyled={unstyled} className={cn(!unstyled && 'size-3')} />}
         </Button>
       </div>
       {description ? <TextField.Description>{description}</TextField.Description> : null}

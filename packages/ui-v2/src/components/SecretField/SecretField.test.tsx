@@ -44,6 +44,15 @@ describe('SecretField (compound on TextField)', () => {
     expect((screen.getByLabelText('Key') as HTMLInputElement).type).toBe('password');
   });
 
+  it('unstyled reaches the reveal toggle and its glyph, and drops the internal layout classes', () => {
+    render(<SecretField label="Key" unstyled />);
+    const toggle = screen.getByRole('button', { name: 'Show Key' });
+    expect(toggle.className).not.toMatch(/absolute|inset-y-0|w-8/);
+    expect(toggle.className).not.toMatch(/\bh-\d|\bpx-|bg-/);
+    expect(toggle.querySelector('svg')!.getAttribute('class') ?? '').not.toMatch(/size-/);
+    expect(toggle.parentElement!.className).not.toMatch(/relative/);
+  });
+
   it('is a TextField: value and onChange, onBlur and isDisabled pass through', async () => {
     const user = userEvent.setup();
     const onBlur = vi.fn();

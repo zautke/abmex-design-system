@@ -165,3 +165,4 @@ Release 0.0.29 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 439 · docs(continuity): record publishes 0.0.25 to 0.0.28 (from #50, #52, #56, #58)
   - 440 · chore(release): 0.0.29
   - 452 · chore(release): 0.0.30
+  - 453 · fix: SecretField passes unstyled to its toggle; segmented fields keep an explicit ariaLabel

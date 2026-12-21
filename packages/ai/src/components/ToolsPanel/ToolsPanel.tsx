@@ -303,7 +303,7 @@ function FieldControl({ field, labelId }: { field: SettingsFieldSpec; labelId?: 
           value={field.value}
           onChange={(next) => field.onChange(next)}
           label={nameOf(field)}
-          labelledBy={labelId}
+          labelledBy={field.ariaLabel ? undefined : labelId}
           disabled={field.disabled ?? false}
         />
       );
