@@ -280,3 +280,8 @@ Release 0.0.37 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 528 · chore(release): 0.0.37
   - 529 · chore(release): storybook receipt for 0.0.37
   - 535 · merge: origin/development (0.0.36) into fix/code-string-theme-token
+
+## Task: feat/lab-card-stack — `CardStack` lab component, standalone `Card`, motion tokens
+
+Lab experiment in `packages/ui-v2/src/lab/` (Storybook only, not exported, not published; owner ruling 2026-12-22): an N-card 3D stack with carousel controls, autoplay and a multi-track Web Animations API transition, plus a motion control panel. Adds the standalone `Card` component and named motion tokens (durations, easings) to `@abmex/themes`. Tailwind 4.3.0 to 4.3.5.
+  - 539 · docs(changelog): open task feat/lab-card-stack
