@@ -17,7 +17,6 @@ const AI_NAMES = [
 
 // Exports shown inside another name's story, with the name whose story shows them.
 const SHOWN_IN: Record<string, string> = {
-  CornerRemoveButton: 'AttachmentStrip',
   useRuntimeAdapters: 'AdapterProvider',
   useRuntimeAdaptersOptional: 'AdapterProvider',
 };

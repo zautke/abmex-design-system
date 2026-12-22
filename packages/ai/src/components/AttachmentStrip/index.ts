@@ -1,2 +1,2 @@
-export { AttachmentStrip, CornerRemoveButton, imageFilesFromDataTransfer } from './AttachmentStrip';
-export type { AttachmentStripProps, ComposerAttachment, CornerRemoveButtonProps } from './AttachmentStrip';
+export { AttachmentStrip, imageFilesFromDataTransfer } from './AttachmentStrip';
+export type { AttachmentStripProps, ComposerAttachment } from './AttachmentStrip';

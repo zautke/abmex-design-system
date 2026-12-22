@@ -14,6 +14,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { LiHTMLAttributes, Ref } from 'react';
 import { Button } from '@abmex/ui-v2/Button';
+import { MessageSquareGlyph, MoreVerticalGlyph, PencilGlyph, TrashGlyph } from '@abmex/ui-v2/Glyph';
 import { Input } from '@abmex/ui-v2/Input';
 import { Menu, MenuTrigger } from '@abmex/ui-v2/Menu';
 import { Popover } from '@abmex/ui-v2/Popover';
@@ -38,45 +39,6 @@ export interface ConversationListItemProps extends Omit<LiHTMLAttributes<HTMLLIE
    */
   className?: string;
   ref?: Ref<HTMLLIElement>;
-}
-
-const ICON = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true } as const;
-
-function MessageSquare({ className }: { className?: string }) {
-  return (
-    <svg {...ICON} className={cn('size-3.5 shrink-0', className)}>
-      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-    </svg>
-  );
-}
-
-function MoreVertical() {
-  return (
-    <svg {...ICON} className="size-4">
-      <circle cx="12" cy="12" r="1" />
-      <circle cx="12" cy="5" r="1" />
-      <circle cx="12" cy="19" r="1" />
-    </svg>
-  );
-}
-
-function Pencil() {
-  return (
-    <svg {...ICON} className="size-3.5">
-      <path d="M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z" />
-      <path d="m15 5 4 4" />
-    </svg>
-  );
-}
-
-function Trash() {
-  return (
-    <svg {...ICON} className="size-3.5">
-      <path d="M3 6h18" />
-      <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
-      <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
-    </svg>
-  );
 }
 
 export function ConversationListItem({
@@ -148,7 +110,7 @@ export function ConversationListItem({
     >
       {isEditing ? (
         <div className="flex min-w-0 flex-1 items-center gap-2">
-          <MessageSquare className="text-fg-muted" />
+          <MessageSquareGlyph className="size-3.5 text-fg-muted" />
           <Input
             ref={inputRef}
             type="text"
@@ -198,7 +160,7 @@ export function ConversationListItem({
             {...(isActive ? { 'aria-current': 'true' as const } : {})}
             className="flex min-w-0 flex-1 items-center gap-2 text-left focus-visible:outline-2 focus-visible:outline-focus"
           >
-            <MessageSquare className={isActive ? 'text-primary-soft-fg' : 'text-fg-muted'} />
+            <MessageSquareGlyph className={cn('size-3.5', isActive ? 'text-primary-soft-fg' : 'text-fg-muted')} />
             <span className="truncate text-sm">{conversation.title}</span>
           </Button>
 
@@ -209,7 +171,7 @@ export function ConversationListItem({
               aria-label={`Options for ${conversation.title}`}
               className="shrink-0 opacity-0 transition group-hover:opacity-100 pressed:opacity-100 focus-visible:opacity-100"
             >
-              <MoreVertical />
+              <MoreVerticalGlyph />
             </Button>
             <Popover>
               <Menu
@@ -220,12 +182,12 @@ export function ConversationListItem({
               >
                 {onRename ? (
                   <Menu.Item id="rename" textValue="Rename" className="flex items-center gap-2">
-                    <Pencil />
+                    <PencilGlyph className="size-3.5" />
                     Rename
                   </Menu.Item>
                 ) : null}
                 <Menu.Item id="delete" textValue="Delete" className="flex items-center gap-2 text-danger">
-                  <Trash />
+                  <TrashGlyph className="size-3.5" />
                   Delete
                 </Menu.Item>
               </Menu>

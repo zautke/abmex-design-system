@@ -7,7 +7,7 @@ const meta = preview.meta({
   component: Button,
   args: { children: 'Save', variant: 'solid', size: 'md', unstyled: false, isDisabled: false, isPending: false, onPress: fn() },
   argTypes: {
-    variant: { control: 'inline-radio', options: ['solid', 'outline', 'ghost'] },
+    variant: { control: 'inline-radio', options: ['solid', 'outline', 'ghost', 'danger'] },
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
     children: { control: 'text' },
     className: { control: false },
@@ -21,7 +21,7 @@ export const Default = meta.story({});
 export const Variants = meta.story({
   render: (args) => (
     <div style={{ display: 'flex', gap: 'calc(var(--spacing) * 3)' }}>
-      {(['solid', 'outline', 'ghost'] as const).map((variant) => <Button key={variant} {...args} variant={variant}>{variant}</Button>)}
+      {(['solid', 'outline', 'ghost', 'danger'] as const).map((variant) => <Button key={variant} {...args} variant={variant}>{variant}</Button>)}
     </div>
   ),
 });

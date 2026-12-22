@@ -2,6 +2,7 @@
 // SearchField), which brings the clear button, Escape-to-clear and the labelling. The visible
 // label stays hidden because the drawer already names this region.
 import type { Ref } from 'react';
+import { SearchGlyph, XGlyph } from '@abmex/ui-v2/Glyph';
 import { SearchField, type SearchFieldProps } from '@abmex/ui-v2/SearchField';
 import { cn } from '../cn';
 
@@ -17,33 +18,6 @@ export interface ConversationSearchFieldProps
    */
   className?: string;
   ref?: Ref<HTMLDivElement>;
-}
-
-function MagnifyingGlass() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="pointer-events-none absolute left-2 size-4 text-fg-muted"
-      aria-hidden
-    >
-      <circle cx="11" cy="11" r="8" />
-      <path d="m21 21-4.3-4.3" />
-    </svg>
-  );
-}
-
-function X() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="size-3.5" aria-hidden>
-      <path d="M18 6 6 18" />
-      <path d="m6 6 12 12" />
-    </svg>
-  );
 }
 
 export function ConversationSearchField({
@@ -64,10 +38,10 @@ export function ConversationSearchField({
       className={cn('abmex-ConversationSearchField w-full', className)}
     >
       <div className="relative flex items-center">
-        <MagnifyingGlass />
+        <SearchGlyph className="pointer-events-none absolute left-2 text-fg-muted" />
         <SearchField.Input placeholder={placeholder} className="pl-8 pr-8" />
         <SearchField.Button className="absolute right-0.5 size-7 px-0">
-          <X />
+          <XGlyph className="size-3.5" />
         </SearchField.Button>
       </div>
     </SearchField>
