@@ -44,6 +44,7 @@ export * from './components/HighlightedText';
 export * from './components/I18nProvider';
 export * from './components/Icon';
 export * from './components/IconButton';
+export * from './components/InlineAlert';
 export * from './components/Input';
 export * from './components/Keyboard';
 export * from './components/Label';

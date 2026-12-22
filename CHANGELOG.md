@@ -182,3 +182,4 @@ Release 0.0.31 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
 Owner decisions 2026-12-21: search logic that claude-export-viewer and chatgpt-index each kept natively (debounced query, mode, score formatting, degrade to full-text, reciprocal rank fusion) moves into a new framework-free package `@abmex/search`; `@abmex/ui-v2` gains the composed `CEVSearch` (inline and modal presentations), the hook `useCEVSearch` and the missing primitive `InlineAlert`. The `CEV` prefix names the donor on the owner's ruling. Retrieval SQL stays in each app.
   - 460 · docs(changelog): open task feat/shared-search
   - 461 · feat(search): @abmex/search — contract, http and merged clients, formatScore, rrf, engine
+  - 462 · feat(ui-v2): InlineAlert — an in-flow notice with tone, title, body and an action slot
