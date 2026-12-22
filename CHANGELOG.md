@@ -253,3 +253,4 @@ Release 0.0.35 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 516 · chore(release): 0.0.35
   - 517 · docs(changelog): the line of the 0.0.35 release commit, which its hook could not write
   - 518 · fix(search): type declarations resolve under Node's module resolution; publint and attw gate the package
+  - 519 · test(ui-v2): the scrolling ListBox story waits for its items before it measures

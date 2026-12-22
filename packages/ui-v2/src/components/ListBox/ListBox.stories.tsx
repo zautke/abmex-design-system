@@ -66,8 +66,10 @@ export const Scrolling = meta.story({
     </ListBox>
   ),
   play: async ({ canvas }) => {
+    // The collection renders its items after the list itself, so wait for them before measuring.
+    const options = await canvas.findAllByRole('option');
     const list = canvas.getByRole('listbox');
     await expect(list.scrollHeight).toBeGreaterThan(list.clientHeight);
-    for (const option of canvas.getAllByRole('option')) await expect(option.scrollHeight).toBeLessThanOrEqual(option.clientHeight);
+    for (const option of options) await expect(option.scrollHeight).toBeLessThanOrEqual(option.clientHeight);
   },
 });
