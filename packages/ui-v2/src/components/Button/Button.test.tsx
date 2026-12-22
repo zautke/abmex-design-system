@@ -62,6 +62,13 @@ describe('Button (atom on RAC Button)', () => {
     expect(link.classList).not.toContain('abmex-Button');
   });
 
+  it('variant danger paints with the danger tokens', () => {
+    render(<Button variant="danger">Stop</Button>);
+    const { classList } = screen.getByRole('button', { name: 'Stop' });
+    expect(classList).toContain('bg-danger');
+    expect(classList).toContain('text-danger-fg');
+  });
+
   it('passes RAC props through: onPress fires, isDisabled blocks it and sets disabled + data-disabled (CF-08)', async () => {
     const user = userEvent.setup();
     const onPress = vi.fn();

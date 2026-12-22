@@ -47,6 +47,8 @@ const NOT_RAC: Record<string, string> = {
   'FormSection.Title': 'the native <legend> of a <fieldset>; RAC has no fieldset',
   'FormSection.Content': 'a layout <div> inside a <fieldset>; RAC has no fieldset',
   'FormSection.Actions': 'a layout <div> inside a <fieldset>; RAC has no fieldset',
+  // Glyph's ready-made glyphs are ABMEX <svg> elements; RAC ships no icons.
+  ...Object.fromEntries(['X', 'Plus', 'Search', 'Pencil', 'Trash', 'MoreVertical', 'MessageSquare', 'Eye', 'EyeOff', 'ExternalLink', 'ArrowUp', 'Square'].map((name) => [`${name}Glyph`, 'an ABMEX decorative <svg>; RAC has no icons'])),
 };
 /** Roots that live under src/experimental and are not in the package root. */
 const EXPERIMENTAL = new Set(['Toast']);

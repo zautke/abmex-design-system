@@ -57,6 +57,17 @@ describe('ToolsPanel (on ui-v2 Switch, TextField, ToggleButtonGroup)', () => {
     expect(screen.getByText('Enabled')).toBeTruthy();
   });
 
+  it('sections mode: an explicit ariaLabel names a segmented field over its visible label', () => {
+    render(
+      <ToolsPanel
+        sections={[{ title: 'Search', fields: [
+          { kind: 'segmented', label: 'Cap', ariaLabel: 'Monthly spending cap', options: [{ id: 'a', label: 'A' }, { id: 'b', label: 'B' }], value: 'a', onChange: () => {} },
+        ] }]}
+      />,
+    );
+    expect(screen.getByRole('radiogroup', { name: 'Monthly spending cap' })).toBeTruthy();
+  });
+
   it('passes className, DOM attributes and ref to the root', () => {
     let node: HTMLDivElement | null = null;
     render(<ToolsPanel sections={[]} className="mine" id="t" ref={(el) => { node = el; }} />);
