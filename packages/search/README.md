@@ -2,6 +2,8 @@
 
 The search contract and its logic, with no UI and no dependencies. A search UI (for example `CEVSearch` in `@abmex/ui-v2`) takes a `SearchClient`; a backend answers with a `SearchResponse`. Retrieval itself (SQL, vector index, embedding) stays in your application.
 
+The package is ES modules only. `import` works everywhere; `require('@abmex/search')` works on Node 20.19 and later, which load ES modules through `require`.
+
 ```ts
 import { createSearchEngine, httpSearchClient, mergeClients, formatScore, rrf } from '@abmex/search';
 ```

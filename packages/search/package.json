@@ -1,13 +1,13 @@
 {
   "name": "@abmex/search",
-  "version": "0.0.1+501",
+  "version": "0.0.1+502",
   "description": "Search contract and logic with no UI: request/response types, HTTP and merged clients, score formatting, reciprocal rank fusion, and an engine that dispatches full-text, semantic and hybrid modes and degrades to full-text.",
   "type": "module",
   "private": false,
   "license": "MIT",
   "sideEffects": false,
   "engines": {
-    "node": ">=18"
+    "node": ">=20.19"
   },
   "types": "./dist/index.d.ts",
   "files": [
@@ -18,7 +18,7 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
+      "default": "./dist/index.js"
     },
     "./package.json": "./package.json"
   },
