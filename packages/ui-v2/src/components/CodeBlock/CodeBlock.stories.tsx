@@ -1,5 +1,10 @@
 import preview from '@abmex/storybook/preview';
+import { PrismLight } from 'react-syntax-highlighter';
+import tsx from 'react-syntax-highlighter/dist/esm/languages/prism/tsx';
 import { CodeBlock } from './CodeBlock';
+import { CodeBlock as LightCodeBlock } from './light';
+
+PrismLight.registerLanguage('tsx', tsx);
 
 const meta = preview.meta({
   title: 'ABMEX/UI-v2/CodeBlock',
@@ -40,3 +45,9 @@ export const LineNumbers = meta.story({ args: { showLineNumbers: true } });
 
 /** A fence name Prism does not know, mapped to one it does; the header keeps the name given. */
 export const LanguageAlias = meta.story({ args: { language: 'zsh', value: 'for f in *.md; do echo "$f"; done', languageAliases: { zsh: 'bash' } } });
+
+/** `@abmex/ui-v2/CodeBlock/light` bundles no highlighter: plain code until it gets one. */
+export const LightEntry = meta.story({ render: (args) => <LightCodeBlock {...args} /> });
+
+/** The light entry with `highlighter`: `PrismLight` and only the languages the app registers. */
+export const LightWithHighlighter = meta.story({ args: { highlighter: PrismLight }, render: (args) => <LightCodeBlock {...args} /> });

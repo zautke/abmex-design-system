@@ -214,3 +214,4 @@ Release 0.0.33 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 450 · fix(ui-v2): MermaidDiagram keeps its accessible name on re-render and draws in theme colours
   - 451 · fix(ui-v2): MermaidDiagram binds the interactions mermaid returns
   - 486 · chore(release): 0.0.33
+  - 487 · test(ui-v2): stories for the renderer options that had none

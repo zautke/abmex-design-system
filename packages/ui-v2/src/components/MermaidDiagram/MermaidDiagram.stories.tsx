@@ -1,5 +1,6 @@
 import preview from '@abmex/storybook/preview';
 import { expect, fn, waitFor } from 'storybook/test';
+import { CodeBlock } from '../CodeBlock/CodeBlock';
 import { MermaidDiagram } from './MermaidDiagram';
 
 const meta = preview.meta({
@@ -38,5 +39,14 @@ export const InvalidSource = meta.story({
   play: async ({ canvas, args }) => {
     await waitFor(() => expect(args.onRenderError).toHaveBeenCalled(), { timeout: 10000 });
     await expect(canvas.getByText(/Unclosed/)).toBeVisible();
+  },
+});
+
+/** `renderSource` replaces the plain code shown while loading and for a source that does not parse. */
+export const CustomFallback = meta.story({
+  args: { ...InvalidSource.input.args, renderSource: (value) => <CodeBlock language="mermaid" value={value} /> },
+  play: async ({ canvas, args }) => {
+    await waitFor(() => expect(args.onRenderError).toHaveBeenCalled(), { timeout: 10000 });
+    await expect(canvas.getByRole('button', { name: 'Copy mermaid code' })).toBeInTheDocument();
   },
 });

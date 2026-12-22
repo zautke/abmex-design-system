@@ -10,3 +10,6 @@ const meta = preview.meta({
 });
 
 export const Default = meta.story({});
+
+/** On a plain-HTTP origin there is no Clipboard API; `insecureFallback` lets the default copy work there. */
+export const InsecureFallback = meta.story({ args: { insecureFallback: true } });
