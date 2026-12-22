@@ -103,6 +103,30 @@
   --ease-overshoot: var(--ease-overshoot);
   --ease-anticipate: var(--ease-anticipate);
   --ease-bounce: var(--ease-bounce);
+  --ease-in-sine: var(--ease-in-sine);
+  --ease-out-sine: var(--ease-out-sine);
+  --ease-in-out-sine: var(--ease-in-out-sine);
+  --ease-in-quad: var(--ease-in-quad);
+  --ease-out-quad: var(--ease-out-quad);
+  --ease-in-out-quad: var(--ease-in-out-quad);
+  --ease-in-cubic: var(--ease-in-cubic);
+  --ease-out-cubic: var(--ease-out-cubic);
+  --ease-in-out-cubic: var(--ease-in-out-cubic);
+  --ease-in-quart: var(--ease-in-quart);
+  --ease-out-quart: var(--ease-out-quart);
+  --ease-in-out-quart: var(--ease-in-out-quart);
+  --ease-in-quint: var(--ease-in-quint);
+  --ease-out-quint: var(--ease-out-quint);
+  --ease-in-out-quint: var(--ease-in-out-quint);
+  --ease-in-expo: var(--ease-in-expo);
+  --ease-out-expo: var(--ease-out-expo);
+  --ease-in-out-expo: var(--ease-in-out-expo);
+  --ease-in-circ: var(--ease-in-circ);
+  --ease-out-circ: var(--ease-out-circ);
+  --ease-in-out-circ: var(--ease-in-out-circ);
+  --ease-in-back: var(--ease-in-back);
+  --ease-out-back: var(--ease-out-back);
+  --ease-in-out-back: var(--ease-in-out-back);
 
   /* Shape: hairline borders and the focus ring, under names no colour role uses
    * (`outline-focus` stays the focus colour). */
@@ -211,6 +235,9 @@
 @utility duration-base { transition-duration: var(--duration-base); animation-duration: var(--duration-base); }
 @utility duration-slow { transition-duration: var(--duration-slow); animation-duration: var(--duration-slow); }
 @utility duration-slower { transition-duration: var(--duration-slower); animation-duration: var(--duration-slower); }
+@utility duration-slowest { transition-duration: var(--duration-slowest); animation-duration: var(--duration-slowest); }
+@utility duration-stagger { transition-duration: var(--duration-stagger); animation-duration: var(--duration-stagger); }
+@utility duration-essential { transition-duration: var(--duration-essential); animation-duration: var(--duration-essential); }
 @utility z-layer-base { z-index: var(--layer-base); }
 @utility z-layer-sticky { z-index: var(--layer-sticky); }
 @utility z-layer-dropdown { z-index: var(--layer-dropdown); }
