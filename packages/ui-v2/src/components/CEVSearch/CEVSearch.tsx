@@ -120,9 +120,9 @@ declare module '../../contract/contract' {
   interface ComponentDefaults { CEVSearch?: Pick<CEVSearchOwnProps, 'unstyled' | 'density'> }
 }
 
-export interface CEVSearchProps<F = Record<string, unknown>, M = unknown>
+export interface CEVSearchProps<F = Record<string, unknown>, H extends CEVSearchHit = CEVSearchHit>
   extends CEVSearchOwnProps,
-    Pick<UseCEVSearchOptions<F, M>, 'limit' | 'filters' | 'debounce' | 'enabled' | 'inputValue' | 'defaultInputValue' | 'onInputChange' | 'onQueryChange' | 'onSettled'> {
+    Pick<UseCEVSearchOptions<F, H>, 'limit' | 'filters' | 'debounce' | 'enabled' | 'inputValue' | 'defaultInputValue' | 'onInputChange' | 'onQueryChange' | 'onSettled'> {
   /**
    * Classes added after the identity class `abmex-CEVSearch` and the ABMEX default
    * classes (dropped by `unstyled`).
@@ -131,9 +131,9 @@ export interface CEVSearchProps<F = Record<string, unknown>, M = unknown>
   className?: string;
   ref?: Ref<HTMLDivElement>;
   /** Where queries go. Omit it to drive the component with `data`, `state` and `error`. */
-  client?: CEVSearchClient<F, M>;
+  client?: CEVSearchClient<F, H>;
   /** Without a `client`: the response to show. */
-  data?: CEVSearchResponse<M>;
+  data?: CEVSearchResponse<H>;
   /** Without a `client`: the request state. @default 'done' when `data` is set, else 'idle' */
   state?: CEVSearchState;
   /** Without a `client`: the failure to show in the `error` state. */
@@ -153,7 +153,7 @@ export interface CEVSearchProps<F = Record<string, unknown>, M = unknown>
   defaultOpen?: boolean;
   onOpenChange?: (isOpen: boolean) => void;
   /** A hit was picked, by click or by Enter on the highlighted hit. */
-  onAction?: (hit: CEVSearchHit<M>) => void;
+  onAction?: (hit: H) => void;
   /** Enter with no hit highlighted: the trimmed field value. */
   onSubmit?: (query: string) => void;
   /** Recent queries, shown while the field is empty. */
@@ -161,9 +161,9 @@ export interface CEVSearchProps<F = Record<string, unknown>, M = unknown>
   /** A recent query was picked. Without it, picking one fills the field. */
   onRecentSelect?: (query: string) => void;
   /** The content of one result. @default a SearchResultCard with the title, the score and the snippet */
-  renderHit?: (hit: CEVSearchHit<M>, state: { density: SearchResultCardDensity; highlighted: boolean }) => ReactNode;
+  renderHit?: (hit: H, state: { density: SearchResultCardDensity; highlighted: boolean }) => ReactNode;
   /** The score text of the default card and the sentence that explains it, for example `formatScore` from `@abmex/search`. Without it the default card shows no score. */
-  formatScore?: (hit: CEVSearchHit<M>) => { text: string; explanation: string };
+  formatScore?: (hit: H) => { text: string; explanation: string };
   /** Texts, merged over the English defaults. */
   labels?: Partial<CEVSearchLabels>;
   /** Classes for the parts the component renders by itself (OD-2). */
@@ -174,7 +174,7 @@ function message(error: unknown): string {
   return error instanceof Error ? error.message : typeof error === 'string' ? error : '';
 }
 
-export function CEVSearch<F = Record<string, unknown>, M = unknown>(input: CEVSearchProps<F, M>) {
+export function CEVSearch<F = Record<string, unknown>, H extends CEVSearchHit = CEVSearchHit>(input: CEVSearchProps<F, H>) {
   const {
     presentation = 'inline', density = 'compact', unstyled, className, ref,
     client, data: dataProp, state: stateProp, error: errorProp, onRetry,
@@ -182,7 +182,7 @@ export function CEVSearch<F = Record<string, unknown>, M = unknown>(input: CEVSe
     isOpen: openProp, defaultOpen = false, onOpenChange,
     limit = 20, filters, debounce, enabled = true, inputValue, defaultInputValue, onInputChange, onQueryChange, onSettled,
     onAction, onSubmit, recent, onRecentSelect, renderHit, formatScore, slotProps,
-  } = useDefaults('CEVSearch', input as CEVSearchProps) as CEVSearchProps<F, M>;
+  } = useDefaults('CEVSearch', input as unknown as CEVSearchProps) as unknown as CEVSearchProps<F, H>;
   const labels = { ...DEFAULT_LABELS, ...input.labels };
 
   const [ownMode, setOwnMode] = useState(defaultMode ?? modes[0]?.id ?? 'hybrid');
@@ -196,7 +196,7 @@ export function CEVSearch<F = Record<string, unknown>, M = unknown>(input: CEVSe
     onOpenChange?.(next);
   };
 
-  const search = useCEVSearch<F, M>({
+  const search = useCEVSearch<F, H>({
     client, mode: clientMode, limit, filters, debounce, enabled: enabled && open,
     inputValue, defaultInputValue, onInputChange, onQueryChange, onSettled,
   });
@@ -288,7 +288,7 @@ export function CEVSearch<F = Record<string, unknown>, M = unknown>(input: CEVSe
         ) : null}
 
         <SearchComboBox.Status className={slot('status', 'Status')}>
-          {state === 'idle' ? null : busy ? labels.searching : state === 'error' ? labels.failed : data ? labels.summary(data as CEVSearchResponse, { limit }) : null}
+          {state === 'idle' ? null : busy ? labels.searching : state === 'error' ? labels.failed : data ? labels.summary(data, { limit }) : null}
         </SearchComboBox.Status>
 
         {busy ? <ProgressBar {...part('busy')} unstyled={unstyled} isIndeterminate aria-label={labels.searching} className={slot('busy', 'Busy')} /> : null}
@@ -307,7 +307,7 @@ export function CEVSearch<F = Record<string, unknown>, M = unknown>(input: CEVSe
           </InlineAlert>
         ) : null}
 
-        <SearchComboBox.List<CEVSearchHit<M>>
+        <SearchComboBox.List<H>
           aria-label={labels.results}
           className={slot('list', 'List')}
           items={hits}
@@ -345,12 +345,12 @@ export function CEVSearch<F = Record<string, unknown>, M = unknown>(input: CEVSe
   );
 }
 
-function DefaultHit<M>({ hit, density, highlighted, unstyled, formatScore }: {
-  hit: CEVSearchHit<M>;
+function DefaultHit<H extends CEVSearchHit>({ hit, density, highlighted, unstyled, formatScore }: {
+  hit: H;
   density: SearchResultCardDensity;
   highlighted: boolean;
   unstyled: boolean | undefined;
-  formatScore: ((hit: CEVSearchHit<M>) => { text: string; explanation: string }) | undefined;
+  formatScore: ((hit: H) => { text: string; explanation: string }) | undefined;
 }) {
   const score = formatScore?.(hit);
   return (

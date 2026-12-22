@@ -44,8 +44,9 @@ export interface CEVSearchHit<M = unknown> {
   meta?: M;
 }
 
-export interface CEVSearchResponse<M = unknown> {
-  hits: CEVSearchHit<M>[];
+/** `H` is the client's own hit type, so a hit reaches the caller's callbacks as the client typed it. */
+export interface CEVSearchResponse<H extends CEVSearchHit = CEVSearchHit> {
+  hits: H[];
   requestedMode: CEVSearchMode;
   /** The mode that was served; differs from `requestedMode` when `degraded` is set. */
   mode: CEVSearchMode;
@@ -58,8 +59,8 @@ export interface CEVSearchResponse<M = unknown> {
 }
 
 /** The one thing the hook needs from a backend. */
-export interface CEVSearchClient<F = Record<string, unknown>, M = unknown> {
-  search(request: CEVSearchRequest<F>, options?: { signal?: AbortSignal }): Promise<CEVSearchResponse<M>>;
+export interface CEVSearchClient<F = Record<string, unknown>, H extends CEVSearchHit = CEVSearchHit> {
+  search(request: CEVSearchRequest<F>, options?: { signal?: AbortSignal }): Promise<CEVSearchResponse<H>>;
 }
 
 /**
@@ -71,9 +72,9 @@ export interface CEVSearchClient<F = Record<string, unknown>, M = unknown> {
  */
 export type CEVSearchState = 'idle' | 'pending' | 'loading' | 'error' | 'done';
 
-export interface UseCEVSearchOptions<F = Record<string, unknown>, M = unknown> {
+export interface UseCEVSearchOptions<F = Record<string, unknown>, H extends CEVSearchHit = CEVSearchHit> {
   /** Where the query goes; read when a request starts, so its identity may change between renders. Without it the hook only manages the input and the debounced query. */
-  client?: CEVSearchClient<F, M> | undefined;
+  client?: CEVSearchClient<F, H> | undefined;
   mode: CEVSearchMode;
   /** @default 20 */
   limit?: number | undefined;
@@ -90,17 +91,17 @@ export interface UseCEVSearchOptions<F = Record<string, unknown>, M = unknown> {
   /** Fires with the debounced trimmed query whenever it changes. */
   onQueryChange?: ((query: string) => void) | undefined;
   /** Fires after each request that was not superseded, with its response or its error. */
-  onSettled?: ((result: { request: CEVSearchRequest<F>; response?: CEVSearchResponse<M>; error?: unknown }) => void) | undefined;
+  onSettled?: ((result: { request: CEVSearchRequest<F>; response?: CEVSearchResponse<H>; error?: unknown }) => void) | undefined;
 }
 
-export interface UseCEVSearchResult<M = unknown> {
+export interface UseCEVSearchResult<H extends CEVSearchHit = CEVSearchHit> {
   inputValue: string;
   setInputValue: (value: string) => void;
   /** The debounced, trimmed input: what was last sent. */
   query: string;
   state: CEVSearchState;
   /** The response for the current query, or the previous query's while the next one loads (`isStale`). Never set in `idle` or `error`. */
-  data: CEVSearchResponse<M> | undefined;
+  data: CEVSearchResponse<H> | undefined;
   /** True while `data` belongs to an earlier query or mode. */
   isStale: boolean;
   error: unknown;
@@ -108,23 +109,23 @@ export interface UseCEVSearchResult<M = unknown> {
   retry: () => void;
 }
 
-interface Settled<M> {
+interface Settled<H extends CEVSearchHit> {
   key: string;
-  response?: CEVSearchResponse<M>;
+  response?: CEVSearchResponse<H>;
   error?: unknown;
 }
 
-export function useCEVSearch<F = Record<string, unknown>, M = unknown>(options: UseCEVSearchOptions<F, M>): UseCEVSearchResult<M> {
+export function useCEVSearch<F = Record<string, unknown>, H extends CEVSearchHit = CEVSearchHit>(options: UseCEVSearchOptions<F, H>): UseCEVSearchResult<H> {
   const { client, mode, limit = 20, filters, debounce = 200, enabled = true, inputValue, defaultInputValue = '', onInputChange } = options;
   const [own, setOwn] = useState(defaultInputValue);
   const input = inputValue ?? own;
   const typed = input.trim();
   const [query, setQuery] = useState(typed);
   const [attempt, setAttempt] = useState(0);
-  const [settled, setSettled] = useState<Settled<M> | null>(null);
+  const [settled, setSettled] = useState<Settled<H> | null>(null);
 
   const emitQuery = useEffectEvent((value: string) => options.onQueryChange?.(value));
-  const emitSettled = useEffectEvent((result: { request: CEVSearchRequest<F>; response?: CEVSearchResponse<M>; error?: unknown }) => options.onSettled?.(result));
+  const emitSettled = useEffectEvent((result: { request: CEVSearchRequest<F>; response?: CEVSearchResponse<H>; error?: unknown }) => options.onSettled?.(result));
   const currentFilters = useEffectEvent(() => filters);
   // Read at request time, so a client created inline on every render does not start a request per render.
   const currentClient = useEffectEvent(() => client);

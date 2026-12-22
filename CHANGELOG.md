@@ -229,3 +229,4 @@ Release 0.0.34 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 496 · docs(changelog): restore development's lines; this task's section follows them
   - 497 · chore(release): 0.0.34
   - 498 · feat(ui-v2): CEVSearch names a failed source of a merged client and has a close button in the modal
+  - 499 · fix(ui-v2): CEVSearch and useCEVSearch are generic over the client's hit type, so @abmex/search hits reach callbacks as typed
