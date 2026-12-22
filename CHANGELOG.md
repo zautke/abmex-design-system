@@ -250,3 +250,5 @@ Release 0.0.35 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 502 · fix(search): the export map resolves for require as well as import (Node scripts run through tsx)
   - 503 · fix(ui-v2): ListBox items do not shrink in a height-limited list; CEVSearch hits are card-shaped and their highlight shows on an overlay
   - 515 · merge: origin/development (0.0.34) into feat/shared-search
+  - 516 · chore(release): 0.0.35
+  - 517 · docs(changelog): the line of the 0.0.35 release commit, which its hook could not write
