@@ -198,6 +198,15 @@ Release 0.0.31 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 457 · fix(storybook): the ThemeToggle controller story themes its own element, not the page (Codex P2)
   - 458 · chore(release): storybook receipt after the ThemeToggle fix
 
+## Task: docs/post-publish-routine-development — the post-publish routine records on development (folds PR #63)
+
+The cloud routine opened a record PR against `main` after every publish, and `main` takes PRs only from `development`. Its stored prompt now targets `development` and accepts `+BUILD` versions (owner decision 2026-12-21); `docs/routines/post-publish.md` carries the same text. The 0.0.31 record from #63 lands here.
+
+Release 0.0.33 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, `@abmex/ui-v2` in lockstep; `@abmex/ai` unchanged. Documentation only, no package change.
+  - 480 · docs(routines): open task for the post-publish routine on development
+  - 481 · docs(routines): post-publish routine opens its record PR against development; record publish 0.0.31
+  - 482 · chore(release): 0.0.33
+
 ## Task: feat/shared-search — one search component set and the `@abmex/search` logic package, for claude-export-viewer and chatgpt-index
 
 Owner decisions 2026-12-21: search logic that claude-export-viewer and chatgpt-index each kept natively (debounced query, mode, score formatting, degrade to full-text, reciprocal rank fusion) moves into a new framework-free package `@abmex/search`; `@abmex/ui-v2` gains the composed `CEVSearch` (inline and modal presentations), the hook `useCEVSearch` and the missing primitive `InlineAlert`. The `CEV` prefix names the donor on the owner's ruling. Retrieval SQL stays in each app.
@@ -212,13 +221,5 @@ Owner decisions 2026-12-21: search logic that claude-export-viewer and chatgpt-i
   - 476 · chore(release): storybook receipt for 0.0.32
   - 477 · fix(ui-v2): SecretField lets the consumer set autoComplete and spellCheck
   - 478 · chore(storybook): release receipt for 0.0.32
-
-## Task: docs/post-publish-routine-development — the post-publish routine records on development (folds PR #63)
-
-The cloud routine opened a record PR against `main` after every publish, and `main` takes PRs only from `development`. Its stored prompt now targets `development` and accepts `+BUILD` versions (owner decision 2026-12-21); `docs/routines/post-publish.md` carries the same text. The 0.0.31 record from #63 lands here.
-
-Release 0.0.33 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, `@abmex/ui-v2` in lockstep; `@abmex/ai` unchanged. Documentation only, no package change.
-  - 480 · docs(routines): open task for the post-publish routine on development
-  - 481 · docs(routines): post-publish routine opens its record PR against development; record publish 0.0.31
-  - 482 · chore(release): 0.0.33
   - 493 · merge: origin/development (0.0.33) into feat/shared-search
+  - 494 · docs(changelog): the feat/shared-search task section is the last one again after the merge
