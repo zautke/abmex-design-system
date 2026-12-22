@@ -264,5 +264,8 @@ Release 0.0.35 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
 ## Task: fix/demo-lan-hosts — the two Vite demos answer on their `.local` name
 
 Both demos bound all interfaces but returned 403 to `largo.local`, because Vite rejects unknown host names. The allowed hosts now come from each demo's `.env`. The docs link the organization port registry.
+
+Release 0.0.36 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, `@abmex/ui-v2` in lockstep, no change to published code; `@abmex/ai` and `@abmex/search` unchanged.
   - 527 · merge: origin/development (0.0.35) into fix/demo-lan-hosts
   - 528 · fix(ui): the demos accept their .local names from .env; README links the port registry
+  - 529 · chore(release): 0.0.36
