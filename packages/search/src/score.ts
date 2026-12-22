@@ -1,4 +1,4 @@
-import type { SearchHit } from './types';
+import type { SearchHit } from './types.js';
 
 /**
  * A hit's score as shown on a card: a short text and a sentence that names what the number is.

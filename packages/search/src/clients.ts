@@ -1,4 +1,4 @@
-import type { SearchClient, SearchDegraded, SearchHit, SearchRequest, SearchResponse } from './types';
+import type { SearchClient, SearchDegraded, SearchHit, SearchRequest, SearchResponse } from './types.js';
 
 export interface HttpSearchClientOptions {
   /** The search endpoint; absolute or relative. */

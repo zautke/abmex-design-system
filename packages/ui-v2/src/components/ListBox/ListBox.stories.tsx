@@ -1,5 +1,5 @@
 import preview from '@abmex/storybook/preview';
-import { fn } from 'storybook/test';
+import { expect, fn } from 'storybook/test';
 import { Header } from '../Header/Header';
 import { ListBox } from './ListBox';
 
@@ -47,4 +47,27 @@ export const Sections = meta.story({
       </ListBox.Section>
     </ListBox>
   ),
+});
+
+const rows = Array.from({ length: 12 }, (_, index) => ({ id: index + 1, name: `Result ${index + 1}` }));
+
+/** A height-limited list scrolls; an item taller than one line keeps its height and does not overlap the next. */
+export const Scrolling = meta.story({
+  render: (args) => (
+    <ListBox {...args} aria-label="Results" items={rows} className="max-h-48 max-w-64 border border-border rounded-base">
+      {(row) => (
+        <ListBox.Item id={row.id} textValue={row.name}>
+          <div className="flex flex-col py-1">
+            <span>{row.name}</span>
+            <span className="text-fg-muted">A second line of detail</span>
+          </div>
+        </ListBox.Item>
+      )}
+    </ListBox>
+  ),
+  play: async ({ canvas }) => {
+    const list = canvas.getByRole('listbox');
+    await expect(list.scrollHeight).toBeGreaterThan(list.clientHeight);
+    for (const option of canvas.getAllByRole('option')) await expect(option.scrollHeight).toBeLessThanOrEqual(option.clientHeight);
+  },
 });

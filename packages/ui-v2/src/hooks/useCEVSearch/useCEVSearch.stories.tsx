@@ -1,5 +1,5 @@
 import preview from '@abmex/storybook/preview';
-import { fn } from 'storybook/test';
+import { expect, fn, waitFor } from 'storybook/test';
 import { fakeClient } from '../../components/CEVSearch/fixtures';
 import { Input } from '../../components/Input';
 import { Text } from '../../components/Text';
@@ -44,6 +44,21 @@ const meta = preview.meta({
   },
 });
 
-export const Default = meta.story({});
+/** Type to search: the value is debounced, sent once, and the answer is kept. */
+export const Default = meta.story({
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.type(canvas.getByRole('textbox', { name: 'Query' }), 'sodium citrate');
+    await waitFor(() => expect(canvas.getByRole('status')).toHaveTextContent('state: done · query: “sodium citrate” · hits: 3'));
+    await expect(args.onQueryChange).toHaveBeenLastCalledWith('sodium citrate');
+  },
+});
 /** Disabled: no request is sent and the state stays idle, as while a dialog is closed. */
-export const Disabled = meta.story({ args: { enabled: false } });
+export const Disabled = meta.story({
+  args: { enabled: false },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.type(canvas.getByRole('textbox', { name: 'Query' }), 'sodium citrate');
+    await waitFor(() => expect(canvas.getByRole('status')).toHaveTextContent('query: “sodium citrate”'));
+    await expect(canvas.getByRole('status')).toHaveTextContent('state: idle');
+    await expect(canvas.getByRole('status')).toHaveTextContent('hits: 0');
+  },
+});

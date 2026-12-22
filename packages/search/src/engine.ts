@@ -1,5 +1,5 @@
-import { rrf, rrfMax, RRF_K } from './rrf';
-import type { SearchClient, SearchDegraded, SearchHit, SearchMode, SearchRequest, SearchResponse } from './types';
+import { rrf, rrfMax, RRF_K } from './rrf.js';
+import type { SearchClient, SearchDegraded, SearchHit, SearchMode, SearchRequest, SearchResponse } from './types.js';
 
 /** What one retrieval function answers; the engine fills in the rest of the response. */
 export type ArmResult<M = unknown> = Pick<SearchResponse<M>, 'hits'> & Partial<Omit<SearchResponse<M>, 'hits' | 'requestedMode' | 'tookMs'>>;
