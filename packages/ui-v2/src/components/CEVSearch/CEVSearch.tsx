@@ -20,6 +20,7 @@ import { InlineAlert } from '../InlineAlert/InlineAlert';
 import { ListBox } from '../ListBox/ListBox';
 import { Modal } from '../Modal/Modal';
 import { ProgressBar } from '../ProgressBar/ProgressBar';
+import { RemoveButton } from '../RemoveButton/RemoveButton';
 import { SearchComboBox } from '../SearchComboBox/SearchComboBox';
 import { SearchField } from '../SearchField/SearchField';
 import { SearchResultCard, type SearchResultCardDensity } from '../SearchResultCard/SearchResultCard';
@@ -43,10 +44,12 @@ export const cevSearchVariants = tv({
     status: '',
     busy: 'w-full',
     error: '',
+    sources: '',
     list: 'overflow-auto',
     item: 'outline-none',
     empty: 'px-2 py-3 text-sm text-fg-muted',
     dialog: 'max-h-[70vh] min-h-0 p-3',
+    close: 'self-end',
   },
 });
 const styles = cevSearchVariants();
@@ -81,6 +84,10 @@ export interface CEVSearchLabels {
   searching: string;
   failed: string;
   retry: string;
+  /** Accessible name of the close button in the modal presentation. */
+  close: string;
+  /** One source of a merged client failed while others answered: the line shown for it. */
+  sourceFailed: (source: string, message: string) => ReactNode;
   empty: (query: string) => ReactNode;
   /** The live summary under the field once a query answered. */
   summary: (response: CEVSearchResponse, options: { limit: number }) => ReactNode;
@@ -95,6 +102,8 @@ const DEFAULT_LABELS: CEVSearchLabels = {
   searching: 'Searching…',
   failed: 'Search failed',
   retry: 'Retry',
+  close: 'Close search',
+  sourceFailed: (source, message) => `${source}: ${message}`,
   empty: (query) => `No matches for “${query}”.`,
   summary: (response, { limit }) =>
     `${response.hits.length === limit ? 'top ' : ''}${response.hits.length} ${response.hits.length === 1 ? 'hit' : 'hits'} · ${response.mode} · ${Math.round(response.tookMs)} ms`,
@@ -199,6 +208,7 @@ export function CEVSearch<F = Record<string, unknown>, M = unknown>(input: CEVSe
   const retry = client ? search.retry : onRetry;
   const busy = state === 'pending' || state === 'loading';
   const hits = data?.hits ?? [];
+  const failedSources = Object.entries(data?.sources ?? {}).flatMap(([source, result]) => (result.error !== undefined ? [[source, result.error] as const] : []));
 
   const slot = (name: Exclude<CEVSearchSlot, 'root'>, identity: string) => cn(`abmex-CEVSearch-${identity}`, !unstyled && styles[name](), slotProps?.[name]?.className);
   const part = (name: string) => ({ 'data-slot': `cev-search-${name}` });
@@ -268,6 +278,15 @@ export function CEVSearch<F = Record<string, unknown>, M = unknown>(input: CEVSe
           </InlineAlert>
         ) : null}
 
+        {/* A merged client answers when any source does; a source that failed is named here, beside the others' hits. */}
+        {failedSources.length ? (
+          <InlineAlert {...part('sources')} unstyled={unstyled} tone="danger" className={slot('sources', 'Sources')} title={labels.failed}>
+            {failedSources.map(([source, text]) => (
+              <div key={source}>{labels.sourceFailed(source, text)}</div>
+            ))}
+          </InlineAlert>
+        ) : null}
+
         <SearchComboBox.Status className={slot('status', 'Status')}>
           {state === 'idle' ? null : busy ? labels.searching : state === 'error' ? labels.failed : data ? labels.summary(data as CEVSearchResponse, { limit }) : null}
         </SearchComboBox.Status>
@@ -319,6 +338,7 @@ export function CEVSearch<F = Record<string, unknown>, M = unknown>(input: CEVSe
   return (
     <Modal unstyled={unstyled} isDismissable isOpen={openProp ?? ownOpen} onOpenChange={setOpen}>
       <Dialog unstyled={unstyled} aria-label={labels.field} className={slot('dialog', 'Dialog')}>
+        <RemoveButton slot="close" unstyled={unstyled} label={labels.close} className={slot('close', 'Close')} />
         {body}
       </Dialog>
     </Modal>

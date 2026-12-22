@@ -68,6 +68,9 @@ export const Degraded = meta.story({
 /** A failed request: the message and Retry sit beside the list, never inside an option. */
 export const Failed = meta.story({ args: { client: fakeClient(() => new Error('HTTP 503')) }, play });
 
+/** A merged client answers when any source does: the one that failed is named beside the others' hits. */
+export const SourceFailed = meta.story({ args: { client: fakeClient(() => ({ sources: { export: { error: 'HTTP 500' }, chat: {} } })) }, play });
+
 /** A query with no matches. */
 export const Empty = meta.story({ args: { client: fakeClient(() => ({ hits: [] })) }, play: type('zzz') });
 

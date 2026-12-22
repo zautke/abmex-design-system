@@ -4,8 +4,8 @@
   "package": "@abmex/ui-v2",
   "entry": "@abmex/ui-v2/CEVSearch",
   "kind": "compound",
-  "composes": ["SearchComboBox", "SearchField", "ListBox", "SearchResultCard", "HighlightedText", "InlineAlert", "ToggleButtonGroup", "ToggleButton", "Tooltip", "Modal", "Dialog", "Button", "ProgressBar"],
-  "parts": ["cev-search", "cev-search-modes", "cev-search-recent", "cev-search-notice", "cev-search-busy", "cev-search-error", "cev-search-empty"],
+  "composes": ["SearchComboBox", "SearchField", "ListBox", "SearchResultCard", "HighlightedText", "InlineAlert", "ToggleButtonGroup", "ToggleButton", "Tooltip", "Modal", "Dialog", "Button", "ProgressBar", "RemoveButton"],
+  "parts": ["cev-search", "cev-search-modes", "cev-search-recent", "cev-search-notice", "cev-search-busy", "cev-search-error", "cev-search-sources", "cev-search-empty"],
   "partMap": {
     "Root": "cev-search",
     "Modes": "cev-search-modes",
@@ -13,6 +13,7 @@
     "Notice": "cev-search-notice",
     "Busy": "cev-search-busy",
     "Error": "cev-search-error",
+    "Sources": "cev-search-sources",
     "Empty": "cev-search-empty"
   },
   "focusable": "Root",

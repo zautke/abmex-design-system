@@ -109,6 +109,18 @@ describe('CEVSearch (compound over SearchComboBox; the client is injected)', () 
     expect(screen.queryByRole('alert')).toBeNull();
   });
 
+  it('a merged client with one failed source: the failure is named beside the hits of the others', async () => {
+    const user = userEvent.setup();
+    const client = fakeClient(() => ({ sources: { export: { error: 'HTTP 500' }, chat: {} } }));
+    render(<CEVSearch client={client} debounce={0} />);
+    await user.type(screen.getByRole('searchbox'), 'a');
+    await waitFor(() => expect(options()).toHaveLength(3));
+    const alert = document.querySelector('[data-slot="cev-search-sources"]')!;
+    expect(alert.getAttribute('role')).toBe('alert');
+    expect(alert.textContent).toBe('Search failedexport: HTTP 500');
+    expect(screen.queryByRole('button', { name: 'Retry' })).toBeNull();
+  });
+
   it('no matches: the empty text names the query', async () => {
     const user = userEvent.setup();
     render(<CEVSearch client={fakeClient(() => ({ hits: [] }))} debounce={0} />);
@@ -151,6 +163,9 @@ describe('CEVSearch (compound over SearchComboBox; the client is injected)', () 
     expect(dialog.querySelector('[data-slot="cev-search"]')!.getAttribute('data-presentation')).toBe('modal');
     await waitFor(() => expect(options()).toHaveLength(3));
     expect(document.activeElement).toBe(screen.getByRole('searchbox'));
+    await user.click(screen.getByRole('button', { name: 'Close search' }));
+    expect(onOpenChange).toHaveBeenLastCalledWith(false);
+    onOpenChange.mockClear();
     await user.keyboard('{Escape}{Escape}');
     expect(onOpenChange).toHaveBeenCalledWith(false);
   });

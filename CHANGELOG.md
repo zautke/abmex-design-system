@@ -228,3 +228,4 @@ Release 0.0.34 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 495 · docs(changelog): drop lines of another task that the union merge copied into this section
   - 496 · docs(changelog): restore development's lines; this task's section follows them
   - 497 · chore(release): 0.0.34
+  - 498 · feat(ui-v2): CEVSearch names a failed source of a merged client and has a close button in the modal
