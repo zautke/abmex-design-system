@@ -2,6 +2,10 @@
 
 Append-only, newest last. Format and rules: kb `protocols/release/protocol-org-wide-branch-and-version-policy-development-and-main` (effective 2026-12-19). History before that date lives in `packages/ui/CHANGELOG.md`.
 
+## Task: fix/demo-lan-hosts — the two Vite demos answer on their `.local` name
+
+Both demos bound all interfaces but returned 403 to `largo.local`, because Vite rejects unknown host names. The allowed hosts now come from each demo's `.env`. The docs link the organization port registry.
+
 ## Task: refactor/ai-generic-parts-to-ui-v2 — generic parts move from `@abmex/ai` to `@abmex/ui-v2`
 
 Owner rule 2026-12-21: `@abmex/ai` holds the AI components and AI primitives; `@abmex/ui-v2` holds the general base and primitive UI components. Phase E had inlined generic parts in ai (settings layout, segmented control, secret input, corner remove button, danger button styling, a dozen glyphs); they move to ui-v2 or are replaced by existing ui-v2 parts.
@@ -210,3 +214,4 @@ Release 0.0.33 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 480 · docs(routines): open task for the post-publish routine on development
   - 481 · docs(routines): post-publish routine opens its record PR against development; record publish 0.0.31
   - 482 · chore(release): 0.0.33
+  - 484 · docs(changelog): task header for fix/demo-lan-hosts
