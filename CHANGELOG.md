@@ -289,3 +289,4 @@ Lab experiment in `packages/ui-v2/src/lab/` (Storybook only, not exported, not p
   - 541 · chore(deps): tailwindcss and @tailwindcss/vite 4.3.0 to 4.3.5
   - 542 · docs(verification): Tailwind coverage matrix for the new motion tokens
   - 543 · feat(ui-v2): lab CardStack, Card and PageDots
+  - 544 · test(browser): animation_profile.py, a CDP profiler for click-driven animations
