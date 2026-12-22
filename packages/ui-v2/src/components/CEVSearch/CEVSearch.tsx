@@ -318,7 +318,8 @@ export function CEVSearch<F = Record<string, unknown>, H extends CEVSearchHit = 
             if (hit) onAction?.(hit);
           }}
           // No empty state unless a query answered with nothing: an empty placeholder option has no name.
-          {...(state === 'done' && hits.length === 0
+          // A failed source is not "no matches": its notice above says what happened.
+          {...(state === 'done' && hits.length === 0 && failedSources.length === 0
             ? { renderEmptyState: () => <div {...part('empty')} className={slot('empty', 'Empty')}>{labels.empty(search.query)}</div> }
             : {})}
         >

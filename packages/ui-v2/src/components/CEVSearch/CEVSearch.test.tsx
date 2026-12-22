@@ -121,6 +121,14 @@ describe('CEVSearch (compound over SearchComboBox; the client is injected)', () 
     expect(screen.queryByRole('button', { name: 'Retry' })).toBeNull();
   });
 
+  it('negative: a failed source with no hits from the others is not reported as "no matches"', async () => {
+    const user = userEvent.setup();
+    render(<CEVSearch client={fakeClient(() => ({ hits: [], sources: { export: { error: 'HTTP 500' }, chat: {} } }))} debounce={0} />);
+    await user.type(screen.getByRole('searchbox'), 'a');
+    await waitFor(() => expect(document.querySelector('[data-slot="cev-search-sources"]')).not.toBeNull());
+    expect(document.querySelector('[data-slot="cev-search-empty"]')).toBeNull();
+  });
+
   it('no matches: the empty text names the query', async () => {
     const user = userEvent.setup();
     render(<CEVSearch client={fakeClient(() => ({ hits: [] }))} debounce={0} />);
