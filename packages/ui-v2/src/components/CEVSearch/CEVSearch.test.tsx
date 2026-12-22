@@ -145,6 +145,7 @@ describe('CEVSearch (compound over SearchComboBox; the client is injected)', () 
     const { client } = mount({ recent: ['roux', 'citrate'] });
     await user.click(screen.getByRole('button', { name: 'citrate' }));
     expect((screen.getByRole('searchbox') as HTMLInputElement).value).toBe('citrate');
+    expect(document.activeElement).toBe(screen.getByRole('searchbox'));
     await waitFor(() => expect(client.requests.at(-1)!.query).toBe('citrate'));
     cleanup();
     const onRecentSelect = vi.fn();

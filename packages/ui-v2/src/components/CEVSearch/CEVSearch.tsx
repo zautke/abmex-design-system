@@ -268,7 +268,12 @@ export function CEVSearch<F = Record<string, unknown>, H extends CEVSearchHit = 
                 variant="outline"
                 size="sm"
                 className={slot('recentItem', 'RecentItem')}
-                onPress={() => (onRecentSelect ? onRecentSelect(entry) : search.setInputValue(entry))}
+                onPress={(event) => {
+                  // The chips leave the page once the field has text: move focus to the field first, or it falls to <body>.
+                  event.target.closest('[role="group"]')?.parentElement?.querySelector('input')?.focus();
+                  if (onRecentSelect) onRecentSelect(entry);
+                  else search.setInputValue(entry);
+                }}
               >
                 {entry}
               </Button>
@@ -305,7 +310,7 @@ export function CEVSearch<F = Record<string, unknown>, H extends CEVSearchHit = 
             tone="danger"
             className={slot('error', 'Error')}
             title={labels.failed}
-            action={retry ? <Button unstyled={unstyled} variant="outline" size="sm" onPress={retry}>{labels.retry}</Button> : undefined}
+            action={retry ? <Button unstyled={unstyled} variant="outline" size="sm" className={unstyled ? undefined : 'border-current'} onPress={retry}>{labels.retry}</Button> : undefined}
           >
             {message(error)}
           </InlineAlert>
