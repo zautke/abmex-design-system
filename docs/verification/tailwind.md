@@ -372,7 +372,7 @@ Storybook ids are the component's docs entry (Storybook MCP `docs-list`).
 | `outside-month:` | tailwindcss-react-aria-components@2.2.0 src/index.js → [data-outside-month] | packages/ui-v2/src/components/Calendar/Calendar.tsx:51 | abmex-ui-v2-calendar--docs | covered |
 | `outside-visible-range:` | tailwindcss-react-aria-components@2.2.0 src/index.js → [data-outside-visible-range] | — | — | declined: No ABMEX recipe gives this state a look (see the matching state rows); available to consumers |
 | `pending:` | tailwindcss-react-aria-components@2.2.0 src/index.js → [data-pending] | packages/ui-v2/src/components/Button/Button.tsx:16 | abmex-ui-v2-button--docs | covered |
-| `empty:` | tailwindcss-react-aria-components@2.2.0 src/index.js → [data-empty] | packages/ui-v2/src/components/SearchField/SearchField.tsx:19 | abmex-ui-v2-searchfield-button--docs | covered |
+| `empty:` | tailwindcss-react-aria-components@2.2.0 src/index.js → [data-empty] | packages/ui-v2/src/components/CEVSearch/CEVSearch.tsx:48 | abmex-ui-v2-cevsearch--docs | covered |
 | `focus-within:` | tailwindcss-react-aria-components@2.2.0 src/index.js → [data-focus-within] | packages/ui-v2/src/components/CodeBlock/CodeBlock.tsx:22 | abmex-ui-v2-codeblock--docs | covered |
 | `hover:` | tailwindcss-react-aria-components@2.2.0 src/index.js → [data-hovered] | packages/ui-v2/src/components/Button/Button.tsx:20 | abmex-ui-v2-button--docs | covered |
 | `focus:` | tailwindcss-react-aria-components@2.2.0 src/index.js → [data-focused] | packages/ui-v2/src/components/DateInput/DateInput.tsx:23 | abmex-ui-v2-dateinput--docs | covered |
