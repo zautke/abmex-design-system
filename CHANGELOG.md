@@ -268,3 +268,4 @@ Release 0.0.37 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 497 · docs(changelog): open task for the code string role
   - 498 · fix(themes): --code-string, a readable role for strings in code; mermaid's empty tooltip adds no page scroll
   - 528 · chore(release): 0.0.37
+  - 529 · chore(release): storybook receipt for 0.0.37
