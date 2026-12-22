@@ -78,3 +78,7 @@ Read latest CEV board including report and baseline PR#3 decision; posted XT-MSG
 - correction to the 0.0.25 and 0.0.27 lines above: the `+N` build metadata on trunk versions is correct under the org workflow SSoT (effective 2026-12-19; `CLAUDE.md` § Versions); the routine judged it against the superseded release protocol.
 - publish 0.0.31+458 success https://github.com/zautke/abmex-design-system/actions/runs/50926444943 — registry ok (npm normalizes version to 0.0.31; `latest` -> 0.0.31, provenance https://slsa.dev/provenance/v1)
 - publish 0.0.32+478 success https://github.com/zautke/abmex-design-system/actions/runs/50931741635 — registry ok (ui+themes 0.0.32 present, `latest` -> 0.0.32, provenance https://slsa.dev/provenance/v1; all steps success)
+
+## 2026-12-22
+
+- publish 0.0.37+535 success https://github.com/zautke/abmex-design-system/actions/runs/50966805107 — registry ok (ui+themes 0.0.37 present, `latest` -> 0.0.37, provenance https://slsa.dev/provenance/v1; all steps success)
