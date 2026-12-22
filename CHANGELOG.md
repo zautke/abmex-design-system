@@ -226,3 +226,8 @@ Release 0.0.34 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 487 · test(ui-v2): stories for the renderer options that had none
   - 488 · chore(storybook): release receipt for 0.0.33
   - 493 · chore(release): 0.0.34
+
+## Task: fix/code-string-theme-token — a theme role for strings in code, and no page scroll from mermaid's empty tooltip
+
+Strings in highlighted code were drawn in `--warning`, which the themes define as a fill (dark text on it), so in light mode they reached only 1.8:1 (phosphor) and 3.1:1 (cev). The themes gain the role `--code-string`, checked at 4.5:1 on `--code-bg` by the contrast gate, and both code blocks use it (owner ruling 2026-12-21: a theme change, not a one-off). `MermaidDiagram` pins mermaid 11's empty tooltip to the top of the page.
+  - 497 · docs(changelog): open task for the code string role
