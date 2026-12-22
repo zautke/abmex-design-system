@@ -176,3 +176,8 @@ Release 0.0.31 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 456 · chore(release): storybook receipt for the final 0.0.31 sources
   - 457 · fix(storybook): the ThemeToggle controller story themes its own element, not the page (Codex P2)
   - 458 · chore(release): storybook receipt after the ThemeToggle fix
+
+## Task: feat/shared-search — one search component set and the `@abmex/search` logic package, for claude-export-viewer and chatgpt-index
+
+Owner decisions 2026-12-21: search logic that claude-export-viewer and chatgpt-index each kept natively (debounced query, mode, score formatting, degrade to full-text, reciprocal rank fusion) moves into a new framework-free package `@abmex/search`; `@abmex/ui-v2` gains the composed `CEVSearch` (inline and modal presentations), the hook `useCEVSearch` and the missing primitive `InlineAlert`. The `CEV` prefix names the donor on the owner's ruling. Retrieval SQL stays in each app.
+  - 460 · docs(changelog): open task feat/shared-search
