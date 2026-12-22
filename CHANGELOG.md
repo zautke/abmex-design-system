@@ -197,6 +197,10 @@ Release 0.0.31 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 456 · chore(release): storybook receipt for the final 0.0.31 sources
   - 457 · fix(storybook): the ThemeToggle controller story themes its own element, not the page (Codex P2)
   - 458 · chore(release): storybook receipt after the ThemeToggle fix
+  - 475 · chore(release): 0.0.32
+  - 476 · chore(release): storybook receipt for 0.0.32
+  - 477 · fix(ui-v2): SecretField lets the consumer set autoComplete and spellCheck
+  - 478 · chore(storybook): release receipt for 0.0.32
 
 ## Task: docs/post-publish-routine-development — the post-publish routine records on development (folds PR #63)
 
@@ -220,3 +224,4 @@ Owner decisions 2026-12-21: search logic that claude-export-viewer and chatgpt-i
   - 493 · merge: origin/development (0.0.33) into feat/shared-search
   - 494 · docs(changelog): the feat/shared-search task section is the last one again after the merge
   - 495 · docs(changelog): drop lines of another task that the union merge copied into this section
+  - 496 · docs(changelog): restore development's lines; this task's section follows them
