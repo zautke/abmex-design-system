@@ -103,6 +103,10 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # Nothing is published until the served Storybook shows these sources.
+      - name: Storybook release receipt
+        run: pnpm check:storybook-release
+
       # build + typecheck + test
       - name: Verify packages
         run: pnpm check

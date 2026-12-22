@@ -17,6 +17,7 @@ Do the steps in order, before the first edit.
    | Bring in a donor item | "Donor intake" in [GOVERNANCE.md](GOVERNANCE.md); the item's row in [INTAKE.md](INTAKE.md) |
    | Add or change a check | [ENFORCEMENT.md](ENFORCEMENT.md) |
    | Work in a consumer | "Rules for consuming apps" in [GOVERNANCE.md](GOVERNANCE.md); section 7 of [TOKENS.md](TOKENS.md) |
+   | Finish any change, before its release | "The Storybook step" in [GOVERNANCE.md](GOVERNANCE.md#the-storybook-step); delegate it to the `storybook-curator` agent |
    | Version, merge, publish | [`RELEASE_PROTOCOL.md`](../protocols/RELEASE_PROTOCOL.md) |
 
 5. **State the class of your change** (0 to 3, "Classes of change" in [GOVERNANCE.md](GOVERNANCE.md)) in the pull request description. For a class 2 or class 3 change, stop before implementing until the owner has approved the proposal or made the ruling.

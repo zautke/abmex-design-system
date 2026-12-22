@@ -2,6 +2,12 @@
 
 Append-only, newest last. Format and rules: kb `protocols/release/protocol-org-wide-branch-and-version-policy-development-and-main` (effective 2026-12-19). History before that date lives in `packages/ui/CHANGELOG.md`.
 
+## Task: refactor/ai-generic-parts-to-ui-v2 — generic parts move from `@abmex/ai` to `@abmex/ui-v2`
+
+Owner rule 2026-12-21: `@abmex/ai` holds the AI components and AI primitives; `@abmex/ui-v2` holds the general base and primitive UI components. Phase E had inlined generic parts in ai (settings layout, segmented control, secret input, corner remove button, danger button styling, a dozen glyphs); they move to ui-v2 or are replaced by existing ui-v2 parts.
+
+Release 0.0.32 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, `@abmex/ui-v2` in lockstep (ui-v2 gains Button `danger`, `Glyph`, `SecretField`, `RemoveButton`); `@abmex/ai` 0.0.4 (`CornerRemoveButton` removed; settings panels on ui-v2 parts).
+
 ## Task: docs/ai-consumer-setup — `@abmex/ai/components` consumer setup that works under pnpm
 
 A fresh `pnpm add @abmex/ai` does not put `@abmex/ui-v2` or `@abmex/themes` in the top-level `node_modules`, so the README's `@source` and `@import` lines failed. The README now installs all three and was checked against the published 0.0.2.
@@ -139,6 +145,16 @@ Release 0.0.28 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 434 · docs(continuity): open task to keep the theme research from the parked dirty branch
   - 435 · docs(continuity): add the 2026-10-22 theme normalization plan, Tailwind 4.3 reference and theme property audit
   - 436 · chore(release): 0.0.28
+  - 438 · docs(changelog): task header for refactor/ai-generic-parts-to-ui-v2
+  - 439 · feat(ui-v2): Button danger variant; StopButton uses it
+  - 440 · feat(ui-v2): Glyph, the base 24x24 stroke SVG and twelve generic glyphs
+  - 441 · refactor(ai): use ui-v2 Glyph for the generic inline SVGs
+  - 442 · feat(ui-v2): RemoveButton, a small round X button with a required label
+  - 443 · refactor(ai): AttachmentStrip uses ui-v2 RemoveButton; drop CornerRemoveButton
+  - 444 · feat(ui-v2): SecretField, a TextField with a Show/Hide reveal toggle
+  - 445 · refactor(ai): settings panels on ui-v2 FormSection, ToggleButtonGroup and SecretField
+  - 446 · docs(governance): placement — AI components and primitives in @abmex/ai, general UI in @abmex/ui-v2
+  - 447 · fix(ui-v2): Glyph Set story passes no children to the ready-made glyphs
 
 ## Task: docs/post-publish-records-0.0.25-0.0.28 — record the 0.0.25 to 0.0.28 publishes on development (folds PRs #50, #52, #56, #58)
 
@@ -148,6 +164,9 @@ Release 0.0.29 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 438 · docs(release): open task for post-publish records 0.0.25 to 0.0.28
   - 439 · docs(continuity): record publishes 0.0.25 to 0.0.28 (from #50, #52, #56, #58)
   - 440 · chore(release): 0.0.29
+  - 452 · chore(release): 0.0.30
+  - 453 · fix: SecretField passes unstyled to its toggle; segmented fields keep an explicit ariaLabel
+  - 454 · fix(ui-v2): RemoveButton drops its glyph size under unstyled
 
 ## Task: docs/intake-chatgpt-index-renderers — chatgpt-index added as a donor to the CodeBlock, MarkdownRenderer, CopyButton, MermaidDiagram and Markdown math intake rows
 
@@ -157,13 +176,41 @@ Release 0.0.30 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 442 · docs(changelog): open task for the chatgpt-index renderer intake pass
   - 443 · docs(intake): chatgpt-index as donor to the CodeBlock, MarkdownRenderer, CopyButton, MermaidDiagram and math rows
   - 444 · chore(release): 0.0.30
+  - 459 · chore(release): 0.0.31
+  - 460 · fix(storybook): SearchResultCard stories get a density control; the controls gate names a story without a Controls tab
+
+## Task: feat/storybook-release-gate — Storybook is a mandatory step before every release
+
+Owner directive 2026-12-21: packages were published repeatedly while the served Storybook stayed behind. Every exported component of `@abmex/ui` and `@abmex/ai` now needs a story (`@abmex/ui-v2` already had the check), and a release needs a receipt that proves the Storybook built from the same sources is live.
+
+Release 0.0.31 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, `@abmex/ui-v2` in lockstep; `@abmex/ai` unchanged. Stories, tests, gates and docs only; no component API change.
+  - 446 · docs(changelog): open task feat/storybook-release-gate
+  - 447 · feat(storybook): stories for Sidebar, IconLabel and the uncovered v1 hooks; coverage read from real exports
+  - 448 · feat(release): storybook_release.py and the receipt gate in ci and publish
+  - 449 · docs(governance): the Storybook step is mandatory before every release (owner ruling 2026-12-21)
+  - 450 · chore(release): 0.0.31
+  - 451 · chore(release): storybook receipt for 0.0.31
+  - 452 · fix(storybook): the collapsed Sidebar story hides its own text, as callers must
+  - 453 · fix(release): deploy without a credential helper that is not installed; failures say what failed
+  - 454 · fix(storybook): story tests take a free port, so two worktrees can run them at once
+  - 455 · fix(storybook): SearchResultCard stories get a density control; the controls gate names a story without a Controls tab
+  - 456 · chore(release): storybook receipt for the final 0.0.31 sources
+  - 457 · fix(storybook): the ThemeToggle controller story themes its own element, not the page (Codex P2)
+  - 458 · chore(release): storybook receipt after the ThemeToggle fix
+  - 475 · chore(release): 0.0.32
+  - 476 · chore(release): storybook receipt for 0.0.32
+  - 477 · fix(ui-v2): SecretField lets the consumer set autoComplete and spellCheck
+  - 478 · chore(storybook): release receipt for 0.0.32
 
 ## Task: feat/ui-v2-renderer-options — chatgpt-index's renderer features as opt-in options of CodeBlock, MarkdownRenderer and CopyButton, and MermaidDiagram
 
 Intake Wave 1 rows 1, 2 and 6 and Wave 2 row 4. Owner ruling 2026-12-21: where a donor overlaps an existing component, its functionality is built into that component as additive, optional functionality; defaults do not change. `MermaidDiagram` has no counterpart and is a new component behind its own subpath.
+
+Release 0.0.33 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, `@abmex/ui-v2` in lockstep; `@abmex/ai` unchanged. ui-v2 gains opt-in options on CodeBlock, MarkdownRenderer and CopyButton, `MermaidDiagram`, the `CodeBlock/light` and `MarkdownRenderer/light` entries, and `mermaid` as an optional peer dependency. `c++` and `c#` fences are now highlighted.
   - 446 · docs(changelog): open task for the renderer options
   - 447 · feat(ui-v2): CopyButton insecureFallback copies on plain-HTTP origins
   - 448 · feat(ui-v2): opt-in CodeBlock and MarkdownRenderer options, and /light entries without a bundled highlighter
   - 449 · feat(ui-v2): MermaidDiagram, with mermaid as an optional peer dependency
   - 450 · fix(ui-v2): MermaidDiagram keeps its accessible name on re-render and draws in theme colours
   - 451 · fix(ui-v2): MermaidDiagram binds the interactions mermaid returns
+  - 486 · chore(release): 0.0.33

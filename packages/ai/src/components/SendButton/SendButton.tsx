@@ -1,5 +1,6 @@
 // SendButton: the send affordance of the composer, an IconButton (ui-v2) with an up arrow.
 import type { Ref } from 'react';
+import { ArrowUpGlyph } from '@abmex/ui-v2/Glyph';
 import { IconButton } from '@abmex/ui-v2/IconButton';
 import { cn } from '../cn';
 
@@ -15,15 +16,6 @@ export interface SendButtonProps {
   ref?: Ref<HTMLButtonElement>;
 }
 
-function ArrowUp() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <path d="m5 12 7-7 7 7" />
-      <path d="M12 19V5" />
-    </svg>
-  );
-}
-
 export function SendButton({ onSend, disabled = false, className, ...props }: SendButtonProps) {
   return (
     <IconButton
@@ -32,7 +24,7 @@ export function SendButton({ onSend, disabled = false, className, ...props }: Se
       variant="solid"
       size="md"
       label="Send message"
-      icon={<ArrowUp />}
+      icon={<ArrowUpGlyph />}
       isDisabled={disabled}
       onPress={onSend}
       className={cn('abmex-SendButton rounded-lg', className)}

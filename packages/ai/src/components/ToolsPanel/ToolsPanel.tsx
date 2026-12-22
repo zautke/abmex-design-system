@@ -2,11 +2,18 @@
 // where the values live (IndexedDB, extension storage, a server, a story's useState) is the consumer's
 // business. Two modes: the fixed field set (web-search keys, provider, quota, shell) or fields described
 // as data (`sections`) for apps whose tool settings differ.
-import { useState, type HTMLAttributes, type ReactNode, type Ref } from 'react';
+import { useId, type HTMLAttributes, type ReactNode, type Ref } from 'react';
+import { FormSection } from '@abmex/ui-v2/FormSection';
+import { ExternalLinkGlyph } from '@abmex/ui-v2/Glyph';
+import { Label } from '@abmex/ui-v2/Label';
+import { Link } from '@abmex/ui-v2/Link';
+import { SecretField } from '@abmex/ui-v2/SecretField';
 import { Switch } from '@abmex/ui-v2/Switch';
+import { Text } from '@abmex/ui-v2/Text';
 import { TextField } from '@abmex/ui-v2/TextField';
+import { ToggleButton } from '@abmex/ui-v2/ToggleButton';
+import { ToggleButtonGroup } from '@abmex/ui-v2/ToggleButtonGroup';
 import { cn } from '../cn';
-import { SecretKeyInput, SegmentedControl, SettingsField, SettingsSection, type SegmentedOption } from '../_settingsParts';
 
 export type WebSearchProvider = 'auto' | 'tavily' | 'brave' | 'duckduckgo';
 
@@ -46,6 +53,8 @@ interface FieldBase {
   description?: ReactNode;
   disabled?: boolean;
 }
+
+export interface SegmentedOption<T extends string | number> { id: T; label: ReactNode }
 
 export interface SegmentedFieldSpec<T extends string | number = string | number> extends FieldBase {
   kind: 'segmented';
@@ -113,6 +122,90 @@ export interface ToolsPanelSectionsProps extends ToolsPanelBase {
 
 export type ToolsPanelProps = ToolsPanelValuesProps | ToolsPanelSectionsProps;
 
+/** One titled settings section: a ui-v2 FormSection. */
+function Section({ title, description, children }: { title: ReactNode; description?: ReactNode; children: ReactNode }) {
+  return (
+    <FormSection>
+      <FormSection.Title>{title}</FormSection.Title>
+      {description ? <FormSection.Description>{description}</FormSection.Description> : null}
+      <FormSection.Content>{children}</FormSection.Content>
+    </FormSection>
+  );
+}
+
+/** A visible label (and description) over a control that carries no native label of its own (segmented control, switch). */
+function LabeledGroup({ label, description, children }: { label: ReactNode; description?: ReactNode; children: (labelId: string) => ReactNode }) {
+  const labelId = useId();
+  return (
+    <div role="group" aria-labelledby={labelId} className="flex flex-col gap-1">
+      <Label id={labelId} className="text-xs">{label}</Label>
+      {description ? <Text as="p" tone="muted" className="text-xs">{description}</Text> : null}
+      {children(labelId)}
+    </div>
+  );
+}
+
+/** A single-select ToggleButtonGroup. React Aria keys are strings; map back so onChange returns the caller's own (possibly numeric) id. */
+function Segmented<T extends string | number>({ options, value, onChange, label, labelledBy, disabled = false }: {
+  options: ReadonlyArray<SegmentedOption<T>>;
+  value: T;
+  onChange: (next: T) => void;
+  /** Accessible group name when no visible label names it. */
+  label?: string | undefined;
+  labelledBy?: string | undefined;
+  disabled?: boolean;
+}) {
+  const byKey = new Map<string, T>(options.map((o) => [String(o.id), o.id]));
+  return (
+    <ToggleButtonGroup
+      {...(labelledBy ? { 'aria-labelledby': labelledBy } : label ? { 'aria-label': label } : {})}
+      selectionMode="single"
+      disallowEmptySelection
+      selectedKeys={[String(value)]}
+      onSelectionChange={(keys) => {
+        for (const key of keys) {
+          const next = byKey.get(String(key));
+          if (next !== undefined) return onChange(next);
+        }
+      }}
+      isDisabled={disabled}
+      className="flex-wrap"
+    >
+      {options.map((o) => (
+        <ToggleButton key={String(o.id)} id={String(o.id)} size="sm">{o.label}</ToggleButton>
+      ))}
+    </ToggleButtonGroup>
+  );
+}
+
+/** An API-key SecretField with its "get a key" link as a sibling. */
+function KeyField({ label, placeholder, value, onChange, isRevealed, onRevealChange, helpLink }: {
+  label: string;
+  placeholder: string;
+  value: string;
+  onChange: (next: string) => void;
+  isRevealed: boolean | undefined;
+  onRevealChange: () => void;
+  helpLink: { label: string; url: string };
+}) {
+  return (
+    <div className="flex flex-col gap-1">
+      <SecretField
+        label={label}
+        placeholder={placeholder}
+        value={value}
+        onChange={onChange}
+        {...(isRevealed === undefined ? {} : { isRevealed })}
+        onRevealChange={onRevealChange}
+      />
+      <Link href={helpLink.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-0.5 self-end text-xs text-fg-muted hover:text-fg">
+        {helpLink.label}
+        <ExternalLinkGlyph className="size-2.5" />
+      </Link>
+    </div>
+  );
+}
+
 export function ToolsPanel(props: ToolsPanelProps) {
   if ('sections' in props) {
     const { sections, className, ...dom } = props;
@@ -135,57 +228,53 @@ type FixedFieldsProps = Pick<ToolsPanelValuesProps, 'values' | 'onChange'> & {
 };
 
 function FixedFields({ values, onChange, revealed, onToggleReveal, shellDescription }: FixedFieldsProps) {
-  // Reveal is uncontrolled unless the consumer opts in: it is porcelain and most consumers do not want to own it.
-  const [local, setLocal] = useState({ tavily: false, brave: false });
-  const isRevealed = (f: 'tavily' | 'brave') => revealed?.[f] ?? local[f];
-  const toggle = (f: 'tavily' | 'brave') => (onToggleReveal ? onToggleReveal(f) : setLocal((r) => ({ ...r, [f]: !r[f] })));
+  // Reveal is the SecretField's own unless the consumer passes `revealed` (it is porcelain: most consumers do not own it).
+  const reveal = (field: 'tavily' | 'brave') => ({ isRevealed: revealed?.[field], onRevealChange: () => onToggleReveal?.(field) });
 
   return (
     <>
-      <SettingsSection
+      <Section
         title="Web search"
         description="API keys for premium providers. Without a key the agent falls back to DuckDuckGo HTML scrape."
       >
-        <div className="space-y-3">
-          <SecretKeyInput
-            label="Tavily API key"
-            placeholder="tvly-..."
-            value={values.tavilyApiKey}
-            onChange={(tavilyApiKey) => onChange({ tavilyApiKey })}
-            revealed={isRevealed('tavily')}
-            onToggleReveal={() => toggle('tavily')}
-            helpLink={{ label: 'tavily.com', url: 'https://tavily.com/' }}
-          />
-          <SecretKeyInput
-            label="Brave Search API key"
-            placeholder="BSA..."
-            value={values.braveApiKey}
-            onChange={(braveApiKey) => onChange({ braveApiKey })}
-            revealed={isRevealed('brave')}
-            onToggleReveal={() => toggle('brave')}
-            helpLink={{ label: 'brave.com/search/api', url: 'https://brave.com/search/api/' }}
-          />
-          <SettingsField label="Default provider">
-            <SegmentedControl
+        <KeyField
+          label="Tavily API key"
+          placeholder="tvly-..."
+          value={values.tavilyApiKey}
+          onChange={(tavilyApiKey) => onChange({ tavilyApiKey })}
+          {...reveal('tavily')}
+          helpLink={{ label: 'tavily.com', url: 'https://tavily.com/' }}
+        />
+        <KeyField
+          label="Brave Search API key"
+          placeholder="BSA..."
+          value={values.braveApiKey}
+          onChange={(braveApiKey) => onChange({ braveApiKey })}
+          {...reveal('brave')}
+          helpLink={{ label: 'brave.com/search/api', url: 'https://brave.com/search/api/' }}
+        />
+        <LabeledGroup label="Default provider">
+          {(labelId) => (
+            <Segmented
               options={PROVIDER_OPTIONS}
               value={values.webSearchProvider}
               onChange={(webSearchProvider) => onChange({ webSearchProvider })}
-              label="Default provider"
+              labelledBy={labelId}
             />
-          </SettingsField>
-        </div>
-      </SettingsSection>
+          )}
+        </LabeledGroup>
+      </Section>
 
-      <SettingsSection title="Virtual filesystem" description="Total storage cap for agent-written files. Per-file cap is fixed at 1 MB.">
-        <SegmentedControl
+      <Section title="Virtual filesystem" description="Total storage cap for agent-written files. Per-file cap is fixed at 1 MB.">
+        <Segmented
           options={QUOTA_OPTIONS.map((o) => ({ id: o.bytes, label: o.label }))}
           value={values.vfsQuotaBytes}
           onChange={(vfsQuotaBytes) => onChange({ vfsQuotaBytes })}
           label="Virtual filesystem quota"
         />
-      </SettingsSection>
+      </Section>
 
-      <SettingsSection
+      <Section
         title="Shell access"
         description={shellDescription ?? 'Enables shell command execution through a local gateway service, which must be running.'}
       >
@@ -195,7 +284,7 @@ function FixedFields({ values, onChange, revealed, onToggleReveal, shellDescript
             <span className="text-xs text-fg-muted">Reload the extension after toggling.</span>
           </span>
         </Switch>
-      </SettingsSection>
+      </Section>
     </>
   );
 }
@@ -204,15 +293,17 @@ const nameOf = (field: FieldBase): string | undefined => field.ariaLabel ?? (typ
 // exactOptionalPropertyTypes: spread an attribute only when it has a value.
 const attr = (key: string, value: string | undefined) => (value === undefined ? {} : { [key]: value });
 
-function FieldControl({ field }: { field: SettingsFieldSpec }) {
+/** `labelId`: the visible label's id, when the item has one; it names a segmented control. */
+function FieldControl({ field, labelId }: { field: SettingsFieldSpec; labelId?: string | undefined }) {
   switch (field.kind) {
     case 'segmented':
       return (
-        <SegmentedControl
+        <Segmented
           options={field.options}
           value={field.value}
           onChange={(next) => field.onChange(next)}
-          {...attr('label', nameOf(field))}
+          label={nameOf(field)}
+          labelledBy={field.ariaLabel ? undefined : labelId}
           disabled={field.disabled ?? false}
         />
       );
@@ -255,16 +346,16 @@ function FieldItem({ field }: { field: SettingsFieldSpec }) {
   if (field.kind === 'text') return <FieldControl field={field} />;
   if (field.label === undefined) {
     return (
-      <div className="space-y-1">
-        {field.description ? <p className="text-xs text-fg-muted">{field.description}</p> : null}
+      <div className="flex flex-col gap-1">
+        {field.description ? <Text as="p" tone="muted" className="text-xs">{field.description}</Text> : null}
         <FieldControl field={field} />
       </div>
     );
   }
   return (
-    <SettingsField label={field.label} description={field.description}>
-      <FieldControl field={field} />
-    </SettingsField>
+    <LabeledGroup label={field.label} description={field.description}>
+      {(labelId) => <FieldControl field={field} labelId={labelId} />}
+    </LabeledGroup>
   );
 }
 
@@ -272,13 +363,11 @@ function SectionFields({ sections }: { sections: ReadonlyArray<SettingsSectionSp
   return (
     <>
       {sections.map((section, s) => (
-        <SettingsSection key={section.id ?? s} title={section.title} description={section.description}>
-          <div className="space-y-3">
-            {section.fields.map((field, f) => (
-              <FieldItem key={field.id ?? f} field={field} />
-            ))}
-          </div>
-        </SettingsSection>
+        <Section key={section.id ?? s} title={section.title} description={section.description}>
+          {section.fields.map((field, f) => (
+            <FieldItem key={field.id ?? f} field={field} />
+          ))}
+        </Section>
       ))}
     </>
   );

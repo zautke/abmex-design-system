@@ -65,8 +65,10 @@ function formatProblem(code) {
   if (runTogether) return `JSX attributes not separated by whitespace (${runTogether[0]})`;
   for (const line of code.split('\n')) {
     if (line.length <= MAX_WIDTH) continue;
-    const attributes = line.match(/\s[A-Za-z_][\w-]*=["'{]/g)?.length ?? 0;
-    const elements = line.match(/<[A-Za-z]/g)?.length ?? 0;
+    // A formatter cannot wrap a string, and markup inside one (`value="a <b>c</b>"`) is not an element.
+    const bare = line.replace(/(?<=[=\s({[:,])("[^"]*"|'[^']*')/g, '""');
+    const attributes = bare.match(/\s[A-Za-z_][\w-]*=["'{]/g)?.length ?? 0;
+    const elements = bare.match(/<[A-Za-z]/g)?.length ?? 0;
     if (attributes > 1 || elements > 1) return `a ${line.length}-character line a formatter would wrap: ${line.slice(0, 60)}…`;
   }
   return null;
@@ -171,7 +173,11 @@ test('every story in the built Storybook has controls and a code snippet', async
           await page.waitForTimeout(300);
           ok = await panel.locator('table').count();
         }
-        if (!ok && await panel.getByText('This story has no controls').count()) noControls.push(id);
+        // `controls: { disable: true }` removes the tab itself; name the story instead of waiting for it.
+        const controlsTab = panel.getByRole('tab', { name: /^Controls/ });
+        const hasControlsTab = await controlsTab.count() > 0;
+        if (!hasControlsTab) noControls.push(`${id} (no Controls tab)`);
+        else if (!ok && await panel.getByText('This story has no controls').count()) noControls.push(id);
         else if (!ok) unrendered.push(`${id} (no controls table)`);
         // The Code panel: open its tab, wait for the snippet (it arrives on the channel after render), read it.
         const longReason = await page.evaluate((storyId) => {
@@ -190,7 +196,7 @@ test('every story in the built Storybook has controls and a code snippet', async
             if (!problem) break;
             await page.waitForTimeout(150);
           }
-          await panel.getByRole('tab', { name: /^Controls/ }).click();
+          if (hasControlsTab) await controlsTab.click();
         }
         report.stories[id] = { code: snippets[id] ?? '', problem, longReason, controls: ok > 0, negative: negative.has(id) };
         if (negative.has(id)) { if (problem) caught.push(id); else noCode.push(`${id} (negative fixture passed the code check)`); }
