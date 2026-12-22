@@ -18,7 +18,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-PACKAGES = ["packages/themes", "packages/ui", "packages/ui-v2", "packages/ai"]
+PACKAGES = ["packages/themes", "packages/ui", "packages/ui-v2", "packages/ai", "packages/search"]
 VERSION = re.compile(r'("version"\s*:\s*")([^"+]+)(?:\+\d+)?(")')
 
 

@@ -25,7 +25,9 @@ export const listBoxVariants = tv({
     loadMoreItem: 'flex items-center justify-center py-2 text-sm text-fg-muted',
     root: 'flex flex-col gap-0.5 p-1 outline-none overflow-auto',
     item: [
-      'flex items-center gap-2 min-h-8 px-2 rounded-base text-sm text-fg cursor-default select-none outline-none',
+      // shrink-0: the root is a flex column that scrolls; without it a height-limited list squeezes its
+      // items to min-h and their content overlaps the next item instead of scrolling.
+      'flex shrink-0 items-center gap-2 min-h-8 px-2 rounded-base text-sm text-fg cursor-default select-none outline-none',
       'focus:bg-surface-2 hover:bg-surface-2 selected:bg-primary-soft selected:text-primary-soft-fg disabled:opacity-disabled',
     ],
     section: 'flex flex-col gap-0.5',

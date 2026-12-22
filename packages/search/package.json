@@ -1,0 +1,48 @@
+{
+  "name": "@abmex/search",
+  "version": "0.0.1+528",
+  "description": "Search contract and logic with no UI: request/response types, HTTP and merged clients, score formatting, reciprocal rank fusion, and an engine that dispatches full-text, semantic and hybrid modes and degrades to full-text.",
+  "type": "module",
+  "private": false,
+  "license": "MIT",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20.19"
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "package.json"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "prepack": "pnpm build",
+    "lint:pkg": "publint && attw --pack . --profile esm-only",
+    "check": "pnpm typecheck && pnpm build && pnpm lint:pkg"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "0.18.5",
+    "@types/node": "24.19.4",
+    "publint": "0.3.25",
+    "typescript": "5.9.3",
+    "vite": "7.3.3",
+    "vite-plugin-dts": "4.5.4"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zautke/abmex-design-system.git",
+    "directory": "packages/search"
+  }
+}
