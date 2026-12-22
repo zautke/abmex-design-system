@@ -205,5 +205,8 @@ Release 0.0.31 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
 ## Task: docs/post-publish-routine-development — the post-publish routine records on development (folds PR #63)
 
 The cloud routine opened a record PR against `main` after every publish, and `main` takes PRs only from `development`. Its stored prompt now targets `development` and accepts `+BUILD` versions (owner decision 2026-12-21); `docs/routines/post-publish.md` carries the same text. The 0.0.31 record from #63 lands here.
+
+Release 0.0.33 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, `@abmex/ui-v2` in lockstep; `@abmex/ai` unchanged. Documentation only, no package change.
   - 480 · docs(routines): open task for the post-publish routine on development
   - 481 · docs(routines): post-publish routine opens its record PR against development; record publish 0.0.31
+  - 482 · chore(release): 0.0.33
