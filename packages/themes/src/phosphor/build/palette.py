@@ -125,7 +125,7 @@ def resolve(dark_spec=DARK, light_spec=LIGHT):
             res[f'{i}-soft-fg'] = hexof(sf); lch[f'{i}-soft-fg'] = sf
         res['focus'] = res['primary']; res['link'] = res['primary-soft-fg']
         res['selection'] = res['primary-soft']
-        res['code-bg'] = res['bg-sunken']
+        res['code-bg'] = res['bg-sunken']; res['code-string'] = res['warning-soft-fg']
         res['scrollbar'] = res['border-strong']
         out[name] = (res, lch)
     return out
@@ -142,7 +142,7 @@ def mix_lc(a, b, amt):
 # Layer 1 (kb concept/two-layer-design-token-architecture): one name per distinct
 # color, named for what the color IS. Roles (Layer 2) alias these with var().
 # Only anchors are listed; every derived role (-fg, -hover, -soft, -soft-fg,
-# focus, link, selection, code-bg, scrollbar, chart-*) must resolve to the same
+# focus, link, selection, code-*, scrollbar, chart-*) must resolve to the same
 # hex as a named identity or name one here — build.py fails otherwise, so a new
 # color can never ship without an identity.
 IDENTITY = {

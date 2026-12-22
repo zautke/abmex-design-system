@@ -37,6 +37,19 @@ Component stories sit beside their component as `<Name>.stories.tsx` and are
 excluded from the package build; they use token styles only, never Tailwind
 classes, so the published stylesheet does not change.
 
+## Demos and ports
+
+Two Vite pages show `@abmex/ui` outside Storybook. Address, port and allowed
+host names live in each folder's `.env`; Vite answers 403 to any other name.
+
+- `packages/ui/demo`: port 43187, started with
+  `pnpm --filter @abmex/ui exec vite --config demo/vite.config.ts`.
+- `packages/ui/demo-sidebar`: port 43829, started with `pnpm demo:sidebar`.
+
+Every port this repository uses is registered in the organization's port
+registry, kb `reference/organization-port-map`. Before you add or change one,
+follow kb `protocols/Organization Port Registration Protocol`.
+
 ## Provenance
 
 `docs/provenance/source-artifacts.json` identifies original source commits and

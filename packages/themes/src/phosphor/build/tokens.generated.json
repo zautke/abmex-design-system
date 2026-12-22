@@ -724,6 +724,18 @@
     }
    },
    {
+    "name": "code-string",
+    "value": {
+     "dark": "#dfad73",
+     "light": "#8e601d"
+    },
+    "usage": "Quoted text in code: strings, attribute values, regular expressions. Holds 4.5:1 on `code-bg`; `warning` is a fill and does not.",
+    "identity": {
+     "dark": "ochre",
+     "light": "caramel"
+    }
+   },
+   {
     "name": "scrollbar",
     "value": {
      "dark": "#718078",

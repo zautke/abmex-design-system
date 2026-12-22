@@ -8,7 +8,7 @@ const roles = tokens.color.tokens;
 const groups: [string, (name: string) => boolean][] = [
   ['Neutrals', n => /^(bg|surface|overlay|field|border|fg)/.test(n)],
   ['Intents', n => /^(primary|danger|success|warning|info|emphasis)/.test(n)],
-  ['Utility and charts', n => /^(focus|link|selection|code-bg|scrollbar|chart|backdrop)/.test(n)],
+  ['Utility and charts', n => /^(focus|link|selection|code-bg|code-string|scrollbar|chart|backdrop)/.test(n)],
 ];
 
 const swatch = (name: string) => (

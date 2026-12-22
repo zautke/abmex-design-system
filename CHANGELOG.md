@@ -210,6 +210,7 @@ Release 0.0.33 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 480 · docs(routines): open task for the post-publish routine on development
   - 481 · docs(routines): post-publish routine opens its record PR against development; record publish 0.0.31
   - 482 · chore(release): 0.0.33
+  - 484 · docs(changelog): task header for fix/demo-lan-hosts
 
 ## Task: feat/ui-v2-renderer-options — chatgpt-index's renderer features as opt-in options of CodeBlock, MarkdownRenderer and CopyButton, and MermaidDiagram
 
@@ -259,3 +260,23 @@ Release 0.0.35 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 522 · fix(search): built-in fusion serves keyword results with the notice when the semantic arm already fell back (Codex P2)
   - 523 · fix(search): the degraded fusion page reports hasMore from the candidate pool (Codex P2)
   - 524 · fix(search): fused paging asks each arm for enough to cover the page and reports more when an arm holds more (Codex P2)
+
+## Task: fix/demo-lan-hosts — the two Vite demos answer on their `.local` name
+
+Both demos bound all interfaces but returned 403 to `largo.local`, because Vite rejects unknown host names. The allowed hosts now come from each demo's `.env`. The docs link the organization port registry.
+
+Release 0.0.36 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, `@abmex/ui-v2` in lockstep, no change to published code; `@abmex/ai` and `@abmex/search` unchanged.
+  - 527 · merge: origin/development (0.0.35) into fix/demo-lan-hosts
+  - 528 · fix(ui): the demos accept their .local names from .env; README links the port registry
+  - 529 · chore(release): 0.0.36
+
+## Task: fix/code-string-theme-token — a theme role for strings in code, and no page scroll from mermaid's empty tooltip
+
+Strings in highlighted code were drawn in `--warning`, which the themes define as a fill (dark text on it), so in light mode they reached only 1.8:1 (phosphor) and 3.1:1 (cev). The themes gain the role `--code-string`, checked at 4.5:1 on `--code-bg` by the contrast gate, and both code blocks use it (owner ruling 2026-12-21: a theme change, not a one-off). `MermaidDiagram` pins mermaid 11's empty tooltip to the top of the page.
+
+Release 0.0.37 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, `@abmex/ui-v2` in lockstep; `@abmex/ai` and `@abmex/search` unchanged. themes gains the role `--code-string`. An app that recoloured strings by overriding `--warning` around a code block overrides `--code-string` instead.
+  - 497 · docs(changelog): open task for the code string role
+  - 498 · fix(themes): --code-string, a readable role for strings in code; mermaid's empty tooltip adds no page scroll
+  - 528 · chore(release): 0.0.37
+  - 529 · chore(release): storybook receipt for 0.0.37
+  - 535 · merge: origin/development (0.0.36) into fix/code-string-theme-token

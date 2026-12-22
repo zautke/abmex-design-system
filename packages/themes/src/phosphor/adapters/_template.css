@@ -21,6 +21,7 @@
  *             --overlay --field --code-bg
  *  Lines      --border (hairline, decorative) --border-strong (3:1 controls)
  *  Text       --fg --fg-strong --fg-sage --fg-muted --fg-disabled --link
+ *             --code-string (on --code-bg)
  *  Intents    --{primary|danger|success|warning|info|emphasis}
  *             + -fg  -hover  -soft  -soft-fg
  *  Utility    --focus --selection --scrollbar --backdrop

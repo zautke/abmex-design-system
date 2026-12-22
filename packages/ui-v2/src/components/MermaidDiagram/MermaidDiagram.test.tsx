@@ -88,6 +88,21 @@ describe('MermaidDiagram', () => {
     expect(bindFunctions).toHaveBeenCalledTimes(1);
   });
 
+  it("pins mermaid 11's empty tooltip to the top of the page, and leaves one mermaid has placed", async () => {
+    const tooltip = document.body.appendChild(document.createElement('div'));
+    tooltip.className = 'mermaidTooltip';
+    mermaid.render.mockResolvedValue({ svg: '<svg/>', bindFunctions: vi.fn() });
+    const { rerender } = render(<MermaidDiagram value="graph A" />);
+    await drawn();
+    expect(tooltip.style.top).toBe('0px');
+    tooltip.style.top = '40px';
+    rerender(<MermaidDiagram value="graph B" />);
+    await waitFor(() => expect(mermaid.render).toHaveBeenCalledTimes(2));
+    await drawn();
+    expect(tooltip.style.top).toBe('40px');
+    tooltip.remove();
+  });
+
   it('a re-render keeps the drawing and its accessible name', async () => {
     const { rerender } = render(<MermaidDiagram value="graph A" label="Flow" title="a" />);
     const image = await drawn();

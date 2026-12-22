@@ -160,6 +160,7 @@
   --link: var(--cev-primary-soft-fg-dark); /* #fe6c37 */
   --selection: var(--cev-primary-soft-dark); /* #3a2821 */
   --code-bg: var(--cev-onyx); /* #0a0a0a */
+  --code-string: var(--cev-amber); /* #ffa726 */
   --scrollbar: var(--cev-pewter); /* #a0a0a0 */
   /* Charts */
   --chart-1: var(--cev-ember); /* #ff6b35 */
@@ -238,6 +239,7 @@
   --link: var(--cev-primary-soft-fg-light); /* #b33c02 */
   --selection: var(--cev-primary-soft-light); /* #f5dfd8 */
   --code-bg: var(--cev-white); /* #ffffff */
+  --code-string: var(--cev-warning-soft-fg-light); /* #aa4b00 */
   --scrollbar: var(--cev-taupe); /* #5c5a55 */
   /* Charts */
   --chart-1: var(--cev-rust); /* #c54303 */

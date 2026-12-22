@@ -711,6 +711,18 @@
     }
    },
    {
+    "name": "code-string",
+    "value": {
+     "dark": "#ffa726",
+     "light": "#aa4b00"
+    },
+    "usage": "Quoted text in code: strings, attribute values, regular expressions. Holds 4.5:1 on `code-bg`; `warning` is a fill and does not.",
+    "identity": {
+     "dark": "cev-amber",
+     "light": "cev-warning-soft-fg-light"
+    }
+   },
+   {
     "name": "scrollbar",
     "value": {
      "dark": "#a0a0a0",

@@ -30,7 +30,7 @@
   "events": { "declared": false, "note": "CopyButton onCopy / onCopyError through slotProps.copy" },
   "lifecycle": { "status": "draft", "a11yReviewed": null },
   "budget": { "gzipBytes": 2048, "note": "own code only; react-syntax-highlighter is a dependency behind this subpath" },
-  "tokens": ["--code-bg", "--surface", "--border", "--fg", "--fg-muted", "--font-mono", "--emphasis", "--link", "--primary", "--warning", "--info", "--success"],
+  "tokens": ["--code-bg", "--surface", "--border", "--fg", "--fg-muted", "--font-mono", "--emphasis", "--link", "--primary", "--code-string", "--info", "--success"],
   "stories": ["ABMEX/UI-v2/CodeBlock"],
   "native": { "swiftui": "pending" },
   "coverage": {
