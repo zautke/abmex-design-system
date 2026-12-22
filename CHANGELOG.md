@@ -231,3 +231,4 @@ Release 0.0.34 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 498 · feat(ui-v2): CEVSearch names a failed source of a merged client and has a close button in the modal
   - 499 · fix(ui-v2): CEVSearch and useCEVSearch are generic over the client's hit type, so @abmex/search hits reach callbacks as typed
   - 500 · fix(ui-v2): CEVSearch does not report 'no matches' when a source failed
+  - 501 · fix(ui-v2): useCEVSearch forgets the last answer when requests stop, so a reopened dialog reports loading (Codex P2)

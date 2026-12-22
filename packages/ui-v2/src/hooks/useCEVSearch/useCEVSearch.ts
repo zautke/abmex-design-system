@@ -145,7 +145,12 @@ export function useCEVSearch<F = Record<string, unknown>, H extends CEVSearchHit
 
   useEffect(() => {
     const target = currentClient();
-    if (!active || !target) return;
+    if (!active || !target) {
+      // Forget the last answer when requests stop (disabled, or the field cleared): the next request
+      // for the same query, for example after a dialog reopens, must report loading, not the old answer.
+      setSettled(null);
+      return;
+    }
     const controller = new AbortController();
     const request: CEVSearchRequest<F> = { query, mode, limit };
     const current = currentFilters();

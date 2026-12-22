@@ -119,6 +119,21 @@ describe('useCEVSearch', () => {
     await waitFor(() => expect(calls).toHaveLength(1));
   });
 
+  it('negative: disabled then enabled with the same query sends it again and reports loading, not the old answer (Codex P2)', async () => {
+    const { client, calls } = deferredClient();
+    const { result, rerender } = setup({ client, defaultInputValue: 'a' });
+    await waitFor(() => expect(calls).toHaveLength(1));
+    await act(async () => calls[0]!.resolve(response(calls[0]!.request, ['old'])));
+    expect(result.current.state).toBe('done');
+    rerender({ enabled: false });
+    expect(result.current).toMatchObject({ state: 'idle', data: undefined });
+    rerender({ enabled: true });
+    await waitFor(() => expect(calls).toHaveLength(2));
+    expect(result.current).toMatchObject({ state: 'loading', data: undefined, isStale: false });
+    await act(async () => calls[1]!.resolve(response(calls[1]!.request, ['new'])));
+    expect(result.current.data!.hits[0]!.id).toBe('new');
+  });
+
   it('controlled input: reports changes and follows the prop', () => {
     const onInputChange = vi.fn();
     const { result, rerender } = setup({ inputValue: 'x', onInputChange });
