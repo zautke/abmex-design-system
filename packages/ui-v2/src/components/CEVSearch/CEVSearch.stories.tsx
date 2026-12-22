@@ -110,4 +110,4 @@ function ModalDemo(props: CEVSearchProps) {
 }
 
 /** The modal presentation: the same body in a Modal with a Dialog. The application owns the shortcut and the open state. */
-export const ModalPresentation = meta.story({ args: { presentation: 'modal' }, render: (args) => <ModalDemo {...args} /> });
+export const ModalPresentation = meta.story({ args: { presentation: 'modal' }, render: (args) => <ModalDemo {...(args as CEVSearchProps)} /> });

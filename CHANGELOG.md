@@ -186,3 +186,4 @@ Owner decisions 2026-12-21: search logic that claude-export-viewer and chatgpt-i
   - 463 · feat(ui-v2): useCEVSearch — debounced query, one request at a time, stale-while-loading, retry over an injected client
   - 464 · feat(ui-v2): CEVSearch — search-as-you-type over an injected client, inline and modal presentations
   - 465 · docs(governance): intake row 20 and the owner ruling on the CEV prefix
+  - 466 · fix(storybook): the CEVSearch modal story passes typed args
