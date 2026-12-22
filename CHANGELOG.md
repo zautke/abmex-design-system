@@ -257,3 +257,4 @@ Release 0.0.35 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 520 · fix(ui-v2): CEVSearch keeps focus in the field after a recent query; Retry outline follows the alert colour; fixture marks match its query
   - 521 · chore(release): storybook receipt for 0.0.35
   - 522 · fix(search): built-in fusion serves keyword results with the notice when the semantic arm already fell back (Codex P2)
+  - 523 · fix(search): the degraded fusion page reports hasMore from the candidate pool (Codex P2)

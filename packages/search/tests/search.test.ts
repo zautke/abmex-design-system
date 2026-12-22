@@ -93,6 +93,9 @@ describe('createSearchEngine', () => {
     expect(out).toMatchObject({ requestedMode: 'hybrid', mode: 'fulltext' });
     expect(out.degraded!.warning).toContain('embedder unreachable');
     expect(out.hits[0]!.scoreKind).not.toBe('rrf');
+    const paged = createSearchEngine({ fulltext: arm([hit('a', 3), hit('b', 2), hit('c', 1)]), semantic: (request) => inner.search(request) });
+    expect(await paged.search({ query: 'q', mode: 'hybrid', limit: 2 })).toMatchObject({ hits: [{ id: 'a' }, { id: 'b' }], hasMore: true });
+    expect(await paged.search({ query: 'q', mode: 'hybrid', limit: 2, offset: 2 })).toMatchObject({ hits: [{ id: 'c' }], hasMore: false });
   });
 
   it('negative: a failing semantic arm is served as full-text with the notice', async () => {

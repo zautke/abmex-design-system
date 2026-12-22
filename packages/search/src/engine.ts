@@ -53,6 +53,8 @@ export function createSearchEngine<F = Record<string, unknown>, M = unknown>(opt
       return {
         ...keywordList,
         hits: keywordList.hits.slice(offset, offset + limit),
+        // The page is cut from the candidate pool, so more exist when the pool holds more or the arm said so.
+        hasMore: keywordList.hits.length > offset + limit || keywordList.hasMore === true,
         mode: 'fulltext',
         degraded: semanticList.degraded ?? { reason: 'error', warning: 'semantic search unavailable; showing keyword results' },
       };
