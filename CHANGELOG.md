@@ -201,3 +201,8 @@ Release 0.0.31 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 476 · chore(release): storybook receipt for 0.0.32
   - 477 · fix(ui-v2): SecretField lets the consumer set autoComplete and spellCheck
   - 478 · chore(storybook): release receipt for 0.0.32
+
+## Task: docs/post-publish-routine-development — the post-publish routine records on development (folds PR #63)
+
+The cloud routine opened a record PR against `main` after every publish, and `main` takes PRs only from `development`. Its stored prompt now targets `development` and accepts `+BUILD` versions (owner decision 2026-12-21); `docs/routines/post-publish.md` carries the same text. The 0.0.31 record from #63 lands here.
+  - 480 · docs(routines): open task for the post-publish routine on development
