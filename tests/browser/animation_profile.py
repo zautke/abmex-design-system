@@ -16,8 +16,10 @@ animation_profile.py -u <url> -s <css selector to click> [-n 6] [-w 1600] [-o ou
 import argparse
 import asyncio
 import json
+import os
 import shutil
 import subprocess
+import sys
 import tempfile
 import time
 import urllib.request
@@ -26,7 +28,11 @@ from pathlib import Path
 
 import websockets
 
-CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+CHROME_PATHS = {
+    "darwin": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "win32": r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+    "linux": "/usr/bin/google-chrome",
+}
 CATEGORIES = ",".join([
     "devtools.timeline", "disabled-by-default-devtools.timeline", "disabled-by-default-devtools.timeline.frame",
     "blink.animations", "cc", "benchmark", "viz", "gpu", "latencyInfo", "loading", "v8.execute",
@@ -161,14 +167,17 @@ async def run(args):
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
     profile = Path(tempfile.mkdtemp(prefix="anim-profile-chrome-"))
-    flags = [CHROME, f"--remote-debugging-port={args.port}", f"--user-data-dir={profile}", "--no-first-run", "--no-default-browser-check",
+    flags = [args.chrome, f"--remote-debugging-port={args.port}", f"--user-data-dir={profile}", "--no-first-run", "--no-default-browser-check",
              f"--window-size={args.width},{args.height}", f"--window-position={args.left},{args.top}", "--remote-allow-origins=*"]
     if args.headless:
         flags.append("--headless=new")
     if args.devtools:
         flags.append("--auto-open-devtools-for-tabs")
     chrome = subprocess.Popen(flags + ["about:blank"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    summary = {"url": args.url, "headless": args.headless, "cpu_throttle": args.throttle, "clicks": []}
+    load = os.getloadavg()[0] if hasattr(os, "getloadavg") else None
+    summary = {"url": args.url, "platform": sys.platform, "headless": args.headless, "cpu_throttle": args.throttle, "load_average_start": load, "clicks": []}
+    if load is not None and load > 8:
+        print(f"WARNING load average {load:.0f}: timings from this run are not valid", file=sys.stderr)
     try:
         targets = None
         for _ in range(240):  # a busy machine can take a long time to start a second Chrome
@@ -191,8 +200,9 @@ async def run(args):
             if args.reduced:
                 await cdp.call("Emulation.setEmulatedMedia", features=[{"name": "prefers-reduced-motion", "value": "reduce"}])
             await cdp.call("Page.navigate", url=args.url)
-            for _ in range(120):  # a dev server's first load can take many seconds
-                if await cdp.evaluate(f"!!document.querySelector({json.dumps(args.selector)})"):
+            find = f"((() => {{ const f = {json.dumps(args.frame)}; const doc = f ? document.querySelector(f)?.contentDocument : document; return doc?.querySelector({json.dumps(args.selector)}) ?? null; }})())"
+            for _ in range(240):  # a dev server's first load can take many seconds
+                if await cdp.evaluate(f"!!{find}"):
                     break
                 await asyncio.sleep(0.25)
             else:
@@ -204,7 +214,7 @@ async def run(args):
               window.__loaf = []; try { new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__loaf.push({ start: e.startTime, duration: e.duration, blocking: e.blockingDuration, render: e.renderStart ? e.startTime + e.duration - e.renderStart : 0, scripts: e.scripts.map((s) => [s.invoker, Math.round(s.duration)]) }); }).observe({ type: 'long-animation-frame', buffered: false }); } catch {}
               window.__shift = []; try { new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__shift.push({ at: Math.round(e.startTime), value: e.value, input: e.hadRecentInput, sources: e.sources.map((s) => ({ node: s.node ? (s.node.dataset?.slot || s.node.className || s.node.nodeName).toString().slice(0, 60) : null, from: [s.previousRect.x, s.previousRect.y, s.previousRect.width, s.previousRect.height].map(Math.round), to: [s.currentRect.x, s.currentRect.y, s.currentRect.width, s.currentRect.height].map(Math.round) })) }); }).observe({ type: 'layout-shift', buffered: false }); } catch {}
               window.__inp = []; try { new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__inp.push({ name: e.name, duration: e.duration, delay: e.processingStart - e.startTime, processing: e.processingEnd - e.processingStart }); }).observe({ type: 'event', durationThreshold: 16, buffered: false }); } catch {} })()""")
-            rect = await cdp.evaluate(f"(() => {{ const r = document.querySelector({json.dumps(args.selector)}).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }})()")
+            rect = await cdp.evaluate(f"(() => {{ const r = {find}.getBoundingClientRect(); const f = {json.dumps(args.frame)}; const o = f ? document.querySelector(f).getBoundingClientRect() : {{ x: 0, y: 0 }}; return [o.x + r.x + r.width / 2, o.y + r.y + r.height / 2]; }})()")
             for i in range(args.count):
                 await cdp.call("HeapProfiler.collectGarbage")
                 before = {m["name"]: m["value"] for m in (await cdp.call("Performance.getMetrics"))["metrics"]}
@@ -212,8 +222,13 @@ async def run(args):
                 chunks = []
                 await cdp.call("Tracing.start", transferMode="ReportEvents", traceConfig={"recordMode": "recordUntilFull", "includedCategories": CATEGORIES.split(",")})
                 await asyncio.sleep(0.15)
-                for kind in ("mousePressed", "mouseReleased"):
-                    await cdp.call("Input.dispatchMouseEvent", type=kind, x=rect[0], y=rect[1], button="left", clickCount=1)
+                if args.frame:
+                    # Inside a manager page the frame may be scaled or offset, so a coordinate click can miss.
+                    # A scripted click is not a trusted event, but it starts the same handler.
+                    await cdp.evaluate(f"{find}.click()")
+                else:
+                    for kind in ("mousePressed", "mouseReleased"):
+                        await cdp.call("Input.dispatchMouseEvent", type=kind, x=rect[0], y=rect[1], button="left", clickCount=1)
                 await asyncio.sleep(args.wait / 1000)
                 await cdp.call("Tracing.end")
                 while True:
@@ -227,13 +242,13 @@ async def run(args):
                 trace_path = out_dir / f"trace-click-{i + 1}.json"
                 trace_path.write_text(json.dumps({"traceEvents": chunks}))
                 after = {m["name"]: m["value"] for m in (await cdp.call("Performance.getMetrics"))["metrics"]}
-                click_event = next((e for e in chunks if e.get("name") == "EventDispatch" and (e.get("args") or {}).get("data", {}).get("type") == "pointerdown"), None)
+                click_event = next((e for e in chunks if e.get("name") == "EventDispatch" and (e.get("args") or {}).get("data", {}).get("type") == ("click" if args.frame else "pointerdown")), None)
                 row = {"click": i + 1, "label": "cold" if i == 0 else "warm", **summarise(chunks, click_event["ts"] if click_event else None, args.window)}
                 row["long_animation_frames"] = await cdp.evaluate("window.__loaf")
                 row["event_timing"] = await cdp.evaluate("window.__inp")
                 row["layout_shifts"] = await cdp.evaluate("window.__shift.map((s) => ({ ...s, at: Math.round(s.at - window.__clickAt) }))")
                 row["page_delta"] = {k: round(after[k] - before[k], 4) for k in ("LayoutCount", "RecalcStyleCount", "LayoutDuration", "RecalcStyleDuration", "ScriptDuration", "TaskDuration", "JSHeapUsedSize", "Nodes", "JSEventListeners")}
-                row["live_animations_after"] = await cdp.evaluate("document.getAnimations().length")
+                row["live_animations_after"] = await cdp.evaluate(f"(({json.dumps(args.frame)} ? document.querySelector({json.dumps(args.frame)}).contentDocument : document).getAnimations().length)")
                 row["trace"] = str(trace_path)
                 row["trace_events"] = len(chunks)
                 summary["clicks"].append(row)
@@ -254,6 +269,7 @@ async def run(args):
         except subprocess.TimeoutExpired:
             chrome.kill()
         shutil.rmtree(profile, ignore_errors=True)
+    summary["load_average_end"] = os.getloadavg()[0] if hasattr(os, "getloadavg") else None
     (out_dir / "summary.json").write_text(json.dumps(summary, indent=1))
     print(json.dumps(summary, indent=1))
 
@@ -261,6 +277,8 @@ async def run(args):
 parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 parser.add_argument("-u", "--url", required=True, help="page to load")
 parser.add_argument("-s", "--selector", required=True, help="CSS selector of the control to click")
+parser.add_argument("-f", "--frame", default="", help="CSS selector of a same-origin iframe that holds the control (for example a Storybook manager page: #storybook-preview-iframe)")
+parser.add_argument("-c", "--chrome", default=CHROME_PATHS.get(sys.platform, "google-chrome"), help="path of the Chrome binary (default: the usual path on this operating system)")
 parser.add_argument("-n", "--count", type=int, default=6, help="clicks to record (default 6; the first is the cold one)")
 parser.add_argument("-w", "--wait", type=int, default=1600, help="milliseconds recorded after each click (default 1600)")
 parser.add_argument("-a", "--window", type=int, default=1100, help="milliseconds after the click that count as the animation (default 1100)")

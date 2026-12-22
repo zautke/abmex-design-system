@@ -271,10 +271,19 @@ function Stage({ className, itemClassName, children, style, ...props }: CardStac
 
   useEffect(() => { if (state.index !== shown) void run(); }, [state.index, shown, run]);
   useEffect(() => () => { running.current.forEach((animation) => animation.cancel()); }, []);
-  // Warm the GPU for the reduced-motion fade while the page is idle (see primeFade).
+  // Rehearse while the page is idle, so the first press only has to play. On a machine that had
+  // never run the page, the first step spent 64 ms in one main-thread task and dropped 15 frames
+  // (adagio, 2026-12-22): building the step and creating its animations for the first time. Here
+  // the same animations are created and cancelled in one task, before any frame, so nothing moves.
+  // The fade used under reduced motion is primed too (see primeFade).
   useEffect(() => {
     const idle = typeof requestIdleCallback === 'function' ? requestIdleCallback : (run: () => void) => setTimeout(run, 200);
-    const id = idle(() => primeFade(items.current[0] ?? undefined));
+    const id = idle(() => {
+      const { shown: from, geometry: g, motion: m, count: n } = live.current;
+      const els = items.current.slice(0, n).filter((el): el is HTMLDivElement => el !== null);
+      if (!busy.current && n > 1) for (const direction of [1, -1] as const) playStep(els, from, direction, g, m).forEach((animation) => animation.cancel());
+      primeFade(els[from]);
+    });
     return () => { (typeof cancelIdleCallback === 'function' ? cancelIdleCallback : clearTimeout)(id as number); };
   }, []);
 

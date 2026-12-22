@@ -292,3 +292,4 @@ Lab experiment in `packages/ui-v2/src/lab/` (Storybook only, not exported, not p
   - 544 · test(browser): animation_profile.py, a CDP profiler for click-driven animations
   - 545 · perf(ui-v2): CardStack step measured and tightened
   - 546 · docs(verification): CardStack animation profile evidence, 2026-12-22
+  - 547 · perf(ui-v2): CardStack rehearses its step at idle; profiler runs on Windows and inside a manager frame
