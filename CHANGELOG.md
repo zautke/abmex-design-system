@@ -210,6 +210,7 @@ Release 0.0.33 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 480 · docs(routines): open task for the post-publish routine on development
   - 481 · docs(routines): post-publish routine opens its record PR against development; record publish 0.0.31
   - 482 · chore(release): 0.0.33
+  - 484 · docs(changelog): task header for fix/demo-lan-hosts
 
 ## Task: feat/ui-v2-renderer-options — chatgpt-index's renderer features as opt-in options of CodeBlock, MarkdownRenderer and CopyButton, and MermaidDiagram
 
@@ -259,3 +260,12 @@ Release 0.0.35 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 522 · fix(search): built-in fusion serves keyword results with the notice when the semantic arm already fell back (Codex P2)
   - 523 · fix(search): the degraded fusion page reports hasMore from the candidate pool (Codex P2)
   - 524 · fix(search): fused paging asks each arm for enough to cover the page and reports more when an arm holds more (Codex P2)
+
+## Task: fix/demo-lan-hosts — the two Vite demos answer on their `.local` name
+
+Both demos bound all interfaces but returned 403 to `largo.local`, because Vite rejects unknown host names. The allowed hosts now come from each demo's `.env`. The docs link the organization port registry.
+
+Release 0.0.36 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, `@abmex/ui-v2` in lockstep, no change to published code; `@abmex/ai` and `@abmex/search` unchanged.
+  - 527 · merge: origin/development (0.0.35) into fix/demo-lan-hosts
+  - 528 · fix(ui): the demos accept their .local names from .env; README links the port registry
+  - 529 · chore(release): 0.0.36
