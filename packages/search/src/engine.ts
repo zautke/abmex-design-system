@@ -48,6 +48,15 @@ export function createSearchEngine<F = Record<string, unknown>, M = unknown>(opt
     const offset = request.offset ?? 0;
     const pool = { ...request, limit: poolFor(limit, offset), offset: 0 };
     const [keywordList, semanticList] = await Promise.all([fulltext({ ...pool, mode: 'fulltext' }, signal), semantic({ ...pool, mode: 'semantic' }, signal)]);
+    // An arm that answered with its own fallback (keyword hits and a notice) is not a semantic list: serve keyword results and keep its notice.
+    if (semanticList.degraded || (semanticList.mode && semanticList.mode !== 'semantic')) {
+      return {
+        ...keywordList,
+        hits: keywordList.hits.slice(offset, offset + limit),
+        mode: 'fulltext',
+        degraded: semanticList.degraded ?? { reason: 'error', warning: 'semantic search unavailable; showing keyword results' },
+      };
+    }
     const ranked = (hits: SearchHit<M>[]) => hits.map((hit) => ({ key: hit.id, score: hit.score, item: hit }));
     const all = rrf(
       { keyword: ranked(keywordList.hits), semantic: ranked(semanticList.hits) },

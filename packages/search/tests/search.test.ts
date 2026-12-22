@@ -86,6 +86,15 @@ describe('createSearchEngine', () => {
     expect(page2.hits.map((entry) => entry.id)).toEqual(['c']);
     expect(page2.hasMore).toBe(false);
   });
+  it('negative: a semantic arm that already fell back is not fused; its notice is kept', async () => {
+    const inner = createSearchEngine({ fulltext: arm([hit('f', 1)]), semantic: async () => { throw new Error('embedder unreachable'); } });
+    const engine = createSearchEngine({ fulltext: arm([hit('f', 1)]), semantic: (request) => inner.search(request) });
+    const out = await engine.search({ query: 'q', mode: 'hybrid' });
+    expect(out).toMatchObject({ requestedMode: 'hybrid', mode: 'fulltext' });
+    expect(out.degraded!.warning).toContain('embedder unreachable');
+    expect(out.hits[0]!.scoreKind).not.toBe('rrf');
+  });
+
   it('negative: a failing semantic arm is served as full-text with the notice', async () => {
     const fulltext = arm([hit('f', 1)]);
     const semantic = vi.fn(async () => { throw new Error('embedder unreachable'); });
