@@ -28,7 +28,7 @@ class GeneratorTest(unittest.TestCase):
             command = [sys.executable, str(build / 'build.py')]
             passed = subprocess.run(command, cwd=directory, capture_output=True, text=True)
             self.assertEqual(passed.returncode, 0, passed.stdout + passed.stderr)
-            self.assertIn('200 pairs checked, 0 failing', passed.stdout)
+            self.assertIn('202 pairs checked, 0 failing', passed.stdout)
             css = (build.parent / 'phosphor.tokens.css').read_text()
             # committed outputs are the generator's outputs: a generator edit that moves them shows in review
             for name in ('phosphor.tokens.css', 'phosphor.tailwind.css', 'react-aria.tailwind.css'):
@@ -56,7 +56,7 @@ class GeneratorTest(unittest.TestCase):
                 'fails=[]; rows=[]', 'wcag = lambda a, b: 1\nfails=[]; rows=[]'))
             failed = subprocess.run(command, cwd=directory, capture_output=True, text=True)
             self.assertNotEqual(failed.returncode, 0)
-            self.assertIn('200 pairs checked, 200 failing', failed.stdout, failed.stderr)
+            self.assertIn('202 pairs checked, 202 failing', failed.stdout, failed.stderr)
 
     def assert_tailwind_coverage(self, out):
         """Every token a component can use reaches a utility in the Tailwind theme file or the React Aria layer."""
@@ -109,7 +109,7 @@ class GeneratorTest(unittest.TestCase):
             run = lambda: subprocess.run(command, cwd=directory, capture_output=True, text=True)
             passed = run()
             self.assertEqual(passed.returncode, 0, passed.stdout + passed.stderr)
-            self.assertIn('200 pairs checked, 0 failing', passed.stdout)
+            self.assertIn('202 pairs checked, 0 failing', passed.stdout)
             out = pathlib.Path(directory) / 'cev'
             self.assertTrue((out / 'build' / 'tokens.generated.json').exists())
             # an overlay family writes only its tokens: no bridge, no adapters

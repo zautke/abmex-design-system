@@ -126,7 +126,13 @@ export function MermaidDiagram(input: MermaidDiagramProps) {
   }, [value, active, securityLevel, id]);
 
   // Mermaid returns the diagram's interactions, such as `click` callbacks, for the host to bind once the SVG is in the page.
-  useEffect(() => { if (drawingRef.current) drawing?.bind?.(drawingRef.current); }, [drawing]);
+  useEffect(() => {
+    if (!drawingRef.current || !drawing?.bind) return;
+    drawing.bind(drawingRef.current);
+    // Mermaid 11 appends one empty, absolutely positioned tooltip to <body> and places it only on hover; until then it would make the page scroll.
+    const tooltip = document.querySelector<HTMLElement>('body > .mermaidTooltip');
+    if (tooltip && !tooltip.style.top) tooltip.style.top = '0';
+  }, [drawing]);
 
   const sourceId = `${id}-source`;
   // On mermaid's own <svg>, not a wrapper with role="img": that would hide the diagram's links from assistive technology.
