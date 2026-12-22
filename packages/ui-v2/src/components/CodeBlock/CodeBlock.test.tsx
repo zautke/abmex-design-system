@@ -38,6 +38,12 @@ describe('CodeBlock (compound on CopyButton, Prism highlighting)', () => {
     }
   });
 
+  it('text is never drawn in --warning, a fill the contrast gate exempts as text; strings use --code-string', () => {
+    expect(JSON.stringify(prismTokens)).not.toContain('var(--warning)');
+    const { container } = render(<CodeBlock language="ts" value={"'one'"} />);
+    expect(container.querySelector<HTMLElement>('pre code .token')?.style.color).toBe('var(--code-string)');
+  });
+
   it('an empty language is plain text', () => {
     render(<CodeBlock value="hello" />);
     screen.getByText('text');

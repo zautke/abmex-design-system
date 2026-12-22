@@ -35,7 +35,7 @@ A design system needs every row below. "Status" is the state of the web output t
 | Colour: surfaces | `bg`, `surface`, `surface-2`, `surface-3`, `overlay` | Present |
 | Colour: text | `fg`, `fg-strong`, `fg-muted`, `fg-disabled`, plus `on-<surface>` where a surface needs its own foreground | Present, `on-overlay` missing |
 | Colour: intents | `primary`, `danger`, `success`, `warning`, `info`, `emphasis`, each with `-fg`, `-hover`, `-soft`, `-soft-fg` | Present |
-| Colour: utility | `border`, `focus`, `link`, `selection`, `scrollbar`, `code-bg`, `chart-1` to `chart-5` | Present |
+| Colour: utility | `border`, `focus`, `link`, `selection`, `scrollbar`, `code-bg`, `code-string`, `chart-1` to `chart-5` | Present |
 | Colour: syntax | `code-token-<kind>` (comment, keyword, string, number, function, tag, attribute, punctuation, inserted, deleted) | Missing as tokens; held in a script object today |
 | Spacing | `space-<n>` on one scale of 0.25rem (4px) steps | Present: on the web the scale is Tailwind's `--spacing` unit (0.25rem), so `p-4` is `space-4`; the generator emits the named steps for Swift, in points |
 | Size | control heights, icon sizes, icon-button sizes, measure (reading width) | Missing |

@@ -231,3 +231,4 @@ Release 0.0.34 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
 
 Strings in highlighted code were drawn in `--warning`, which the themes define as a fill (dark text on it), so in light mode they reached only 1.8:1 (phosphor) and 3.1:1 (cev). The themes gain the role `--code-string`, checked at 4.5:1 on `--code-bg` by the contrast gate, and both code blocks use it (owner ruling 2026-12-21: a theme change, not a one-off). `MermaidDiagram` pins mermaid 11's empty tooltip to the top of the page.
   - 497 · docs(changelog): open task for the code string role
+  - 498 · fix(themes): --code-string, a readable role for strings in code; mermaid's empty tooltip adds no page scroll

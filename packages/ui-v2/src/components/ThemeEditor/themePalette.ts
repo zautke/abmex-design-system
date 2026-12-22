@@ -65,6 +65,7 @@ export const FAMILY_ROLE_DEFAULTS: Record<ColorFamily, Record<string, Record<Twi
     'warning-hover': { dark: { l: 0.825, c: 0.0949, h: 69.49 }, light: { l: 0.7159, c: 0.1005, h: 72.42 } },
     'warning-soft': { dark: { l: 0.3357, c: 0.0199, h: 67.06 }, light: { l: 0.9562, c: 0.0176, h: 73.08 } },
     'warning-soft-fg': { dark: { l: 0.7807, c: 0.095, h: 69.84 }, light: { l: 0.5264, c: 0.0998, h: 71.84 } },
+    'code-string': { dark: { l: 0.7807, c: 0.095, h: 69.84 }, light: { l: 0.5264, c: 0.0998, h: 71.84 } },
   },
 };
 

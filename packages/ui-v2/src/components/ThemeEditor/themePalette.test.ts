@@ -75,6 +75,11 @@ describe('themePalette', () => {
     expect(contrastRatio(fill, ink)).toBeGreaterThan(4.5);
   });
 
+  it('strings in code follow the amber family', () => {
+    const vars = familyRoleVars({ ...DEFAULT_LCH, amber: { l: 0.7, c: 0.1, h: 40 } });
+    for (const twin of ['dark', 'light'] as const) expect(vars[twin][roleVar('code-string')]).toBe(vars[twin][roleVar('warning-soft-fg')]);
+  });
+
   it('fill text clears 4.5:1 in both twins for any fill, including mid-luminance ones no tinted ink can serve', () => {
     // #777777 ≈ oklch(56.93% 0 0): ≈3.9:1 on the dark ink and ≈4.3:1 on the light ink.
     const mid = parseColorToLch('#777777')!;

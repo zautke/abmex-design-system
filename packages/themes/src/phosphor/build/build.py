@@ -52,7 +52,7 @@ SHADOW = fam('SHADOW', {
 ORDER = (['bg','bg-sunken','surface','surface-2','surface-3','overlay','field','border','border-strong',
           'fg','fg-strong','fg-sage','fg-muted','fg-disabled'] + FOLDER +
          [f'{i}{s}' for i in INTENTS for s in ('','-fg','-hover','-soft','-soft-fg')] +
-         ['focus','link','selection','code-bg','scrollbar'] + [f'chart-{i}' for i in range(1,6)])
+         ['focus','link','selection','code-bg','code-string','scrollbar'] + [f'chart-{i}' for i in range(1,6)])
 
 USAGE = {
  'bg': 'App background (deep phosphor-black / bone paper). Ground for `fg`, `fg-strong`, `fg-muted`.',
@@ -73,6 +73,7 @@ USAGE = {
  'link': 'Inline links on any ground.',
  'selection': 'Text selection and highlighted search matches.',
  'code-bg': 'Code surface: blends toward app bg, bordered by `border`.',
+ 'code-string': 'Quoted text in code: strings, attribute values, regular expressions. Holds 4.5:1 on `code-bg`; `warning` is a fill and does not.',
  'scrollbar': 'Scrollbar thumb.',
  'folder': 'Manila folder: tab strip, inactive tabs and the frame that wraps the paper pane.',
  'paper': 'Paper lying on the folder: the active tab and the pane it opens (ivory in light).',
@@ -132,7 +133,7 @@ def oklch_str(h):
 def block(th):
     res = R[th][0]; lines = []
     groups = [('Neutrals', ORDER[:14]), ('Folder', FOLDER)] + [(i.capitalize(), [f'{i}{s}' for s in ('','-fg','-hover','-soft','-soft-fg')]) for i in INTENTS] + \
-             [('Utility', ['focus','link','selection','code-bg','scrollbar']), ('Charts', [f'chart-{i}' for i in range(1,6)])]
+             [('Utility', ['focus','link','selection','code-bg','code-string','scrollbar']), ('Charts', [f'chart-{i}' for i in range(1,6)])]
     for g, keys in groups:
         lines.append(f'  /* {g} */')
         for k in keys: lines.append(f'  --{k}: var(--{ID[th][0][k]}); /* {res[k]} */')
@@ -560,6 +561,7 @@ tmpl = HEADER.format(title='adapter template (the interface contract)') + '''
  *             --overlay --field --code-bg
  *  Lines      --border (hairline, decorative) --border-strong (3:1 controls)
  *  Text       --fg --fg-strong --fg-sage --fg-muted --fg-disabled --link
+ *             --code-string (on --code-bg)
  *  Intents    --{primary|danger|success|warning|info|emphasis}
  *             + -fg  -hover  -soft  -soft-fg
  *  Utility    --focus --selection --scrollbar --backdrop
@@ -622,7 +624,7 @@ for th in R:
     for g in ['field','surface','bg']: PAIRS.append((th,'border-strong',g,3))
     for g in ['bg','surface','overlay','surface-2']: PAIRS.append((th,'focus',g,3))
     for c in range(1,6): PAIRS.append((th,f'chart-{c}','surface',3))
-    PAIRS.append((th,'fg','code-bg',4.5)); PAIRS.append((th,'fg-strong','selection',4.5))
+    PAIRS.append((th,'fg','code-bg',4.5)); PAIRS.append((th,'code-string','code-bg',4.5)); PAIRS.append((th,'fg-strong','selection',4.5))
     PAIRS.append((th,'fg-strong','primary-soft',4.5))  # shadcn accent/accent-foreground
 fails=[]; rows=[]
 for th,t,g,need in PAIRS:
