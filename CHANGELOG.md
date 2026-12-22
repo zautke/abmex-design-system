@@ -215,3 +215,4 @@ Release 0.0.33 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 451 · fix(ui-v2): MermaidDiagram binds the interactions mermaid returns
   - 486 · chore(release): 0.0.33
   - 487 · test(ui-v2): stories for the renderer options that had none
+  - 488 · chore(storybook): release receipt for 0.0.33
