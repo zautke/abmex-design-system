@@ -226,3 +226,36 @@ Release 0.0.34 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 487 · test(ui-v2): stories for the renderer options that had none
   - 488 · chore(storybook): release receipt for 0.0.33
   - 493 · chore(release): 0.0.34
+
+## Task: feat/shared-search — one search component set and the `@abmex/search` logic package, for claude-export-viewer and chatgpt-index
+
+Owner decisions 2026-12-21: search logic that claude-export-viewer and chatgpt-index each kept natively (debounced query, mode, score formatting, degrade to full-text, reciprocal rank fusion) moves into a new framework-free package `@abmex/search`; `@abmex/ui-v2` gains the composed `CEVSearch` (inline and modal presentations), the hook `useCEVSearch` and the missing primitive `InlineAlert`. The `CEV` prefix names the donor on the owner's ruling. Retrieval SQL stays in each app.
+
+Release 0.0.35 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, `@abmex/ui-v2` in lockstep (ui-v2 gains `CEVSearch`, `useCEVSearch`, `InlineAlert`); `@abmex/search` 0.0.1 (new package: search contract, HTTP and merged clients, `formatScore`, `rrf`, `createSearchEngine`); `@abmex/ai` unchanged.
+  - 460 · docs(changelog): open task feat/shared-search
+  - 461 · feat(search): @abmex/search — contract, http and merged clients, formatScore, rrf, engine
+  - 462 · feat(ui-v2): InlineAlert — an in-flow notice with tone, title, body and an action slot
+  - 463 · feat(ui-v2): useCEVSearch — debounced query, one request at a time, stale-while-loading, retry over an injected client
+  - 464 · feat(ui-v2): CEVSearch — search-as-you-type over an injected client, inline and modal presentations
+  - 465 · docs(governance): intake row 20 and the owner ruling on the CEV prefix
+  - 466 · fix(storybook): the CEVSearch modal story passes typed args
+  - 493 · merge: origin/development (0.0.33) into feat/shared-search
+  - 494 · docs(changelog): the feat/shared-search task section is the last one again after the merge
+  - 495 · docs(changelog): drop lines of another task that the union merge copied into this section
+  - 496 · docs(changelog): restore development's lines; this task's section follows them
+  - 498 · feat(ui-v2): CEVSearch names a failed source of a merged client and has a close button in the modal
+  - 499 · fix(ui-v2): CEVSearch and useCEVSearch are generic over the client's hit type, so @abmex/search hits reach callbacks as typed
+  - 500 · fix(ui-v2): CEVSearch does not report 'no matches' when a source failed
+  - 501 · fix(ui-v2): useCEVSearch forgets the last answer when requests stop, so a reopened dialog reports loading (Codex P2)
+  - 502 · fix(search): the export map resolves for require as well as import (Node scripts run through tsx)
+  - 503 · fix(ui-v2): ListBox items do not shrink in a height-limited list; CEVSearch hits are card-shaped and their highlight shows on an overlay
+  - 515 · merge: origin/development (0.0.34) into feat/shared-search
+  - 516 · chore(release): 0.0.35
+  - 517 · docs(changelog): the line of the 0.0.35 release commit, which its hook could not write
+  - 518 · fix(search): type declarations resolve under Node's module resolution; publint and attw gate the package
+  - 519 · test(ui-v2): the scrolling ListBox story waits for its items before it measures
+  - 520 · fix(ui-v2): CEVSearch keeps focus in the field after a recent query; Retry outline follows the alert colour; fixture marks match its query
+  - 521 · chore(release): storybook receipt for 0.0.35
+  - 522 · fix(search): built-in fusion serves keyword results with the notice when the semantic arm already fell back (Codex P2)
+  - 523 · fix(search): the degraded fusion page reports hasMore from the candidate pool (Codex P2)
+  - 524 · fix(search): fused paging asks each arm for enough to cover the page and reports more when an arm holds more (Codex P2)
