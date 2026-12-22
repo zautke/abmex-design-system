@@ -202,11 +202,20 @@ Release 0.0.31 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 477 · fix(ui-v2): SecretField lets the consumer set autoComplete and spellCheck
   - 478 · chore(storybook): release receipt for 0.0.32
 
+## Task: docs/post-publish-routine-development — the post-publish routine records on development (folds PR #63)
+
+The cloud routine opened a record PR against `main` after every publish, and `main` takes PRs only from `development`. Its stored prompt now targets `development` and accepts `+BUILD` versions (owner decision 2026-12-21); `docs/routines/post-publish.md` carries the same text. The 0.0.31 record from #63 lands here.
+
+Release 0.0.33 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, `@abmex/ui-v2` in lockstep; `@abmex/ai` unchanged. Documentation only, no package change.
+  - 480 · docs(routines): open task for the post-publish routine on development
+  - 481 · docs(routines): post-publish routine opens its record PR against development; record publish 0.0.31
+  - 482 · chore(release): 0.0.33
+
 ## Task: feat/ui-v2-renderer-options — chatgpt-index's renderer features as opt-in options of CodeBlock, MarkdownRenderer and CopyButton, and MermaidDiagram
 
 Intake Wave 1 rows 1, 2 and 6 and Wave 2 row 4. Owner ruling 2026-12-21: where a donor overlaps an existing component, its functionality is built into that component as additive, optional functionality; defaults do not change. `MermaidDiagram` has no counterpart and is a new component behind its own subpath.
 
-Release 0.0.33 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, `@abmex/ui-v2` in lockstep; `@abmex/ai` unchanged. ui-v2 gains opt-in options on CodeBlock, MarkdownRenderer and CopyButton, `MermaidDiagram`, the `CodeBlock/light` and `MarkdownRenderer/light` entries, and `mermaid` as an optional peer dependency. `c++` and `c#` fences are now highlighted.
+Release 0.0.34 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, `@abmex/ui-v2` in lockstep; `@abmex/ai` unchanged. ui-v2 gains opt-in options on CodeBlock, MarkdownRenderer and CopyButton, `MermaidDiagram`, the `CodeBlock/light` and `MarkdownRenderer/light` entries, and `mermaid` as an optional peer dependency. `c++` and `c#` fences are now highlighted.
   - 446 · docs(changelog): open task for the renderer options
   - 447 · feat(ui-v2): CopyButton insecureFallback copies on plain-HTTP origins
   - 448 · feat(ui-v2): opt-in CodeBlock and MarkdownRenderer options, and /light entries without a bundled highlighter
@@ -216,3 +225,4 @@ Release 0.0.33 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 486 · chore(release): 0.0.33
   - 487 · test(ui-v2): stories for the renderer options that had none
   - 488 · chore(storybook): release receipt for 0.0.33
+  - 493 · chore(release): 0.0.34
