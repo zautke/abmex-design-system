@@ -287,3 +287,4 @@ Lab experiment in `packages/ui-v2/src/lab/` (Storybook only, not exported, not p
   - 539 · docs(changelog): open task feat/lab-card-stack
   - 540 · feat(themes): named easing curves, slowest, stagger and essential durations
   - 541 · chore(deps): tailwindcss and @tailwindcss/vite 4.3.0 to 4.3.5
+  - 542 · docs(verification): Tailwind coverage matrix for the new motion tokens
