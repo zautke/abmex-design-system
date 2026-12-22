@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { defaultGeometry as g, defaultMotion as m, slotOf, slotPose, stepClips, travelPath } from './motion';
+import { defaultGeometry as g, defaultMotion as m, slotDrawn, slotOf, slotPose, stepClips, travelPath } from './motion';
 
 describe('CardStack poses', () => {
   it('rests the face unrotated and scaled, the first stacked card unrotated, then one step per card', () => {
@@ -8,8 +8,13 @@ describe('CardStack poses', () => {
     expect(slotPose(3, g).rotate).toBe(2 * g.rotateStep);
     expect(slotPose(3, { ...g, rotateStep: -2 }).rotate).toBe(-4);
   });
-  it('hides cards past the visible count at the last visible pose', () => {
-    expect(slotPose(g.visible + 2, g)).toMatchObject({ ...slotPose(g.visible, g), opacity: 0 });
+  it('puts cards past the visible count behind the last visible card, one step back, with no opacity', () => {
+    const [last, hidden] = [slotPose(g.visible, g), slotPose(g.visible + 2, g)];
+    expect(hidden).toMatchObject({ x: last.x, y: last.y, rotate: last.rotate, z: last.z - g.depth });
+    expect(hidden).not.toHaveProperty('opacity');
+  });
+  it('draws only the cards that show or move in the next step', () => {
+    expect([0, 1, 2, 3, 4, 5, 6, 7].map((slot) => slotDrawn(slot, 8, g))).toEqual([true, true, true, true, true, false, false, true]);
   });
   it('wraps slots around', () => {
     expect([0, 1, 2, 3].map((item) => slotOf(item, 3, 4))).toEqual([1, 2, 3, 0]);
@@ -43,8 +48,8 @@ describe('CardStack step', () => {
     expect(of(3, 'rotate')).toMatchObject({ delay: m.turn.delay + m.turn.stagger!, values: [`${2 * g.rotateStep}deg`, `${g.rotateStep}deg`] });
     expect(of(3, 'translate')?.delay).toBe(m.advance.delay + m.advance.stagger!);
   });
-  it('fades a card in from the hidden back of a long stack and makes no clip for one that does not move', () => {
-    expect(of(4, 'opacity')?.values).toEqual(['0', '1']);
+  it('animates no opacity, and makes no clip for a card that does not move', () => {
+    expect(clips.some((clip) => (clip.property as string) === 'opacity')).toBe(false);
     expect(stepClips(0, 8, g, m, 400, 300).filter((clip) => clip.item === 6)).toEqual([]);
   });
   it('has nothing to play for one card', () => {

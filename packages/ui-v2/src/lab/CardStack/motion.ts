@@ -92,18 +92,30 @@ export const defaultMotion: CardStackMotion = {
   fadeIn: { duration: ms('essential'), delay: 0, easing: 'ease-in' },
 };
 
-export interface Pose { x: number; y: number; z: number; scale: number; rotate: number; opacity: number }
+export interface Pose { x: number; y: number; z: number; scale: number; rotate: number }
 
-/** Where the card in `slot` rests: 0 is the face, 1 the first card behind it. */
+/**
+ * Where the card in `slot` rests: 0 is the face, 1 the first card behind it.
+ *
+ * A card past the visible count takes the last visible card's place one step further back, so
+ * that card covers it. It is hidden by position, never by opacity: an element with an opacity
+ * below 1 needs its own render pass on the GPU, and the first such pass in a page cost 188 ms
+ * (eight dropped frames) in the trace of 2026-12-22.
+ */
 export function slotPose(slot: number, g: CardStackGeometry): Pose {
   const k = Math.min(slot, g.visible);
   return {
-    x: k * g.offsetX, y: k * g.offsetY, z: 0 - k * g.depth,
+    x: k * g.offsetX, y: k * g.offsetY, z: 0 - (slot > g.visible ? k + 1 : k) * g.depth,
     scale: slot === 0 ? g.faceScale : 1,
     rotate: k === 0 ? 0 : (k - 1) * g.rotateStep,
-    opacity: slot > g.visible ? 0 : 1,
   };
 }
+
+/**
+ * Whether a resting card is drawn at all. Cards that neither show nor move in the next step
+ * (forward or back) are not drawn, so a long stack costs the GPU memory of a short one.
+ */
+export const slotDrawn = (slot: number, count: number, g: CardStackGeometry): boolean => slot <= g.visible + 1 || slot === count - 1;
 
 /** A card's slot when the card at `index` is the face. */
 export const slotOf = (item: number, index: number, count: number): number => (((item - index) % count) + count) % count;
@@ -129,7 +141,7 @@ export function travelPath(from: Pose, to: Pose, g: CardStackGeometry, width: nu
   });
 }
 
-export interface Clip { item: number; property: 'translate' | 'rotate' | 'scale' | 'opacity'; values: string[]; duration: number; delay: number; easing: string }
+export interface Clip { item: number; property: 'translate' | 'rotate' | 'scale'; values: string[]; duration: number; delay: number; easing: string }
 
 /** Every animation of the step that takes the face from `index` to `index + 1`, as data. */
 export function stepClips(index: number, count: number, g: CardStackGeometry, m: CardStackMotion, width: number, height: number): Clip[] {
@@ -146,12 +158,10 @@ export function stepClips(index: number, count: number, g: CardStackGeometry, m:
       add(item, 'translate', travelPath(from, to, g, width, height).map(translateOf), m.travel);
       add(item, 'scale', [from.scale, to.scale], m.shrink);
       add(item, 'rotate', [`${from.rotate}deg`, `${to.rotate}deg`], m.settle);
-      add(item, 'opacity', [from.opacity, to.opacity], m.settle);
     } else {
       const [move, turn] = slot === 1 ? [m.promote, m.promote] : [m.advance, m.turn];
       add(item, 'translate', [translateOf(from), translateOf(to)], move, slot - 2);
       add(item, 'scale', [from.scale, to.scale], move, slot - 2);
-      add(item, 'opacity', [from.opacity, to.opacity], move, slot - 2);
       add(item, 'rotate', [`${from.rotate}deg`, `${to.rotate}deg`], turn, slot - 2);
     }
   }
@@ -180,6 +190,15 @@ export function playStep(items: HTMLElement[], index: number, direction: 1 | -1,
     animation.playbackRate = rate;
     return animation;
   });
+}
+
+/**
+ * Make the GPU build what a fade needs before the first real one: an element below full opacity
+ * is drawn through its own render pass, and the first use of that pass in a page is slow. Two
+ * frames at 99.9% opacity are not visible and pay that cost while the page is idle.
+ */
+export function primeFade(item: HTMLElement | undefined): void {
+  item?.animate?.({ opacity: [0.999, 1] }, { duration: 34 });
 }
 
 /** One opacity animation, for the reduced-motion crossfade. */

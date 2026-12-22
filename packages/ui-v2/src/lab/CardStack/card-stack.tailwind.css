@@ -9,6 +9,17 @@
 @custom-variant card-stack-animating (&:where([data-animating], [data-animating] *));
 @custom-variant card-stack-playing (&:where([data-playing], [data-playing] *));
 
+/* The root keeps the travelling card out of the page's scrollable area. A transform does not
+ * move layout, but it does extend what can be scrolled to: in a narrow page the card swinging
+ * past the edge made a scrollbar appear and vanish on every step, which resized the viewport
+ * and shifted the layout (seen in DevTools and measured on 2026-12-22). `overflow: clip` with a
+ * clip margin still paints the whole path and, unlike `hidden`, creates no scroll container.
+ * It sits on the root, outside the 3D context, so it flattens nothing. */
+@utility card-stack-root {
+  overflow: clip;
+  overflow-clip-margin: 100vmax;
+}
+
 /* The 3D space: one perspective (set inline from the geometry) and one shared
  * 3D context, so cards are sorted by their depth and never by z-index. Every
  * card sits in the same grid cell; the stage takes the size of the largest.

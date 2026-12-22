@@ -15,12 +15,12 @@ import { Glyph, SquareGlyph } from '../../components/Glyph/Glyph';
 import { IconButton } from '../../components/IconButton/IconButton';
 import { Toolbar } from '../../components/Toolbar/Toolbar';
 import { PageDots } from '../PageDots/PageDots';
-import { defaultGeometry, defaultMotion, playFade, playStep, slotOf, slotPose, translateOf, type CardStackGeometry, type CardStackMotion } from './motion';
+import { defaultGeometry, defaultMotion, playFade, playStep, primeFade, slotDrawn, slotOf, slotPose, translateOf, type CardStackGeometry, type CardStackMotion } from './motion';
 
 /** CardStack's look as a recipe, one function per part (OD-1). The `card-stack-*` utilities and variants are in card-stack.tailwind.css. */
 export const cardStackVariants = tv({
   slots: {
-    root: 'flex flex-col items-center gap-6',
+    root: 'card-stack-root flex flex-col items-center gap-6',
     stage: 'card-stack-stage',
     item: 'card-stack-item card-stack-stacked:pointer-events-none',
     controls: 'gap-1',
@@ -220,8 +220,10 @@ function Stage({ className, itemClassName, children, style, ...props }: CardStac
 
   // `shown` is the card drawn as the face. It follows state.index one step at a time.
   const [shown, setShown] = useState(state.index);
-  const [animating, setAnimating] = useState(false);
+  const stage = useRef<HTMLDivElement | null>(null);
   const items = useRef<(HTMLDivElement | null)[]>([]);
+  // `data-animating` is written straight to the element: as React state it cost a render of every card at each end of a step.
+  const setAnimating = (on: boolean) => { stage.current?.toggleAttribute('data-animating', on); };
   const running = useRef<Animation[]>([]);
   const live = useRef({ target: state.index, shown, geometry, motion, count });
   live.current = { target: state.index, shown: Math.min(shown, Math.max(count - 1, 0)), geometry, motion, count };
@@ -269,21 +271,27 @@ function Stage({ className, itemClassName, children, style, ...props }: CardStac
 
   useEffect(() => { if (state.index !== shown) void run(); }, [state.index, shown, run]);
   useEffect(() => () => { running.current.forEach((animation) => animation.cancel()); }, []);
+  // Warm the GPU for the reduced-motion fade while the page is idle (see primeFade).
+  useEffect(() => {
+    const idle = typeof requestIdleCallback === 'function' ? requestIdleCallback : (run: () => void) => setTimeout(run, 200);
+    const id = idle(() => primeFade(items.current[0] ?? undefined));
+    return () => { (typeof cancelIdleCallback === 'function' ? cancelIdleCallback : clearTimeout)(id as number); };
+  }, []);
 
   const face = Math.min(shown, Math.max(count - 1, 0));
   return (
     <div
       aria-live={state.playing ? 'off' : 'polite'}
       {...props}
+      ref={stage}
       data-slot="card-stack-stage"
-      data-animating={animating || undefined}
       style={{ perspective: `${geometry.perspective}px`, ...style }}
       className={mergeClassName(className, unstyled, 'abmex-CardStack-Stage', styles.stage())}
     >
       {cards.map((card, i) => {
         const slot = slotOf(i, face, count);
         const pose = slotPose(slot, geometry);
-        const posed: CSSProperties = { translate: translateOf(pose), rotate: `${pose.rotate}deg`, scale: pose.scale, opacity: pose.opacity };
+        const posed: CSSProperties = { translate: translateOf(pose), rotate: `${pose.rotate}deg`, scale: pose.scale, visibility: slotDrawn(slot, count, geometry) ? undefined : 'hidden' };
         return (
           <div
             key={(card as { key?: string | null }).key ?? i}
