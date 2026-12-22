@@ -142,6 +142,12 @@ const MUTATIONS: Mutation[] = [
       d.attribute === 'data-entering' && d.before === null && d.after === 'true' && d.element.tagName === 'DIV' && !d.element.hasAttribute('role') && !d.element.hasAttribute('data-slot'),
   },
   {
+    name: 'mermaid-drawing',
+    reason:
+      'MermaidDiagram draws on the client: mermaid loads after mount, and the server pass shows the diagram source. When the drawing is ready it takes the place of the source, which stays as the hidden description (story ABMEX/UI-v2/MermaidDiagram)',
+    matches: (d) => d.attribute === '<children>' && d.element.getAttribute('data-slot') === 'mermaid-diagram' && d.after === `${d.before}<>` && !!d.element.querySelector('[data-slot="mermaid-diagram-drawing"] svg'),
+  },
+  {
     name: 'virtualizer-layout',
     reason:
       'RAC Virtualizer lays its collection out on the client, from the measured size of the scroll element. The server pass has no size, so after mount the content box (role="presentation", position: relative) is resized and filled with the visible items, and each item wrapper (role="presentation", contain: size layout style) is moved and resized; nothing else of them changes (react-aria-components 1.23.0 Virtualizer; stories ABMEX/UI-v2/Virtualizer and its layouts)',

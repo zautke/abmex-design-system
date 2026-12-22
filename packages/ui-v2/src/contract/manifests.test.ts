@@ -103,7 +103,10 @@ describe('ui-v2 manifests', () => {
       expect(manifest.lifecycle.status === 'alpha', `${name}: alpha if and only if under src/experimental`).toBe(area === 'experimental');
       expect(Object.values(manifest.partMap).every((slot) => manifest.parts.includes(slot))).toBe(true);
       expect(manifest.kind === 'atom' ? manifest.composes.length === 0 : manifest.composes.length > 0).toBe(true);
-      const source = readFileSync(resolve(COMPONENTS, name, `${name}.tsx`), 'utf8');
+      // The component's module and the modules of its own folder it imports (CodeBlock's `useCodeBlock`).
+      const main = readFileSync(resolve(COMPONENTS, name, `${name}.tsx`), 'utf8');
+      const own = new Set([...main.matchAll(/from '\.\/(\w+)'/g)].map((m) => `${m[1]}.tsx`));
+      const source = [main, ...readdirSync(resolve(COMPONENTS, name)).filter((file) => own.has(file)).map((file) => readFileSync(resolve(COMPONENTS, name, file), 'utf8'))].join('\n');
       if (manifest.kind === 'atom') {
         // An atom renders no system component; it may reuse a sibling's recipe (`*Variants`) or types.
         for (const [, names] of source.matchAll(/import\s+(?!type\b)\{([^}]*)\}\s+from\s+'\.\.\/[A-Z]/g)) {

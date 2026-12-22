@@ -210,3 +210,19 @@ Release 0.0.33 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 480 · docs(routines): open task for the post-publish routine on development
   - 481 · docs(routines): post-publish routine opens its record PR against development; record publish 0.0.31
   - 482 · chore(release): 0.0.33
+
+## Task: feat/ui-v2-renderer-options — chatgpt-index's renderer features as opt-in options of CodeBlock, MarkdownRenderer and CopyButton, and MermaidDiagram
+
+Intake Wave 1 rows 1, 2 and 6 and Wave 2 row 4. Owner ruling 2026-12-21: where a donor overlaps an existing component, its functionality is built into that component as additive, optional functionality; defaults do not change. `MermaidDiagram` has no counterpart and is a new component behind its own subpath.
+
+Release 0.0.34 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, `@abmex/ui-v2` in lockstep; `@abmex/ai` unchanged. ui-v2 gains opt-in options on CodeBlock, MarkdownRenderer and CopyButton, `MermaidDiagram`, the `CodeBlock/light` and `MarkdownRenderer/light` entries, and `mermaid` as an optional peer dependency. `c++` and `c#` fences are now highlighted.
+  - 446 · docs(changelog): open task for the renderer options
+  - 447 · feat(ui-v2): CopyButton insecureFallback copies on plain-HTTP origins
+  - 448 · feat(ui-v2): opt-in CodeBlock and MarkdownRenderer options, and /light entries without a bundled highlighter
+  - 449 · feat(ui-v2): MermaidDiagram, with mermaid as an optional peer dependency
+  - 450 · fix(ui-v2): MermaidDiagram keeps its accessible name on re-render and draws in theme colours
+  - 451 · fix(ui-v2): MermaidDiagram binds the interactions mermaid returns
+  - 486 · chore(release): 0.0.33
+  - 487 · test(ui-v2): stories for the renderer options that had none
+  - 488 · chore(storybook): release receipt for 0.0.33
+  - 493 · chore(release): 0.0.34

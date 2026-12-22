@@ -56,6 +56,13 @@
       "default": "undefined",
       "part": "Root",
       "note": "failure callback"
+    },
+    {
+      "prop": "insecureFallback",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "default copy also works on a plain-HTTP origin"
     }
   ],
   "states": {

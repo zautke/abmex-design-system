@@ -1,12 +1,14 @@
 // @vitest-environment jsdom
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { useEffect } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expectAnatomy } from '../../contract/__tests__/anatomy';
 import * as entry from './index';
-import { MarkdownRenderer } from './index';
+import { MarkdownRenderer, type MarkdownFenceProps } from './index';
+import { MarkdownRenderer as LightMarkdownRenderer } from './light';
 import manifest from './MarkdownRenderer.manifest.json';
 
 afterEach(cleanup);
@@ -75,5 +77,50 @@ describe('MarkdownRenderer (compound on CodeBlock, Heading, Link)', () => {
     for (const el of container.querySelectorAll('[data-slot]')) {
       expect([...el.classList].every((cls) => cls.startsWith('abmex-')), el.getAttribute('data-slot')!).toBe(true);
     }
+  });
+
+  it('fences render their language, once per value; every other language stays a CodeBlock', () => {
+    const mounted = vi.fn();
+    function Fence({ value, language }: MarkdownFenceProps) {
+      useEffect(() => { mounted(); }, []);
+      return <output>{`${language}:${value}`}</output>;
+    }
+    const fences = { mermaid: Fence };
+    const content = '```mermaid\nA --> B\n```\n\n```constructor\nx\n```';
+    const { container, rerender } = render(<MarkdownRenderer content={content} fences={fences} />);
+    expect(screen.getByRole('status').textContent).toBe('mermaid:A --> B');
+    expect(container.querySelectorAll('[data-slot="code-block"]')).toHaveLength(1);
+    rerender(<MarkdownRenderer content={content} fences={fences} title="again" />);
+    expect(mounted).toHaveBeenCalledTimes(1);
+  });
+
+  it('codeBlockProps reach the CodeBlock; the fence keeps its value and its full language name', () => {
+    const { container } = render(<MarkdownRenderer content={'```c++\nint a;\n```'} codeBlockProps={{ wrap: false, copyVisibility: 'always' }} />);
+    expect(container.querySelector('pre')!.style.whiteSpace).toBe('pre');
+    expect(container.querySelector('[data-slot="code-block-language"]')!.textContent).toBe('c++');
+    expect(container.querySelector('pre code')!.textContent).toBe('int a;');
+  });
+
+  it('linkRel sets the rel of links, noreferrer by default', () => {
+    const { rerender } = render(<MarkdownRenderer content="[a](https://x.test)" />);
+    expect(screen.getByRole('link').getAttribute('rel')).toBe('noreferrer');
+    rerender(<MarkdownRenderer content="[a](https://x.test)" linkRel="noopener nofollow" />);
+    expect(screen.getByRole('link').getAttribute('rel')).toBe('noopener nofollow');
+  });
+
+  it('remarkPlugins run beside GFM and rehypePlugins run after them', () => {
+    const remark = () => (tree: any) => { tree.children.push({ type: 'paragraph', children: [{ type: 'text', value: 'from remark' }] }); };
+    const rehype = () => (tree: any) => { tree.children.push({ type: 'element', tagName: 'p', properties: {}, children: [{ type: 'text', value: 'from rehype' }] }); };
+    render(<MarkdownRenderer content={'| a |\n|---|\n| b |'} remarkPlugins={[remark]} rehypePlugins={[rehype]} />);
+    screen.getByRole('table');
+    screen.getByText('from remark');
+    screen.getByText('from rehype');
+  });
+
+  it('the light entry renders the same markup on the light CodeBlock', () => {
+    const { container } = render(<LightMarkdownRenderer content={SOURCE} />);
+    expectAnatomy(container, manifest, { all: true });
+    expect(container.querySelector('[data-slot="code-block"] pre code')!.textContent).toBe('const a = 1;');
+    expect(container.querySelector('.token')).toBeNull();
   });
 });

@@ -17,7 +17,12 @@
     { "prop": "unstyled", "values": "boolean", "default": "false", "part": "Root", "note": "ABMEX-owned; reaches the CopyButton" },
     { "prop": "value", "values": "string", "default": "required", "part": "Root", "note": "the code" },
     { "prop": "language", "values": "Prism language name", "default": "'text'", "part": "Root", "note": "shown in the header; unknown names highlight as plain text" },
-    { "prop": "slotProps", "values": "{ header, language, copy, body }", "default": "undefined", "part": "Root", "note": "OD-2: props for the internally rendered parts; copy takes CopyButton props including the onCopy seam" }
+    { "prop": "slotProps", "values": "{ header, language, copy, body }", "default": "undefined", "part": "Root", "note": "OD-2: props for the internally rendered parts; copy takes CopyButton props including the onCopy seam" },
+    { "prop": "copyVisibility", "values": "'hover' | 'always'", "default": "'hover'", "part": "Root", "note": "always shows the copy button without hover or focus, for touch" },
+    { "prop": "wrap", "values": "boolean", "default": "true", "part": "Root", "note": "false scrolls long lines; the code is then a tab stop" },
+    { "prop": "showLineNumbers", "values": "boolean", "default": "false", "part": "Root", "note": "needs a highlighter" },
+    { "prop": "languageAliases", "values": "Record<string, string>", "default": "undefined", "part": "Root", "note": "extra names for highlighter languages" },
+    { "prop": "highlighter", "values": "react-syntax-highlighter component", "default": "full Prism build", "part": "Root", "note": "no default in @abmex/ui-v2/CodeBlock/light" }
   ],
   "states": { "declared": false, "note": "stateless; CopyButton holds its copied state" },
   "formParticipation": false,

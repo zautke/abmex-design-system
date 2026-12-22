@@ -15,6 +15,8 @@ export default defineConfig({
         resolve(__dirname, 'src/index.ts'),
         // Alpha components live under src/experimental and ship as `@abmex/ui-v2/experimental/<Name>` (GOVERNANCE.md lifecycle).
         ...['components', 'experimental'].flatMap((dir) => readdirSync(resolve(SRC_DIR, dir)).map((name) => resolve(SRC_DIR, dir, name, 'index.ts'))),
+        // The same components without a bundled highlighter: `@abmex/ui-v2/<Name>/light`.
+        ...['CodeBlock', 'MarkdownRenderer'].map((name) => resolve(SRC_DIR, 'components', name, 'light/index.ts')),
       ],
       formats: ['es'],
       fileName: (_format, name) => `${name}.js`,

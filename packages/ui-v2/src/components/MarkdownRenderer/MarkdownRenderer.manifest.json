@@ -12,7 +12,12 @@
     { "prop": "content", "values": "string", "default": "required", "part": "Root", "note": "GitHub-flavoured Markdown" },
     { "prop": "renderLink", "values": "({ href, children }) => ReactNode | null", "default": "undefined", "part": "Root", "note": "seam: a host-owned link scheme; null falls back to the ABMEX Link" },
     { "prop": "allowedUrlSchemes", "values": "readonly string[]", "default": "[]", "part": "Root", "note": "schemes passed through react-markdown's URL sanitiser" },
-    { "prop": "components", "values": "react-markdown Components", "default": "undefined", "part": "Root", "note": "react-markdown's element renderers, merged over ABMEX's" }
+    { "prop": "components", "values": "react-markdown Components", "default": "undefined", "part": "Root", "note": "react-markdown's element renderers, merged over ABMEX's" },
+    { "prop": "remarkPlugins", "values": "react-markdown remarkPlugins", "default": "undefined", "part": "Root", "note": "run after remark-gfm" },
+    { "prop": "rehypePlugins", "values": "react-markdown rehypePlugins", "default": "undefined", "part": "Root", "note": "passed through" },
+    { "prop": "fences", "values": "Record<string, ComponentType<{ value, language }>>", "default": "undefined", "part": "Root", "note": "fenced code by language; others stay a CodeBlock" },
+    { "prop": "codeBlockProps", "values": "CodeBlock props", "default": "undefined", "part": "Root", "note": "for every CodeBlock from a fence" },
+    { "prop": "linkRel", "values": "string", "default": "'noreferrer'", "part": "Root", "note": "rel of the default links" }
   ],
   "states": { "declared": false, "note": "stateless" },
   "formParticipation": false,
