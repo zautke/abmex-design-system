@@ -1,0 +1,309 @@
+{
+ "url": "http://localhost:43198/iframe.html?id=abmex-ui-v2-lab-cardstack--default&viewMode=story",
+ "headless": false,
+ "cpu_throttle": 1,
+ "clicks": [
+  {
+   "click": 1,
+   "label": "cold",
+   "frames": {
+    "STATE_DROPPED": 1,
+    "STATE_PRESENTED_ALL": 57,
+    "STATE_PRESENTED_PARTIAL": 6,
+    "STATE_NO_UPDATE_DESIRED": 3
+   },
+   "frame_drop_reasons": {
+    "?": 7
+   },
+   "frame_flags": {
+    "has_compositor_animation": 67,
+    "has_main_animation": 7
+   },
+   "draw_frames": 57,
+   "frame_gap_ms": {
+    "median": 16.66,
+    "p95": 17.35,
+    "max": 21.55,
+    "over_25ms": 0
+   },
+   "first_draw_after_click_ms": 18.88,
+   "last_draw_after_click_ms": 956.68,
+   "worst_gaps_at_ms": [
+    [
+     935,
+     21.6
+    ],
+    [
+     86,
+     18.7
+    ],
+    [
+     518,
+     17.4
+    ]
+   ],
+   "animations_started": 16,
+   "composite_failures": {},
+   "unsupported_properties": {},
+   "work_ms": {
+    "EventDispatch": 8.75,
+    "FunctionCall": 9.48,
+    "UpdateLayoutTree": 5.36,
+    "RunTask": 53.54,
+    "PrePaint": 2.37,
+    "Paint": 2.37,
+    "Layerize": 0.98,
+    "Commit": 2.13,
+    "UpdateLayer": 0.09,
+    "RasterTask": 1.03,
+    "Layout": 0.19,
+    "MinorGC": 0.83
+   },
+   "work_counts": {
+    "UpdateLayoutTree": 48,
+    "Layout": 2,
+    "Paint": 35,
+    "Commit": 42,
+    "RasterTask": 35
+   },
+   "longest_main_task_ms": 5.93,
+   "long_animation_frames": [],
+   "event_timing": [
+    {
+     "name": "pointerover",
+     "duration": 40,
+     "delay": 0.5999999642372131,
+     "processing": 1.100000023841858
+    },
+    {
+     "name": "pointerenter",
+     "duration": 40,
+     "delay": 1.699999988079071,
+     "processing": 0
+    },
+    {
+     "name": "pointerenter",
+     "duration": 40,
+     "delay": 1.699999988079071,
+     "processing": 0
+    },
+    {
+     "name": "pointerenter",
+     "duration": 40,
+     "delay": 1.699999988079071,
+     "processing": 0
+    },
+    {
+     "name": "pointerenter",
+     "duration": 40,
+     "delay": 1.699999988079071,
+     "processing": 0
+    },
+    {
+     "name": "pointerenter",
+     "duration": 40,
+     "delay": 1.699999988079071,
+     "processing": 0
+    },
+    {
+     "name": "pointerenter",
+     "duration": 40,
+     "delay": 1.699999988079071,
+     "processing": 0
+    },
+    {
+     "name": "pointerenter",
+     "duration": 40,
+     "delay": 1.699999988079071,
+     "processing": 0
+    },
+    {
+     "name": "pointerenter",
+     "duration": 40,
+     "delay": 1.699999988079071,
+     "processing": 0
+    },
+    {
+     "name": "pointerenter",
+     "duration": 40,
+     "delay": 1.699999988079071,
+     "processing": 0
+    },
+    {
+     "name": "pointerenter",
+     "duration": 40,
+     "delay": 1.699999988079071,
+     "processing": 0
+    },
+    {
+     "name": "mouseover",
+     "duration": 40,
+     "delay": 1.699999988079071,
+     "processing": 0.09999996423721313
+    },
+    {
+     "name": "pointerdown",
+     "duration": 40,
+     "delay": 1.7999999523162842,
+     "processing": 1.4000000357627869
+    },
+    {
+     "name": "mousedown",
+     "duration": 40,
+     "delay": 3.199999988079071,
+     "processing": 0.09999996423721313
+    },
+    {
+     "name": "pointerup",
+     "duration": 72,
+     "delay": 0.10000002384185791,
+     "processing": 0.19999998807907104
+    },
+    {
+     "name": "mouseup",
+     "duration": 72,
+     "delay": 0.30000001192092896,
+     "processing": 0
+    },
+    {
+     "name": "click",
+     "duration": 72,
+     "delay": 0.40000003576278687,
+     "processing": 5.099999964237213
+    }
+   ],
+   "page_delta": {
+    "LayoutCount": 2,
+    "RecalcStyleCount": 48,
+    "LayoutDuration": 0.0002,
+    "RecalcStyleDuration": 0.0054,
+    "ScriptDuration": 0.01,
+    "TaskDuration": 0.0363,
+    "JSHeapUsedSize": 606404,
+    "Nodes": 0,
+    "JSEventListeners": 30
+   },
+   "live_animations_after": 0,
+   "trace": "/private/tmp/claude-503/-Volumes-FLOUNDER-dev-abmex-design-system/8393e537-8956-4c73-b516-c7d5be647137/scratchpad/prof-after-3/trace-click-1.json",
+   "trace_events": 26779
+  },
+  {
+   "click": 2,
+   "label": "warm",
+   "frames": {
+    "STATE_PRESENTED_ALL": 55,
+    "STATE_NO_UPDATE_DESIRED": 2,
+    "STATE_PRESENTED_PARTIAL": 1
+   },
+   "frame_drop_reasons": {
+    "?": 1
+   },
+   "frame_flags": {
+    "has_compositor_animation": 58,
+    "has_main_animation": 2
+   },
+   "draw_frames": 56,
+   "frame_gap_ms": {
+    "median": 16.67,
+    "p95": 17.14,
+    "max": 19.38,
+    "over_25ms": 0
+   },
+   "first_draw_after_click_ms": 3.6,
+   "last_draw_after_click_ms": 913.41,
+   "worst_gaps_at_ms": [
+    [
+     894,
+     19.4
+    ],
+    [
+     111,
+     17.4
+    ],
+    [
+     560,
+     17.2
+    ]
+   ],
+   "animations_started": 16,
+   "composite_failures": {},
+   "unsupported_properties": {},
+   "work_ms": {
+    "EventDispatch": 7.63,
+    "FunctionCall": 7.91,
+    "RunTask": 44.71,
+    "UpdateLayoutTree": 3.72,
+    "PrePaint": 2.03,
+    "Paint": 1.3,
+    "Layerize": 0.69,
+    "Commit": 1.8,
+    "UpdateLayer": 0.06,
+    "RasterTask": 0.47,
+    "Layout": 0.22,
+    "MinorGC": 0.7
+   },
+   "work_counts": {
+    "UpdateLayoutTree": 39,
+    "Layout": 2,
+    "Paint": 20,
+    "Commit": 37,
+    "RasterTask": 23
+   },
+   "longest_main_task_ms": 5.74,
+   "long_animation_frames": [],
+   "event_timing": [
+    {
+     "name": "pointerdown",
+     "duration": 32,
+     "delay": 0.30000001192092896,
+     "processing": 1.699999988079071
+    },
+    {
+     "name": "mousedown",
+     "duration": 32,
+     "delay": 2,
+     "processing": 0.10000002384185791
+    },
+    {
+     "name": "pointerup",
+     "duration": 32,
+     "delay": 0.10000002384185791,
+     "processing": 0.09999996423721313
+    },
+    {
+     "name": "mouseup",
+     "duration": 32,
+     "delay": 0.19999998807907104,
+     "processing": 0
+    },
+    {
+     "name": "click",
+     "duration": 32,
+     "delay": 0.19999998807907104,
+     "processing": 5.200000047683716
+    }
+   ],
+   "page_delta": {
+    "LayoutCount": 2,
+    "RecalcStyleCount": 39,
+    "LayoutDuration": 0.0002,
+    "RecalcStyleDuration": 0.0037,
+    "ScriptDuration": 0.0071,
+    "TaskDuration": 0.0255,
+    "JSHeapUsedSize": 415716,
+    "Nodes": 0,
+    "JSEventListeners": 28
+   },
+   "live_animations_after": 0,
+   "trace": "/private/tmp/claude-503/-Volumes-FLOUNDER-dev-abmex-design-system/8393e537-8956-4c73-b516-c7d5be647137/scratchpad/prof-after-3/trace-click-2.json",
+   "trace_events": 18070
+  }
+ ],
+ "browser": "Chrome/159.0.8154.113",
+ "heap_bytes_end": 27169960,
+ "dom_counters": {
+  "documents": 1,
+  "nodes": 789,
+  "jsEventListeners": 234
+ }
+}

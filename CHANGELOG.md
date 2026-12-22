@@ -291,3 +291,4 @@ Lab experiment in `packages/ui-v2/src/lab/` (Storybook only, not exported, not p
   - 543 · feat(ui-v2): lab CardStack, Card and PageDots
   - 544 · test(browser): animation_profile.py, a CDP profiler for click-driven animations
   - 545 · perf(ui-v2): CardStack step measured and tightened
+  - 546 · docs(verification): CardStack animation profile evidence, 2026-12-22
