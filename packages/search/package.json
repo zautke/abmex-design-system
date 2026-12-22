@@ -1,6 +1,6 @@
 {
   "name": "@abmex/search",
-  "version": "0.0.1+464",
+  "version": "0.0.1+465",
   "description": "Search contract and logic with no UI: request/response types, HTTP and merged clients, score formatting, reciprocal rank fusion, and an engine that dispatches full-text, semantic and hybrid modes and degrades to full-text.",
   "type": "module",
   "private": false,
