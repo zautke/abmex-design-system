@@ -258,3 +258,4 @@ Release 0.0.35 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 521 · chore(release): storybook receipt for 0.0.35
   - 522 · fix(search): built-in fusion serves keyword results with the notice when the semantic arm already fell back (Codex P2)
   - 523 · fix(search): the degraded fusion page reports hasMore from the candidate pool (Codex P2)
+  - 524 · fix(search): fused paging asks each arm for enough to cover the page and reports more when an arm holds more (Codex P2)

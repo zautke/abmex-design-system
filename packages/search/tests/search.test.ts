@@ -85,6 +85,12 @@ describe('createSearchEngine', () => {
     const page2 = await engine.search({ query: 'q', mode: 'hybrid', limit: 2, offset: 2 });
     expect(page2.hits.map((entry) => entry.id)).toEqual(['c']);
     expect(page2.hasMore).toBe(false);
+    // An arm with more than the pool: no total is claimed, more is reported, and a deep page still asks for enough.
+    const deep = vi.fn(async () => ({ hits: [hit('a', 9)], hasMore: true }));
+    const capped = await createSearchEngine({ fulltext: deep, semantic }).search({ query: 'q', mode: 'hybrid', limit: 20, offset: 480 });
+    expect(capped.hasMore).toBe(true);
+    expect(capped.total).toBeUndefined();
+    expect(deep).toHaveBeenCalledWith(expect.objectContaining({ limit: 1000 }), undefined);
   });
   it('negative: a semantic arm that already fell back is not fused; its notice is kept', async () => {
     const inner = createSearchEngine({ fulltext: arm([hit('f', 1)]), semantic: async () => { throw new Error('embedder unreachable'); } });

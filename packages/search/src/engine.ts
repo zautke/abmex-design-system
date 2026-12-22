@@ -19,14 +19,14 @@ export interface SearchEngineOptions<F = Record<string, unknown>, M = unknown> {
   degradeOn?: (mode: SearchMode, error: unknown) => SearchDegraded | null;
   /** Rank constant of the built-in fusion. @default 60 */
   rrfK?: number;
-  /** How many candidates each arm is asked for by the built-in fusion. @default min(500, max(50, (limit + offset) * 2)) */
+  /** How many candidates each arm is asked for by the built-in fusion. @default max(50, (limit + offset) * 2), so the pool always covers the requested page */
   poolFor?: (limit: number, offset: number) => number;
   /** Called at the start and end of each step, for telemetry. */
   onStep?: (step: string, status: 'start' | 'ok' | 'error', ms: number | null, counts?: Record<string, number>, detail?: Record<string, unknown>) => void;
 }
 
 const DEFAULT_LIMIT = 10;
-const defaultPool = (limit: number, offset: number) => Math.min(500, Math.max(50, (limit + offset) * 2));
+const defaultPool = (limit: number, offset: number) => Math.max(50, (limit + offset) * 2);
 const defaultDegrade = (_mode: SearchMode, error: unknown): SearchDegraded => ({
   reason: 'error',
   warning: `${error instanceof Error ? error.message : String(error)}; showing keyword results`,
@@ -67,8 +67,9 @@ export function createSearchEngine<F = Record<string, unknown>, M = unknown>(opt
     );
     return {
       hits: all.slice(offset, offset + limit).map((entry) => ({ ...entry.item, score: entry.score, scoreKind: 'rrf' as const, scoreMax: rrfMax(k), ranks: entry.ranks })),
-      total: all.length,
-      hasMore: all.length > offset + limit,
+      // An arm that holds more than the pool makes the fused count a floor, not a total.
+      ...(keywordList.hasMore || semanticList.hasMore ? {} : { total: all.length }),
+      hasMore: all.length > offset + limit || keywordList.hasMore === true || semanticList.hasMore === true,
       stats: { keyword: keywordList.hits.length, semantic: semanticList.hits.length, fused: all.length },
     };
   };
