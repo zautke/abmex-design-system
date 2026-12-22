@@ -8,6 +8,7 @@ export type { ComponentDefaults, StyleContract, SlotPropsValue } from './contrac
 export * from './components/Autocomplete';
 export * from './components/Breadcrumbs';
 export * from './components/Button';
+export * from './components/CEVSearch';
 export * from './components/Calendar';
 export * from './components/Checkbox';
 export * from './components/CheckboxGroup';
@@ -100,5 +101,6 @@ export const UNSTABLE_ToastContent = Toast.Content;
 export const UNSTABLE_ToastList = ToastRegion.List;
 export * from './hooks/rac';
 export * from './hooks/generic';
+export * from './hooks/search';
 export * from './hooks/react-aria-behavior';
 export * from './hooks/react-aria-components';

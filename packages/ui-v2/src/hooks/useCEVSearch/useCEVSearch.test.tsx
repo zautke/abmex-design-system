@@ -1,0 +1,148 @@
+// @vitest-environment jsdom
+import { act, renderHook, waitFor } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { useCEVSearch, type CEVSearchClient, type CEVSearchRequest, type CEVSearchResponse, type UseCEVSearchOptions } from './index';
+
+afterEach(() => vi.useRealTimers());
+
+const response = (request: CEVSearchRequest, ids: string[] = [request.query]): CEVSearchResponse => ({
+  hits: ids.map((id) => ({ id, title: id, snippet: { text: id }, score: 1, scoreKind: 'ts_rank', scoreMax: null })),
+  requestedMode: request.mode,
+  mode: request.mode,
+  tookMs: 1,
+});
+
+/** A client whose requests are answered by hand, in any order. */
+function deferredClient() {
+  const calls: { request: CEVSearchRequest; signal: AbortSignal | undefined; resolve: (value: CEVSearchResponse) => void; reject: (error: unknown) => void }[] = [];
+  const client: CEVSearchClient = {
+    search: (request, options) => new Promise((resolve, reject) => calls.push({ request, signal: options?.signal, resolve, reject })),
+  };
+  return { client, calls };
+}
+
+const setup = (options: Partial<UseCEVSearchOptions> & { client?: CEVSearchClient }) =>
+  renderHook((props: Partial<UseCEVSearchOptions>) => useCEVSearch({ mode: 'hybrid', debounce: 0, ...options, ...props }), { initialProps: {} });
+
+describe('useCEVSearch', () => {
+  it('is idle with nothing typed and sends nothing', () => {
+    const { client, calls } = deferredClient();
+    const { result } = setup({ client });
+    expect(result.current).toMatchObject({ state: 'idle', query: '', inputValue: '', data: undefined, isStale: false });
+    expect(calls).toHaveLength(0);
+  });
+
+  it('pending until the debounce elapses, then loading, then done; the query is trimmed', async () => {
+    vi.useFakeTimers();
+    const { client, calls } = deferredClient();
+    const onQueryChange = vi.fn();
+    const { result } = setup({ client, debounce: 200, onQueryChange, limit: 5, filters: { space: 3 } });
+    act(() => result.current.setInputValue('  beta '));
+    expect(result.current).toMatchObject({ state: 'pending', inputValue: '  beta ', query: '' });
+    expect(calls).toHaveLength(0);
+    act(() => { vi.advanceTimersByTime(200); });
+    expect(result.current).toMatchObject({ state: 'loading', query: 'beta' });
+    expect(onQueryChange).toHaveBeenCalledWith('beta');
+    expect(calls[0]!.request).toEqual({ query: 'beta', mode: 'hybrid', limit: 5, filters: { space: 3 } });
+    await act(async () => calls[0]!.resolve(response(calls[0]!.request)));
+    expect(result.current).toMatchObject({ state: 'done', isStale: false });
+    expect(result.current.data!.hits[0]!.id).toBe('beta');
+  });
+
+  it('keeps the previous hits, flagged stale, while the next query loads, and aborts the superseded request', async () => {
+    const { client, calls } = deferredClient();
+    const { result } = setup({ client });
+    act(() => result.current.setInputValue('a'));
+    await waitFor(() => expect(calls).toHaveLength(1));
+    await act(async () => calls[0]!.resolve(response(calls[0]!.request)));
+    act(() => result.current.setInputValue('ab'));
+    await waitFor(() => expect(calls).toHaveLength(2));
+    expect(result.current).toMatchObject({ state: 'loading', isStale: true });
+    expect(result.current.data!.hits[0]!.id).toBe('a');
+    act(() => result.current.setInputValue('abc'));
+    await waitFor(() => expect(calls).toHaveLength(3));
+    expect(calls[1]!.signal!.aborted).toBe(true);
+    // The superseded request answering late changes nothing.
+    await act(async () => calls[1]!.resolve(response(calls[1]!.request)));
+    expect(result.current.data!.hits[0]!.id).toBe('a');
+    await act(async () => calls[2]!.resolve(response(calls[2]!.request)));
+    expect(result.current).toMatchObject({ state: 'done', isStale: false });
+    expect(result.current.data!.hits[0]!.id).toBe('abc');
+  });
+
+  it('negative: an error shows no hits from an earlier query; retry sends the query again', async () => {
+    const { client, calls } = deferredClient();
+    const onSettled = vi.fn();
+    const { result } = setup({ client, onSettled });
+    act(() => result.current.setInputValue('a'));
+    await waitFor(() => expect(calls).toHaveLength(1));
+    await act(async () => calls[0]!.resolve(response(calls[0]!.request)));
+    act(() => result.current.setInputValue('ab'));
+    await waitFor(() => expect(calls).toHaveLength(2));
+    const failure = new Error('HTTP 503');
+    await act(async () => calls[1]!.reject(failure));
+    expect(result.current).toMatchObject({ state: 'error', data: undefined, error: failure, isStale: false });
+    expect(onSettled).toHaveBeenLastCalledWith({ request: { query: 'ab', mode: 'hybrid', limit: 20 }, error: failure });
+    act(() => result.current.retry());
+    await waitFor(() => expect(calls).toHaveLength(3));
+    expect(result.current.state).toBe('loading');
+    await act(async () => calls[2]!.resolve(response(calls[2]!.request)));
+    expect(result.current.data!.hits[0]!.id).toBe('ab');
+  });
+
+  it('clearing the field empties the result at once', async () => {
+    const { client, calls } = deferredClient();
+    const { result } = setup({ client });
+    act(() => result.current.setInputValue('a'));
+    await waitFor(() => expect(calls).toHaveLength(1));
+    await act(async () => calls[0]!.resolve(response(calls[0]!.request)));
+    act(() => result.current.setInputValue(''));
+    expect(result.current).toMatchObject({ state: 'idle', data: undefined });
+  });
+
+  it('a mode change sends the same query again', async () => {
+    const { client, calls } = deferredClient();
+    const { result, rerender } = setup({ client });
+    act(() => result.current.setInputValue('a'));
+    await waitFor(() => expect(calls).toHaveLength(1));
+    rerender({ mode: 'fulltext' });
+    await waitFor(() => expect(calls).toHaveLength(2));
+    expect(calls[1]!.request.mode).toBe('fulltext');
+  });
+
+  it('disabled: idle, no request; enabling sends the typed query', async () => {
+    const { client, calls } = deferredClient();
+    const { result, rerender } = setup({ client, enabled: false, defaultInputValue: 'a' });
+    expect(result.current).toMatchObject({ state: 'idle', query: 'a' });
+    expect(calls).toHaveLength(0);
+    rerender({ enabled: true });
+    await waitFor(() => expect(calls).toHaveLength(1));
+  });
+
+  it('controlled input: reports changes and follows the prop', () => {
+    const onInputChange = vi.fn();
+    const { result, rerender } = setup({ inputValue: 'x', onInputChange });
+    act(() => result.current.setInputValue('xy'));
+    expect(onInputChange).toHaveBeenCalledWith('xy');
+    expect(result.current.inputValue).toBe('x');
+    rerender({ inputValue: 'xy' });
+    expect(result.current.inputValue).toBe('xy');
+  });
+
+  it('without a client it manages the input and the query only', async () => {
+    const { result } = setup({});
+    act(() => result.current.setInputValue('a'));
+    await waitFor(() => expect(result.current.query).toBe('a'));
+    expect(result.current).toMatchObject({ state: 'idle', data: undefined });
+  });
+
+  it('negative: a client created anew on every render sends one request per query, not one per render', async () => {
+    const search = vi.fn(async (request: CEVSearchRequest) => response(request));
+    const { result, rerender } = renderHook(() => useCEVSearch({ client: { search }, mode: 'hybrid', debounce: 0, defaultInputValue: 'a' }));
+    await waitFor(() => expect(result.current.state).toBe('done'));
+    rerender();
+    rerender();
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(search).toHaveBeenCalledTimes(1);
+  });
+});
