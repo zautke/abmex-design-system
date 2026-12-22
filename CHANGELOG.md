@@ -211,11 +211,27 @@ Release 0.0.33 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 481 · docs(routines): post-publish routine opens its record PR against development; record publish 0.0.31
   - 482 · chore(release): 0.0.33
 
+## Task: feat/ui-v2-renderer-options — chatgpt-index's renderer features as opt-in options of CodeBlock, MarkdownRenderer and CopyButton, and MermaidDiagram
+
+Intake Wave 1 rows 1, 2 and 6 and Wave 2 row 4. Owner ruling 2026-12-21: where a donor overlaps an existing component, its functionality is built into that component as additive, optional functionality; defaults do not change. `MermaidDiagram` has no counterpart and is a new component behind its own subpath.
+
+Release 0.0.34 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, `@abmex/ui-v2` in lockstep; `@abmex/ai` unchanged. ui-v2 gains opt-in options on CodeBlock, MarkdownRenderer and CopyButton, `MermaidDiagram`, the `CodeBlock/light` and `MarkdownRenderer/light` entries, and `mermaid` as an optional peer dependency. `c++` and `c#` fences are now highlighted.
+  - 446 · docs(changelog): open task for the renderer options
+  - 447 · feat(ui-v2): CopyButton insecureFallback copies on plain-HTTP origins
+  - 448 · feat(ui-v2): opt-in CodeBlock and MarkdownRenderer options, and /light entries without a bundled highlighter
+  - 449 · feat(ui-v2): MermaidDiagram, with mermaid as an optional peer dependency
+  - 450 · fix(ui-v2): MermaidDiagram keeps its accessible name on re-render and draws in theme colours
+  - 451 · fix(ui-v2): MermaidDiagram binds the interactions mermaid returns
+  - 486 · chore(release): 0.0.33
+  - 487 · test(ui-v2): stories for the renderer options that had none
+  - 488 · chore(storybook): release receipt for 0.0.33
+  - 493 · chore(release): 0.0.34
+
 ## Task: feat/shared-search — one search component set and the `@abmex/search` logic package, for claude-export-viewer and chatgpt-index
 
 Owner decisions 2026-12-21: search logic that claude-export-viewer and chatgpt-index each kept natively (debounced query, mode, score formatting, degrade to full-text, reciprocal rank fusion) moves into a new framework-free package `@abmex/search`; `@abmex/ui-v2` gains the composed `CEVSearch` (inline and modal presentations), the hook `useCEVSearch` and the missing primitive `InlineAlert`. The `CEV` prefix names the donor on the owner's ruling. Retrieval SQL stays in each app.
 
-Release 0.0.34 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, `@abmex/ui-v2` in lockstep (ui-v2 gains `CEVSearch`, `useCEVSearch`, `InlineAlert`); `@abmex/search` 0.0.1 (new package: search contract, HTTP and merged clients, `formatScore`, `rrf`, `createSearchEngine`); `@abmex/ai` unchanged.
+Release 0.0.35 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, `@abmex/ui-v2` in lockstep (ui-v2 gains `CEVSearch`, `useCEVSearch`, `InlineAlert`); `@abmex/search` 0.0.1 (new package: search contract, HTTP and merged clients, `formatScore`, `rrf`, `createSearchEngine`); `@abmex/ai` unchanged.
   - 460 · docs(changelog): open task feat/shared-search
   - 461 · feat(search): @abmex/search — contract, http and merged clients, formatScore, rrf, engine
   - 462 · feat(ui-v2): InlineAlert — an in-flow notice with tone, title, body and an action slot
@@ -227,10 +243,10 @@ Release 0.0.34 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 494 · docs(changelog): the feat/shared-search task section is the last one again after the merge
   - 495 · docs(changelog): drop lines of another task that the union merge copied into this section
   - 496 · docs(changelog): restore development's lines; this task's section follows them
-  - 497 · chore(release): 0.0.34
   - 498 · feat(ui-v2): CEVSearch names a failed source of a merged client and has a close button in the modal
   - 499 · fix(ui-v2): CEVSearch and useCEVSearch are generic over the client's hit type, so @abmex/search hits reach callbacks as typed
   - 500 · fix(ui-v2): CEVSearch does not report 'no matches' when a source failed
   - 501 · fix(ui-v2): useCEVSearch forgets the last answer when requests stop, so a reopened dialog reports loading (Codex P2)
   - 502 · fix(search): the export map resolves for require as well as import (Node scripts run through tsx)
   - 503 · fix(ui-v2): ListBox items do not shrink in a height-limited list; CEVSearch hits are card-shaped and their highlight shows on an overlay
+  - 515 · merge: origin/development (0.0.34) into feat/shared-search

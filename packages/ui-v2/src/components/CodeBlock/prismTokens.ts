@@ -52,6 +52,8 @@ export const prismTokens: { [key: string]: CSSProperties } = {
   'attr-name': c('var(--primary-soft-fg)'),
   deleted: c('var(--danger-soft-fg)'),
   inserted: c('var(--success-soft-fg)'),
+  // The highlighter marks line numbers as comments too; this entry wins over that one.
+  linenumber: c('var(--fg-muted)', { fontStyle: 'normal' }),
   bold: { fontWeight: 'bold' },
   italic: { fontStyle: 'italic' },
 };
