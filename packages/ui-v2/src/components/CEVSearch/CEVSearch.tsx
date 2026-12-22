@@ -45,8 +45,12 @@ export const cevSearchVariants = tv({
     busy: 'w-full',
     error: '',
     sources: '',
-    list: 'overflow-auto',
-    item: 'outline-none',
+    list: 'gap-0 p-0',
+    // A hit is a card, not a one-line option: the card owns the padding and the highlight.
+    item: 'block min-h-0 p-0 outline-none',
+    // surface-3, one step above surface-2: in a Modal the hits sit on the overlay colour, which a theme
+    // may set equal to surface-2 (the cev theme does), and the highlight must stay visible there.
+    card: 'hover:bg-surface-3 data-highlighted:bg-surface-3',
     empty: 'px-2 py-3 text-sm text-fg-muted',
     dialog: 'max-h-[70vh] min-h-0 p-3',
     close: 'self-end',
@@ -326,7 +330,7 @@ export function CEVSearch<F = Record<string, unknown>, H extends CEVSearchHit = 
           {(hit) => (
             <ListBox.Item id={hit.id} textValue={hit.title} className={slot('item', 'Item')}>
               {({ isFocused }) =>
-                renderHit ? renderHit(hit, { density, highlighted: isFocused }) : <DefaultHit hit={hit} density={density} highlighted={isFocused} unstyled={unstyled} formatScore={formatScore} />
+                renderHit ? renderHit(hit, { density, highlighted: isFocused }) : <DefaultHit hit={hit} density={density} highlighted={isFocused} unstyled={unstyled} formatScore={formatScore} className={slot('card', 'Card')} />
               }
             </ListBox.Item>
           )}
@@ -346,16 +350,17 @@ export function CEVSearch<F = Record<string, unknown>, H extends CEVSearchHit = 
   );
 }
 
-function DefaultHit<H extends CEVSearchHit>({ hit, density, highlighted, unstyled, formatScore }: {
+function DefaultHit<H extends CEVSearchHit>({ hit, density, highlighted, unstyled, formatScore, className }: {
   hit: H;
   density: SearchResultCardDensity;
   highlighted: boolean;
   unstyled: boolean | undefined;
   formatScore: ((hit: H) => { text: string; explanation: string }) | undefined;
+  className: string;
 }) {
   const score = formatScore?.(hit);
   return (
-    <SearchResultCard unstyled={unstyled} density={density} highlighted={highlighted} data-source={hit.source}>
+    <SearchResultCard unstyled={unstyled} density={density} highlighted={highlighted} data-source={hit.source} className={className}>
       <SearchResultCard.Header>
         <SearchResultCard.Title title={hit.title}>
           <HighlightedText unstyled={unstyled} startSel="<mark>" stopSel="</mark>" value={hit.titleMarked ?? null} fallback={hit.title} />

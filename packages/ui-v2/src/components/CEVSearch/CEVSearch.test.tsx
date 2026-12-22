@@ -75,6 +75,10 @@ describe('CEVSearch (compound over SearchComboBox; the client is injected)', () 
     expect(onSubmit).toHaveBeenCalledWith('roux');
     await user.keyboard('{ArrowDown}{ArrowDown}');
     expect(document.activeElement).toBe(field);
+    // The highlighted card is marked and its highlight is a step above the overlay colour.
+    const highlighted = document.querySelector('[data-slot="search-result-card"][data-highlighted]')!;
+    expect(highlighted.textContent).toContain('Emulsifying salts');
+    expect(highlighted.className).toContain('data-highlighted:bg-surface-3');
     await user.keyboard('{Enter}');
     expect(onAction).toHaveBeenCalledWith(HITS[1]);
     await user.click(options()[2]!);

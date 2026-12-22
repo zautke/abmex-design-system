@@ -233,3 +233,4 @@ Release 0.0.34 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 500 · fix(ui-v2): CEVSearch does not report 'no matches' when a source failed
   - 501 · fix(ui-v2): useCEVSearch forgets the last answer when requests stop, so a reopened dialog reports loading (Codex P2)
   - 502 · fix(search): the export map resolves for require as well as import (Node scripts run through tsx)
+  - 503 · fix(ui-v2): ListBox items do not shrink in a height-limited list; CEVSearch hits are card-shaped and their highlight shows on an overlay
