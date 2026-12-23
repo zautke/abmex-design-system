@@ -15,7 +15,7 @@
  * and shifted the layout (seen in DevTools and measured on 2026-12-22). `overflow: clip`, unlike
  * `hidden`, creates no scroll container. What lies inside the clip margin still counts toward
  * the page's scrollable width, so the margin is not a constant: the stage sets `--card-stack-clip`
- * to the distance to the nearer viewport edge (CardStack.tsx). Both axes are clipped because
+ * to the distance to the viewport's inline-end edge (CardStack.tsx). Both axes are clipped because
  * Chrome applies the clip margin only then (with `overflow-x` alone the cards were cut at the
  * root's box, 2026-12-22). The margin therefore also bounds the top and bottom: a root that
  * touches the viewport's side has no margin, and needs block padding for the lifted face card.

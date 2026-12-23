@@ -294,8 +294,8 @@ function Stage({ className, itemClassName, children, style, ...props }: CardStac
     return () => { (typeof cancelIdleCallback === 'function' ? cancelIdleCallback : clearTimeout)(id as number); };
   }, []);
 
-  // Cards swing outside the root. The root clips them on the inline axis, with a margin that reaches the nearer
-  // viewport edge and no further: anything inside the clip margin counts toward the page's scrollable width.
+  // Cards swing outside the root. The root clips them on the inline axis, with a margin that reaches the viewport's
+  // inline-end edge and no further: anything inside the clip margin counts toward the page's scrollable width.
   // ponytail: measured against the viewport on resize only; a scroll container in between, or a root that moves
   // without a resize, needs its own clip (overflow-x: clip on that container).
   useEffect(() => {
@@ -303,7 +303,9 @@ function Stage({ className, itemClassName, children, style, ...props }: CardStac
     if (!root || typeof ResizeObserver !== 'function') return;
     const fit = () => {
       const box = root.getBoundingClientRect();
-      const room = Math.max(0, Math.floor(Math.min(box.left, document.documentElement.clientWidth - box.right)));
+      // Only the inline-end side can add scrollable width, so that side alone sets the margin.
+      const end = getComputedStyle(root).direction === 'rtl' ? box.left : document.documentElement.clientWidth - box.right;
+      const room = Math.max(0, Math.floor(end));
       root.style.setProperty('--card-stack-clip', `${room}px`);
     };
     const observer = new ResizeObserver(fit);
