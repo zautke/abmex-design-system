@@ -302,3 +302,4 @@ Release 0.0.38 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 552 · test(storybook): play functions and missing states for the lab stories and motion tokens
   - 553 · test(storybook): make the unstyled PageDots story visible
   - 554 · chore(release): storybook receipt for 0.0.38
+  - 555 · fix(lab): CardStack no longer widens the page in narrow views; toolbar and dot group names are labels

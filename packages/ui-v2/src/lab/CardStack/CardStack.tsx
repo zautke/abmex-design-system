@@ -91,6 +91,10 @@ export interface CardStackLabels {
   next: string;
   play: string;
   stop: string;
+  /** Accessible name of the toolbar. */
+  controls: string;
+  /** Accessible name of the group of dots. */
+  dots: string;
   /** Accessible name of one card's slide. */
   item: (position: number, count: number) => string;
   dot: (index: number, count: number) => string;
@@ -101,6 +105,8 @@ const defaultLabels: CardStackLabels = {
   next: 'Next card',
   play: 'Start rotation',
   stop: 'Stop rotation',
+  controls: 'Cards',
+  dots: 'Choose a card',
   item: (position, count) => `${position} of ${count}`,
   dot: (index) => `Go to card ${index + 1}`,
 };
@@ -288,6 +294,25 @@ function Stage({ className, itemClassName, children, style, ...props }: CardStac
     return () => { (typeof cancelIdleCallback === 'function' ? cancelIdleCallback : clearTimeout)(id as number); };
   }, []);
 
+  // Cards swing outside the root. The root clips them on the inline axis, with a margin that reaches the nearer
+  // viewport edge and no further: anything inside the clip margin counts toward the page's scrollable width.
+  // ponytail: measured against the viewport on resize only; a scroll container in between, or a root that moves
+  // without a resize, needs its own clip (overflow-x: clip on that container).
+  useEffect(() => {
+    const root = stage.current?.closest<HTMLElement>('[data-slot="card-stack"]');
+    if (!root || typeof ResizeObserver !== 'function') return;
+    const fit = () => {
+      const box = root.getBoundingClientRect();
+      const room = Math.max(0, Math.floor(Math.min(box.left, document.documentElement.clientWidth - box.right)));
+      root.style.setProperty('--card-stack-clip', `${room}px`);
+    };
+    const observer = new ResizeObserver(fit);
+    observer.observe(root);
+    observer.observe(document.documentElement);
+    fit();
+    return () => observer.disconnect();
+  }, []);
+
   const face = Math.min(shown, Math.max(count - 1, 0));
   return (
     <div
@@ -338,9 +363,9 @@ function Controls({ className, controlClassName, dotClassName, ...props }: CardS
   const { state, labels, unstyled } = usePart('Controls');
   const control = cn(!unstyled && styles.control(), controlClassName);
   return (
-    <Toolbar aria-label="Cards" {...props} data-slot="card-stack-controls" unstyled={unstyled} className={cn('abmex-CardStack-Controls', !unstyled && styles.controls(), className)}>
+    <Toolbar aria-label={labels.controls} {...props} data-slot="card-stack-controls" unstyled={unstyled} className={cn('abmex-CardStack-Controls', !unstyled && styles.controls(), className)}>
       <IconButton data-slot="card-stack-previous" label={labels.previous} icon={<Glyph><path d="m15 18-6-6 6-6" /></Glyph>} unstyled={unstyled} className={control} onPress={state.previous} />
-      <PageDots aria-label="Choose a card" count={state.count} index={state.index} onIndexChange={state.go} dotLabel={labels.dot} unstyled={unstyled} dotClassName={dotClassName} />
+      <PageDots aria-label={labels.dots} count={state.count} index={state.index} onIndexChange={state.go} dotLabel={labels.dot} unstyled={unstyled} dotClassName={dotClassName} />
       <IconButton
         data-slot="card-stack-play-toggle"
         label={state.playing ? labels.stop : labels.play}
