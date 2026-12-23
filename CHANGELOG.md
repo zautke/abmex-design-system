@@ -300,3 +300,4 @@ Release 0.0.38 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 550 · fix(lab): CardStack honours defaultIndex on the first render; component tests
   - 551 · chore(release): 0.0.38
   - 552 · test(storybook): play functions and missing states for the lab stories and motion tokens
+  - 553 · test(storybook): make the unstyled PageDots story visible

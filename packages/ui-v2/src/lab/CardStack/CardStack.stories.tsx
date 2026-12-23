@@ -164,6 +164,7 @@ export const Hook = meta.story({
     await expect(canvas.getByText(/^Tip #11:/)).toBeVisible();
   },
 });
+/** `unstyled` drops the layout with the look: the cards flow in a column until the consumer's classes stack them. */
 export const Unstyled = meta.story({ args: { unstyled: true } });
 
 /** Every track's duration, delay, stagger and timing function, the geometry and the autoplay rest, live. */

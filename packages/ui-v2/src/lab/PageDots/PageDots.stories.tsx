@@ -31,4 +31,5 @@ export const Default = meta.story({
 export const Many = meta.story({ args: { count: 12, index: 4 } });
 /** `dotClassName` restyles the dots: here a square mark. */
 export const SquareDots = meta.story({ args: { dotClassName: 'after:rounded-none' } });
-export const Unstyled = meta.story({ args: { unstyled: true } });
+/** `unstyled` drops the size and the mark, so a bare dot cannot be seen: give it a look through `dotClassName`. */
+export const Unstyled = meta.story({ args: { unstyled: true, dotClassName: 'size-6 border border-border-strong selected:bg-primary' } });
