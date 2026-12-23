@@ -69,7 +69,8 @@ export function useCardStack(options: UseCardStackOptions): CardStackState {
   const { count } = options;
   const [raw, setIndex] = useControlled(options.index, options.defaultIndex ?? 0, options.onIndexChange);
   const [playing, setPlaying] = useControlled(options.playing, options.defaultPlaying ?? false, options.onPlayingChange);
-  const index = count > 0 ? slotOf(raw, 0, count) : 0;
+  // Before the stage has reported its count the index passes through, so the first render (and the server's) shows the card asked for.
+  const index = count > 0 ? slotOf(raw, 0, count) : raw;
   // The newest index asked for, so several requests in one frame add up instead of all starting from the rendered one.
   const asked = useRef(index);
   useEffect(() => { asked.current = index; }, [index]);
@@ -219,7 +220,7 @@ function Stage({ className, itemClassName, children, style, ...props }: CardStac
   useEffect(() => { if (counts) setCount(count); }, [counts, count, setCount]);
 
   // `shown` is the card drawn as the face. It follows state.index one step at a time.
-  const [shown, setShown] = useState(state.index);
+  const [shown, setShown] = useState(() => (count > 0 ? slotOf(state.index, 0, count) : 0));
   const stage = useRef<HTMLDivElement | null>(null);
   const items = useRef<(HTMLDivElement | null)[]>([]);
   // `data-animating` is written straight to the element: as React state it cost a render of every card at each end of a step.

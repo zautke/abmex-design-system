@@ -295,3 +295,4 @@ Lab experiment in `packages/ui-v2/src/lab/` (Storybook only, not exported, not p
   - 547 · perf(ui-v2): CardStack rehearses its step at idle; profiler runs on Windows and inside a manager frame
   - 548 · docs(continuity): feat/lab-card-stack state before compaction
   - 549 · test(css): accept Tailwind 4.3.5 flattened variant selectors
+  - 550 · fix(lab): CardStack honours defaultIndex on the first render; component tests
