@@ -1,8 +1,8 @@
 {
-  "fingerprint": "bbb6e960b5c9faa5c2e0de7ef8408f22713dffde87e11724e6c223171abda065",
-  "version": "0.0.38+556",
-  "commit": "279e1846864f25436b0c336bb92f08017783140e",
+  "fingerprint": "0e4bed447a56ba223a46b44bfb6289caa392cb1d29209775bc4d7ad7797a407a",
+  "version": "0.0.38+558",
+  "commit": "1cb88bd610d4c94168d2b0bca9822e21186ddd79",
   "stories": 1263,
   "url": "http://adagio.local:43189",
-  "verifiedAt": "2026-12-23T04:50:35Z"
+  "verifiedAt": "2026-12-23T04:59:24Z"
 }

@@ -306,3 +306,4 @@ Release 0.0.38 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 556 · test(storybook): TranslatedLabels covers the toolbar and dot group names
   - 557 · chore(release): storybook receipt for 0.0.38 after the CardStack fix
   - 558 · fix(lab): CardStack root clips both axes, so the clip margin applies
+  - 559 · chore(release): storybook receipt for 0.0.38 with both-axis clipping
