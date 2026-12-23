@@ -294,3 +294,4 @@ Lab experiment in `packages/ui-v2/src/lab/` (Storybook only, not exported, not p
   - 546 · docs(verification): CardStack animation profile evidence, 2026-12-22
   - 547 · perf(ui-v2): CardStack rehearses its step at idle; profiler runs on Windows and inside a manager frame
   - 548 · docs(continuity): feat/lab-card-stack state before compaction
+  - 549 · test(css): accept Tailwind 4.3.5 flattened variant selectors

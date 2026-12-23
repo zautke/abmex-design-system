@@ -90,8 +90,9 @@ test('Tailwind compiles the phosphor bridge with the cev overlay; dark:/light: f
   assert.match(css, /\[data-theme="cev"\] \[data-mode="light"\]/); // nested scope re-resolves
   // data-mode is the only mode selector: no legacy .dark/.light or data-theme="dark" spellings.
   for (const variant of ['dark', 'light']) {
-    const rule = css.split(`.${variant}\\:hidden`)[1]?.split('display: none')[0];
-    assert.ok(rule, `missing ${variant}:hidden`);
+    const at = css.indexOf(`.${variant}\\:hidden`);
+    const rule = at < 0 ? '' : css.slice(at).split('display: none')[0].replaceAll(`.${variant}\\:hidden`, '');
+    assert.ok(at >= 0, `missing ${variant}:hidden`);
     for (const scope of ['[data-mode="dark"]', '[data-mode="light"]']) assert.ok(rule.includes(scope), `${variant}: ${scope}`);
     for (const legacy of ['.dark', '.light', '[data-theme="dark"]', '[data-theme="light"]']) assert.ok(!rule.includes(legacy), `${variant}: legacy ${legacy}`);
   }
@@ -141,11 +142,11 @@ test('the React Aria layer adds the plugin variants, tw-animate-css and the full
   const css = build(['selected:bg-primary', 'hover:bg-surface-2', 'orientation-vertical:flex-col', 'placement-top:mb-2', 'entering:animate-in', 'entering:fade-in',
     'entering:animation-duration-fast', 'w-(--trigger-width)', 'text-display-xl', 'ease-tab-enter', 'ease-pop-in', 'duration-pop', 'rounded-tab-flare', 'border-hairline',
     'outline-focus-ring', 'font-display-weight', 'tracking-display']);
-  assert.match(css, /\.selected\\:bg-primary\s*\{\s*&\[data-selected\]/);
-  assert.match(css, /\.hover\\:bg-surface-2\s*\{\s*@media \(hover: hover\)\s*\{\s*&:is\(:where\(\[data-rac\]\)\[data-hovered\], :where\(:not\(\[data-rac\]\)\):hover\)/);
-  assert.match(css, /\.orientation-vertical\\:flex-col\s*\{\s*&\[data-orientation="vertical"\]/);
-  assert.match(css, /\.placement-top\\:mb-2\s*\{\s*&\[data-placement="top"\]/);
-  assert.match(css, /\.entering\\:animate-in\s*\{\s*&\[data-entering\]\s*\{\s*animation: enter /);
+  assert.match(css, /\.selected\\:bg-primary(?:\s*\{\s*&)?\[data-selected\]/);
+  assert.match(css, /(?:\.hover\\:bg-surface-2\s*\{\s*@media \(hover: hover\)\s*\{\s*&|@media \(hover: hover\)\s*\{\s*\.hover\\:bg-surface-2):is\(:where\(\[data-rac\]\)\[data-hovered\], :where\(:not\(\[data-rac\]\)\):hover\)/);
+  assert.match(css, /\.orientation-vertical\\:flex-col(?:\s*\{\s*&)?\[data-orientation="vertical"\]/);
+  assert.match(css, /\.placement-top\\:mb-2(?:\s*\{\s*&)?\[data-placement="top"\]/);
+  assert.match(css, /\.entering\\:animate-in(?:\s*\{\s*&)?\[data-entering\]\s*\{\s*animation: enter /);
   assert.match(css, /--tw-animation-duration: var\(--duration-fast\)/);
   assert.match(css, /width: var\(--trigger-width\)/);
   assert.match(css, /\.text-display-xl\s*\{[^}]*font-size: 2\.5rem/);
