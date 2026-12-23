@@ -1,0 +1,22 @@
+# Tasks — feat/lab-card-stack
+
+- [x] Onboard, blackboard line, class 2 proposal approved as a lab item
+- [x] Branch, worktree, CHANGELOG task header, draft pull request #72
+- [x] Motion tokens and reduced-motion opt-out; Tailwind 4.3.5
+- [x] `Card`, `PageDots`, `CardStack`, `useCardStack`, `CardStackMotionPanel`, Tailwind variants and utilities
+- [x] Stories for all three; pose and step unit tests (10)
+- [x] Browser check in an isolated Chrome (next, previous, jump, autoplay, reduced motion, panel)
+- [x] CDP profiler `tests/browser/animation_profile.py`
+- [x] Profiling run 01 (largo) and run 02 (adagio, Storybook manager); ledger entries; evidence committed
+- [x] Fixes: overflow clip, no opacity, far cards hidden, idle rehearsal
+- [ ] Component tests: keyboard, controlled and uncontrolled, no provider, server render equals hydrated
+- [ ] Storybook step by `storybook-curator`; receipt
+- [ ] Release commit (`--prepare-merge`), CHANGELOG section, four release record surfaces
+- [ ] Ready pull request, review bots addressed, merge, tag, housecleaning
+- [ ] Re-measure M9, M21, M22 on the current head; ten valid cold launches per side on adagio
+- [ ] Production-build, Safari and Firefox runs
+- [ ] Commit skill `profiling-browser-animations` to dot-agents (branch, pull request); evaluation loop; make it evolving
+- [ ] Theming overhaul branch (blocked on the owner's package decision)
+- [ ] Governance edits G1 to G7 (blocked on owner approval)
+- [ ] kb: read the three consolidated notes against their sources; fill three stubs; token protocol note
+- [ ] Tell the owner again: DevTools left undocked in their profile
