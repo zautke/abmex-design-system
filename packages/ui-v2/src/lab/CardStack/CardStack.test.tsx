@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
-import { act, cleanup, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { hydrateRoot } from 'react-dom/client';
@@ -89,6 +89,30 @@ describe('CardStack (lab compound)', () => {
     const root = container.querySelector('[data-slot="card-stack"]')!;
     expect(root.className).toBe('abmex-CardStack mine');
     expect(container.querySelector('[data-slot="card-stack-item"]')!.className).toBe('abmex-CardStack-Item');
+  });
+
+  it('the stage ref reaches the consumer', () => {
+    const stage = { current: null as HTMLDivElement | null };
+    render(<CardStack.Root><CardStack.Stage ref={stage}><p>One</p><p>Two</p></CardStack.Stage></CardStack.Root>);
+    expect(stage.current?.getAttribute('data-slot')).toBe('card-stack-stage');
+  });
+
+  it('autoplay stays held while focus is inside, also after the pointer leaves', async () => {
+    vi.useFakeTimers();
+    try {
+      const { container } = render(<Fixture defaultPlaying autoplayDelay={100} />);
+      const root = container.querySelector<HTMLElement>('[data-slot="card-stack"]')!;
+      act(() => { button('Next card').focus(); });
+      fireEvent.pointerEnter(root);
+      fireEvent.pointerLeave(root);
+      await act(() => vi.advanceTimersByTimeAsync(500));
+      expect(face(container)).toBe('One');
+      act(() => { (document.activeElement as HTMLElement).blur(); });
+      await act(() => vi.advanceTimersByTimeAsync(500));
+      expect(face(container)).not.toBe('One');
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('a part outside its root throws OrphanPartError', () => {

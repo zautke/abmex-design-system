@@ -9,6 +9,7 @@
 // stack's state). `<CardStack>{cards}</CardStack>` is Root + Stage + Controls.
 import { Children, createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type CSSProperties, type HTMLAttributes, type ReactNode, type Ref, type RefObject } from 'react';
 import { flushSync } from 'react-dom';
+import { mergeRefs } from 'react-aria/mergeRefs';
 import { tv } from 'tailwind-variants';
 import { cn, createCompoundContext, mergeClassName, useDefaults, type StyleContract } from '../../contract/contract';
 import { Glyph, SquareGlyph } from '../../components/Glyph/Glyph';
@@ -159,7 +160,10 @@ function Root(input: CardStackRootProps) {
   } = useDefaults('CardStack', input);
   const [counted, setCount] = useState(0);
   const state = useCardStack({ count: countProp ?? counted, index, defaultIndex, onIndexChange, playing, defaultPlaying, onPlayingChange });
-  const [held, setHeld] = useState(false);
+  // Pointer and focus hold autoplay independently: leaving with the pointer must not release a hold that focus still has.
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const held = hovered || focused;
   const [settled, setSettled] = useState(0);
   const busy = useRef(false);
 
@@ -192,10 +196,10 @@ function Root(input: CardStackRootProps) {
           {...props}
           data-slot="card-stack"
           data-playing={state.playing || undefined}
-          onPointerEnter={(event) => { setHeld(true); props.onPointerEnter?.(event); }}
-          onPointerLeave={(event) => { setHeld(false); props.onPointerLeave?.(event); }}
-          onFocus={(event) => { setHeld(true); props.onFocus?.(event); }}
-          onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setHeld(false); props.onBlur?.(event); }}
+          onPointerEnter={(event) => { setHovered(true); props.onPointerEnter?.(event); }}
+          onPointerLeave={(event) => { setHovered(false); props.onPointerLeave?.(event); }}
+          onFocus={(event) => { setFocused(true); props.onFocus?.(event); }}
+          onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); props.onBlur?.(event); }}
           className={mergeClassName(className, unstyled, 'abmex-CardStack', styles.root())}
         >
           {children}
@@ -218,7 +222,7 @@ export interface CardStackStageProps extends Omit<HTMLAttributes<HTMLDivElement>
 
 const reducedMotion = (): boolean => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-function Stage({ className, itemClassName, children, style, ...props }: CardStackStageProps) {
+function Stage({ className, itemClassName, children, style, ref, ...props }: CardStackStageProps) {
   const { state, setCount, geometry, motion, labels, unstyled, busy, onSettle } = usePart('Stage');
   const counts = useContext(NoCount);
   const cards = Children.toArray(children);
@@ -320,7 +324,7 @@ function Stage({ className, itemClassName, children, style, ...props }: CardStac
     <div
       aria-live={state.playing ? 'off' : 'polite'}
       {...props}
-      ref={stage}
+      ref={mergeRefs(stage, ref)}
       data-slot="card-stack-stage"
       style={{ perspective: `${geometry.perspective}px`, ...style }}
       className={mergeClassName(className, unstyled, 'abmex-CardStack-Stage', styles.stage())}

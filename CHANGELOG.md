@@ -309,3 +309,4 @@ Release 0.0.38 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 559 · chore(release): storybook receipt for 0.0.38 with both-axis clipping
   - 560 · fix(lab): CardStack clip margin follows the inline-end viewport edge
   - 561 · chore(release): storybook receipt for 0.0.38 after the clip margin fix
+  - 562 · fix(lab): CardStack holds autoplay for pointer and focus separately; the stage ref reaches the consumer
