@@ -74,13 +74,15 @@ export const Autoplay = meta.story({
     await expectFace(canvas, '2 of 5');
   },
 });
-/** `labels` replaces the default English text of the buttons, dots and slides. */
+/** `labels` replaces every default English text: the toolbar, the group of dots, the buttons, dots and slides. */
 export const TranslatedLabels = meta.story({
   args: {
     'aria-label': 'Tipps',
-    labels: { previous: 'Vorherige Karte', next: 'Nächste Karte', play: 'Rotation starten', stop: 'Rotation anhalten', item: (position, count) => `${position} von ${count}`, dot: (index) => `Zu Karte ${index + 1}` },
+    labels: { previous: 'Vorherige Karte', next: 'Nächste Karte', play: 'Rotation starten', stop: 'Rotation anhalten', controls: 'Karten', dots: 'Karte wählen', item: (position, count) => `${position} von ${count}`, dot: (index) => `Zu Karte ${index + 1}` },
   },
   play: async ({ canvas, userEvent }) => {
+    await expect(canvas.getByRole('toolbar', { name: 'Karten' })).toBeVisible();
+    await expect(canvas.getByRole('radiogroup', { name: 'Karte wählen' })).toBeVisible();
     await userEvent.click(canvas.getByRole('button', { name: 'Nächste Karte' }));
     await expectFace(canvas, '2 von 5');
     await userEvent.click(canvas.getByRole('button', { name: 'Rotation starten' }));
