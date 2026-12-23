@@ -389,7 +389,7 @@ Storybook ids are the component's docs entry (Storybook MCP `docs-list`).
 
 ## (c) Tokens → Tailwind utility
 
-321 items: 170 covered, 151 declined, 0 missing
+351 items: 197 covered, 154 declined, 0 missing
 
 | item | primary source | ABMEX implementation | Storybook | status |
 |---|---|---|---|---|
@@ -536,14 +536,14 @@ Storybook ids are the component's docs entry (Storybook MCP `docs-list`).
 | `--theme-attribute` (phosphor.tokens.css) | packages/themes/src/phosphor/phosphor.tokens.css | — | — | declined: Read by createThemeController, not a style value |
 | `--radius` (phosphor.tokens.css) | packages/themes/src/phosphor/phosphor.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:97 | abmex-tokens-* | covered: rounded-base |
 | `--tab-flare` (phosphor.tokens.css) | packages/themes/src/phosphor/phosphor.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:99 | abmex-tokens-* | covered: rounded-tab-flare |
-| `--border-width` (phosphor.tokens.css) | packages/themes/src/phosphor/phosphor.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:109 | abmex-tokens-* | covered: border-hairline |
-| `--ring-width` (phosphor.tokens.css) | packages/themes/src/phosphor/phosphor.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:110 | abmex-tokens-* | covered: outline-focus-ring |
-| `--ring-offset` (phosphor.tokens.css) | packages/themes/src/phosphor/phosphor.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:111 | abmex-tokens-* | covered: outline-offset-focus-ring |
+| `--border-width` (phosphor.tokens.css) | packages/themes/src/phosphor/phosphor.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:133 | abmex-tokens-* | covered: border-hairline |
+| `--ring-width` (phosphor.tokens.css) | packages/themes/src/phosphor/phosphor.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:134 | abmex-tokens-* | covered: outline-focus-ring |
+| `--ring-offset` (phosphor.tokens.css) | packages/themes/src/phosphor/phosphor.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:135 | abmex-tokens-* | covered: outline-offset-focus-ring |
 | `--font-sans` (phosphor.tokens.css) | packages/themes/src/phosphor/phosphor.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:89 | abmex-tokens-* | covered: font-sans |
 | `--font-display` (phosphor.tokens.css) | packages/themes/src/phosphor/phosphor.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:91 | abmex-tokens-* | covered: font-display |
 | `--font-mono` (phosphor.tokens.css) | packages/themes/src/phosphor/phosphor.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:89 | abmex-tokens-* | covered: font-mono |
-| `--display-weight` (phosphor.tokens.css) | packages/themes/src/phosphor/phosphor.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:116 | abmex-tokens-* | covered: font-display-weight |
-| `--display-tracking` (phosphor.tokens.css) | packages/themes/src/phosphor/phosphor.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:117 | abmex-tokens-* | covered: tracking-display |
+| `--display-weight` (phosphor.tokens.css) | packages/themes/src/phosphor/phosphor.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:140 | abmex-tokens-* | covered: font-display-weight |
+| `--display-tracking` (phosphor.tokens.css) | packages/themes/src/phosphor/phosphor.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:141 | abmex-tokens-* | covered: tracking-display |
 | `--cev-white` (cev.tokens.css) | packages/themes/src/cev/cev.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
 | `--cev-mist` (cev.tokens.css) | packages/themes/src/cev/cev.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
 | `--cev-warning-hover-dark` (cev.tokens.css) | packages/themes/src/cev/cev.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
@@ -673,44 +673,74 @@ Storybook ids are the component's docs entry (Storybook MCP `docs-list`).
 | `--font-sans` (cev.tokens.css) | packages/themes/src/cev/cev.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:89 | abmex-tokens-* | covered: font-sans |
 | `--font-display` (cev.tokens.css) | packages/themes/src/cev/cev.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:91 | abmex-tokens-* | covered: font-display |
 | `--font-mono` (cev.tokens.css) | packages/themes/src/cev/cev.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:89 | abmex-tokens-* | covered: font-mono |
-| `--duration` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:202 | abmex-tokens-* | covered: duration-default |
-| `--duration-tab-enter` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:203 | abmex-tokens-* | covered: duration-tab-enter |
+| `--duration` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:226 | abmex-tokens-* | covered: duration-default |
+| `--duration-tab-enter` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:227 | abmex-tokens-* | covered: duration-tab-enter |
 | `--tab-enter-duration` (motion.css) | packages/themes/src/phosphor/motion.css | — | — | declined: Deprecated alias of --duration-<name> (TOKENS.md, one name per value) |
-| `--duration-tab-exit` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:204 | abmex-tokens-* | covered: duration-tab-exit |
+| `--duration-tab-exit` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:228 | abmex-tokens-* | covered: duration-tab-exit |
 | `--tab-exit-duration` (motion.css) | packages/themes/src/phosphor/motion.css | — | — | declined: Deprecated alias of --duration-<name> (TOKENS.md, one name per value) |
-| `--duration-theme-transition` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:205 | abmex-tokens-* | covered: duration-theme-transition |
+| `--duration-theme-transition` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:229 | abmex-tokens-* | covered: duration-theme-transition |
 | `--theme-transition-duration` (motion.css) | packages/themes/src/phosphor/motion.css | — | — | declined: Deprecated alias of --duration-<name> (TOKENS.md, one name per value) |
-| `--duration-mask-fade` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:206 | abmex-tokens-* | covered: duration-mask-fade |
+| `--duration-mask-fade` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:230 | abmex-tokens-* | covered: duration-mask-fade |
 | `--mask-fade-duration` (motion.css) | packages/themes/src/phosphor/motion.css | — | — | declined: Deprecated alias of --duration-<name> (TOKENS.md, one name per value) |
-| `--duration-pop` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:207 | abmex-tokens-* | covered: duration-pop |
+| `--duration-pop` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:231 | abmex-tokens-* | covered: duration-pop |
 | `--pop-duration` (motion.css) | packages/themes/src/phosphor/motion.css | — | — | declined: Deprecated alias of --duration-<name> (TOKENS.md, one name per value) |
-| `--duration-toggle` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:208 | abmex-tokens-* | covered: duration-toggle |
+| `--duration-toggle` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:232 | abmex-tokens-* | covered: duration-toggle |
 | `--toggle-duration` (motion.css) | packages/themes/src/phosphor/motion.css | — | — | declined: Deprecated alias of --duration-<name> (TOKENS.md, one name per value) |
-| `--duration-instant` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:209 | abmex-tokens-* | covered: duration-instant |
+| `--duration-instant` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:233 | abmex-tokens-* | covered: duration-instant |
 | `--instant-duration` (motion.css) | packages/themes/src/phosphor/motion.css | — | — | declined: Deprecated alias of --duration-<name> (TOKENS.md, one name per value) |
-| `--duration-fast` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:165 | abmex-tokens-* | covered: --animate-fade-in |
+| `--duration-fast` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:189 | abmex-tokens-* | covered: --animate-fade-in |
 | `--fast-duration` (motion.css) | packages/themes/src/phosphor/motion.css | — | — | declined: Deprecated alias of --duration-<name> (TOKENS.md, one name per value) |
-| `--duration-base` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:167 | abmex-tokens-* | covered: --animate-slide-in-up |
+| `--duration-base` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:191 | abmex-tokens-* | covered: --animate-slide-in-up |
 | `--base-duration` (motion.css) | packages/themes/src/phosphor/motion.css | — | — | declined: Deprecated alias of --duration-<name> (TOKENS.md, one name per value) |
-| `--duration-slow` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:176 | abmex-tokens-* | covered: --animate-shake |
+| `--duration-slow` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:200 | abmex-tokens-* | covered: --animate-shake |
 | `--slow-duration` (motion.css) | packages/themes/src/phosphor/motion.css | — | — | declined: Deprecated alias of --duration-<name> (TOKENS.md, one name per value) |
-| `--duration-slower` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:173 | abmex-tokens-* | covered: --animate-shimmer |
+| `--duration-slower` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:197 | abmex-tokens-* | covered: --animate-shimmer |
 | `--slower-duration` (motion.css) | packages/themes/src/phosphor/motion.css | — | — | declined: Deprecated alias of --duration-<name> (TOKENS.md, one name per value) |
+| `--duration-slowest` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:238 | abmex-tokens-* | covered: duration-slowest |
+| `--slowest-duration` (motion.css) | packages/themes/src/phosphor/motion.css | — | — | declined: Deprecated alias of --duration-<name> (TOKENS.md, one name per value) |
+| `--duration-stagger` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:239 | abmex-tokens-* | covered: duration-stagger |
+| `--stagger-duration` (motion.css) | packages/themes/src/phosphor/motion.css | — | — | declined: Deprecated alias of --duration-<name> (TOKENS.md, one name per value) |
+| `--duration-essential` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:240 | abmex-tokens-* | covered: duration-essential |
+| `--essential-duration` (motion.css) | packages/themes/src/phosphor/motion.css | — | — | declined: Deprecated alias of --duration-<name> (TOKENS.md, one name per value) |
 | `--ease` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:100 | abmex-tokens-* | covered: ease-base |
 | `--tab-enter-ease` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:101 | abmex-tokens-* | covered: ease-tab-enter |
 | `--tab-exit-ease` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:102 | abmex-tokens-* | covered: ease-tab-exit |
-| `--pop-in-ease` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/react-aria.tailwind.css:45 | abmex-tokens-* | covered: ease-pop-in |
-| `--pop-out-ease` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/react-aria.tailwind.css:46 | abmex-tokens-* | covered: ease-pop-out |
+| `--pop-in-ease` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/react-aria.tailwind.css:48 | abmex-tokens-* | covered: ease-pop-in |
+| `--pop-out-ease` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/react-aria.tailwind.css:49 | abmex-tokens-* | covered: ease-pop-out |
 | `--ease-overshoot` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:103 | abmex-tokens-* | covered: ease-overshoot |
 | `--ease-anticipate` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:104 | abmex-tokens-* | covered: ease-anticipate |
 | `--ease-bounce` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:105 | abmex-tokens-* | covered: ease-bounce |
-| `--layer-base` (scale.css) | packages/themes/src/phosphor/scale.css | packages/themes/src/phosphor/phosphor.tailwind.css:214 | abmex-tokens-* | covered: z-layer-base |
-| `--layer-sticky` (scale.css) | packages/themes/src/phosphor/scale.css | packages/themes/src/phosphor/phosphor.tailwind.css:215 | abmex-tokens-* | covered: z-layer-sticky |
-| `--layer-dropdown` (scale.css) | packages/themes/src/phosphor/scale.css | packages/themes/src/phosphor/phosphor.tailwind.css:216 | abmex-tokens-* | covered: z-layer-dropdown |
-| `--layer-overlay` (scale.css) | packages/themes/src/phosphor/scale.css | packages/themes/src/phosphor/phosphor.tailwind.css:217 | abmex-tokens-* | covered: z-layer-overlay |
-| `--layer-modal` (scale.css) | packages/themes/src/phosphor/scale.css | packages/themes/src/phosphor/phosphor.tailwind.css:218 | abmex-tokens-* | covered: z-layer-modal |
-| `--layer-toast` (scale.css) | packages/themes/src/phosphor/scale.css | packages/themes/src/phosphor/phosphor.tailwind.css:219 | abmex-tokens-* | covered: z-layer-toast |
-| `--layer-tooltip` (scale.css) | packages/themes/src/phosphor/scale.css | packages/themes/src/phosphor/phosphor.tailwind.css:220 | abmex-tokens-* | covered: z-layer-tooltip |
-| `--opacity-disabled` (scale.css) | packages/themes/src/phosphor/scale.css | packages/themes/src/phosphor/phosphor.tailwind.css:221 | abmex-tokens-* | covered: opacity-disabled |
-| `--opacity-muted` (scale.css) | packages/themes/src/phosphor/scale.css | packages/themes/src/phosphor/phosphor.tailwind.css:222 | abmex-tokens-* | covered: opacity-muted |
-| `--opacity-scrim` (scale.css) | packages/themes/src/phosphor/scale.css | packages/themes/src/phosphor/phosphor.tailwind.css:223 | abmex-tokens-* | covered: opacity-scrim |
+| `--ease-in-sine` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:106 | abmex-tokens-* | covered: ease-in-sine |
+| `--ease-out-sine` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:107 | abmex-tokens-* | covered: ease-out-sine |
+| `--ease-in-out-sine` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:108 | abmex-tokens-* | covered: ease-in-out-sine |
+| `--ease-in-quad` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:109 | abmex-tokens-* | covered: ease-in-quad |
+| `--ease-out-quad` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:110 | abmex-tokens-* | covered: ease-out-quad |
+| `--ease-in-out-quad` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:111 | abmex-tokens-* | covered: ease-in-out-quad |
+| `--ease-in-cubic` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:112 | abmex-tokens-* | covered: ease-in-cubic |
+| `--ease-out-cubic` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:113 | abmex-tokens-* | covered: ease-out-cubic |
+| `--ease-in-out-cubic` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:114 | abmex-tokens-* | covered: ease-in-out-cubic |
+| `--ease-in-quart` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:115 | abmex-tokens-* | covered: ease-in-quart |
+| `--ease-out-quart` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:116 | abmex-tokens-* | covered: ease-out-quart |
+| `--ease-in-out-quart` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:117 | abmex-tokens-* | covered: ease-in-out-quart |
+| `--ease-in-quint` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:118 | abmex-tokens-* | covered: ease-in-quint |
+| `--ease-out-quint` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:119 | abmex-tokens-* | covered: ease-out-quint |
+| `--ease-in-out-quint` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:120 | abmex-tokens-* | covered: ease-in-out-quint |
+| `--ease-in-expo` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:121 | abmex-tokens-* | covered: ease-in-expo |
+| `--ease-out-expo` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:122 | abmex-tokens-* | covered: ease-out-expo |
+| `--ease-in-out-expo` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:123 | abmex-tokens-* | covered: ease-in-out-expo |
+| `--ease-in-circ` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:124 | abmex-tokens-* | covered: ease-in-circ |
+| `--ease-out-circ` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:125 | abmex-tokens-* | covered: ease-out-circ |
+| `--ease-in-out-circ` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:126 | abmex-tokens-* | covered: ease-in-out-circ |
+| `--ease-in-back` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:127 | abmex-tokens-* | covered: ease-in-back |
+| `--ease-out-back` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:128 | abmex-tokens-* | covered: ease-out-back |
+| `--ease-in-out-back` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:129 | abmex-tokens-* | covered: ease-in-out-back |
+| `--layer-base` (scale.css) | packages/themes/src/phosphor/scale.css | packages/themes/src/phosphor/phosphor.tailwind.css:241 | abmex-tokens-* | covered: z-layer-base |
+| `--layer-sticky` (scale.css) | packages/themes/src/phosphor/scale.css | packages/themes/src/phosphor/phosphor.tailwind.css:242 | abmex-tokens-* | covered: z-layer-sticky |
+| `--layer-dropdown` (scale.css) | packages/themes/src/phosphor/scale.css | packages/themes/src/phosphor/phosphor.tailwind.css:243 | abmex-tokens-* | covered: z-layer-dropdown |
+| `--layer-overlay` (scale.css) | packages/themes/src/phosphor/scale.css | packages/themes/src/phosphor/phosphor.tailwind.css:244 | abmex-tokens-* | covered: z-layer-overlay |
+| `--layer-modal` (scale.css) | packages/themes/src/phosphor/scale.css | packages/themes/src/phosphor/phosphor.tailwind.css:245 | abmex-tokens-* | covered: z-layer-modal |
+| `--layer-toast` (scale.css) | packages/themes/src/phosphor/scale.css | packages/themes/src/phosphor/phosphor.tailwind.css:246 | abmex-tokens-* | covered: z-layer-toast |
+| `--layer-tooltip` (scale.css) | packages/themes/src/phosphor/scale.css | packages/themes/src/phosphor/phosphor.tailwind.css:247 | abmex-tokens-* | covered: z-layer-tooltip |
+| `--opacity-disabled` (scale.css) | packages/themes/src/phosphor/scale.css | packages/themes/src/phosphor/phosphor.tailwind.css:248 | abmex-tokens-* | covered: opacity-disabled |
+| `--opacity-muted` (scale.css) | packages/themes/src/phosphor/scale.css | packages/themes/src/phosphor/phosphor.tailwind.css:249 | abmex-tokens-* | covered: opacity-muted |
+| `--opacity-scrim` (scale.css) | packages/themes/src/phosphor/scale.css | packages/themes/src/phosphor/phosphor.tailwind.css:250 | abmex-tokens-* | covered: opacity-scrim |

@@ -280,3 +280,34 @@ Release 0.0.37 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 528 · chore(release): 0.0.37
   - 529 · chore(release): storybook receipt for 0.0.37
   - 535 · merge: origin/development (0.0.36) into fix/code-string-theme-token
+
+## Task: feat/lab-card-stack — `CardStack` lab component, standalone `Card`, motion tokens
+
+Lab experiment in `packages/ui-v2/src/lab/` (Storybook only, not exported, not published; owner ruling 2026-12-22): an N-card 3D stack with carousel controls, autoplay and a multi-track Web Animations API transition, plus a motion control panel. Adds the standalone `Card` component and named motion tokens (durations, easings) to `@abmex/themes`. Tailwind 4.3.0 to 4.3.5.
+
+Release 0.0.38 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, `@abmex/ui-v2` in lockstep (themes gains 24 named easing curves and the `slowest`, `stagger` and `essential` durations, with a reduced-motion opt-out per token; ui-v2 ships no new export: `CardStack`, `Card` and `PageDots` are lab items in Storybook only); `@abmex/ai` and `@abmex/search` unchanged.
+  - 539 · docs(changelog): open task feat/lab-card-stack
+  - 540 · feat(themes): named easing curves, slowest, stagger and essential durations
+  - 541 · chore(deps): tailwindcss and @tailwindcss/vite 4.3.0 to 4.3.5
+  - 542 · docs(verification): Tailwind coverage matrix for the new motion tokens
+  - 543 · feat(ui-v2): lab CardStack, Card and PageDots
+  - 544 · test(browser): animation_profile.py, a CDP profiler for click-driven animations
+  - 545 · perf(ui-v2): CardStack step measured and tightened
+  - 546 · docs(verification): CardStack animation profile evidence, 2026-12-22
+  - 547 · perf(ui-v2): CardStack rehearses its step at idle; profiler runs on Windows and inside a manager frame
+  - 548 · docs(continuity): feat/lab-card-stack state before compaction
+  - 549 · test(css): accept Tailwind 4.3.5 flattened variant selectors
+  - 550 · fix(lab): CardStack honours defaultIndex on the first render; component tests
+  - 551 · chore(release): 0.0.38
+  - 552 · test(storybook): play functions and missing states for the lab stories and motion tokens
+  - 553 · test(storybook): make the unstyled PageDots story visible
+  - 554 · chore(release): storybook receipt for 0.0.38
+  - 555 · fix(lab): CardStack no longer widens the page in narrow views; toolbar and dot group names are labels
+  - 556 · test(storybook): TranslatedLabels covers the toolbar and dot group names
+  - 557 · chore(release): storybook receipt for 0.0.38 after the CardStack fix
+  - 558 · fix(lab): CardStack root clips both axes, so the clip margin applies
+  - 559 · chore(release): storybook receipt for 0.0.38 with both-axis clipping
+  - 560 · fix(lab): CardStack clip margin follows the inline-end viewport edge
+  - 561 · chore(release): storybook receipt for 0.0.38 after the clip margin fix
+  - 562 · fix(lab): CardStack holds autoplay for pointer and focus separately; the stage ref reaches the consumer
+  - 563 · chore(release): storybook receipt for 0.0.38 after the review fixes

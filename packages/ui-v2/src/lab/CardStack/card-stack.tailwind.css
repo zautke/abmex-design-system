@@ -1,0 +1,48 @@
+/* CardStack (lab): the names its recipe uses. Imported by a Tailwind entry
+ * (apps/storybook/src/storybook.css). On graduation these move to the React
+ * Aria layer of @abmex/themes.
+ *
+ * Variants name a state once, so a recipe or a consumer class reads
+ * `card-stack-face:shadow-overlay` and never repeats the attribute. */
+@custom-variant card-stack-face (&:where([data-position="face"], [data-position="face"] *));
+@custom-variant card-stack-stacked (&:where([data-position="stacked"], [data-position="stacked"] *));
+@custom-variant card-stack-animating (&:where([data-animating], [data-animating] *));
+@custom-variant card-stack-playing (&:where([data-playing], [data-playing] *));
+
+/* The root keeps the travelling card out of the page's scrollable area. A transform does not
+ * move layout, but it does extend what can be scrolled to: in a narrow page the card swinging
+ * past the edge made a scrollbar appear and vanish on every step, which resized the viewport
+ * and shifted the layout (seen in DevTools and measured on 2026-12-22). `overflow: clip`, unlike
+ * `hidden`, creates no scroll container. What lies inside the clip margin still counts toward
+ * the page's scrollable width, so the margin is not a constant: the stage sets `--card-stack-clip`
+ * to the distance to the viewport's inline-end edge (CardStack.tsx). Both axes are clipped because
+ * Chrome applies the clip margin only then (with `overflow-x` alone the cards were cut at the
+ * root's box, 2026-12-22). The margin therefore also bounds the top and bottom: a root that
+ * touches the viewport's side has no margin, and needs block padding for the lifted face card.
+ * The root is outside the 3D context, so the clip flattens nothing. */
+@utility card-stack-root {
+  overflow: clip;
+  overflow-clip-margin: var(--card-stack-clip, 0rem);
+}
+
+/* The 3D space: one perspective (set inline from the geometry) and one shared
+ * 3D context, so cards are sorted by their depth and never by z-index. Every
+ * card sits in the same grid cell; the stage takes the size of the largest.
+ * Nothing here may clip, fade or filter: any of those flattens the 3D context. */
+@utility card-stack-stage {
+  @apply relative grid place-items-center;
+  transform-style: preserve-3d;
+}
+
+/* One card's carrier. Its pose is inline individual transforms (translate,
+ * rotate, scale), the same properties the player animates. */
+@utility card-stack-item {
+  @apply col-start-1 row-start-1 min-w-0;
+  transform-origin: center;
+  will-change: translate, rotate, scale;
+}
+
+/* Previous, play or stop, next. */
+@utility card-stack-control {
+  @apply rounded-full;
+}
