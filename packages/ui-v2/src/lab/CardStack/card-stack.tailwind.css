@@ -12,13 +12,16 @@
 /* The root keeps the travelling card out of the page's scrollable area. A transform does not
  * move layout, but it does extend what can be scrolled to: in a narrow page the card swinging
  * past the edge made a scrollbar appear and vanish on every step, which resized the viewport
- * and shifted the layout (seen in DevTools and measured on 2026-12-22). `overflow-x: clip`, unlike
+ * and shifted the layout (seen in DevTools and measured on 2026-12-22). `overflow: clip`, unlike
  * `hidden`, creates no scroll container. What lies inside the clip margin still counts toward
  * the page's scrollable width, so the margin is not a constant: the stage sets `--card-stack-clip`
- * to the distance to the nearer viewport edge (CardStack.tsx). The root is outside the 3D
- * context, so the clip flattens nothing. */
+ * to the distance to the nearer viewport edge (CardStack.tsx). Both axes are clipped because
+ * Chrome applies the clip margin only then (with `overflow-x` alone the cards were cut at the
+ * root's box, 2026-12-22). The margin therefore also bounds the top and bottom: a root that
+ * touches the viewport's side has no margin, and needs block padding for the lifted face card.
+ * The root is outside the 3D context, so the clip flattens nothing. */
 @utility card-stack-root {
-  overflow-x: clip;
+  overflow: clip;
   overflow-clip-margin: var(--card-stack-clip, 0rem);
 }
 
