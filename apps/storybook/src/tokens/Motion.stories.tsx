@@ -1,5 +1,7 @@
 import { useState } from 'react';
+import { expect } from 'storybook/test';
 import { durations, easings } from '@abmex/themes/motion';
+import tokens from '../../../../packages/themes/src/motion.tokens.json';
 import tailwindLayer from '@abmex/themes/phosphor/phosphor.tailwind.css?raw';
 import preview from '../../.storybook/preview';
 import { TokenTable, page } from './TokenTable';
@@ -14,6 +16,17 @@ const dot = (moved: boolean, duration: string, ease: string) => ({
   background: 'var(--primary)', transform: moved ? 'translateX(11rem)' : 'none', transition: `transform var(${duration}) var(${ease})`,
 });
 
+const durationVar = (name: string) => (name === 'duration' ? '--duration' : `--duration-${name}`);
+
+// The token file's own note on a duration: what it is for.
+const note = (name: string) => {
+  const text = (tokens as unknown as Record<string, { $description?: string }>)[name]?.$description;
+  return text ? `. ${text}` : '';
+};
+
+// A token the stylesheet does not define (or defines in a cycle) computes to nothing.
+const unresolved = (element: Element, cssVars: string[]) => cssVars.filter((cssVar) => !getComputedStyle(element).getPropertyValue(cssVar).trim());
+
 const meta = preview.meta({
   title: 'ABMEX/Tokens/Motion',
   parameters: {
@@ -23,7 +36,7 @@ const meta = preview.meta({
   },
 });
 
-// Every duration collapses to 1ms under prefers-reduced-motion, so the dots jump instead of gliding.
+// Under prefers-reduced-motion every duration but `essential` collapses to 1ms, so the dots jump instead of gliding.
 const byName = (filter: string) => (name: string) => name.includes(filter);
 
 export const Durations = meta.story({
@@ -37,12 +50,15 @@ export const Durations = meta.story({
         <TokenTable
           caption="Durations (ease: --ease)"
           rows={Object.entries(durations).filter(([name]) => byName(filter)(name)).map(([name, seconds]) => {
-            const cssVar = name === 'duration' ? '--duration' : `--duration-${name}`;
-            return { name, cssVar, specimen: <span style={track}><span style={dot(moved, cssVar, '--ease')} /></span>, usage: `${Math.round(seconds * 1000)} ms in motion.tokens.json` };
+            const cssVar = durationVar(name);
+            return { name, cssVar, specimen: <span style={track}><span style={dot(moved, cssVar, '--ease')} /></span>, usage: `${Math.round(seconds * 1000)} ms in motion.tokens.json${note(name)}` };
           })}
         />
       </div>
     );
+  },
+  play: async ({ canvasElement }) => {
+    await expect(unresolved(canvasElement, Object.keys(durations).map(durationVar))).toEqual([]);
   },
 });
 
@@ -60,6 +76,9 @@ export const Easings = meta.story({
         />
       </div>
     );
+  },
+  play: async ({ canvasElement }) => {
+    await expect(unresolved(canvasElement, Object.keys(easings).map((name) => `--${name}`))).toEqual([]);
   },
 });
 

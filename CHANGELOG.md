@@ -299,3 +299,4 @@ Release 0.0.38 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 549 · test(css): accept Tailwind 4.3.5 flattened variant selectors
   - 550 · fix(lab): CardStack honours defaultIndex on the first render; component tests
   - 551 · chore(release): 0.0.38
+  - 552 · test(storybook): play functions and missing states for the lab stories and motion tokens

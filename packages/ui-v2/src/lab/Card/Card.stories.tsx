@@ -26,6 +26,19 @@ export const Flat = meta.story({ args: { elevation: 'flat' } });
 export const Floating = meta.story({ args: { elevation: 'floating', padding: 'lg' } });
 export const Unstyled = meta.story({ args: { unstyled: true } });
 
+/** The four paddings, `none` to `lg`. */
+export const Paddings = meta.story({
+  render: (args) => (
+    <div className="flex items-start gap-4">
+      {(['none', 'sm', 'md', 'lg'] as const).map((padding) => (
+        <Card key={padding} {...args} padding={padding}>
+          <Text className="font-mono text-mono-sm">padding = {padding}</Text>
+        </Card>
+      ))}
+    </div>
+  ),
+});
+
 /** A card needs nothing around it: here three stand in a plain grid. */
 export const InAGrid = meta.story({
   render: (args) => (
