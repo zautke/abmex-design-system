@@ -284,6 +284,8 @@ Release 0.0.37 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
 ## Task: feat/lab-card-stack — `CardStack` lab component, standalone `Card`, motion tokens
 
 Lab experiment in `packages/ui-v2/src/lab/` (Storybook only, not exported, not published; owner ruling 2026-12-22): an N-card 3D stack with carousel controls, autoplay and a multi-track Web Animations API transition, plus a motion control panel. Adds the standalone `Card` component and named motion tokens (durations, easings) to `@abmex/themes`. Tailwind 4.3.0 to 4.3.5.
+
+Release 0.0.38 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, `@abmex/ui-v2` in lockstep (themes gains 24 named easing curves and the `slowest`, `stagger` and `essential` durations, with a reduced-motion opt-out per token; ui-v2 ships no new export: `CardStack`, `Card` and `PageDots` are lab items in Storybook only); `@abmex/ai` and `@abmex/search` unchanged.
   - 539 · docs(changelog): open task feat/lab-card-stack
   - 540 · feat(themes): named easing curves, slowest, stagger and essential durations
   - 541 · chore(deps): tailwindcss and @tailwindcss/vite 4.3.0 to 4.3.5
@@ -296,3 +298,4 @@ Lab experiment in `packages/ui-v2/src/lab/` (Storybook only, not exported, not p
   - 548 · docs(continuity): feat/lab-card-stack state before compaction
   - 549 · test(css): accept Tailwind 4.3.5 flattened variant selectors
   - 550 · fix(lab): CardStack honours defaultIndex on the first render; component tests
+  - 551 · chore(release): 0.0.38
