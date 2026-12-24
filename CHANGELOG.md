@@ -320,3 +320,4 @@ Release 0.0.39 (patch, merge into `development`): `@abmex/ai` 0.0.5 (readable wa
   - 565 · docs(changelog): open task fix/ai-warning-text-contrast
   - 566 · fix(ai): ProviderSettingsPanel draws warning text in --warning-soft-fg; governance rule warning-as-text
   - 567 · chore(release): 0.0.39
+  - 568 · chore(release): storybook receipt for 0.0.39
