@@ -316,3 +316,4 @@ Release 0.0.38 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
 
 `ProviderSettingsPanel` in `@abmex/ai` drew its test warning and the warning icon in `--warning`, a fill the themes do not hold to text contrast, so in light mode they were faint. Both now use `--warning-soft-fg`, the readable warning text role. The governance ratchet gains the rule `warning-as-text`, so no component can bring it back.
   - 565 · docs(changelog): open task fix/ai-warning-text-contrast
+  - 566 · fix(ai): ProviderSettingsPanel draws warning text in --warning-soft-fg; governance rule warning-as-text

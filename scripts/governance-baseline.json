@@ -26,6 +26,7 @@
     "packages/ui/src/components/theme/ColorSystem.tsx": 2,
     "packages/ui/src/components/theme/ThemeEditorPanel.tsx": 8
   },
+  "warning-as-text": {},
   "heroui-import": {
     "packages/ui/src/components/chat/MessageViewToggle.tsx": 1,
     "packages/ui/src/components/chat/ModelBadgeRow.tsx": 1,
@@ -49,6 +50,7 @@
     "packages/ui/src/components/theme/ThemeEditorPanel.tsx": 1,
     "packages/ui/src/primitives/CopyButton.tsx": 1
   },
+  "px-length": {},
   "consumer-name": {
     "packages/ui/src/components/chat/MessageList.tsx": 1,
     "packages/ui/src/components/settings/ScrollableTabStrip.tsx": 1,

@@ -35,7 +35,7 @@ Documents 2 and 3 currently contradict each other on three points. The proposed 
 
 - Pull requests into `development` and `main` now run every gate (`.github/workflows/ci.yml`). Before, checks ran only when publishing from `main`.
 - Three gates that a merge on 2026-12-01 dropped from `package.json` are back: the token generator suite, the browser variants test and the foundation type tests.
-- `scripts/check-governance.mjs` is a ratchet over five rules that had no check. Existing violations are counted in `scripts/governance-baseline.json`; the count can only go down.
+- `scripts/check-governance.mjs` is a ratchet over rules that had no other check ([ENFORCEMENT.md](ENFORCEMENT.md) lists them). Existing violations are counted in `scripts/governance-baseline.json`; the count can only go down.
 
 ## Evidence
 
