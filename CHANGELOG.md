@@ -311,3 +311,8 @@ Release 0.0.38 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 561 · chore(release): storybook receipt for 0.0.38 after the clip margin fix
   - 562 · fix(lab): CardStack holds autoplay for pointer and focus separately; the stage ref reaches the consumer
   - 563 · chore(release): storybook receipt for 0.0.38 after the review fixes
+
+## Task: fix/ai-warning-text-contrast — warning text in the provider settings panel is readable
+
+`ProviderSettingsPanel` in `@abmex/ai` drew its test warning and the warning icon in `--warning`, a fill the themes do not hold to text contrast, so in light mode they were faint. Both now use `--warning-soft-fg`, the readable warning text role. The governance ratchet gains the rule `warning-as-text`, so no component can bring it back.
+  - 565 · docs(changelog): open task fix/ai-warning-text-contrast
