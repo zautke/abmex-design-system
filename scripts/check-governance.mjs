@@ -49,6 +49,11 @@ const RULES = {
     count: (text) => (text.match(/\btext-3xs\b/g) ?? []).length
       + [...text.matchAll(/\btext-\[(\d*\.?\d+)(px|rem)\]/g)].filter(([, n, unit]) => Number(n) * (unit === 'rem' ? 16 : 1) < 11).length,
   },
+  // `--warning` is a fill, exempt from the text contrast gate; warning text is `--warning-soft-fg`.
+  'warning-as-text': {
+    only: (file) => UI_SRC.test(file),
+    count: (text) => (text.match(/\btext-warning(?![\w-])|(?<![\w-])color:\s*['"]?var\(--warning\)/g) ?? []).length,
+  },
   // Base-library ruling (2026-12-06): HeroUI is a replaceable styled layer.
   // Its imports are counted so the coupling can only shrink.
   'heroui-import': {
