@@ -14,6 +14,6 @@ if (args.length) {
   process.exit(2);
 }
 const filter = (source) => !/[\\/]build([\\/]|$)/.test(source);
-for (const family of ['phosphor', 'cev']) {
+for (const family of ['phosphor', 'cev', 'claude']) {
   await cp(`src/${family}`, `dist/${family}`, { recursive: true, filter });
 }

@@ -1,5 +1,5 @@
 // MUI 7 adapter: ThemeOptions whose palette is ABMEX role variables, so one MUI
-// theme follows every family (phosphor, cev, …) and both modes from CSS alone.
+// theme follows every family (phosphor, cev, claude, …) and both modes from CSS alone.
 // Usage: merge app overrides INTO the options, e.g.
 //   const o = muiThemeOptions(); createTheme({ ...o, typography: { ...o.typography, fontSize: 14 } })
 // With cssVariables, createTheme's extra arguments are merged after the CSS

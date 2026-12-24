@@ -7,7 +7,7 @@ interface Args { leftMode: PaneMode; leftFamily: PaneFamily; rightMode: PaneMode
 
 const meta = preview.meta({ title: 'ABMEX/Theme/Families', parameters: { layout: 'fullscreen' } });
 
-const label = (family: PaneFamily) => family === 'cev' ? 'CEV (data-theme="cev")' : 'Phosphor (no data-theme)';
+const label = (family: PaneFamily) => ({ phosphor: 'Phosphor (no data-theme)', cev: 'CEV (data-theme="cev")', claude: 'Claude (data-theme="claude")' })[family];
 
 // Phosphor has no selector of its own, so this story pins the toolbar family to Phosphor.
 export const SideBySide = meta.story({
@@ -20,4 +20,10 @@ export const SideBySide = meta.story({
       <Pane mode={rightMode} family={rightFamily}><Specimen title={label(rightFamily)} /></Pane>
     </div>
   ),
+});
+
+/** The Claude family in both modes. */
+export const Claude = meta.story({
+  ...SideBySide.input,
+  args: { leftMode: 'dark', leftFamily: 'claude', rightMode: 'light', rightFamily: 'claude' } satisfies Args,
 });
