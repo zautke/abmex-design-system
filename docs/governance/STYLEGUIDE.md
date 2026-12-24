@@ -92,6 +92,16 @@ export const CodeBlock = Object.assign(Root, { Header, Title, Actions, Content }
 12. **Stacking uses the stacking-layer tokens (`layer-*`).** No bare `z-50`.
 13. **Targets are at least 24 by 24 CSS pixels**, and controls that appear on hover are also reachable by focus and visible on touch devices.
 
+**Default fonts** (owner ruling 2026-12-24, org-wide; kb `protocols/design-system/protocol-org-default-fonts`). All three are the variable versions.
+
+| Role | Family |
+|---|---|
+| Sans | Rethink Sans |
+| Serif | Newsreader |
+| Mono | Victor Mono |
+
+A component names the role (`font-sans`, `font-mono`), never the family. `@abmex/themes` ships Rethink Sans and Victor Mono; it does not ship Newsreader or a serif token yet.
+
 Visual rules that belong to one family (for Phosphor: one high-chroma signal colour, hairlines instead of shadows, no pill buttons) live in that family's design document, [`packages/ui/DESIGN.md`](../../packages/ui/DESIGN.md), and are enforced by the family's tokens, not by component code. A component must look right in every family, so it never assumes a family.
 
 ## 5. Accessibility floor
