@@ -276,6 +276,7 @@
   --ring-width: 0.125rem;
   --ring-offset: 0.125rem;
   --font-sans: "Rethink Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Newsreader", ui-serif, Georgia, serif;
   --font-display: "Rethink Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Victor Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --display-weight: 600;

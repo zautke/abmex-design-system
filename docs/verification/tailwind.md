@@ -389,7 +389,7 @@ Storybook ids are the component's docs entry (Storybook MCP `docs-list`).
 
 ## (c) Tokens → Tailwind utility
 
-351 items: 197 covered, 154 declined, 0 missing
+512 items: 262 covered, 250 declined, 0 missing
 
 | item | primary source | ABMEX implementation | Storybook | status |
 |---|---|---|---|---|
@@ -540,6 +540,7 @@ Storybook ids are the component's docs entry (Storybook MCP `docs-list`).
 | `--ring-width` (phosphor.tokens.css) | packages/themes/src/phosphor/phosphor.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:134 | abmex-tokens-* | covered: outline-focus-ring |
 | `--ring-offset` (phosphor.tokens.css) | packages/themes/src/phosphor/phosphor.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:135 | abmex-tokens-* | covered: outline-offset-focus-ring |
 | `--font-sans` (phosphor.tokens.css) | packages/themes/src/phosphor/phosphor.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:89 | abmex-tokens-* | covered: font-sans |
+| `--font-serif` (phosphor.tokens.css) | packages/themes/src/phosphor/phosphor.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:89 | abmex-tokens-* | covered: font-serif |
 | `--font-display` (phosphor.tokens.css) | packages/themes/src/phosphor/phosphor.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:91 | abmex-tokens-* | covered: font-display |
 | `--font-mono` (phosphor.tokens.css) | packages/themes/src/phosphor/phosphor.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:89 | abmex-tokens-* | covered: font-mono |
 | `--display-weight` (phosphor.tokens.css) | packages/themes/src/phosphor/phosphor.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:140 | abmex-tokens-* | covered: font-display-weight |
@@ -673,6 +674,166 @@ Storybook ids are the component's docs entry (Storybook MCP `docs-list`).
 | `--font-sans` (cev.tokens.css) | packages/themes/src/cev/cev.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:89 | abmex-tokens-* | covered: font-sans |
 | `--font-display` (cev.tokens.css) | packages/themes/src/cev/cev.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:91 | abmex-tokens-* | covered: font-display |
 | `--font-mono` (cev.tokens.css) | packages/themes/src/cev/cev.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:89 | abmex-tokens-* | covered: font-mono |
+| `--claude-milk` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-butter` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-sunflower` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-marigold` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-mist` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-oat` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-platinum` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-silver` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-lilac` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-mint` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-azure` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-wisteria` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-salmon` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-shrimp` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-fern` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-peach` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-cornflower` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-apricot` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-limestone` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-sky` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-coral` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-clay` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-sandstone` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-tin` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-nickel` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-pumice` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-driftwood` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-zinc` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-steel` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-granite` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-moss` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-flint` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-lead` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-aubergine` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-forest` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-midnight` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-garnet` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-shale` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-mahogany` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-gunmetal` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-umber` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-iron` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-basalt` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-graphite` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-slate` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-soot` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-coal` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-ink` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-jet` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-raven` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-onyx` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-charcoal` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-bark` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-smoke` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-anthracite` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-pine` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-ivy` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-navy` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-marine` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-brick` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-grape` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-russet` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-ruby` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-plum` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-emerald` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-cherry` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-bronze` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-pewter` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-cobalt` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-terracotta` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-iris` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-crimson` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-stone` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-olive` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-ash` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-brass` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-violet` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-pebble` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-dune` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-shell` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-cloud` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-sage` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-blush` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-ice` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-lavender` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-rose` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-frost` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-pearl` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-haze` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-fog` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-cream` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-bone` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-linen` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-chalk` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-paper` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-snow` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--bg` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:28 | abmex-tokens-* | covered: bg-/text-/border-bg |
+| `--bg-sunken` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:29 | abmex-tokens-* | covered: bg-/text-/border-bg-sunken |
+| `--surface` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:30 | abmex-tokens-* | covered: bg-/text-/border-surface |
+| `--surface-2` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:31 | abmex-tokens-* | covered: bg-/text-/border-surface-2 |
+| `--surface-3` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:32 | abmex-tokens-* | covered: bg-/text-/border-surface-3 |
+| `--overlay` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:33 | abmex-tokens-* | covered: bg-/text-/border-overlay |
+| `--field` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:34 | abmex-tokens-* | covered: bg-/text-/border-field |
+| `--border` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:35 | abmex-tokens-* | covered: bg-/text-/border-border |
+| `--border-strong` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:36 | abmex-tokens-* | covered: bg-/text-/border-border-strong |
+| `--fg` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:37 | abmex-tokens-* | covered: bg-/text-/border-fg |
+| `--fg-strong` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:38 | abmex-tokens-* | covered: bg-/text-/border-fg-strong |
+| `--fg-sage` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:39 | abmex-tokens-* | covered: bg-/text-/border-fg-sage |
+| `--fg-muted` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:40 | abmex-tokens-* | covered: bg-/text-/border-fg-muted |
+| `--fg-disabled` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:41 | abmex-tokens-* | covered: bg-/text-/border-fg-disabled |
+| `--folder` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:42 | abmex-tokens-* | covered: bg-/text-/border-folder |
+| `--paper` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:43 | abmex-tokens-* | covered: bg-/text-/border-paper |
+| `--folder-edge` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:44 | abmex-tokens-* | covered: bg-/text-/border-folder-edge |
+| `--page` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:45 | abmex-tokens-* | covered: bg-/text-/border-page |
+| `--primary` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:46 | abmex-tokens-* | covered: bg-/text-/border-primary |
+| `--primary-fg` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:47 | abmex-tokens-* | covered: bg-/text-/border-primary-fg |
+| `--primary-hover` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:48 | abmex-tokens-* | covered: bg-/text-/border-primary-hover |
+| `--primary-soft` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:49 | abmex-tokens-* | covered: bg-/text-/border-primary-soft |
+| `--primary-soft-fg` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:50 | abmex-tokens-* | covered: bg-/text-/border-primary-soft-fg |
+| `--danger` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:51 | abmex-tokens-* | covered: bg-/text-/border-danger |
+| `--danger-fg` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:52 | abmex-tokens-* | covered: bg-/text-/border-danger-fg |
+| `--danger-hover` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:53 | abmex-tokens-* | covered: bg-/text-/border-danger-hover |
+| `--danger-soft` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:54 | abmex-tokens-* | covered: bg-/text-/border-danger-soft |
+| `--danger-soft-fg` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:55 | abmex-tokens-* | covered: bg-/text-/border-danger-soft-fg |
+| `--success` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:56 | abmex-tokens-* | covered: bg-/text-/border-success |
+| `--success-fg` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:57 | abmex-tokens-* | covered: bg-/text-/border-success-fg |
+| `--success-hover` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:58 | abmex-tokens-* | covered: bg-/text-/border-success-hover |
+| `--success-soft` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:59 | abmex-tokens-* | covered: bg-/text-/border-success-soft |
+| `--success-soft-fg` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:60 | abmex-tokens-* | covered: bg-/text-/border-success-soft-fg |
+| `--warning` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:61 | abmex-tokens-* | covered: bg-/text-/border-warning |
+| `--warning-fg` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:62 | abmex-tokens-* | covered: bg-/text-/border-warning-fg |
+| `--warning-hover` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:63 | abmex-tokens-* | covered: bg-/text-/border-warning-hover |
+| `--warning-soft` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:64 | abmex-tokens-* | covered: bg-/text-/border-warning-soft |
+| `--warning-soft-fg` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:65 | abmex-tokens-* | covered: bg-/text-/border-warning-soft-fg |
+| `--info` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:66 | abmex-tokens-* | covered: bg-/text-/border-info |
+| `--info-fg` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:67 | abmex-tokens-* | covered: bg-/text-/border-info-fg |
+| `--info-hover` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:68 | abmex-tokens-* | covered: bg-/text-/border-info-hover |
+| `--info-soft` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:69 | abmex-tokens-* | covered: bg-/text-/border-info-soft |
+| `--info-soft-fg` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:70 | abmex-tokens-* | covered: bg-/text-/border-info-soft-fg |
+| `--emphasis` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:71 | abmex-tokens-* | covered: bg-/text-/border-emphasis |
+| `--emphasis-fg` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:72 | abmex-tokens-* | covered: bg-/text-/border-emphasis-fg |
+| `--emphasis-hover` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:73 | abmex-tokens-* | covered: bg-/text-/border-emphasis-hover |
+| `--emphasis-soft` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:74 | abmex-tokens-* | covered: bg-/text-/border-emphasis-soft |
+| `--emphasis-soft-fg` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:75 | abmex-tokens-* | covered: bg-/text-/border-emphasis-soft-fg |
+| `--focus` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:76 | abmex-tokens-* | covered: bg-/text-/border-focus |
+| `--link` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:77 | abmex-tokens-* | covered: bg-/text-/border-link |
+| `--selection` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:78 | abmex-tokens-* | covered: bg-/text-/border-selection |
+| `--code-bg` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:79 | abmex-tokens-* | covered: bg-/text-/border-code-bg |
+| `--code-string` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:80 | abmex-tokens-* | covered: bg-/text-/border-code-string |
+| `--scrollbar` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:81 | abmex-tokens-* | covered: bg-/text-/border-scrollbar |
+| `--chart-1` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:82 | abmex-tokens-* | covered: bg-/text-/border-chart-1 |
+| `--chart-2` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:83 | abmex-tokens-* | covered: bg-/text-/border-chart-2 |
+| `--chart-3` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:84 | abmex-tokens-* | covered: bg-/text-/border-chart-3 |
+| `--chart-4` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:85 | abmex-tokens-* | covered: bg-/text-/border-chart-4 |
+| `--chart-5` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:86 | abmex-tokens-* | covered: bg-/text-/border-chart-5 |
+| `--backdrop` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:87 | abmex-tokens-* | covered: bg-/text-/border-backdrop |
+| `--shadow-surface` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:93 | abmex-tokens-* | covered: shadow-surface |
+| `--shadow-field` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:94 | abmex-tokens-* | covered: shadow-field |
+| `--shadow-overlay` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:95 | abmex-tokens-* | covered: shadow-overlay |
+| `--radius` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | packages/themes/src/phosphor/phosphor.tailwind.css:97 | abmex-tokens-* | covered: rounded-base |
 | `--duration` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:226 | abmex-tokens-* | covered: duration-default |
 | `--duration-tab-enter` (motion.css) | packages/themes/src/phosphor/motion.css | packages/themes/src/phosphor/phosphor.tailwind.css:227 | abmex-tokens-* | covered: duration-tab-enter |
 | `--tab-enter-duration` (motion.css) | packages/themes/src/phosphor/motion.css | — | — | declined: Deprecated alias of --duration-<name> (TOKENS.md, one name per value) |

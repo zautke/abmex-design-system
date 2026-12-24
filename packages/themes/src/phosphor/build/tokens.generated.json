@@ -821,6 +821,7 @@
   "fonts": [],
   "families": {
    "sans": "\"Rethink Sans\", ui-sans-serif, system-ui, sans-serif",
+   "serif": "\"Newsreader\", ui-serif, Georgia, serif",
    "display": "\"Rethink Sans\", ui-sans-serif, system-ui, sans-serif",
    "mono": "\"Victor Mono\", ui-monospace, SFMono-Regular, Menlo, monospace"
   },

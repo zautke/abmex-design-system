@@ -100,7 +100,9 @@ export const CodeBlock = Object.assign(Root, { Header, Title, Actions, Content }
 | Serif | Newsreader |
 | Mono | Victor Mono |
 
-A component names the role (`font-sans`, `font-mono`), never the family. `@abmex/themes` ships Rethink Sans and Victor Mono; it does not ship Newsreader or a serif token yet.
+A component names the role (`font-sans`, `font-serif`, `font-mono`), never the family. `@abmex/themes` ships all three.
+
+**Never pure white** (owner ruling 2026-12-24, org-wide; kb `protocols/design-system/protocol-never-pure-white`). No theme, component or story uses `#fff`, `#ffffff`, `white` or a translucent version of it, for a ground, text, icon, border or shadow. Use a white with a slight offset, such as `#fefefe` or `#f9f9f7`. The theme generator fails a family that holds pure white; `cev`, which predates the rule, is the one recorded exception.
 
 Visual rules that belong to one family (for Phosphor: one high-chroma signal colour, hairlines instead of shadows, no pill buttons) live in that family's design document, [`packages/ui/DESIGN.md`](../../packages/ui/DESIGN.md), and are enforced by the family's tokens, not by component code. A component must look right in every family, so it never assumes a family.
 

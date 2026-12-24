@@ -326,3 +326,4 @@ Release 0.0.39 (patch, merge into `development`): `@abmex/ai` 0.0.5 (readable wa
 
 Owner request 2026-12-24: a third theme family, `claude`, with a light and a dark mode, built from every colour in the owner's two reference images. The styleguide records the org default fonts: Rethink Sans (sans), Newsreader (serif) and Victor Mono (mono), all variable.
   - 570 · docs(governance): org default fonts; open task feat/theme-claude
+  - 571 · feat(themes): claude theme family from the owner's screenshots; Newsreader and --font-serif; never pure white

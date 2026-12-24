@@ -119,6 +119,13 @@ def identities(th):
         name_hex[n] = h
     return role_id, name_hex
 ID = {th: identities(th) for th in R}
+# Colours a family publishes as identities without giving them a role: {mode: {name: hex}}.
+for th, extra in (getattr(P, 'EXTRA', None) or {}).items():
+    for n, h in extra.items():
+        if ID[th][1].setdefault(n, h) != h: raise SystemExit(f'{th}: identity {n!r} bound to {ID[th][1][n]} and {h}')
+# Owner ruling 2026-12-24: never pure white, always a slight offset. cev predates it.
+for th in ID:
+    if FAMILY != 'cev' and '#ffffff' in ID[th][1].values(): raise SystemExit(f'{th}: pure white; use an off-white')
 _all = {}
 for th in ID:
     for n, h in ID[th][1].items():
@@ -179,6 +186,7 @@ ROOT_BLOCK = fam('ROOT_BLOCK', '''/* Non-color tokens (theme-independent) */
   --ring-width: 0.125rem;
   --ring-offset: 0.125rem;
   --font-sans: "Rethink Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Newsreader", ui-serif, Georgia, serif;
   --font-display: "Rethink Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Victor Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --display-weight: 600;
@@ -286,7 +294,7 @@ tw = HEADER.format(title='Tailwind v4 layer') + '''
 @theme inline {
 ''' + '\n'.join(f'  --color-{k}: var(--{k});' for k in colors) + '''
 
-  /* --font-sans / --font-mono: Tailwind's own keys; the theme's unlayered
+  /* --font-sans / --font-mono / --font-serif: Tailwind's own keys; the theme's unlayered
    * :root values win over Tailwind's layered defaults, so no alias is needed. */
   --font-display: var(--font-display);
 
@@ -317,7 +325,7 @@ tw = HEADER.format(title='Tailwind v4 layer') + '''
 
   /* The type scale (tokens.json type.groups): text-display-xl … text-mono-sm,
    * each with its line height, weight and tracking. Font family stays a
-   * separate utility (font-display, font-sans, font-mono). */
+   * separate utility (font-display, font-sans, font-serif, font-mono). */
 ''' + '\n'.join(TYPE_SCALE) + '''
 }
 
@@ -568,7 +576,7 @@ tmpl = HEADER.format(title='adapter template (the interface contract)') + '''
  *  Data viz   --chart-1 … --chart-5
  *  Effects    --shadow-surface --shadow-field --shadow-overlay
  *  Shape/type --radius --border-width --ring-width --ring-offset
- *             --font-sans --font-display --font-mono
+ *             --font-sans --font-serif --font-display --font-mono
  *             --display-weight --display-tracking --duration --ease
  */
 ''' + f'{SEL} {{\n' + '''  /* --library-background: var(--bg); */
@@ -592,6 +600,7 @@ tokens = {
  'type': {
    'fonts': [],
    'families': {'sans': '"Rethink Sans", ui-sans-serif, system-ui, sans-serif',
+                'serif': '"Newsreader", ui-serif, Georgia, serif',
                 'display': '"Rethink Sans", ui-sans-serif, system-ui, sans-serif',
                 'mono': '"Victor Mono", ui-monospace, SFMono-Regular, Menlo, monospace'},
    'groups': TYPE_GROUPS},

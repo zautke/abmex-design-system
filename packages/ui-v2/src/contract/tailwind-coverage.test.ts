@@ -170,11 +170,10 @@ VARIANT_DECLINED.active = 'RAC sets data-active only on a few elements (none sty
 VARIANT_DECLINED.empty = 'Used as group-empty: (SearchField); no element styles its own emptiness';
 
 // (c) Tokens that are not a component's to use.
-function tokenDeclined(name: string, file: string, identities: Set<string>): string | null {
+function tokenDeclined(name: string, identities: Set<string>): string | null {
   if (identities.has(name)) return 'Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md)';
   if (/-duration$/.test(name) && name !== '--duration') return 'Deprecated alias of --duration-<name> (TOKENS.md, one name per value)';
   if (name === '--theme-attribute') return 'Read by createThemeController, not a style value';
-  if (file === 'cev.tokens.css') return null;
   return null;
 }
 
@@ -209,13 +208,13 @@ export function rows(): Row[] {
       impl: use ?? '—', story: use ? storyId(use.split(":")[0]!) : '—', status: use ? 'covered' : VARIANT_DECLINED[v.name] ? `declined: ${VARIANT_DECLINED[v.name]}` : 'MISSING' });
   }
   const tw = ['phosphor.tailwind.css', 'react-aria.tailwind.css'].map((f) => ({ f, lines: readFileSync(resolve(THEMES, f), 'utf8').split('\n') }));
-  for (const file of ['phosphor.tokens.css', '../cev/cev.tokens.css', 'motion.css', 'scale.css']) {
+  for (const file of ['phosphor.tokens.css', '../cev/cev.tokens.css', '../claude/claude.tokens.css', 'motion.css', 'scale.css']) {
     const css = readFileSync(resolve(THEMES, file), 'utf8');
     const ids = new Set([...(css.split('theme-editor: identities')[1]?.split('identities-end')[0] ?? '').matchAll(/^\s*(--[a-z0-9-]+):/gm)].map((m) => m[1]!));
     for (const name of [...new Set([...css.matchAll(/^\s*(--[a-z0-9-]+):/gm)].map((m) => m[1]!))]) {
-      const declined = tokenDeclined(name!, file, ids);
+      const declined = tokenDeclined(name!, ids);
       let where: string | null = null, utility = '';
-      if (name === '--font-sans' || name === '--font-mono') {
+      if (['--font-sans', '--font-mono', '--font-serif'].includes(name!)) {
         // Tailwind's own theme keys: the unlayered token wins over Tailwind's layered default.
         const lines = tw[0]!.lines, i = lines.findIndex((l) => l.includes('--font-sans / --font-mono'));
         where = `packages/themes/src/phosphor/phosphor.tailwind.css:${i + 1}`; utility = name.replace('--', '');
@@ -228,7 +227,7 @@ export function rows(): Row[] {
         where = `packages/themes/src/phosphor/${f}:${i + 1}`;
         break;
       }
-      out.push({ section: 'c', item: `\`${name}\` (${file.replace('../cev/', '')})`, source: `packages/themes/src/${file.replace('../', '').replace(/^(?!cev)/, 'phosphor/')}`,
+      out.push({ section: 'c', item: `\`${name}\` (${file.split('/').pop()})`, source: `packages/themes/src/${file.replace('../', '').replace(/^(?!cev|claude)/, 'phosphor/')}`,
         impl: where ?? '—', story: where ? 'abmex-tokens-*' : '—', status: where ? `covered: ${utility}` : declined ? `declined: ${declined}` : 'MISSING' });
     }
   }

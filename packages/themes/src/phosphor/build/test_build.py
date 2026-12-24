@@ -22,7 +22,7 @@ class GeneratorTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             build = pathlib.Path(directory) / 'phosphor' / 'build'
             build.mkdir(parents=True)
-            for name in ('build.py', 'palette.py', 'palette_cev.py', 'color.py'):  # palette_cev: the bridge lists every family's default scope
+            for name in ('build.py', 'palette.py', 'palette_cev.py', 'palette_claude.py', 'color.py'):  # palette_*: the bridge lists every family's default scope
                 shutil.copyfile(pathlib.Path(__file__).with_name(name), build / name)
             shutil.copyfile(SRC / 'motion.tokens.json', pathlib.Path(directory) / 'motion.tokens.json')  # motion utilities
             command = [sys.executable, str(build / 'build.py')]
@@ -102,7 +102,7 @@ class GeneratorTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             build = pathlib.Path(directory) / 'phosphor' / 'build'
             build.mkdir(parents=True)
-            for name in ('build.py', 'palette.py', 'palette_cev.py', 'color.py'):
+            for name in ('build.py', 'palette.py', 'palette_cev.py', 'palette_claude.py', 'color.py'):
                 shutil.copyfile(pathlib.Path(__file__).with_name(name), build / name)
             shutil.copyfile(SRC / 'motion.tokens.json', pathlib.Path(directory) / 'motion.tokens.json')
             command = [sys.executable, '-B', str(build / 'build.py'), '-f', 'cev']  # -B: same-size palette edits must not hit a stale .pyc
@@ -149,6 +149,37 @@ class GeneratorTest(unittest.TestCase):
             leak = run()
             self.assertNotEqual(leak.returncode, 0)
             self.assertIn("has no attribute 'SHADOW'", leak.stderr)
+
+    def test_claude_family(self):
+        with tempfile.TemporaryDirectory() as directory:
+            build = pathlib.Path(directory) / 'phosphor' / 'build'
+            build.mkdir(parents=True)
+            for name in ('build.py', 'palette.py', 'palette_cev.py', 'palette_claude.py', 'color.py'):
+                shutil.copyfile(pathlib.Path(__file__).with_name(name), build / name)
+            shutil.copyfile(SRC / 'motion.tokens.json', pathlib.Path(directory) / 'motion.tokens.json')
+            command = [sys.executable, '-B', str(build / 'build.py'), '-f', 'claude']
+            run = lambda: subprocess.run(command, cwd=directory, capture_output=True, text=True)
+            passed = run()
+            self.assertEqual(passed.returncode, 0, passed.stdout + passed.stderr)
+            self.assertIn('202 pairs checked, 0 failing', passed.stdout)
+            css = (pathlib.Path(directory) / 'claude' / 'claude.tokens.css').read_text()
+            self.assertEqual(css, (SRC / 'claude' / 'claude.tokens.css').read_text())
+            phosphor = color_roles((SRC / 'phosphor' / 'phosphor.tokens.css').read_text())
+            self.assertEqual(phosphor - color_roles(css), set())
+            # every measured colour is published, in the mode it was measured in
+            sys.path.insert(0, str(pathlib.Path(__file__).parent))
+            from palette_claude import MEASURED
+            identities = css.split('theme-editor: identities', 1)[1].split('identities-end')[0]
+            for mode, block in zip(('dark', 'light'), identities.split('[data-theme="claude"][data-mode="light"]')):
+                for colour, (name, _) in MEASURED[mode].items():
+                    self.assertRegex(block, rf'--{name}: oklch.*{colour} ')
+            # N1: pure white fails the build
+            palette = build / 'palette_claude.py'
+            original = palette.read_text()
+            palette.write_text(original.replace("'overlay': '#fefefe'", "'overlay': '#ffffff'").replace("  'light': {\n    '#0a0a0a'", "  'light': {\n    '#ffffff': ('claude-white', ''), '#0a0a0a'"))
+            white = run()
+            self.assertNotEqual(white.returncode, 0)
+            self.assertIn('pure white', white.stderr)
 
 
 if __name__ == '__main__':

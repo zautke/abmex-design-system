@@ -1,0 +1,1042 @@
+{
+ "name": "Claude",
+ "version": 1,
+ "meta": {
+  "source": "Screenshots of the Claude desktop app, dark and light, 2026-07-11; build/palette_claude.py"
+ },
+ "color": {
+  "themes": [
+   {
+    "id": "dark",
+    "name": "Dark (Claude)"
+   },
+   {
+    "id": "light",
+    "name": "Light (Claude)"
+   }
+  ],
+  "identities": {
+   "dark": {
+    "claude-coal": "#1f1f1e",
+    "claude-ink": "#141413",
+    "claude-graphite": "#282827",
+    "claude-iron": "#313131",
+    "claude-steel": "#515151",
+    "claude-shale": "#383836",
+    "claude-basalt": "#2c2c2b",
+    "claude-flint": "#3d3d3c",
+    "claude-driftwood": "#817f77",
+    "claude-oat": "#c3c2b7",
+    "claude-milk": "#f9f9f7",
+    "claude-platinum": "#c1c1c1",
+    "claude-limestone": "#a5a39a",
+    "claude-zinc": "#5a5a5a",
+    "claude-slate": "#262626",
+    "claude-gunmetal": "#373737",
+    "claude-clay": "#da7758",
+    "claude-coral": "#ff5c5f",
+    "claude-fern": "#37c75a",
+    "claude-sunflower": "#ffd013",
+    "claude-umber": "#373121",
+    "claude-sky": "#5aa6f2",
+    "claude-wisteria": "#b697ff",
+    "claude-apricot": "#e98565",
+    "claude-mahogany": "#423430",
+    "claude-peach": "#eb8667",
+    "claude-salmon": "#ff7c79",
+    "claude-garnet": "#483231",
+    "claude-shrimp": "#fe7a78",
+    "claude-mint": "#4ad668",
+    "claude-forest": "#2f3f31",
+    "claude-butter": "#ffe28a",
+    "claude-azure": "#6cb4fe",
+    "claude-midnight": "#323a44",
+    "claude-cornflower": "#5da9f5",
+    "claude-lilac": "#c2abfe",
+    "claude-aubergine": "#3c3945",
+    "claude-soot": "#222221",
+    "claude-lead": "#3c3c3c",
+    "claude-moss": "#4c4c49",
+    "claude-granite": "#4c4c4a",
+    "claude-pumice": "#898781",
+    "claude-nickel": "#8f8f8f",
+    "claude-tin": "#949493",
+    "claude-sandstone": "#97958c",
+    "claude-silver": "#bcbcbc",
+    "claude-mist": "#d2d2d2",
+    "claude-marigold": "#fecc03"
+   },
+   "light": {
+    "claude-paper": "#fdfdfc",
+    "claude-chalk": "#f4f4f2",
+    "claude-linen": "#f3f3f2",
+    "claude-bone": "#f1f1f0",
+    "claude-pearl": "#e5e5e4",
+    "claude-snow": "#fefefe",
+    "claude-frost": "#e2e2e1",
+    "claude-pebble": "#8e8c86",
+    "claude-bark": "#373734",
+    "claude-jet": "#0a0a0a",
+    "claude-anthracite": "#3b3b3b",
+    "claude-pewter": "#6b6b6b",
+    "claude-dune": "#96948f",
+    "claude-fog": "#e8e8e8",
+    "claude-terracotta": "#af5032",
+    "claude-crimson": "#ce2a38",
+    "claude-emerald": "#047e2e",
+    "claude-brass": "#998020",
+    "claude-cream": "#f2f0e6",
+    "claude-cobalt": "#1f6fb7",
+    "claude-iris": "#7c57c3",
+    "claude-olive": "#917813",
+    "claude-brick": "#a04324",
+    "claude-blush": "#ecddd9",
+    "claude-russet": "#a34527",
+    "claude-ruby": "#be122a",
+    "claude-rose": "#f3dbda",
+    "claude-cherry": "#c1182d",
+    "claude-pine": "#006f27",
+    "claude-sage": "#d5e5d6",
+    "claude-ivy": "#037229",
+    "claude-bronze": "#806902",
+    "claude-navy": "#0862a8",
+    "claude-ice": "#d9e2ec",
+    "claude-marine": "#1065ac",
+    "claude-grape": "#6f4ab4",
+    "claude-lavender": "#e2dfed",
+    "claude-plum": "#724db8",
+    "claude-raven": "#0b0b0b",
+    "claude-onyx": "#121212",
+    "claude-ink": "#141413",
+    "claude-charcoal": "#232323",
+    "claude-smoke": "#3b3b3a",
+    "claude-stone": "#7c7a74",
+    "claude-ash": "#7f7f7f",
+    "claude-pumice": "#898781",
+    "claude-shell": "#d4d2d0",
+    "claude-cloud": "#d9d9d9",
+    "claude-haze": "#e6e6e6",
+    "claude-clay": "#da7758",
+    "claude-violet": "#8f6bd9",
+    "claude-coral": "#ff5c5f",
+    "claude-marigold": "#fecc03",
+    "claude-fern": "#37c75a"
+   }
+  },
+  "tokens": [
+   {
+    "name": "bg",
+    "value": {
+     "dark": "#1f1f1e",
+     "light": "#fdfdfc"
+    },
+    "usage": "App background (deep phosphor-black / bone paper). Ground for `fg`, `fg-strong`, `fg-muted`.",
+    "identity": {
+     "dark": "claude-coal",
+     "light": "claude-paper"
+    }
+   },
+   {
+    "name": "bg-sunken",
+    "value": {
+     "dark": "#141413",
+     "light": "#f4f4f2"
+    },
+    "usage": "Recessed wells below the app ground: code blocks, terminal output, inset sidebars.",
+    "identity": {
+     "dark": "claude-ink",
+     "light": "claude-chalk"
+    }
+   },
+   {
+    "name": "surface",
+    "value": {
+     "dark": "#282827",
+     "light": "#f3f3f2"
+    },
+    "usage": "The muted surface: sidebar, inspector, Questions block, cards (shadcn `card`, HeroUI `surface`). Ground for every text token.",
+    "identity": {
+     "dark": "claude-graphite",
+     "light": "claude-linen"
+    }
+   },
+   {
+    "name": "surface-2",
+    "value": {
+     "dark": "#313131",
+     "light": "#f1f1f0"
+    },
+    "usage": "Raised fill: the prompt/input block, active tab, hovered rows, secondary buttons.",
+    "identity": {
+     "dark": "claude-iron",
+     "light": "claude-bone"
+    }
+   },
+   {
+    "name": "surface-3",
+    "value": {
+     "dark": "#515151",
+     "light": "#e5e5e4"
+    },
+    "usage": "Pressed / selected neutral fill, segmented-control thumb.",
+    "identity": {
+     "dark": "claude-steel",
+     "light": "claude-pearl"
+    }
+   },
+   {
+    "name": "overlay",
+    "value": {
+     "dark": "#383836",
+     "light": "#fefefe"
+    },
+    "usage": "Floating layers: popover, menu, tooltip, dialog. One step above `surface`.",
+    "identity": {
+     "dark": "claude-shale",
+     "light": "claude-snow"
+    }
+   },
+   {
+    "name": "field",
+    "value": {
+     "dark": "#2c2c2b",
+     "light": "#fefefe"
+    },
+    "usage": "Input, textarea and select background (the raised green of the prompt block).",
+    "identity": {
+     "dark": "claude-basalt",
+     "light": "claude-snow"
+    }
+   },
+   {
+    "name": "border",
+    "value": {
+     "dark": "#3d3d3c",
+     "light": "#e2e2e1"
+    },
+    "usage": "Hairline: card edges, dividers, table rules. Decorative only (below 3:1 by design).",
+    "identity": {
+     "dark": "claude-flint",
+     "light": "claude-frost"
+    }
+   },
+   {
+    "name": "border-strong",
+    "value": {
+     "dark": "#817f77",
+     "light": "#8e8c86"
+    },
+    "usage": "Control boundary: input, checkbox and select outlines; 3:1 on `field`, `surface`, `bg`.",
+    "identity": {
+     "dark": "claude-driftwood",
+     "light": "claude-pebble"
+    }
+   },
+   {
+    "name": "fg",
+    "value": {
+     "dark": "#c3c2b7",
+     "light": "#373734"
+    },
+    "usage": "Body text: golden khaki (dark) / olive ink (light) on every ground, including the muted `surface`.",
+    "identity": {
+     "dark": "claude-oat",
+     "light": "claude-bark"
+    }
+   },
+   {
+    "name": "fg-strong",
+    "value": {
+     "dark": "#f9f9f7",
+     "light": "#0a0a0a"
+    },
+    "usage": "Headings, active labels, values on every ground.",
+    "identity": {
+     "dark": "claude-milk",
+     "light": "claude-jet"
+    }
+   },
+   {
+    "name": "fg-sage",
+    "value": {
+     "dark": "#c1c1c1",
+     "light": "#3b3b3b"
+    },
+    "usage": "Secondary text role: sage (dark) / forest ink (light). Inactive tabs, neutral values, table body in dense data.",
+    "identity": {
+     "dark": "claude-platinum",
+     "light": "claude-anthracite"
+    }
+   },
+   {
+    "name": "fg-muted",
+    "value": {
+     "dark": "#a5a39a",
+     "light": "#6b6b6b"
+    },
+    "usage": "Secondary text, captions, placeholders: 4.5:1 on every ground up to `surface-2`.",
+    "identity": {
+     "dark": "claude-limestone",
+     "light": "claude-pewter"
+    }
+   },
+   {
+    "name": "fg-disabled",
+    "value": {
+     "dark": "#5a5a5a",
+     "light": "#96948f"
+    },
+    "usage": "Disabled labels only (WCAG-exempt).",
+    "identity": {
+     "dark": "claude-zinc",
+     "light": "claude-dune"
+    }
+   },
+   {
+    "name": "folder",
+    "value": {
+     "dark": "#262626",
+     "light": "#f1f1f0"
+    },
+    "usage": "Manila folder: tab strip, inactive tabs and the frame that wraps the paper pane.",
+    "identity": {
+     "dark": "claude-slate",
+     "light": "claude-bone"
+    }
+   },
+   {
+    "name": "paper",
+    "value": {
+     "dark": "#313131",
+     "light": "#fefefe"
+    },
+    "usage": "Paper lying on the folder: the active tab and the pane it opens (ivory in light).",
+    "identity": {
+     "dark": "claude-iron",
+     "light": "claude-snow"
+    }
+   },
+   {
+    "name": "folder-edge",
+    "value": {
+     "dark": "#373737",
+     "light": "#e8e8e8"
+    },
+    "usage": "Hairline dividers between folder tabs. Decorative only.",
+    "identity": {
+     "dark": "claude-gunmetal",
+     "light": "claude-fog"
+    }
+   },
+   {
+    "name": "page",
+    "value": {
+     "dark": "#1f1f1e",
+     "light": "#fdfdfc"
+    },
+    "usage": "Ground the folder sits on (app page behind the frame).",
+    "identity": {
+     "dark": "claude-coal",
+     "light": "claude-paper"
+    }
+   },
+   {
+    "name": "primary",
+    "value": {
+     "dark": "#da7758",
+     "light": "#af5032"
+    },
+    "usage": "Mint / deep jade: the one saturated color; the brand signal. Primary buttons, active nav, toggles on, progress. As text it holds 4.5:1 on `bg`/`surface`.",
+    "identity": {
+     "dark": "claude-clay",
+     "light": "claude-terracotta"
+    }
+   },
+   {
+    "name": "primary-fg",
+    "value": {
+     "dark": "#1f1f1e",
+     "light": "#f3f3f2"
+    },
+    "usage": "Text and icons on a `primary` or `primary-hover` fill.",
+    "identity": {
+     "dark": "claude-coal",
+     "light": "claude-linen"
+    }
+   },
+   {
+    "name": "primary-hover",
+    "value": {
+     "dark": "#e98565",
+     "light": "#a04324"
+    },
+    "usage": "Hover / pressed state of a `primary` fill.",
+    "identity": {
+     "dark": "claude-apricot",
+     "light": "claude-brick"
+    }
+   },
+   {
+    "name": "primary-soft",
+    "value": {
+     "dark": "#423430",
+     "light": "#ecddd9"
+    },
+    "usage": "Tinted background for primary badges, alerts and selected rows.",
+    "identity": {
+     "dark": "claude-mahogany",
+     "light": "claude-blush"
+    }
+   },
+   {
+    "name": "primary-soft-fg",
+    "value": {
+     "dark": "#eb8667",
+     "light": "#a34527"
+    },
+    "usage": "Primary text that reads on `primary-soft`, `bg`, `surface` and `surface-2` (4.5:1).",
+    "identity": {
+     "dark": "claude-peach",
+     "light": "claude-russet"
+    }
+   },
+   {
+    "name": "danger",
+    "value": {
+     "dark": "#ff5c5f",
+     "light": "#ce2a38"
+    },
+    "usage": "Matte brick: destructive actions, invalid fields, error text. As text it holds 4.5:1 on `bg`/`surface`.",
+    "identity": {
+     "dark": "claude-coral",
+     "light": "claude-crimson"
+    }
+   },
+   {
+    "name": "danger-fg",
+    "value": {
+     "dark": "#1f1f1e",
+     "light": "#f3f3f2"
+    },
+    "usage": "Text and icons on a `danger` or `danger-hover` fill.",
+    "identity": {
+     "dark": "claude-coal",
+     "light": "claude-linen"
+    }
+   },
+   {
+    "name": "danger-hover",
+    "value": {
+     "dark": "#ff7c79",
+     "light": "#be122a"
+    },
+    "usage": "Hover / pressed state of a `danger` fill.",
+    "identity": {
+     "dark": "claude-salmon",
+     "light": "claude-ruby"
+    }
+   },
+   {
+    "name": "danger-soft",
+    "value": {
+     "dark": "#483231",
+     "light": "#f3dbda"
+    },
+    "usage": "Tinted background for danger badges, alerts and selected rows.",
+    "identity": {
+     "dark": "claude-garnet",
+     "light": "claude-rose"
+    }
+   },
+   {
+    "name": "danger-soft-fg",
+    "value": {
+     "dark": "#fe7a78",
+     "light": "#c1182d"
+    },
+    "usage": "Danger text that reads on `danger-soft`, `bg`, `surface` and `surface-2` (4.5:1).",
+    "identity": {
+     "dark": "claude-shrimp",
+     "light": "claude-cherry"
+    }
+   },
+   {
+    "name": "success",
+    "value": {
+     "dark": "#37c75a",
+     "light": "#047e2e"
+    },
+    "usage": "Code green: completed, connected, passing. As text it holds 4.5:1 on `bg`/`surface`.",
+    "identity": {
+     "dark": "claude-fern",
+     "light": "claude-emerald"
+    }
+   },
+   {
+    "name": "success-fg",
+    "value": {
+     "dark": "#1f1f1e",
+     "light": "#f3f3f2"
+    },
+    "usage": "Text and icons on a `success` or `success-hover` fill.",
+    "identity": {
+     "dark": "claude-coal",
+     "light": "claude-linen"
+    }
+   },
+   {
+    "name": "success-hover",
+    "value": {
+     "dark": "#4ad668",
+     "light": "#006f27"
+    },
+    "usage": "Hover / pressed state of a `success` fill.",
+    "identity": {
+     "dark": "claude-mint",
+     "light": "claude-pine"
+    }
+   },
+   {
+    "name": "success-soft",
+    "value": {
+     "dark": "#2f3f31",
+     "light": "#d5e5d6"
+    },
+    "usage": "Tinted background for success badges, alerts and selected rows.",
+    "identity": {
+     "dark": "claude-forest",
+     "light": "claude-sage"
+    }
+   },
+   {
+    "name": "success-soft-fg",
+    "value": {
+     "dark": "#37c75a",
+     "light": "#037229"
+    },
+    "usage": "Success text that reads on `success-soft`, `bg`, `surface` and `surface-2` (4.5:1).",
+    "identity": {
+     "dark": "claude-fern",
+     "light": "claude-ivy"
+    }
+   },
+   {
+    "name": "warning",
+    "value": {
+     "dark": "#ffd013",
+     "light": "#998020"
+    },
+    "usage": "Matte ochre (oranger than the gold text): degraded, pending attention. Always dark text on the fill.",
+    "identity": {
+     "dark": "claude-sunflower",
+     "light": "claude-brass"
+    }
+   },
+   {
+    "name": "warning-fg",
+    "value": {
+     "dark": "#1f1f1e",
+     "light": "#0a0a0a"
+    },
+    "usage": "Text and icons on a `warning` or `warning-hover` fill.",
+    "identity": {
+     "dark": "claude-coal",
+     "light": "claude-jet"
+    }
+   },
+   {
+    "name": "warning-hover",
+    "value": {
+     "dark": "#ffe28a",
+     "light": "#917813"
+    },
+    "usage": "Hover / pressed state of a `warning` fill.",
+    "identity": {
+     "dark": "claude-butter",
+     "light": "claude-olive"
+    }
+   },
+   {
+    "name": "warning-soft",
+    "value": {
+     "dark": "#373121",
+     "light": "#f2f0e6"
+    },
+    "usage": "Tinted background for warning badges, alerts and selected rows.",
+    "identity": {
+     "dark": "claude-umber",
+     "light": "claude-cream"
+    }
+   },
+   {
+    "name": "warning-soft-fg",
+    "value": {
+     "dark": "#ffd013",
+     "light": "#806902"
+    },
+    "usage": "Warning text that reads on `warning-soft`, `bg`, `surface` and `surface-2` (4.5:1).",
+    "identity": {
+     "dark": "claude-sunflower",
+     "light": "claude-bronze"
+    }
+   },
+   {
+    "name": "info",
+    "value": {
+     "dark": "#5aa6f2",
+     "light": "#1f6fb7"
+    },
+    "usage": "Matte slate-cyan: neutral notices, help, links to docs. As text it holds 4.5:1 on `bg`/`surface`.",
+    "identity": {
+     "dark": "claude-sky",
+     "light": "claude-cobalt"
+    }
+   },
+   {
+    "name": "info-fg",
+    "value": {
+     "dark": "#1f1f1e",
+     "light": "#f3f3f2"
+    },
+    "usage": "Text and icons on a `info` or `info-hover` fill.",
+    "identity": {
+     "dark": "claude-coal",
+     "light": "claude-linen"
+    }
+   },
+   {
+    "name": "info-hover",
+    "value": {
+     "dark": "#6cb4fe",
+     "light": "#0862a8"
+    },
+    "usage": "Hover / pressed state of a `info` fill.",
+    "identity": {
+     "dark": "claude-azure",
+     "light": "claude-navy"
+    }
+   },
+   {
+    "name": "info-soft",
+    "value": {
+     "dark": "#323a44",
+     "light": "#d9e2ec"
+    },
+    "usage": "Tinted background for info badges, alerts and selected rows.",
+    "identity": {
+     "dark": "claude-midnight",
+     "light": "claude-ice"
+    }
+   },
+   {
+    "name": "info-soft-fg",
+    "value": {
+     "dark": "#5da9f5",
+     "light": "#1065ac"
+    },
+    "usage": "Info text that reads on `info-soft`, `bg`, `surface` and `surface-2` (4.5:1).",
+    "identity": {
+     "dark": "claude-cornflower",
+     "light": "claude-marine"
+    }
+   },
+   {
+    "name": "emphasis",
+    "value": {
+     "dark": "#b697ff",
+     "light": "#7c57c3"
+    },
+    "usage": "Mauve: italic emphasis, highlights in prose, a fourth category hue. As text it holds 4.5:1 on `bg`/`surface`.",
+    "identity": {
+     "dark": "claude-wisteria",
+     "light": "claude-iris"
+    }
+   },
+   {
+    "name": "emphasis-fg",
+    "value": {
+     "dark": "#1f1f1e",
+     "light": "#f3f3f2"
+    },
+    "usage": "Text and icons on a `emphasis` or `emphasis-hover` fill.",
+    "identity": {
+     "dark": "claude-coal",
+     "light": "claude-linen"
+    }
+   },
+   {
+    "name": "emphasis-hover",
+    "value": {
+     "dark": "#c2abfe",
+     "light": "#6f4ab4"
+    },
+    "usage": "Hover / pressed state of a `emphasis` fill.",
+    "identity": {
+     "dark": "claude-lilac",
+     "light": "claude-grape"
+    }
+   },
+   {
+    "name": "emphasis-soft",
+    "value": {
+     "dark": "#3c3945",
+     "light": "#e2dfed"
+    },
+    "usage": "Tinted background for emphasis badges, alerts and selected rows.",
+    "identity": {
+     "dark": "claude-aubergine",
+     "light": "claude-lavender"
+    }
+   },
+   {
+    "name": "emphasis-soft-fg",
+    "value": {
+     "dark": "#b697ff",
+     "light": "#724db8"
+    },
+    "usage": "Emphasis text that reads on `emphasis-soft`, `bg`, `surface` and `surface-2` (4.5:1).",
+    "identity": {
+     "dark": "claude-wisteria",
+     "light": "claude-plum"
+    }
+   },
+   {
+    "name": "focus",
+    "value": {
+     "dark": "#da7758",
+     "light": "#af5032"
+    },
+    "usage": "Focus ring, 0.125rem (2px) solid with 0.125rem offset; 3:1 on every ground.",
+    "identity": {
+     "dark": "claude-clay",
+     "light": "claude-terracotta"
+    }
+   },
+   {
+    "name": "link",
+    "value": {
+     "dark": "#eb8667",
+     "light": "#a34527"
+    },
+    "usage": "Inline links on any ground.",
+    "identity": {
+     "dark": "claude-peach",
+     "light": "claude-russet"
+    }
+   },
+   {
+    "name": "selection",
+    "value": {
+     "dark": "#423430",
+     "light": "#ecddd9"
+    },
+    "usage": "Text selection and highlighted search matches.",
+    "identity": {
+     "dark": "claude-mahogany",
+     "light": "claude-blush"
+    }
+   },
+   {
+    "name": "code-bg",
+    "value": {
+     "dark": "#141413",
+     "light": "#f4f4f2"
+    },
+    "usage": "Code surface: blends toward app bg, bordered by `border`.",
+    "identity": {
+     "dark": "claude-ink",
+     "light": "claude-chalk"
+    }
+   },
+   {
+    "name": "code-string",
+    "value": {
+     "dark": "#ffd013",
+     "light": "#806902"
+    },
+    "usage": "Quoted text in code: strings, attribute values, regular expressions. Holds 4.5:1 on `code-bg`; `warning` is a fill and does not.",
+    "identity": {
+     "dark": "claude-sunflower",
+     "light": "claude-bronze"
+    }
+   },
+   {
+    "name": "scrollbar",
+    "value": {
+     "dark": "#817f77",
+     "light": "#8e8c86"
+    },
+    "usage": "Scrollbar thumb.",
+    "identity": {
+     "dark": "claude-driftwood",
+     "light": "claude-pebble"
+    }
+   },
+   {
+    "name": "chart-1",
+    "value": {
+     "dark": "#da7758",
+     "light": "#af5032"
+    },
+    "usage": "Categorical series 1; 3:1 on `surface` in both themes.",
+    "identity": {
+     "dark": "claude-clay",
+     "light": "claude-terracotta"
+    }
+   },
+   {
+    "name": "chart-2",
+    "value": {
+     "dark": "#5aa6f2",
+     "light": "#1f6fb7"
+    },
+    "usage": "Categorical series 2; 3:1 on `surface` in both themes.",
+    "identity": {
+     "dark": "claude-sky",
+     "light": "claude-cobalt"
+    }
+   },
+   {
+    "name": "chart-3",
+    "value": {
+     "dark": "#37c75a",
+     "light": "#047e2e"
+    },
+    "usage": "Categorical series 3; 3:1 on `surface` in both themes.",
+    "identity": {
+     "dark": "claude-fern",
+     "light": "claude-emerald"
+    }
+   },
+   {
+    "name": "chart-4",
+    "value": {
+     "dark": "#ffd013",
+     "light": "#998020"
+    },
+    "usage": "Categorical series 4; 3:1 on `surface` in both themes.",
+    "identity": {
+     "dark": "claude-sunflower",
+     "light": "claude-brass"
+    }
+   },
+   {
+    "name": "chart-5",
+    "value": {
+     "dark": "#b697ff",
+     "light": "#7c57c3"
+    },
+    "usage": "Categorical series 5; 3:1 on `surface` in both themes.",
+    "identity": {
+     "dark": "claude-wisteria",
+     "light": "claude-iris"
+    }
+   },
+   {
+    "name": "backdrop",
+    "value": {
+     "dark": "rgba(0, 0, 0, 0.6)",
+     "light": "rgba(0, 0, 0, 0.32)"
+    },
+    "usage": "Modal scrim behind dialogs and sheets."
+   }
+  ]
+ },
+ "type": {
+  "fonts": [],
+  "families": {
+   "sans": "\"Rethink Sans\", ui-sans-serif, system-ui, sans-serif",
+   "serif": "\"Newsreader\", ui-serif, Georgia, serif",
+   "display": "\"Rethink Sans\", ui-sans-serif, system-ui, sans-serif",
+   "mono": "\"Victor Mono\", ui-monospace, SFMono-Regular, Menlo, monospace"
+  },
+  "groups": [
+   {
+    "name": "Display",
+    "family": "display",
+    "styles": [
+     {
+      "name": "display-xl",
+      "fontSize": "2.5rem",
+      "lineHeight": "2.75rem",
+      "fontWeight": 600,
+      "letterSpacing": "-0.025em",
+      "usage": "Page and hero titles, one per view.",
+      "sample": "Conversation initiation"
+     },
+     {
+      "name": "display-lg",
+      "fontSize": "1.75rem",
+      "lineHeight": "2.125rem",
+      "fontWeight": 600,
+      "letterSpacing": "-0.02em",
+      "usage": "Section titles."
+     },
+     {
+      "name": "display-md",
+      "fontSize": "1.25rem",
+      "lineHeight": "1.625rem",
+      "fontWeight": 600,
+      "letterSpacing": "-0.015em",
+      "usage": "Panel and dialog titles."
+     }
+    ]
+   },
+   {
+    "name": "Text",
+    "family": "sans",
+    "styles": [
+     {
+      "name": "title",
+      "fontSize": "1rem",
+      "lineHeight": "1.5rem",
+      "fontWeight": 600,
+      "usage": "Card titles, table headers in prose layouts."
+     },
+     {
+      "name": "body",
+      "fontSize": "0.9375rem",
+      "lineHeight": "1.375rem",
+      "fontWeight": 400,
+      "usage": "Default UI and prose text in `fg`."
+     },
+     {
+      "name": "body-sm",
+      "fontSize": "0.8125rem",
+      "lineHeight": "1.25rem",
+      "fontWeight": 400,
+      "usage": "Dense UI, helper text in `fg-muted`."
+     },
+     {
+      "name": "label",
+      "fontSize": "0.75rem",
+      "lineHeight": "1rem",
+      "fontWeight": 500,
+      "letterSpacing": "0.01em",
+      "usage": "Form labels, badges, button text at sm size."
+     }
+    ]
+   },
+   {
+    "name": "Data",
+    "family": "mono",
+    "styles": [
+     {
+      "name": "mono",
+      "fontSize": "0.8125rem",
+      "lineHeight": "1.25rem",
+      "fontWeight": 400,
+      "usage": "Code, terminal output, token counts, hex values, IDs.",
+      "sample": "158,029 tokens · 15% used"
+     },
+     {
+      "name": "mono-sm",
+      "fontSize": "0.75rem",
+      "lineHeight": "1.125rem",
+      "fontWeight": 400,
+      "usage": "Status lines, key hints (ctrl+p), table numerics."
+     },
+     {
+      "name": "mono-emphasis",
+      "fontSize": "0.8125rem",
+      "lineHeight": "1.25rem",
+      "fontWeight": 400,
+      "fontStyle": "italic",
+      "usage": "Victor Mono cursive italic in `emphasis-soft-fg` for emphasis inside data."
+     }
+    ]
+   }
+  ]
+ },
+ "spacing": {
+  "tokens": [
+   {
+    "name": "space-1",
+    "value": "0.25rem",
+    "usage": "Icon-to-label gap, badge padding-y."
+   },
+   {
+    "name": "space-2",
+    "value": "0.5rem",
+    "usage": "Control padding-y, tight stacks."
+   },
+   {
+    "name": "space-3",
+    "value": "0.75rem",
+    "usage": "Control padding-x, table cell padding."
+   },
+   {
+    "name": "space-4",
+    "value": "1rem",
+    "usage": "Card padding (dense), form row gap."
+   },
+   {
+    "name": "space-6",
+    "value": "1.5rem",
+    "usage": "Card padding, section gap inside panels."
+   },
+   {
+    "name": "space-8",
+    "value": "2rem",
+    "usage": "Panel gutters."
+   },
+   {
+    "name": "space-12",
+    "value": "3rem",
+    "usage": "Page section spacing."
+   }
+  ]
+ },
+ "radius": {
+  "tokens": [
+   {
+    "name": "radius-sm",
+    "value": "0.125rem",
+    "usage": "Badges, kbd, checkboxes (shadcn radius-sm ≈ 0.6×)."
+   },
+   {
+    "name": "radius",
+    "value": "0.25rem",
+    "usage": "Base: buttons, cards, menus (--radius, shadcn radius-lg)."
+   },
+   {
+    "name": "radius-field",
+    "value": "0.375rem",
+    "usage": "Inputs and selects (HeroUI field-radius = 1.5×)."
+   },
+   {
+    "name": "radius-full",
+    "value": "624.9375rem",
+    "usage": "Status dots, avatars, switches."
+   }
+  ]
+ },
+ "shadow": {
+  "tokens": [
+   {
+    "name": "shadow-surface",
+    "value": {
+     "dark": "none",
+     "light": "none"
+    },
+    "usage": "Cards: none in dark (hairline does the work), a faint lift on paper."
+   },
+   {
+    "name": "shadow-field",
+    "value": {
+     "dark": "none",
+     "light": "0 0.0625rem 0.125rem rgba(0, 0, 0, 0.05)"
+    },
+    "usage": "Inputs."
+   },
+   {
+    "name": "shadow-overlay",
+    "value": {
+     "dark": "0 0 0 0.0625rem rgba(249, 249, 247, 0.1), 0 0.5rem 1.5rem rgba(0, 0, 0, 0.35)",
+     "light": "0 0 0 0.0625rem rgba(0, 0, 0, 0.12), 0 0.5rem 1.5rem rgba(0, 0, 0, 0.14)"
+    },
+    "usage": "Popovers, menus, dialogs."
+   }
+  ]
+ }
+}
