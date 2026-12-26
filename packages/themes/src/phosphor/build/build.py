@@ -89,12 +89,14 @@ INTENT_NOTE = {
  'info': 'Matte slate-cyan: neutral notices, help, links to docs.',
  'emphasis': 'Mauve: italic emphasis, highlights in prose, a fourth category hue.',
 }
+INTENT_NOTE.update(getattr(P, 'INTENT_NOTE', {}))  # a family describes its own colours
 for i, n in INTENT_NOTE.items():
     USAGE[i] = n + ' As text it holds 4.5:1 on `bg`/`surface`.' if i not in ('warning',) else n
     USAGE[f'{i}-fg'] = f'Text and icons on a `{i}` or `{i}-hover` fill.'
     USAGE[f'{i}-hover'] = f'Hover / pressed state of a `{i}` fill.'
     USAGE[f'{i}-soft'] = f'Tinted background for {i} badges, alerts and selected rows.'
     USAGE[f'{i}-soft-fg'] = f'{i.capitalize()} text that reads on `{i}-soft`, `bg`, `surface` and `surface-2` (4.5:1).'
+USAGE.update(getattr(P, 'USAGE', {}))
 for i in range(1,6): USAGE[f'chart-{i}'] = f'Categorical series {i}; 3:1 on `surface` in both themes.'
 
 # ---------------------------------------------------------------- identity layer (Layer 1)

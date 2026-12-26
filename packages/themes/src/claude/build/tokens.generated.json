@@ -130,7 +130,7 @@
      "dark": "#1f1f1e",
      "light": "#fdfdfc"
     },
-    "usage": "App background (deep phosphor-black / bone paper). Ground for `fg`, `fg-strong`, `fg-muted`.",
+    "usage": "App ground: coal (dark) / paper (light). The largest area on screen.",
     "identity": {
      "dark": "claude-coal",
      "light": "claude-paper"
@@ -154,7 +154,7 @@
      "dark": "#282827",
      "light": "#f3f3f2"
     },
-    "usage": "The muted surface: sidebar, inspector, Questions block, cards (shadcn `card`, HeroUI `surface`). Ground for every text token.",
+    "usage": "Cards, session rows and the inspector: one step off the ground.",
     "identity": {
      "dark": "claude-graphite",
      "light": "claude-linen"
@@ -166,7 +166,7 @@
      "dark": "#313131",
      "light": "#f1f1f0"
     },
-    "usage": "Raised fill: the prompt/input block, active tab, hovered rows, secondary buttons.",
+    "usage": "Raised fill: tab track, hovered rows, chips, secondary buttons.",
     "identity": {
      "dark": "claude-iron",
      "light": "claude-bone"
@@ -178,7 +178,7 @@
      "dark": "#515151",
      "light": "#e5e5e4"
     },
-    "usage": "Pressed / selected neutral fill, segmented-control thumb.",
+    "usage": "Selected row, pressed neutral fill, the empty part of a meter.",
     "identity": {
      "dark": "claude-steel",
      "light": "claude-pearl"
@@ -202,7 +202,7 @@
      "dark": "#2c2c2b",
      "light": "#fefefe"
     },
-    "usage": "Input, textarea and select background (the raised green of the prompt block).",
+    "usage": "Input, textarea and prompt background.",
     "identity": {
      "dark": "claude-basalt",
      "light": "claude-snow"
@@ -238,7 +238,7 @@
      "dark": "#c3c2b7",
      "light": "#373734"
     },
-    "usage": "Body text: golden khaki (dark) / olive ink (light) on every ground, including the muted `surface`.",
+    "usage": "Body text: oat (dark) / bark (light), on every ground.",
     "identity": {
      "dark": "claude-oat",
      "light": "claude-bark"
@@ -262,7 +262,7 @@
      "dark": "#c1c1c1",
      "light": "#3b3b3b"
     },
-    "usage": "Secondary text role: sage (dark) / forest ink (light). Inactive tabs, neutral values, table body in dense data.",
+    "usage": "Secondary text: chip labels, table cells, chart legends.",
     "identity": {
      "dark": "claude-platinum",
      "light": "claude-anthracite"
@@ -298,7 +298,7 @@
      "dark": "#262626",
      "light": "#f1f1f0"
     },
-    "usage": "Manila folder: tab strip, inactive tabs and the frame that wraps the paper pane.",
+    "usage": "The strip and frame around folder tabs; in dark also the sidebar.",
     "identity": {
      "dark": "claude-slate",
      "light": "claude-bone"
@@ -310,7 +310,7 @@
      "dark": "#313131",
      "light": "#fefefe"
     },
-    "usage": "Paper lying on the folder: the active tab and the pane it opens (ivory in light).",
+    "usage": "The active folder tab and the pane it opens.",
     "identity": {
      "dark": "claude-iron",
      "light": "claude-snow"
@@ -322,7 +322,7 @@
      "dark": "#373737",
      "light": "#e8e8e8"
     },
-    "usage": "Hairline dividers between folder tabs. Decorative only.",
+    "usage": "Sidebar edge and the dividers between folder tabs. Decorative only.",
     "identity": {
      "dark": "claude-gunmetal",
      "light": "claude-fog"
@@ -334,7 +334,7 @@
      "dark": "#1f1f1e",
      "light": "#fdfdfc"
     },
-    "usage": "Ground the folder sits on (app page behind the frame).",
+    "usage": "Ground the app window sits on.",
     "identity": {
      "dark": "claude-coal",
      "light": "claude-paper"
@@ -346,7 +346,7 @@
      "dark": "#da7758",
      "light": "#af5032"
     },
-    "usage": "Mint / deep jade: the one saturated color; the brand signal. Primary buttons, active nav, toggles on, progress. As text it holds 4.5:1 on `bg`/`surface`.",
+    "usage": "Clay (dark) / terracotta (light): the one action colour. Primary buttons, toggles on, progress, keywords. As text it holds 4.5:1 on `bg`/`surface`.",
     "identity": {
      "dark": "claude-clay",
      "light": "claude-terracotta"
@@ -406,7 +406,7 @@
      "dark": "#ff5c5f",
      "light": "#ce2a38"
     },
-    "usage": "Matte brick: destructive actions, invalid fields, error text. As text it holds 4.5:1 on `bg`/`surface`.",
+    "usage": "Coral (dark) / crimson (light): destructive actions, invalid fields, failures. As text it holds 4.5:1 on `bg`/`surface`.",
     "identity": {
      "dark": "claude-coral",
      "light": "claude-crimson"
@@ -466,7 +466,7 @@
      "dark": "#37c75a",
      "light": "#047e2e"
     },
-    "usage": "Code green: completed, connected, passing. As text it holds 4.5:1 on `bg`/`surface`.",
+    "usage": "Fern (dark) / emerald (light): completed, approved, passing. As text it holds 4.5:1 on `bg`/`surface`.",
     "identity": {
      "dark": "claude-fern",
      "light": "claude-emerald"
@@ -526,7 +526,7 @@
      "dark": "#ffd013",
      "light": "#998020"
     },
-    "usage": "Matte ochre (oranger than the gold text): degraded, pending attention. Always dark text on the fill.",
+    "usage": "Sunflower (dark) / brass (light): something waits for a person. Always dark text on the fill.",
     "identity": {
      "dark": "claude-sunflower",
      "light": "claude-brass"
@@ -586,7 +586,7 @@
      "dark": "#5aa6f2",
      "light": "#1f6fb7"
     },
-    "usage": "Matte slate-cyan: neutral notices, help, links to docs. As text it holds 4.5:1 on `bg`/`surface`.",
+    "usage": "Sky (dark) / cobalt (light): neutral notices, help, unread. As text it holds 4.5:1 on `bg`/`surface`.",
     "identity": {
      "dark": "claude-sky",
      "light": "claude-cobalt"
@@ -646,7 +646,7 @@
      "dark": "#b697ff",
      "light": "#7c57c3"
     },
-    "usage": "Mauve: italic emphasis, highlights in prose, a fourth category hue. As text it holds 4.5:1 on `bg`/`surface`.",
+    "usage": "Wisteria (dark) / iris (light): branches and merges, emphasis in prose, code comments. As text it holds 4.5:1 on `bg`/`surface`.",
     "identity": {
      "dark": "claude-wisteria",
      "light": "claude-iris"

@@ -107,6 +107,29 @@ def resolve():
 _SERIES = ['primary', 'info', 'success', 'warning', 'emphasis']
 CHARTS = {'dark': [DARK[k] for k in _SERIES], 'light': [LIGHT[k] for k in _SERIES]}
 
+# What the roles are for in this family, where the shared wording describes Phosphor's colours.
+USAGE = {
+ 'bg': 'App ground: coal (dark) / paper (light). The largest area on screen.',
+ 'surface': 'Cards, session rows and the inspector: one step off the ground.',
+ 'surface-2': 'Raised fill: tab track, hovered rows, chips, secondary buttons.',
+ 'surface-3': 'Selected row, pressed neutral fill, the empty part of a meter.',
+ 'field': 'Input, textarea and prompt background.',
+ 'fg': 'Body text: oat (dark) / bark (light), on every ground.',
+ 'fg-sage': 'Secondary text: chip labels, table cells, chart legends.',
+ 'folder': 'The strip and frame around folder tabs; in dark also the sidebar.',
+ 'paper': 'The active folder tab and the pane it opens.',
+ 'folder-edge': 'Sidebar edge and the dividers between folder tabs. Decorative only.',
+ 'page': 'Ground the app window sits on.',
+}
+INTENT_NOTE = {
+ 'primary': 'Clay (dark) / terracotta (light): the one action colour. Primary buttons, toggles on, progress, keywords.',
+ 'danger': 'Coral (dark) / crimson (light): destructive actions, invalid fields, failures.',
+ 'success': 'Fern (dark) / emerald (light): completed, approved, passing.',
+ 'warning': 'Sunflower (dark) / brass (light): something waits for a person. Always dark text on the fill.',
+ 'info': 'Sky (dark) / cobalt (light): neutral notices, help, unread.',
+ 'emphasis': 'Wisteria (dark) / iris (light): branches and merges, emphasis in prose, code comments.',
+}
+
 ALPHA = {'dark': {'backdrop': 'rgba(0, 0, 0, 0.6)'}, 'light': {'backdrop': 'rgba(0, 0, 0, 0.32)'}}
 SHADOW = {  # the menu's edge and drop shadow, and the prompt field's faint one in light
   'dark': {'shadow-surface': 'none', 'shadow-field': 'none',

@@ -86,7 +86,7 @@ Rules:
 - **Scopes nest.** Any element can carry the attributes and its subtree re-resolves, so a light panel can sit in a dark page.
 - **Switching is an attribute change.** No re-render and no remount; component output does not depend on the theme. [CF-31]
 - **The pre-paint script and the controller agree.** The inline script that prevents a flash writes the same attributes the controller writes, including the family.
-- **Every family defines every role.** A family that omits a role fails the build. A new family is a class 2 change and passes the same contrast gate.
+- **Every family defines every role.** A family that omits a role fails the build. A new family is a class 2 change, passes the same contrast gate, and has a theme demo in which every role and every colour of the family does a real job (`scripts/theme_demo.py --check`, part of `pnpm check`; kb `protocols/design-system/protocol-theme-demo`).
 - **Runtime user themes** are a family whose values are injected at run time. They use the same role names and the same selectors as built-in families, including `data-mode`. The second palette generator in `@abmex/ui` (`themePalette.ts`) converges on the same family vocabulary as the build-time generator; today its selectors omit `data-mode`.
 - **Persistence belongs to the consumer.** The controller accepts a storage key or a storage object; the system ships no default key.
 - **Theme toggles show three states** when the preference can be `system`.
