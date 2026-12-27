@@ -57,7 +57,7 @@ mdeditor's tab bar **is** `@abmex/ui` v1 `Tabs`: `/Volumes/FLOUNDER/dev/mdeditor
 | Switcher (jump list) | `Switcher.tsx` | none | G11 |
 | Drag reorder, `after` slot for a New control | `Sortable.tsx`, `Tabs.tsx:395-400` | none | G12 |
 
-`useOverflowEdges` is already in ui-v2 (`packages/ui-v2/src/hooks/useOverflowEdges/useOverflowEdges.ts`). The colour roles `folder`, `paper` and `folder-edge` and the `rounded-tab-flare` utility are already in `@abmex/themes`.
+`useOverflowEdges` is already in ui-v2 (`packages/ui-v2/src/hooks/useOverflowEdges/useOverflowEdges.ts`). The `mask-fade` utility that draws the fade is not: it is in the frozen package only (`packages/ui/src/styles/mask/mask.css`) and moves with G2. The colour roles `folder`, `paper` and `folder-edge` and the `rounded-tab-flare` utility are already in `@abmex/themes`.
 
 Do not carry over from v1: compact labels at `text-xs` (`:603`), and the chip at 0.625rem (`:760`), which is below the 11 px floor.
 

@@ -341,3 +341,4 @@ Owner rule 2026-12-26: every component a consumer imports gets a written require
   - 591 · docs(requirements): Select requirement and audit
   - 592 · docs(requirements): PromptComposer requirement and audit
   - 594 · docs(requirements): Icon requirement and audit
+  - 595 · docs(requirements): Tabs names the mask utility that moves with it
