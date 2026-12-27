@@ -372,3 +372,4 @@ Release 0.0.43 (patch, merge into `development`): `@abmex/themes` and `@abmex/ui
   - 613 · chore(ui)!: @abmex/ui is frozen and enforced: private, no version, no publish, no change
   - 614 · chore(release): 0.0.43
   - 615 · chore(release): storybook receipt for 0.0.43
+  - 617 · docs(requirements): CEVSearch; useCEVSearch and mergeClients carry it

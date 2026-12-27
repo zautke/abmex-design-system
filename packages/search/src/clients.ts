@@ -55,7 +55,8 @@ export function httpSearchClient<F = Record<string, unknown>, M = unknown>(optio
  * One client over several, each settled on its own: a source that fails leaves the others' hits
  * and is recorded in `sources[name].error`. Hits keep each source's order, sources in the order
  * given, and each hit is tagged with its `source` and its id is prefixed `<source>:` so ids stay unique
- * (keep what navigation needs in `meta`). Fails only when every source fails.
+ * (keep what navigation needs in `meta`). `hasMore` is true when any source has more; it and `total` are
+ * left out when a source that answered did not say. Fails only when every source fails.
  */
 export function mergeClients<F = Record<string, unknown>, M = unknown>(clients: Record<string, SearchClient<F, M>>): SearchClient<F, M> {
   const names = Object.keys(clients);
@@ -80,7 +81,13 @@ export function mergeClients<F = Record<string, unknown>, M = unknown>(clients: 
       });
       if (!first) throw settled[0]?.status === 'rejected' && settled[0].reason instanceof Error ? settled[0].reason : new Error('search failed');
       const degraded = names.map((name) => sources[name]?.degraded).find(Boolean);
-      return { hits, requestedMode: request.mode, mode: first.mode, tookMs, sources, ...(degraded ? { degraded } : {}) };
+      const answers = settled.flatMap((result) => (result.status === 'fulfilled' ? [result.value] : []));
+      const hasMore = answers.some((answer) => answer.hasMore) || (answers.every((answer) => answer.hasMore === false) ? false : undefined);
+      const total = answers.every((answer) => answer.total !== undefined) ? answers.reduce((sum, answer) => sum + answer.total!, 0) : undefined;
+      return {
+        hits, requestedMode: request.mode, mode: first.mode, tookMs, sources,
+        ...(degraded ? { degraded } : {}), ...(hasMore === undefined ? {} : { hasMore }), ...(total === undefined ? {} : { total }),
+      };
     },
   };
 }
