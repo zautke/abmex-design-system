@@ -1,0 +1,184 @@
+{
+  "$schema": "../../../../../specification/checks/manifest.schema.json",
+  "name": "Sidebar",
+  "package": "@abmex/ui-v2",
+  "entry": "@abmex/ui-v2/Sidebar",
+  "kind": "atom",
+  "composes": [],
+  "parts": [
+    "sidebar",
+    "sidebar-header",
+    "sidebar-content",
+    "sidebar-footer",
+    "sidebar-group",
+    "sidebar-group-label",
+    "sidebar-item",
+    "sidebar-trigger",
+    "sidebar-rail",
+    "sidebar-load-more",
+    "sidebar-item-action",
+    "sidebar-item-trailing"
+  ],
+  "partMap": {
+    "Root": "sidebar",
+    "Header": "sidebar-header",
+    "Content": "sidebar-content",
+    "Footer": "sidebar-footer",
+    "Group": "sidebar-group",
+    "GroupLabel": "sidebar-group-label",
+    "Item": "sidebar-item",
+    "Trigger": "sidebar-trigger",
+    "Rail": "sidebar-rail",
+    "LoadMore": "sidebar-load-more",
+    "ItemAction": "sidebar-item-action",
+    "ItemTrailing": "sidebar-item-trailing"
+  },
+  "options": [
+    {
+      "prop": "unstyled",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "ABMEX-owned; reaches every part"
+    },
+    {
+      "prop": "collapsed / defaultCollapsed / onCollapsedChange",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "controllable state; nothing is stored"
+    },
+    {
+      "prop": "width / defaultWidth / onWidthChange",
+      "values": "number",
+      "default": "280",
+      "part": "Root",
+      "note": "controllable, in pixels, held between minWidth (200) and maxWidth (480)"
+    },
+    {
+      "prop": "collapsedWidth",
+      "values": "number",
+      "default": "64",
+      "part": "Root",
+      "note": "0 makes the collapsed sidebar inert"
+    },
+    {
+      "prop": "collapseToIcons",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "items stay as icons while collapsed"
+    },
+    {
+      "prop": "side",
+      "values": "'start' | 'end'",
+      "default": "'start'",
+      "part": "Root",
+      "note": "logical edge; the rail is on the opposite one"
+    },
+    {
+      "prop": "showTrigger / showRail",
+      "values": "boolean",
+      "default": "true",
+      "part": "Root",
+      "note": "the built-in Trigger and Rail"
+    },
+    {
+      "prop": "infiniteScroll",
+      "values": "{ hasMore, onLoadMore, pageSize, isLoading, isError, scrollOffset, loadingLabel, errorLabel, retryLabel }",
+      "default": "undefined",
+      "part": "Content",
+      "note": "off by default; loads page after page near the end until hasMore is false"
+    },
+    {
+      "prop": "slotProps.loadMore",
+      "values": "HTMLAttributes",
+      "default": "undefined",
+      "part": "Content",
+      "note": "OD-2: the row with the loading and error text"
+    },
+    {
+      "prop": "label / description / icon / active / trailing",
+      "values": "ReactNode, boolean",
+      "default": "undefined",
+      "part": "Item",
+      "note": "a link with href, else a button; RAC props pass through"
+    },
+    {
+      "prop": "slotProps.action / slotProps.trailing",
+      "values": "HTMLAttributes",
+      "default": "undefined",
+      "part": "Item",
+      "note": "OD-2: the control and the trailing cell of a row"
+    },
+    {
+      "prop": "step",
+      "values": "number",
+      "default": "10",
+      "part": "Rail",
+      "note": "pixels per arrow key press, five times as many with Shift"
+    }
+  ],
+  "states": {
+    "declared": true,
+    "note": "collapsed and width, each controlled, uncontrolled and observable; useSidebar() reads them inside"
+  },
+  "formParticipation": false,
+  "field": false,
+  "events": {
+    "declared": true,
+    "note": "onCollapsedChange, onWidthChange, infiniteScroll.onLoadMore({ pageSize })"
+  },
+  "lifecycle": {
+    "status": "draft",
+    "a11yReviewed": null
+  },
+  "budget": {
+    "gzipBytes": 6144
+  },
+  "tokens": [
+    "--surface",
+    "--surface-2",
+    "--fg",
+    "--fg-muted",
+    "--border",
+    "--primary",
+    "--primary-soft",
+    "--primary-soft-fg",
+    "--focus",
+    "--radius"
+  ],
+  "stories": [
+    "ABMEX/UI-v2/Sidebar"
+  ],
+  "native": {
+    "swiftui": "pending"
+  },
+  "coverage": {
+    "exercises": [
+      "CF-01",
+      "CF-02",
+      "CF-05",
+      "CF-07",
+      "CF-08",
+      "CF-10",
+      "CF-13",
+      "CF-15",
+      "CF-25",
+      "CF-27",
+      "CF-30"
+    ],
+    "exempt": {
+      "CF-21": "ui package",
+      "CF-26": "formParticipation=false",
+      "CF-29": "field=false"
+    }
+  },
+  "errors": [
+    {
+      "code": "ABMEX_ORPHAN_PART",
+      "name": "OrphanPartError",
+      "when": "any part, or useSidebar(), used outside Root"
+    }
+  ]
+}
