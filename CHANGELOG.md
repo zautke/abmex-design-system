@@ -372,3 +372,4 @@ Release 0.0.42 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 609 · Merge remote-tracking branch 'origin/development' into feat/ui-v2-tabs-folder
   - 616 · Merge remote-tracking branch 'origin/development' into feat/ui-v2-tabs-folder
   - 617 · test(ui-v2): the SSR check knows a tab panel's tab stop; Tailwind coverage report
+  - 618 · refactor(ui-v2): folder Tabs compose Button and Glyph for the scroll buttons (CCC-2)

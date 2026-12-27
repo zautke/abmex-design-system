@@ -3,8 +3,11 @@
   "name": "Tabs",
   "package": "@abmex/ui-v2",
   "entry": "@abmex/ui-v2/Tabs",
-  "kind": "atom",
-  "composes": [],
+  "kind": "compound",
+  "composes": [
+    "Button",
+    "Glyph"
+  ],
   "engine": {
     "library": "react-aria-components@1.23.0",
     "export": "Tabs",

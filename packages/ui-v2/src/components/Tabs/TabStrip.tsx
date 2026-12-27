@@ -3,6 +3,8 @@ import { useContext, useEffect, useRef, type ReactNode, type RefObject } from 'r
 import { TabListStateContext } from 'react-aria-components/Tabs';
 import { cn } from '../../contract/contract';
 import { useOverflowEdges } from '../../hooks/useOverflowEdges';
+import { Button } from '../Button/Button';
+import { Glyph } from '../Glyph/Glyph';
 
 /** A vertical wheel scrolls an overflowing strip sideways; at its ends, and for sideways gestures, the page keeps the event. */
 function useWheelToHorizontal(ref: RefObject<HTMLElement | null>) {
@@ -59,29 +61,30 @@ export function TabStrip({ classes, children }: { classes: TabStripClasses | und
   }, [node, selectedKey, overflows]);
 
   // Pointer shortcuts only: the arrow keys already reach every tab and scroll to it, and the tab list stays
-  // one tab stop. So the buttons are out of the tab order and hidden from assistive technology.
+  // one tab stop. So the buttons are out of the tab order, leave the focus on the tab when pressed, and are
+  // hidden from assistive technology (on the span: React Aria's Button passes no aria-hidden).
   const button = (edge: 'start' | 'end') => overflows && (
-    <button
-      type="button"
-      tabIndex={-1}
-      aria-hidden
-      data-slot="tabs-scroll-button"
-      data-edge={edge}
-      disabled={!edges[edge]}
-      // Keeps focus on the tab: a focused element must not be aria-hidden.
-      onMouseDown={(e) => e.preventDefault()}
-      onClick={() => {
-        const el = node.current;
-        if (!el) return;
-        const forward = getComputedStyle(el).direction === 'rtl' ? -1 : 1;
-        el.scrollBy({ left: (edge === 'end' ? 0.75 : -0.75) * forward * el.clientWidth });
-      }}
-      className={cn('abmex-Tabs-ScrollButton', classes?.scrollButton)}
-    >
-      <svg viewBox="0 0 24 24" width="1rem" height="1rem" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
-        <path d={edge === 'start' ? 'm15 18-6-6 6-6' : 'm9 18 6-6-6-6'} />
-      </svg>
-    </button>
+    <span aria-hidden>
+      <Button
+        data-slot="tabs-scroll-button"
+        data-edge={edge}
+        variant="ghost"
+        size="sm"
+        unstyled={!classes}
+        excludeFromTabOrder
+        preventFocusOnPress
+        isDisabled={!edges[edge]}
+        onPress={() => {
+          const el = node.current;
+          if (!el) return;
+          const forward = getComputedStyle(el).direction === 'rtl' ? -1 : 1;
+          el.scrollBy({ left: (edge === 'end' ? 0.75 : -0.75) * forward * el.clientWidth });
+        }}
+        className={cn('abmex-Tabs-ScrollButton', classes?.scrollButton)}
+      >
+        <Glyph unstyled={!classes} className={classes && 'rtl:-scale-x-100'}><path d={edge === 'start' ? 'm15 18-6-6 6-6' : 'm9 18 6-6-6-6'} /></Glyph>
+      </Button>
+    </span>
   );
 
   return (

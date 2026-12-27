@@ -1,5 +1,5 @@
-// Tabs: an atom with dot parts on RAC Tabs (it renders no other system
-// component, so it is an atom by CCC-1, however many RAC parts it has). RAC's root owns selection, keyboard roving,
+// Tabs: a compound with dot parts on RAC Tabs; the folder look composes Button and Glyph for its scroll
+// buttons (TabStrip), and everything else is RAC's. RAC's root owns selection, keyboard roving,
 // ids and the tab/panel ARIA pairing, and hands them to TabList, Tab and
 // TabPanel through its contexts and collection. The parts wrap those RAC
 // components directly (they are pattern-only, so they are dot parts, CCC-6):
@@ -51,10 +51,8 @@ export const tabsVariants = tv({
         strip: 'flex items-end pt-1.5',
         // isolate: the selected tab's stacking stays inside the strip.
         scroller: 'mask-fade isolate min-w-0 flex-1 overflow-x-auto overflow-y-hidden [scrollbar-width:none] motion-safe:scroll-smooth',
-        scrollButton: [
-          'grid shrink-0 place-items-center text-fg-sage transition-colors duration-fast hover:text-fg disabled:opacity-disabled',
-          'forced-colors:text-[ButtonText] forced-colors:disabled:text-[GrayText]',
-        ],
+        // Over the ghost Button's look: a mark on the strip, with no ground of its own.
+        scrollButton: 'p-0 text-fg-sage hover:bg-transparent hover:text-fg pressed:bg-transparent',
         // As wide as its tabs; the padding holds the end tabs' feet, which the scroller would clip.
         list: 'w-max items-end px-(--tab-flare)',
         tab: [
