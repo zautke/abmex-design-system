@@ -369,3 +369,8 @@ Release 0.0.42 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
 `ToggleButtonGroup` in `@abmex/ui-v2` takes `variant="joined"`: one frame, one hairline between options, and a bar under the selected option, so the selection is not shown by colour alone. `ToggleButton` takes `iconOnly`, a square button for an icon named by `aria-label`. New glyphs: `WrapGlyph`, `ColumnsGlyph`, `CopyGlyph`, `CheckGlyph`, `ExpandGlyph`, `CollapseGlyph`. Defaults keep today's look. Requirements: `docs/requirements/OutputSelector.md` G1 to G5 and `Icon.md` G1 (pull request #78).
   - 613 · docs(changelog): open task feat/ui-v2-joined-toggle-group
   - 614 · feat(ui-v2): joined ToggleButtonGroup, icon-only ToggleButton, six glyphs (checks not run yet)
+
+## Task: feat/ui-v2-code-block-controls — `CodeBlock` takes the blog's look, icon controls, JSON formatting and a height cap
+
+`CodeBlock` in `@abmex/ui-v2` gains the look of the blog's code block: `variant="floating"` has no header, and its icon buttons lie over the code at the top right. New controls, each an icon with a name, a tooltip and a pressed or expanded state: word wrap (`wrapControl`), line numbers (`lineNumbersControl`) and expand (`maxHeight`). `format` indents JSON by changing white space only, so long integers, duplicate keys and escapes stay exactly as given. Also `fileName`, `highlightLimit`, `slotProps.actions` for the consumer's own controls, and `iconOnly` on `CopyButton`. Defaults keep today's look and behaviour. The code's size follows the monospace token (`text-mono`, 12px, unchanged). Requirement: `docs/requirements/CodeBlock.md` (pull request #78).
+  - 615 · docs(changelog): open task feat/ui-v2-code-block-controls
