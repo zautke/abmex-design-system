@@ -210,6 +210,20 @@ describe('mergeClients', () => {
     expect(out).toMatchObject({ requestedMode: 'hybrid', mode: 'fulltext', degraded, sources: { export: { degraded } } });
   });
   it('negative: fails when every source fails', async () => {
+    // total and hasMore pass through; a source that does not say leaves them out.
+    const some = client({ hits: [hit('a', 1)], total: 50, hasMore: true });
+    const all = client({ hits: [hit('b', 1)], total: 1, hasMore: false });
+    const silent = client({ hits: [hit('c', 1)] });
+    const ask = (clients: Parameters<typeof mergeClients>[0]) => mergeClients(clients).search({ query: 'q', mode: 'hybrid' });
+    expect(await ask({ some, all })).toMatchObject({ total: 51, hasMore: true });
+    expect(await ask({ all })).toMatchObject({ total: 1, hasMore: false });
+    expect((await ask({ some, silent })).hasMore).toBe(true);
+    expect(await ask({ all, silent })).not.toHaveProperty('hasMore');
+    expect(await ask({ some, silent })).not.toHaveProperty('total');
+    // Two sources that together exceed the limit, neither of which filled it: nothing is left.
+    const two = client({ hits: [hit('a', 1), hit('b', 1)] });
+    expect((await mergeClients({ x: two, y: two }).search({ query: 'q', mode: 'hybrid', limit: 3 })).hasMore).toBe(false);
+    expect((await mergeClients({ x: two, y: two }).search({ query: 'q', mode: 'hybrid', limit: 2 })).hasMore).toBe(true);
     await expect(mergeClients({ a: failing, b: failing }).search({ query: 'q', mode: 'hybrid' })).rejects.toThrow('HTTP 500');
   });
 });

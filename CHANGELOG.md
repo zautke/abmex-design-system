@@ -374,6 +374,17 @@ Release 0.0.43 (patch, merge into `development`): `@abmex/themes` and `@abmex/ui
   - 614 · chore(release): 0.0.43
   - 615 · chore(release): storybook receipt for 0.0.43
 
+## Task: feat/search-refinements — CEVSearch: nine defects, groups, Show more, filters, links
+
+Owner, 2026-12-27: research what leading search interfaces have that `CEVSearch` lacks, then fix and extend it. Requirement: `docs/requirements/CEVSearch.md`.
+
+Release 0.0.44 (patch, merge into `development`): `@abmex/themes` and `@abmex/ui-v2` in lockstep; `@abmex/search` 0.0.3; `@abmex/ai` unchanged. ui-v2 `CEVSearch` gains `maxLimit` (Show more), `groupBy`, `toolbar`, `activeFilters` with `onRemoveFilter` and `onClearFilters`, `getHref`, and a second argument of `onAction` with the rank, query and mode; `renderHit` also gets `grouped`. An empty answer now offers the other modes. `onQueryChange` now also fires once at mount when the field starts with text. An option is named by its title and described by its snippet: a custom `renderHit` should use `<Text slot="label">` and `<Text slot="description">`. The `summary` label is called with `hasMore` as well as `limit`. search: `mergeClients` passes on `total` and `hasMore`.
+  - 619 · feat(ui-v2): the match shows in a clamped snippet; release 0.0.44, search 0.0.3
+  - 620 · chore(release): 0.0.44
+  - 621 · fix(ui-v2): CEVSearch keeps focus, hits and paging right in the edge cases of the review (#94)
+  - 622 · test(ui-v2): a CEVSearch story for hits that are links (#94)
+  - 623 · chore(release): storybook receipt for 0.0.44
+
 ## Task: feat/typography-tokens — content text is 14px, and the token catalogue agrees with the CSS
 
 Owner order 2026-12-27: `text-sm` (0.875rem, 14px) is the primary text size and `text-body` is the same size under its own name; monospace text is 12px (done in 0.0.42). **This changes an existing look on purpose:** `text-body` goes from 0.9375rem to 0.875rem. New: `text-content`, the semantic name of `text-sm`. The type scale in `@abmex/themes/phosphor/tokens.json` is now written by the generator, so it lists the sizes and weights the CSS has. In `@abmex/ui-v2`, a size class of the type scale no longer removes the text colour beside it.
@@ -382,3 +393,6 @@ Owner order 2026-12-27: `text-sm` (0.875rem, 14px) is the primary text size and 
   - 615 · Merge remote-tracking branch 'origin/development' into feat/typography-tokens
   - 616 · docs(verification): Tailwind coverage report
   - 621 · Merge origin/development into feat/typography-tokens
+  - 617 · docs(requirements): CEVSearch; useCEVSearch and mergeClients carry it
+  - 618 · feat(ui-v2): CEVSearch groups, shows more, filters, links and recovers from an empty answer
+  - 630 · Merge origin/development into feat/typography-tokens
