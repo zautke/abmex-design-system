@@ -372,9 +372,10 @@ Release 0.0.42 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
 
 ## Task: feat/ui-v2-code-block-controls — `CodeBlock` takes the blog's look, icon controls, JSON formatting and a height cap
 
-`CodeBlock` in `@abmex/ui-v2` gains the look of the blog's code block: `variant="floating"` has no header, and its icon buttons lie over the code at the top right. New controls, each an icon with a name, a tooltip and a pressed or expanded state: word wrap (`wrapControl`), line numbers (`lineNumbersControl`) and expand (`maxHeight`). `format` indents JSON by changing white space only, so long integers, duplicate keys and escapes stay exactly as given. Also `fileName`, `highlightLimit`, `slotProps.actions` for the consumer's own controls, and `iconOnly` on `CopyButton`. Defaults keep today's look and behaviour. The code's size follows the monospace token (`text-mono`, 12px, unchanged). Requirement: `docs/requirements/CodeBlock.md` (pull request #78).
+`CodeBlock` in `@abmex/ui-v2` gains the look of the blog's code block: `variant="floating"` has no header, and its icon buttons lie over the code at the top right. New controls, each an icon with a name, a tooltip and a pressed or expanded state: word wrap (`wrapControl`), line numbers (`lineNumbersControl`) and expand (`maxHeight`). `format` indents JSON by changing white space only, so long integers, duplicate keys and escapes stay exactly as given. Also `fileName`, `highlightLimit`, `slotProps.actions` for the consumer's own controls, `iconOnly` on `CopyButton`, and `HashGlyph`. Defaults keep today's look and behaviour. The code's size follows the monospace token (`text-mono`, 12px, unchanged). Requirement: `docs/requirements/CodeBlock.md` (pull request #78).
   - 615 · docs(changelog): open task feat/ui-v2-code-block-controls
   - 616 · feat(ui-v2): CodeBlock floating look, icon controls, JSON formatting, height cap; icon-only CopyButton (checks not run yet)
   - 617 · test(ui-v2): formatJson comparison reads escapes
   - 615 · fix(ui-v2): icon-only ToggleButton is square; the parity test knows the new glyphs
   - 619 · Merge branch 'feat/ui-v2-joined-toggle-group' into feat/ui-v2-code-block-controls; fix the unstyled controls and the measuring leftover
+  - 620 · docs(verification): Tailwind coverage report
