@@ -55,7 +55,8 @@ export function httpSearchClient<F = Record<string, unknown>, M = unknown>(optio
  * One client over several, each settled on its own: a source that fails leaves the others' hits
  * and is recorded in `sources[name].error`. Hits keep each source's order, sources in the order
  * given, and each hit is tagged with its `source` and its id is prefixed `<source>:` so ids stay unique
- * (keep what navigation needs in `meta`). Fails only when every source fails.
+ * (keep what navigation needs in `meta`). `hasMore` is true when any source has more; a source that does
+ * not say is taken to have more when it filled the request. `total` is left out unless every answer has one. Fails only when every source fails.
  */
 export function mergeClients<F = Record<string, unknown>, M = unknown>(clients: Record<string, SearchClient<F, M>>): SearchClient<F, M> {
   const names = Object.keys(clients);
@@ -80,7 +81,14 @@ export function mergeClients<F = Record<string, unknown>, M = unknown>(clients: 
       });
       if (!first) throw settled[0]?.status === 'rejected' && settled[0].reason instanceof Error ? settled[0].reason : new Error('search failed');
       const degraded = names.map((name) => sources[name]?.degraded).find(Boolean);
-      return { hits, requestedMode: request.mode, mode: first.mode, tookMs, sources, ...(degraded ? { degraded } : {}) };
+      const answers = settled.flatMap((result) => (result.status === 'fulfilled' ? [result.value] : []));
+      const more = answers.map((answer) => answer.hasMore ?? (request.limit === undefined ? undefined : answer.hits.length >= request.limit));
+      const hasMore = more.includes(true) || (more.includes(undefined) ? undefined : false);
+      const total = answers.every((answer) => answer.total !== undefined) ? answers.reduce((sum, answer) => sum + answer.total!, 0) : undefined;
+      return {
+        hits, requestedMode: request.mode, mode: first.mode, tookMs, sources,
+        ...(degraded ? { degraded } : {}), ...(hasMore === undefined ? {} : { hasMore }), ...(total === undefined ? {} : { total }),
+      };
     },
   };
 }
