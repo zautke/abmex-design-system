@@ -384,3 +384,4 @@ Release 0.0.43 (patch, merge into `development`): `@abmex/themes` and `@abmex/ui
   - 617 · test(ui-v2): the SSR check knows a tab panel's tab stop; Tailwind coverage report
   - 618 · refactor(ui-v2): folder Tabs compose Button and Glyph for the scroll buttons (CCC-2)
   - 623 · Merge origin/development into feat/ui-v2-tabs-folder
+  - 624 · docs(verification): Tailwind coverage report
