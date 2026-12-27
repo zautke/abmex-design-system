@@ -51,7 +51,7 @@ export const SplitContainerWidths = meta.story({
     <div style={{ display: 'grid', gap: 'calc(var(--spacing) * 4)' }}>
       {[44.9375, 45, 45.0625, 20, 30, 48, 80].map((rem) => (
         <div key={rem} data-rem={rem} style={{ width: `${rem}rem` }}>
-          <LayoutContainer {...args}><Pane name="Text" /><Pane name="Source" /></LayoutContainer>
+          <LayoutContainer {...args}><Pane name={`Text at ${rem}rem`} /><Pane name={`Source at ${rem}rem`} /></LayoutContainer>
         </div>
       ))}
     </div>
