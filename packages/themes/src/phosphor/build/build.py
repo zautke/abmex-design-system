@@ -442,6 +442,63 @@ rac = HEADER.format(title='React Aria layer (Tailwind v4)') + '''
 ''' + '\n'.join(f'  --animation-duration-{n}: var(--{t});' for n, t in DURATIONS) + '''
 ''' + '\n'.join(f'  --ease-{n}: var(--{t});' for n, t in EASES if n in V1_EASES) + '''
 }
+
+/* mask-fade: fades a horizontal scroller's content out at the edges where it is
+ * clipped. `useOverflowEdges()` writes data-overflow-start/-end on the scroller;
+ * an edge that is "false" has no fade. --mask-fade-size sets the length. Ported
+ * from @abmex/ui, whose compiled CSS keeps its own copy; here it follows the
+ * writing direction. The sizes are registered so that they can transition. */
+@property --mask-fade-start-size { syntax: '<length-percentage>'; inherits: true; initial-value: 0px; }
+@property --mask-fade-end-size { syntax: '<length-percentage>'; inherits: true; initial-value: 0px; }
+@utility mask-fade {
+  --mask-fade-start-size: var(--mask-fade-size, 2rem);
+  --mask-fade-end-size: var(--mask-fade-size, 2rem);
+  --mask-fade-direction: to right;
+  mask-image: linear-gradient(
+    var(--mask-fade-direction),
+    transparent 0,
+    black var(--mask-fade-start-size),
+    black calc(100% - var(--mask-fade-end-size)),
+    transparent 100%
+  );
+  transition-property: --mask-fade-start-size, --mask-fade-end-size;
+  transition-duration: var(--duration-mask-fade);
+  transition-timing-function: var(--ease);
+  &:dir(rtl) { --mask-fade-direction: to left; }
+  &[data-overflow-start='false'] { --mask-fade-start-size: 0px; }
+  &[data-overflow-end='false'] { --mask-fade-end-size: 0px; }
+}
+
+/* tab-folder: the selected tab of a folder tab bar. Paper that runs into the pane
+ * below: an indicator along its top edge, and two feet (concave quarter circles,
+ * --tab-flare wide) that flare out beside it, so the parent must not clip it. */
+@utility tab-folder {
+  background-color: var(--paper);
+  box-shadow: inset 0 0.125rem 0 0 var(--primary);
+  &::before, &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    width: var(--tab-flare);
+    height: var(--tab-flare);
+    pointer-events: none;
+  }
+  &::before {
+    left: calc(-1 * var(--tab-flare));
+    background: radial-gradient(circle at 0 0, transparent calc(var(--tab-flare) - 0.03125rem), var(--paper) var(--tab-flare));
+  }
+  &::after {
+    right: calc(-1 * var(--tab-flare));
+    background: radial-gradient(circle at 100% 0, transparent calc(var(--tab-flare) - 0.03125rem), var(--paper) var(--tab-flare));
+  }
+  /* High contrast drops backgrounds and shadows: use the system's selection pair (the text is the component's: forced-colors:text-[HighlightText]). */
+  @media (forced-colors: active) {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    outline-color: HighlightText;
+    &::before, &::after { display: none; }
+  }
+}
 '''
 emit(f'{OUT}/react-aria.tailwind.css', rac)
 

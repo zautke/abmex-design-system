@@ -3,8 +3,11 @@
   "name": "Tabs",
   "package": "@abmex/ui-v2",
   "entry": "@abmex/ui-v2/Tabs",
-  "kind": "atom",
-  "composes": [],
+  "kind": "compound",
+  "composes": [
+    "Button",
+    "Glyph"
+  ],
   "engine": {
     "library": "react-aria-components@1.23.0",
     "export": "Tabs",
@@ -15,14 +18,22 @@
     "tabs-list",
     "tabs-tab",
     "tabs-panels",
-    "tabs-panel"
+    "tabs-panel",
+    "tabs-strip",
+    "tabs-scroller",
+    "tabs-scroll-button",
+    "tabs-label"
   ],
   "partMap": {
     "Root": "tabs",
     "List": "tabs-list",
     "Tab": "tabs-tab",
     "Panels": "tabs-panels",
-    "Panel": "tabs-panel"
+    "Panel": "tabs-panel",
+    "Strip": "tabs-strip",
+    "Scroller": "tabs-scroller",
+    "ScrollButton": "tabs-scroll-button",
+    "Label": "tabs-label"
   },
   "focusable": "Tab",
   "options": [
@@ -32,6 +43,20 @@
       "default": "false",
       "part": "Root",
       "note": "ABMEX-owned; drops token classes only"
+    },
+    {
+      "prop": "variant",
+      "values": "'plain' | 'folder'",
+      "default": "'plain'",
+      "part": "Root",
+      "note": "ABMEX-owned; folder adds the scrolling strip (parts Strip, Scroller, ScrollButton, Label, rendered by the component); horizontal only"
+    },
+    {
+      "prop": "density",
+      "values": "'compact' | 'comfortable'",
+      "default": "'compact'",
+      "part": "Root",
+      "note": "ABMEX-owned; tab height, never text size"
     },
     {
       "prop": "selectedKey / defaultSelectedKey / onSelectionChange",
@@ -67,6 +92,13 @@
       "default": "false",
       "part": "Tab",
       "note": "RAC prop"
+    },
+    {
+      "prop": "shouldForceMount",
+      "values": "boolean",
+      "default": "false",
+      "part": "Panel",
+      "note": "RAC prop; the folder look hides the kept panel while it is inert"
     }
   ],
   "states": {
@@ -93,7 +125,17 @@
     "--border",
     "--radius",
     "--duration-fast",
-    "--opacity-disabled"
+    "--opacity-disabled",
+    "--fg-sage",
+    "--fg-strong",
+    "--folder",
+    "--folder-edge",
+    "--paper",
+    "--primary",
+    "--tab-flare",
+    "--shadow-surface",
+    "--layer-sticky",
+    "--duration-mask-fade"
   ],
   "stories": [
     "ABMEX/UI-v2/Tabs"

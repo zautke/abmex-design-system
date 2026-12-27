@@ -95,6 +95,7 @@ Release 0.0.22 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 359 · merge: development 0.0.21 into docs/post-publish-records-0.0.19-0.0.20
   - 360 · chore(release): 0.0.22
   - 404 · chore(release): 0.0.23
+
 ## Task: feat/ui-v2-form-section — FormSection in @abmex/ui-v2; Braisenly form controls mapped to ui-v2 (retargets PR #32)
 
 Owner decision 2026-12-20: the Braisenly form controls land in `@abmex/ui-v2`, not in frozen v1 `@abmex/ui`, so the governance baseline does not grow. ui-v2 already covers eight of the nine donor controls; this task adds the missing one, `FormSection`, and records the donor-to-ui-v2 mapping in `INTAKE.md`.
@@ -372,8 +373,6 @@ Release 0.0.43 (patch, merge into `development`): `@abmex/themes` and `@abmex/ui
   - 613 · chore(ui)!: @abmex/ui is frozen and enforced: private, no version, no publish, no change
   - 614 · chore(release): 0.0.43
   - 615 · chore(release): storybook receipt for 0.0.43
-  - 617 · docs(requirements): CEVSearch; useCEVSearch and mergeClients carry it
-  - 618 · feat(ui-v2): CEVSearch groups, shows more, filters, links and recovers from an empty answer
 
 ## Task: feat/search-refinements — CEVSearch: nine defects, groups, Show more, filters, links
 
@@ -385,3 +384,20 @@ Release 0.0.44 (patch, merge into `development`): `@abmex/themes` and `@abmex/ui
   - 621 · fix(ui-v2): CEVSearch keeps focus, hits and paging right in the edge cases of the review (#94)
   - 622 · test(ui-v2): a CEVSearch story for hits that are links (#94)
   - 623 · chore(release): storybook receipt for 0.0.44
+
+## Task: feat/ui-v2-tabs-folder — `Tabs` gains the folder look, an overflow scroller, `density`, and hidden kept panels
+
+`Tabs` in `@abmex/ui-v2` takes the folder tab bar that until now existed only in the frozen `@abmex/ui`: `variant="folder"` draws paper tabs on a folder strip, the strip scrolls inside itself when the tabs do not fit, and a panel kept mounted with `shouldForceMount` is hidden while inactive. `variant` defaults to `plain`, today's look, so existing uses do not change. Requirement: `docs/requirements/Tabs.md`, G1 to G5 (pull request #78).
+  - 580 · docs(changelog): open task feat/ui-v2-tabs-folder
+  - 581 · feat(ui-v2): Tabs folder look, overflow strip, density (checks not run yet)
+  - 609 · Merge remote-tracking branch 'origin/development' into feat/ui-v2-tabs-folder
+  - 616 · Merge remote-tracking branch 'origin/development' into feat/ui-v2-tabs-folder
+  - 617 · test(ui-v2): the SSR check knows a tab panel's tab stop; Tailwind coverage report
+  - 618 · refactor(ui-v2): folder Tabs compose Button and Glyph for the scroll buttons (CCC-2)
+  - 623 · Merge origin/development into feat/ui-v2-tabs-folder
+  - 624 · docs(verification): Tailwind coverage report
+  - 625 · fix(ui-v2): folder Tabs draw the focus ring inside the tab
+  - 626 · fix(ui-v2): the selected folder tab uses the system's highlight text in high contrast
+  - 617 · docs(requirements): CEVSearch; useCEVSearch and mergeClients carry it
+  - 618 · feat(ui-v2): CEVSearch groups, shows more, filters, links and recovers from an empty answer
+  - 635 · Merge origin/development into feat/ui-v2-tabs-folder
