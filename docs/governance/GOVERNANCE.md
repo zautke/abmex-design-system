@@ -9,6 +9,7 @@ These rules cover the `abmex-design-system` repository and every organization ap
 | Repository | Status from now on |
 |---|---|
 | `abmex-design-system` | The design system. All new shared components, tokens and themes land here. |
+| **`packages/ui` (`@abmex/ui`) in this repository** | **FROZEN (owner, 2026-12-08; enforced since 2026-12-27).** No code, stories, version, publish or new consumer. It is private, outside the version lockstep, and `check-governance.mjs` fails on any change to it. What is needed from it is ported to `@abmex/ui-v2` on the component contract. |
 | `donor-design-system` (`@braisenly/ui`), `donor-braisenly-design`, `donor-braisenly-ui` | Donor design systems. Frozen. Their items of value are brought into the system, then the repositories are deleted (owner, 2026-12-03; plan in [INTAKE.md](INTAKE.md#execution-plan)). A fix needed by a live consumer is allowed until that consumer has migrated. |
 | Merlyn, mdeditor, blogg | Contributing apps. They stay. Their shared items move into the system; app-local components are allowed only for things specific to that app (see "Rules for consuming apps"). |
 
@@ -52,7 +53,7 @@ Put this in the pull request description or a knowledge-base note linked from it
 
 Owner ruling, 2026-12-21: updating the Storybook is a mandatory step that every release depends on. A package version is not released until the served Storybook shows the same sources.
 
-1. **Stories land with the change.** A pull request that adds or changes a component, part, variant, state, hook, token or theme carries its new or updated stories. "Stories later" is not an option, for frozen `@abmex/ui` either.
+1. **Stories land with the change.** A pull request that adds or changes a component, part, variant, state, hook, token or theme carries its new or updated stories. "Stories later" is not an option. Frozen `@abmex/ui` takes no stories, because it takes no change.
 2. **Delegate it.** When the implementation is complete, the implementing agent hands the step to the `storybook-curator` agent (`~/.agents/agents/storybook-curator.md`) with the worktree path, the branch and the list of changed items. An agent that cannot spawn it follows the skills `storybook-story-authoring` and `storybook-release-gate` itself.
 3. **Deploy and verify before the merge.** After the release commit has merged `development` in, `pnpm release:storybook` builds the Storybook, deploys it to the address in `apps/storybook/.env`, checks what the live site serves and writes the receipt `apps/storybook/storybook-release.json`. The receipt is committed on the task branch.
 4. **The gate.** `pnpm check:storybook-release` fails when the receipt does not match the sources. It runs on every ready pull request, on every push to `development` and before every publish. The receipt is never edited by hand, and there is no exemption for a small change: if the sources a Storybook build reads are unchanged, the receipt is still valid and nothing needs redoing.
