@@ -220,6 +220,10 @@ describe('mergeClients', () => {
     expect((await ask({ some, silent })).hasMore).toBe(true);
     expect(await ask({ all, silent })).not.toHaveProperty('hasMore');
     expect(await ask({ some, silent })).not.toHaveProperty('total');
+    // Two sources that together exceed the limit, neither of which filled it: nothing is left.
+    const two = client({ hits: [hit('a', 1), hit('b', 1)] });
+    expect((await mergeClients({ x: two, y: two }).search({ query: 'q', mode: 'hybrid', limit: 3 })).hasMore).toBe(false);
+    expect((await mergeClients({ x: two, y: two }).search({ query: 'q', mode: 'hybrid', limit: 2 })).hasMore).toBe(true);
     await expect(mergeClients({ a: failing, b: failing }).search({ query: 'q', mode: 'hybrid' })).rejects.toThrow('HTTP 500');
   });
 });

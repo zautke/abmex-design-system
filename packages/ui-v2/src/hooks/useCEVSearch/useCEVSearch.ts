@@ -102,8 +102,10 @@ export interface UseCEVSearchResult<H extends CEVSearchHit = CEVSearchHit> {
   /** The debounced, trimmed input: what was last sent. */
   query: string;
   state: CEVSearchState;
-  /** The response for the current query, or the previous query's while the next one loads (`isStale`). Never set in `idle`; set in `error` only when loading more failed, with the hits already there. */
+  /** The response for the current query, or the previous query's while the next one loads (`isStale`). Never set in `idle`; set in `error` only when hits for the same query were already there. */
   data: CEVSearchResponse<H> | undefined;
+  /** The query `data` answers; differs from `query` while `isStale`. */
+  dataQuery: string;
   /** True while `data` belongs to an earlier query, mode or filter. */
   isStale: boolean;
   /** The backend has more hits for this query and `maxLimit` allows them. A backend that does not say is taken to have more when it filled the request. */
@@ -124,6 +126,7 @@ interface Settled<H extends CEVSearchHit> {
   key: string;
   /** The query, mode, page size and filters it answers, whatever number of hits was asked for. */
   base: string;
+  query: string;
   requested: number;
   response?: CEVSearchResponse<H>;
   error?: unknown;
@@ -139,6 +142,8 @@ export function useCEVSearch<F = Record<string, unknown>, H extends CEVSearchHit
   const [settled, setSettled] = useState<Settled<H> | null>(null);
   const [composing, setComposing] = useState(false);
   const [more, setMore] = useState({ base: '', pages: 1 });
+  // A disabled field may have left the page in mid-composition, without a compositionend.
+  if (composing && !enabled) setComposing(false);
 
   const emitQuery = useEffectEvent((value: string) => options.onQueryChange?.(value));
   const emitSettled = useEffectEvent((result: { request: CEVSearchRequest<F>; response?: CEVSearchResponse<H>; error?: unknown }) => options.onSettled?.(result));
@@ -164,7 +169,8 @@ export function useCEVSearch<F = Record<string, unknown>, H extends CEVSearchHit
   const active = enabled && client !== undefined && query !== '';
   const base = active ? JSON.stringify([query, mode, limit, filtersKey]) : '';
   const ceiling = Math.max(limit, options.maxLimit ?? limit);
-  // Pages belong to one query: another base starts at one page again.
+  // Pages belong to one query: another base, or none, starts at one page, also on the way back.
+  if (more.base !== base) setMore({ base, pages: 1 });
   const requested = Math.min(limit * (more.base === base ? more.pages : 1), ceiling);
   const key = active ? JSON.stringify([base, requested, attempt]) : '';
 
@@ -183,13 +189,13 @@ export function useCEVSearch<F = Record<string, unknown>, H extends CEVSearchHit
     target.search(request, { signal: controller.signal }).then(
       (response) => {
         if (controller.signal.aborted) return;
-        setSettled({ key, base, requested, response });
+        setSettled({ key, base, query, requested, response });
         emitSettled({ request, response });
       },
       (error: unknown) => {
         if (controller.signal.aborted) return;
-        // Hits already shown for this query survive a failure to load more of them.
-        setSettled((last) => (last?.base === base && last.requested < requested && last.response ? { key, base, requested: last.requested, response: last.response, error } : { key, base, requested, error }));
+        // Hits already shown for this query survive a failure to load more of them, or to ask again.
+        setSettled((last) => (last?.base === base && last.requested <= requested && last.response ? { key, base, query, requested: last.requested, response: last.response, error } : { key, base, query, requested, error }));
         emitSettled({ request, error });
       },
     );
@@ -220,6 +226,7 @@ export function useCEVSearch<F = Record<string, unknown>, H extends CEVSearchHit
     query,
     state,
     data,
+    dataQuery: data === undefined ? query : settled!.query,
     isStale,
     canLoadMore: state === 'done' && data !== undefined && requested < ceiling && (data.hasMore ?? data.hits.length >= requested),
     isLoadingMore,

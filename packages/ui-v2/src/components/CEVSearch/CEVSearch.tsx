@@ -10,7 +10,7 @@
 //
 // From claude-export-viewer's SearchModal and chatgpt-index's SearchBox; the
 // `CEV` prefix names the donor (owner ruling 2026-12-21).
-import { useMemo, useRef, useState, type ReactNode, type Ref } from 'react';
+import { useCallback, useMemo, useRef, useState, type ReactNode, type Ref } from 'react';
 import { tv } from 'tailwind-variants';
 import { cn, useDefaults, type StyleContract } from '../../contract/contract';
 import { useCEVSearch, type CEVSearchClient, type CEVSearchHit, type CEVSearchMode, type CEVSearchResponse, type CEVSearchState, type UseCEVSearchOptions } from '../../hooks/useCEVSearch';
@@ -225,7 +225,7 @@ export interface CEVSearchProps<F = Record<string, unknown>, H extends CEVSearch
   activeFilters?: CEVSearchFilterTag[];
   /** A tag was removed. Without it the tags cannot be removed. */
   onRemoveFilter?: (id: string) => void;
-  /** Clears every filter; also offered when an answer is empty. */
+  /** Clears every filter; offered when an answer is empty. Pass it only while a filter is in effect. */
   onClearFilters?: () => void;
   /** Enter with no hit highlighted: the trimmed field value. */
   onSubmit?: (query: string) => void;
@@ -274,6 +274,8 @@ const EXCERPT = 280;
 const VISIBLE = 60;
 const LEAD = 30;
 
+const isLowSurrogate = (text: string, at: number) => /[\uDC00-\uDFFF]/.test(text.charAt(at));
+
 function excerpt(text: string): string {
   const match = text.indexOf(OPEN);
   let start = match > VISIBLE ? match - LEAD : 0;
@@ -282,7 +284,10 @@ function excerpt(text: string): string {
     const word = text.indexOf(' ', start);
     if (word >= 0 && word < match) start = word + 1;
   }
+  // Not between the two halves of a surrogate pair (an emoji).
+  if (isLowSurrogate(text, start)) start -= 1;
   let end = start + EXCERPT;
+  if (isLowSurrogate(text, end)) end += 1;
   // Never cut inside a match or a delimiter.
   const open = text.lastIndexOf(OPEN, end - 1);
   const close = text.lastIndexOf(CLOSE, end - 1);
@@ -336,6 +341,10 @@ export function CEVSearch<F = Record<string, unknown>, H extends CEVSearchHit = 
     inputRef.current?.focus();
     act();
   };
+  // Show more goes away after the last page or a failure: same rule, when it held the focus.
+  const moreRef = useCallback((button: HTMLButtonElement | null) => () => {
+    if (button && button === document.activeElement) inputRef.current?.focus();
+  }, []);
   const pickMode = (id: string) => {
     setOwnMode(id);
     onModeChange?.(id);
@@ -422,7 +431,10 @@ export function CEVSearch<F = Record<string, unknown>, H extends CEVSearchHit = 
             unstyled={unstyled}
             aria-label={labels.filters}
             className={slot('filters', 'Filters')}
-            {...(onRemoveFilter ? { onRemove: (keys: Set<string | number>) => keys.forEach((key) => onRemoveFilter(String(key))) } : {})}
+            {...(onRemoveFilter ? { onRemove: (keys: Set<string | number>) => {
+                    if (activeFilters.every((filter) => keys.has(filter.id))) inputRef.current?.focus();
+                    keys.forEach((key) => onRemoveFilter(String(key)));
+                  } } : {})}
           >
             <TagGroup.List items={activeFilters} dependencies={[onRemoveFilter !== undefined]}>
               {(filter: CEVSearchFilterTag) => (
@@ -504,7 +516,7 @@ export function CEVSearch<F = Record<string, unknown>, H extends CEVSearchHit = 
           dependencies={[density, renderHit, formatScore, getHref, groups !== null]}
           onAction={(key) => {
             const index = hits.findIndex((entry) => entry.id === key);
-            if (index >= 0) onAction?.(hits[index]!, { position: index + 1, query: search.query, mode: data!.mode });
+            if (index >= 0) onAction?.(hits[index]!, { position: index + 1, query: search.dataQuery, mode: data!.mode });
           }}
           // No empty state unless a query answered with nothing: an empty placeholder option has no name.
           // A failed source is not "no matches": its notice above says what happened.
@@ -519,7 +531,7 @@ export function CEVSearch<F = Record<string, unknown>, H extends CEVSearchHit = 
                   <span className={unstyled ? undefined : 'min-w-0 truncate'}>{entry.title}</span>
                   <span className={slot('groupCount', 'GroupCount')}>{labels.groupCount(entry.hits.length)}</span>
                 </Header>
-                <Collection items={entry.hits}>{(hit) => option(hit, entry.title)}</Collection>
+                <Collection items={entry.hits} dependencies={[entry.title, density, renderHit, formatScore, getHref]}>{(hit) => option(hit, entry.title)}</Collection>
               </ListBox.Section>
             ) : (
               option(entry)
@@ -529,7 +541,7 @@ export function CEVSearch<F = Record<string, unknown>, H extends CEVSearchHit = 
 
         {state === 'done' && hits.length === 0 && failedSources.length === 0 && (otherModes.length > 0 || onClearFilters) ? (
           <div {...part('empty-actions')} className={slot('emptyActions', 'EmptyActions')}>
-            {onClearFilters && activeFilters?.length ? <Button unstyled={unstyled} variant="outline" size="sm" onPress={fromField(onClearFilters)}>{labels.clearFilters}</Button> : null}
+            {onClearFilters ? <Button unstyled={unstyled} variant="outline" size="sm" onPress={fromField(onClearFilters)}>{labels.clearFilters}</Button> : null}
             {otherModes.map((option) => (
               <Button key={option.id} unstyled={unstyled} variant="outline" size="sm" onPress={fromField(() => pickMode(option.id))}>{labels.tryMode(option)}</Button>
             ))}
@@ -537,7 +549,7 @@ export function CEVSearch<F = Record<string, unknown>, H extends CEVSearchHit = 
         ) : null}
 
         {search.canLoadMore || search.isLoadingMore ? (
-          <Button {...part('more')} unstyled={unstyled} variant="outline" size="sm" className={slot('more', 'More')} isPending={search.isLoadingMore} onPress={search.loadMore}>{labels.showMore}</Button>
+          <Button ref={moreRef} {...part('more')} unstyled={unstyled} variant="outline" size="sm" className={slot('more', 'More')} isPending={search.isLoadingMore} onPress={search.loadMore}>{labels.showMore}</Button>
         ) : null}
       </SearchComboBox>
     </div>

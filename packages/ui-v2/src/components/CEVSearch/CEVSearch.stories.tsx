@@ -240,7 +240,7 @@ function FiltersDemo(props: CEVSearchProps) {
       toolbar={ROLES.map((entry) => <Button key={entry.id} size="sm" variant="ghost" onPress={() => setRole(entry.id)}>{entry.label}</Button>)}
       activeFilters={ROLES.filter((entry) => entry.id === role)}
       onRemoveFilter={() => setRole(undefined)}
-      onClearFilters={() => setRole(undefined)}
+      {...(role ? { onClearFilters: () => setRole(undefined) } : {})}
     />
   );
 }

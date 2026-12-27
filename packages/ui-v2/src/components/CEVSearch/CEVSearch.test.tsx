@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -351,5 +352,63 @@ describe('CEVSearch (compound over SearchComboBox; the client is injected)', () 
     await user.type(screen.getByRole('searchbox'), 'b');
     expect(screen.getByRole('listbox').dataset.stale).toBe('true');
     expect(options()).toHaveLength(3);
+  });
+
+  it('a stale hit is reported with the query it answered, not the one being typed', async () => {
+    const user = userEvent.setup();
+    const onAction = vi.fn();
+    let count = 0;
+    const client = { search: (request: Parameters<typeof respond>[0]) => (count++ === 0 ? Promise.resolve(respond(request)) : new Promise<never>(() => undefined)) };
+    render(<CEVSearch client={client} debounce={0} defaultInputValue="a" onAction={onAction} />);
+    await waitFor(() => expect(options()).toHaveLength(3));
+    await user.type(screen.getByRole('searchbox'), 'b');
+    await waitFor(() => expect(count).toBe(2));
+    await user.click(options()[0]!);
+    expect(onAction).toHaveBeenCalledWith(HITS[0], { position: 1, query: 'a', mode: 'hybrid' });
+  });
+
+  it('the caret returns to the field when Show more or the last filter tag goes away', async () => {
+    const user = userEvent.setup();
+    const many = (n: number) => Array.from({ length: n }, (_, i) => ({ ...HITS[0]!, id: `h${i}` }));
+    render(<CEVSearch client={fakeClient((request) => ({ hits: many(request.limit!), hasMore: true }))} debounce={0} limit={2} maxLimit={4} defaultInputValue="a" />);
+    (await screen.findByRole('button', { name: 'Show more' })).focus();
+    await user.keyboard('{Enter}');
+    await waitFor(() => expect(screen.queryByRole('button', { name: 'Show more' })).toBeNull());
+    expect(document.activeElement).toBe(screen.getByRole('searchbox'));
+    cleanup();
+    const Demo = () => {
+      const [tags, setTags] = useState([{ id: 'x', label: 'X' }]);
+      return <CEVSearch client={fakeClient()} activeFilters={tags} onRemoveFilter={() => setTags([])} />;
+    };
+    render(<Demo />);
+    await user.click(screen.getByRole('button', { name: /^Remove filter X/ }));
+    expect(screen.queryByText('X')).toBeNull();
+    expect(document.activeElement).toBe(screen.getByRole('searchbox'));
+  });
+
+  it('retrying a failed source keeps the hits when the whole request fails', async () => {
+    const user = userEvent.setup();
+    let count = 0;
+    const client = fakeClient(() => (count++ === 0 ? { sources: { export: { error: 'HTTP 500' }, chat: {} } } : new Error('down')));
+    render(<CEVSearch client={client} debounce={0} defaultInputValue="a" />);
+    await user.click(await screen.findByRole('button', { name: 'Retry' }));
+    await screen.findByText('down');
+    expect(options()).toHaveLength(3);
+  });
+
+  it('a heading that changes to the hit title updates the cards under it', async () => {
+    const client = fakeClient(() => ({ hits: [HITS[0]!] }));
+    const at = (title: string) => <CEVSearch client={client} debounce={0} defaultInputValue="a" groupBy={() => ({ id: 'g', title })} />;
+    const { rerender } = render(at('Loading'));
+    await waitFor(() => expect(document.querySelector('[data-slot="search-result-card-title"]')).toBeTruthy());
+    rerender(at(HITS[0]!.title));
+    expect(document.querySelector('[data-slot="search-result-card-title"]')).toBeNull();
+  });
+
+  it('negative: a cut never splits an emoji', async () => {
+    const texts = [`<mark>x</mark>${'y'.repeat(265)}😀${'z'.repeat(50)}`, `${'y'.repeat(69)}😀${'y'.repeat(29)}<mark>x</mark>${'z'.repeat(300)}`];
+    render(<CEVSearch client={fakeClient(() => ({ hits: texts.map((marked, i) => ({ ...HITS[0]!, id: `e${i}`, snippet: { text: '', marked } })) }))} debounce={0} defaultInputValue="a" />);
+    await waitFor(() => expect(options()).toHaveLength(2));
+    for (const card of document.querySelectorAll('[data-slot="search-result-card-snippet"]')) expect(card.textContent).not.toMatch(/\p{Surrogate}/u);
   });
 });

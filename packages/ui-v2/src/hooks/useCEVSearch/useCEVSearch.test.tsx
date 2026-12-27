@@ -214,4 +214,26 @@ describe('useCEVSearch', () => {
     await waitFor(() => expect(calls).toHaveLength(5));
     expect(calls.map((call) => call.request.limit)).toEqual([2, 4, 4, 4, 2]);
   });
+
+  it('pages are forgotten when the query changes or the field is cleared, also on the way back', async () => {
+    const { client, calls } = deferredClient();
+    const { result } = setup({ client, defaultInputValue: 'a', limit: 2, maxLimit: 10 });
+    await act(async () => calls[0]!.resolve({ ...response(calls[0]!.request, ['1', '2']), hasMore: true }));
+    act(() => result.current.loadMore());
+    act(() => result.current.setInputValue(''));
+    await waitFor(() => expect(result.current.query).toBe(''));
+    act(() => result.current.setInputValue('a'));
+    await waitFor(() => expect(calls).toHaveLength(3));
+    expect(calls.map((call) => call.request.limit)).toEqual([2, 4, 2]);
+  });
+
+  it('negative: a field disabled in mid-composition searches again once enabled', async () => {
+    const { client, calls } = deferredClient();
+    const { result, rerender } = setup({ client });
+    act(() => result.current.compositionProps.onCompositionStart());
+    rerender({ enabled: false });
+    rerender({ enabled: true });
+    act(() => result.current.setInputValue('abc'));
+    await waitFor(() => expect(calls).toHaveLength(1));
+  });
 });
