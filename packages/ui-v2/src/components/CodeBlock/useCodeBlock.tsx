@@ -36,18 +36,21 @@ export const codeBlockVariants = tv({
       floating: {
         // isolate: the bar's stacking stays inside the block.
         root: 'isolate rounded-lg',
-        header: 'pe-32',
+        // As high as the bar, which lies over it.
+        header: 'min-h-11 pe-36',
         controls: 'absolute end-2 top-1.5 z-layer-sticky rounded-base bg-surface p-0.5 shadow-surface',
       },
     },
+    // Whether a header (the file name) is there for the floating bar to lie on.
+    named: { true: {}, false: {} },
   },
   compoundVariants: [
     // The whole bar shows and hides, not the copy button alone; where nothing can hover, it stays.
     { variant: 'floating', copyVisibility: 'hover', class: { copy: 'opacity-100', controls: 'opacity-0 transition-opacity duration-fast group-hover:opacity-100 group-focus-within:opacity-100 pointer-coarse:opacity-100' } },
     // A bar that is always there must not lie on the first line.
-    { variant: 'floating', copyVisibility: 'always', class: { body: 'pt-12' } },
+    { variant: 'floating', copyVisibility: 'always', named: false, class: { body: 'pt-12' } },
   ],
-  defaultVariants: { copyVisibility: 'hover', variant: 'header' },
+  defaultVariants: { copyVisibility: 'hover', variant: 'header', named: false },
 });
 
 export type CodeBlockOwnProps = StyleContract;
@@ -225,7 +228,7 @@ export function useCodeBlock(input: CodeBlockProps, defaultHighlighter?: Compone
   const name = language || 'text';
   const code = useMemo(() => (format && name === 'json' ? formatJson(value) : value), [format, name, value]);
   const Highlighter = code.length > highlightLimit ? undefined : highlighter;
-  const styles = codeBlockVariants({ copyVisibility, variant });
+  const styles = codeBlockVariants({ copyVisibility, variant, named: Boolean(fileName) });
   const floating = variant === 'floating';
   const cut = taller && !expanded;
   const part = (slot: string, identity: string, defaults: string) => ({ 'data-slot': slot, className: cn(identity, !unstyled && defaults) });
