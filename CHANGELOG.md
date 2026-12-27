@@ -371,3 +371,4 @@ Owner, 2026-12-27: agents kept adding to the frozen package. `packages/ui` is no
 Release 0.0.43 (patch, merge into `development`): `@abmex/themes` and `@abmex/ui-v2` in lockstep, no code change; `@abmex/ai` and `@abmex/search` unchanged. First release without `@abmex/ui`.
   - 613 · chore(ui)!: @abmex/ui is frozen and enforced: private, no version, no publish, no change
   - 614 · chore(release): 0.0.43
+  - 615 · chore(release): storybook receipt for 0.0.43
