@@ -141,7 +141,7 @@ describe('CodeBlock (compound on CopyButton, Prism highlighting)', () => {
 });
 
 describe('formatJson: white space is the only thing that changes', () => {
-  const bare = (text: string) => (text.match(/"[^"\\\\]*(?:\\\\.[^"\\\\]*)*"|\S/g) ?? []).join('');
+  const bare = (text: string) => (text.match(/"[^"\\]*(?:\\.[^"\\]*)*"|\S/g) ?? []).join('');
   it.each([
     ['a 20-digit integer', '{"id":12345678901234567890}', '{\n  "id": 12345678901234567890\n}'],
     ['duplicate keys', '{"a":1,"a":2}', '{\n  "a": 1,\n  "a": 2\n}'],
