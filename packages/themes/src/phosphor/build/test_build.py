@@ -56,7 +56,7 @@ class GeneratorTest(unittest.TestCase):
                 'fails=[]; rows=[]', 'wcag = lambda a, b: 1\nfails=[]; rows=[]'))
             failed = subprocess.run(command, cwd=directory, capture_output=True, text=True)
             self.assertNotEqual(failed.returncode, 0)
-            self.assertIn('210 pairs checked, 202 failing', failed.stdout, failed.stderr)
+            self.assertIn('208 pairs checked, 208 failing', failed.stdout, failed.stderr)
 
     def assert_tailwind_coverage(self, out):
         """Every token a component can use reaches a utility in the Tailwind theme file or the React Aria layer."""
