@@ -163,14 +163,14 @@ export function kebab(name: string): string {
   return name.replace(/(?<!^)([A-Z])/g, '-$1').toLowerCase();
 }
 
-export interface PartOptions<P> {
+export interface PartOptions<P, S extends StyleContract = StyleContract> {
   /**
    * RAC `slot` preset, so the RAC root's slotted context reaches the part (CCC-7). It is the part's
    * default: a `slot` the consumer passes replaces it, as on the RAC component (`null` opts out of the context).
    */
   slot?: string;
-  /** The compound recipe's class string for this part. */
-  defaults?: string;
+  /** The compound recipe's class string for this part, or a function of the root's shared props when a variant changes it. */
+  defaults?: string | ((scope: S) => string);
   preset?: Partial<P>;
   /** The part wraps a RAC component directly (it takes no `unstyled` prop; the root's applies). */
   rac?: boolean;
@@ -188,12 +188,12 @@ export interface PartOptions<P> {
  * composed component's own class, and may be preset to a RAC `slot` so the RAC
  * root's slotted context reaches it (CCC-7).
  */
-export function partOf<P extends { className?: unknown; unstyled?: boolean }>(
-  usePart: (part: string) => StyleContract,
+export function partOf<P extends { className?: unknown; unstyled?: boolean }, S extends StyleContract = StyleContract>(
+  usePart: (part: string) => S,
   component: string,
   part: string,
   Component: ComponentType<P>,
-  options: PartOptions<P> = {},
+  options: PartOptions<P, S> = {},
 ): (props: P) => ReactElement {
   const Inner = Component as unknown as ComponentType<Record<string, unknown>>;
   const dataSlot = `${kebab(component)}-${kebab(part)}`;
@@ -201,7 +201,8 @@ export function partOf<P extends { className?: unknown; unstyled?: boolean }>(
   function Part(props: P) {
     const scope = usePart(part);
     const unstyled = props.unstyled ?? scope.unstyled;
-    const className = partClassName(props.className as ClassNameOrFunction<unknown> | undefined, unstyled, identity, options.defaults ?? '');
+    const defaults = typeof options.defaults === 'function' ? options.defaults(scope) : options.defaults ?? '';
+    const className = partClassName(props.className as ClassNameOrFunction<unknown> | undefined, unstyled, identity, defaults);
     const own: Record<string, unknown> = options.rac ? {} : { unstyled };
     if (options.element) {
       const consumer = (props as { render?: (dom: object, state: unknown) => ReactElement }).render;

@@ -328,3 +328,4 @@ Release 0.0.39 (patch, merge into `development`): `@abmex/ai` 0.0.5 (readable wa
 
 `Tabs` in `@abmex/ui-v2` takes the folder tab bar that until now existed only in the frozen `@abmex/ui`: `variant="folder"` draws paper tabs on a folder strip, the strip scrolls inside itself when the tabs do not fit, and a panel kept mounted with `shouldForceMount` is hidden while inactive. `variant` defaults to `plain`, today's look, so existing uses do not change. Requirement: `docs/requirements/Tabs.md`, G1 to G5 (pull request #78).
   - 580 · docs(changelog): open task feat/ui-v2-tabs-folder
+  - 581 · feat(ui-v2): Tabs folder look, overflow strip, density (checks not run yet)
