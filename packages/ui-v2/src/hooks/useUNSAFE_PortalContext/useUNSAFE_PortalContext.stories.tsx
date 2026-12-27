@@ -15,7 +15,7 @@ function Reader() {
   return (
     <div className="flex items-center gap-2">
       <Button variant="outline" size="sm" onPress={resolve}>Resolve</Button>
-      <Text as="output" tone="muted" className="font-mono text-sm">{found}</Text>
+      <Text as="output" tone="muted" className="font-mono text-xs">{found}</Text>
     </div>
   );
 }

@@ -37,7 +37,7 @@ function UseModalOverlayDemo({ onOpenChange, ...props }: UseModalOverlayDemoProp
   return (
     <div className="flex items-center gap-3">
       <Button {...triggerProps} ref={triggerRef}>Open modal</Button>
-      <Text as="output" tone="muted" className="font-mono text-sm">{state.isOpen ? 'open' : 'closed'}</Text>
+      <Text as="output" tone="muted" className="font-mono text-xs">{state.isOpen ? 'open' : 'closed'}</Text>
       {state.isOpen && <ModalBox {...props} state={state} />}
     </div>
   );

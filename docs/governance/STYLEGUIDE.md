@@ -102,6 +102,8 @@ export const CodeBlock = Object.assign(Root, { Header, Title, Actions, Content }
 
 A component names the role (`font-sans`, `font-serif`, `font-mono`), never the family. `@abmex/themes` ships all three.
 
+**Mono text is 0.75rem** (12px; owner ruling 2026-12-26). `font-mono`, `code`, `kbd`, `samp` and `pre` get it from the theme when no size is set, so a component adds a size only for the smaller step (`text-2xs`, 11px, in dense rows). Victor Mono has tall small letters: at 12px it stands level with 15px body text. Code in a heading is 0.8em of the heading.
+
 **Never pure white** (owner ruling 2026-12-24, org-wide; kb `protocols/design-system/protocol-never-pure-white`). No theme, component or story uses `#fff`, `#ffffff`, `white` or a translucent version of it, for a ground, text, icon, border or shadow. Use a white with a slight offset, such as `#fefefe` or `#f9f9f7`. The theme generator fails a family that holds pure white; `cev`, which predates the rule, is the one recorded exception.
 
 Visual rules that belong to one family (for Phosphor: one high-chroma signal colour, hairlines instead of shadows, no pill buttons) live in that family's design document, [`packages/ui/DESIGN.md`](../../packages/ui/DESIGN.md), and are enforced by the family's tokens, not by component code. A component must look right in every family, so it never assumes a family.

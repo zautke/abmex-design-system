@@ -172,13 +172,13 @@
   --text-label--line-height: 1rem;
   --text-label--font-weight: 500;
   --text-label--letter-spacing: 0.01em;
-  --text-mono: 0.8125rem;
+  --text-mono: 0.75rem;
   --text-mono--line-height: 1.25rem;
   --text-mono--font-weight: 400;
-  --text-mono-sm: 0.75rem;
+  --text-mono-sm: 0.6875rem;
   --text-mono-sm--line-height: 1.125rem;
   --text-mono-sm--font-weight: 400;
-  --text-mono-emphasis: 0.8125rem;
+  --text-mono-emphasis: 0.75rem;
   --text-mono-emphasis--line-height: 1.25rem;
   --text-mono-emphasis--font-weight: 400;
 }
@@ -265,7 +265,11 @@
     letter-spacing: var(--display-tracking);
     color: var(--fg-strong);
   }
+  /* Mono is 0.75rem unless a text-* utility says otherwise: Victor Mono's x-height is 0.618em against
+   * Rethink Sans's 0.496em, so 0.75rem mono stands as tall as 0.9375rem body text. In a heading it follows the heading. */
   :where(code, kbd, samp, pre) { font-family: var(--font-mono); }
+  :where(code, kbd, samp, pre, .font-mono) { font-size: 0.75rem; }
+  :where(h1, h2, h3, h4) :where(code, kbd, samp) { font-size: 0.8em; }
   :where(em, i) { color: var(--emphasis-soft-fg); }
   :where(a:not([class])) { color: var(--link); text-underline-offset: 0.2em; }
   ::selection { background-color: var(--selection); color: var(--fg-strong); }

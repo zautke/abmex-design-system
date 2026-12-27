@@ -16,7 +16,7 @@ const STRINGS = {
 
 function Selected({ count }: { count: number }) {
   const formatter = useLocalizedStringFormatter(STRINGS, '@abmex/ui-v2-story');
-  return <Text as="output" className="font-mono text-sm">{formatter.format('selected', { count })}</Text>;
+  return <Text as="output" className="font-mono text-xs">{formatter.format('selected', { count })}</Text>;
 }
 
 interface UseLocalizedStringFormatterDemoProps {

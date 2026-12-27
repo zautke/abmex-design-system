@@ -20,9 +20,10 @@ THEMES = [{'id': 'dark', 'name': 'Dark (CEV)'}, {'id': 'light', 'name': 'Light (
 
 def lch(h): return hex_to_oklch(h)
 
+# overlay sits between surface and surface-2, so a hovered menu row (surface-2) shows on it.
 DARK_HEX = {
   'bg': '#0a0a0a', 'bg-sunken': '#0a0a0a', 'surface': '#1a1a1a', 'surface-2': '#2a2a2a',
-  'surface-3': '#333333', 'overlay': '#2a2a2a', 'field': '#1a1a1a',
+  'surface-3': '#333333', 'overlay': '#1f1f1f', 'field': '#1a1a1a',
   'border': '#404040', 'border-strong': '#a0a0a0',
   'fg': '#ededed', 'fg-strong': '#ffffff', 'fg-sage': '#ededed', 'fg-muted': '#a0a0a0', 'fg-disabled': '#666666',
   'folder': '#1a1a1a', 'paper': '#2a2a2a', 'folder-edge': '#404040', 'page': '#0a0a0a',
@@ -97,7 +98,7 @@ ROOT_BLOCK = '''/* Non-color tokens (cev overrides; everything else comes from p
 # remaining derived color gets cev-<role>-<mode>. Same hex → same name everywhere,
 # so build.py's one-hex-one-name gates hold by construction.
 ANCHOR_NAMES = {
-  '#0a0a0a': 'cev-onyx', '#1a1a1a': 'cev-ink', '#2a2a2a': 'cev-graphite', '#333333': 'cev-charcoal',
+  '#0a0a0a': 'cev-onyx', '#1a1a1a': 'cev-ink', '#1f1f1f': 'cev-coal', '#2a2a2a': 'cev-graphite', '#333333': 'cev-charcoal',
   '#404040': 'cev-iron', '#a0a0a0': 'cev-pewter', '#ededed': 'cev-mist', '#ffffff': 'cev-white',
   '#666666': 'cev-ash', '#ff6b35': 'cev-ember', '#f44336': 'cev-scarlet', '#66bb6a': 'cev-clover',
   '#ffa726': 'cev-amber', '#29b6f6': 'cev-cyan', '#718096': 'cev-slate',
