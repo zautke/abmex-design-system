@@ -352,3 +352,8 @@ Release 0.0.41 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 598 · chore(release): storybook receipt for 0.0.41
   - 599 · fix(ui-v2): Sidebar trigger and rail follow the id given to Sidebar.Content
   - 600 · chore(release): storybook receipt for 0.0.41
+
+## Task: feat/typography-tokens — content text is 14px, monospace text is 12px
+
+Owner order 2026-12-27: `text-sm` (0.875rem, 14px) is the primary text size, `text-body` is the same size under its own name, and monospace text is 0.75rem (12px). **This changes existing looks on purpose:** `text-body` goes from 0.9375rem to 0.875rem; `text-mono` and `text-mono-emphasis` go from 0.8125rem to 0.75rem. New: `text-content`, the semantic name of `text-sm`. The type scale in `@abmex/themes/phosphor/tokens.json` is now written by the generator, so it lists the sizes and weights the CSS has.
+  - 607 · docs(changelog): open task feat/typography-tokens
