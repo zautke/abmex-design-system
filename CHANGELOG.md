@@ -384,3 +384,4 @@ Release 0.0.44 (patch, merge into `development`): `@abmex/themes` and `@abmex/ui
   - 620 · chore(release): 0.0.44
   - 621 · fix(ui-v2): CEVSearch keeps focus, hits and paging right in the edge cases of the review (#94)
   - 622 · test(ui-v2): a CEVSearch story for hits that are links (#94)
+  - 623 · chore(release): storybook receipt for 0.0.44
