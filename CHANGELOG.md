@@ -95,6 +95,7 @@ Release 0.0.22 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 359 · merge: development 0.0.21 into docs/post-publish-records-0.0.19-0.0.20
   - 360 · chore(release): 0.0.22
   - 404 · chore(release): 0.0.23
+
 ## Task: feat/ui-v2-form-section — FormSection in @abmex/ui-v2; Braisenly form controls mapped to ui-v2 (retargets PR #32)
 
 Owner decision 2026-12-20: the Braisenly form controls land in `@abmex/ui-v2`, not in frozen v1 `@abmex/ui`, so the governance baseline does not grow. ui-v2 already covers eight of the nine donor controls; this task adds the missing one, `FormSection`, and records the donor-to-ui-v2 mapping in `INTAKE.md`.
@@ -372,3 +373,11 @@ Release 0.0.43 (patch, merge into `development`): `@abmex/themes` and `@abmex/ui
   - 613 · chore(ui)!: @abmex/ui is frozen and enforced: private, no version, no publish, no change
   - 614 · chore(release): 0.0.43
   - 615 · chore(release): storybook receipt for 0.0.43
+
+## Task: feat/windowed-message-list — `useWindowedRows`, and a `MessageList` that stays fast at any length
+
+New hook `useWindowedRows` in `@abmex/ui-v2`: it mounts only the rows near the viewport of a scrolling list whose rows have any height, keeps the reader's place when rows above change or are added, and stays at the end while the last row grows. `MessageList` in `@abmex/ai` uses it with `windowed`, and gains `estimateRowSize`, `live`, `resumeLabel` and `MessageList.Skeleton`. Without `windowed` it works as before. Requirement: `docs/requirements/MessageList.md` (pull request #78). New surface (class 2), approved by the owner on 2026-12-26 with the plan that names it.
+  - 613 · docs(changelog): open task feat/windowed-message-list
+  - 614 · feat(ui-v2,ai): useWindowedRows; windowed MessageList with live, resumeLabel and a skeleton (checks not run yet)
+  - 615 · fix(ai,ui-v2): types and tests of the windowed list
+  - 620 · Merge origin/development into feat/windowed-message-list

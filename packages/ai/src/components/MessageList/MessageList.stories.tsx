@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import preview from '@abmex/storybook/preview';
-import { fn } from 'storybook/test';
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import { Button } from '@abmex/ui-v2/Button';
 import { ChatBubble } from '../ChatBubble';
 import { ModelBadgeRow } from '../ModelBadgeRow';
@@ -37,6 +37,10 @@ const meta = preview.meta({
     lastFromUser: { control: 'boolean' },
     showResumeButton: { control: 'boolean' },
     label: { control: 'text' },
+    windowed: { control: 'boolean' },
+    live: { control: 'inline-radio', options: ['polite', 'off'] },
+    resumeLabel: { control: 'text' },
+    estimateRowSize: { control: 'number' },
     scrollKey: { control: false },
     children: { control: false },
     onScrollStateChange: { control: false },
@@ -112,3 +116,70 @@ export const Growing = meta.story({
 });
 
 export const Empty = meta.story({ args: { children: null, scrollKey: 0 } });
+
+const words = 'the release plan names steps owners and dates for every part of the work and says who decides'.split(' ');
+const textOf = (i: number) => Array.from({ length: 4 + ((i * 13) % 60) }, (_, w) => words[(i + w * 7) % words.length]).join(' ');
+
+/**
+ * Ten thousand messages. Only those near the viewport are mounted, the list follows a growing reply without a
+ * `scrollKey`, and a reader who has scrolled up keeps their place.
+ */
+export const Windowed = meta.story({
+  args: { windowed: true, estimateRowSize: 90, lastFromUser: false },
+  parameters: { docs: { source: { code: `<MessageList windowed estimateRowSize={90}>
+  {messages.map((message) => (
+    <ChatBubble key={message.id} role={message.role}>{message.text}</ChatBubble>
+  ))}
+</MessageList>` } } },
+  render: function Render(args) {
+    const [count, setCount] = useState(10_000);
+    const [reply, setReply] = useState(1);
+    return (
+      <>
+        <MessageList {...args} scrollKey={count}>
+          {Array.from({ length: count }, (_, i) => (
+            <ChatBubble key={i} role={i % 2 ? 'assistant' : 'user'}>{i === count - 1 ? `${textOf(i)} ${words.slice(0, reply % words.length).join(' ').repeat(1 + Math.floor(reply / 5))}` : textOf(i)}</ChatBubble>
+          ))}
+          <ChatBubble key="pending" role="assistant"><MessageList.Skeleton /></ChatBubble>
+        </MessageList>
+        <div className="flex gap-2 p-2">
+          <Button variant="outline" size="sm" onPress={() => setCount((c) => c + 1)}>Add message</Button>
+          <Button variant="outline" size="sm" onPress={() => setReply((r) => r + 5)}>Grow reply</Button>
+        </div>
+      </>
+    );
+  },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    const log = canvas.getByRole('log');
+    const fromEnd = () => log.scrollHeight - log.clientHeight - log.scrollTop;
+    await expect(log.children.length).toBeLessThan(60);
+    await expect(log).toHaveAttribute('aria-live', 'off');
+    await expect(fromEnd()).toBeLessThan(1);
+    const start = performance.now();
+    await userEvent.click(canvas.getByRole('button', { name: 'Grow reply' }));
+    console.info(`MessageList windowed, 10,000 children: a reply grew in ${(performance.now() - start).toFixed(1)} ms, click included`);
+    await expect(fromEnd()).toBeLessThan(1);
+    log.scrollTop -= 400;
+    const resume = await canvas.findByRole('button', { name: '↓ Resume' });
+    await waitFor(() => expect(args.onScrollStateChange).toHaveBeenLastCalledWith({ atBottom: false, frozen: true }));
+    const place = log.scrollTop;
+    await userEvent.click(canvas.getByRole('button', { name: 'Add message' }));
+    await expect(log.scrollTop).toBe(place);
+    await userEvent.click(resume);
+    await waitFor(() => expect(fromEnd()).toBeLessThan(1));
+    await expect(canvas.queryByRole('button', { name: '↓ Resume' })).toBeNull();
+  },
+});
+
+/** `MessageList.Skeleton` inside a bubble stands in for text that is not ready. */
+export const SkeletonRow = meta.story({
+  args: {
+    children: (
+      <>
+        <ChatBubble role="user">Who owns the docs?</ChatBubble>
+        <ChatBubble role="assistant"><MessageList.Skeleton /></ChatBubble>
+      </>
+    ),
+  },
+});

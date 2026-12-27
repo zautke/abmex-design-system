@@ -66,4 +66,41 @@ describe('MessageList', () => {
     expect(node!.getAttribute('data-slot')).toBe('message-list');
     expect(screen.getByRole('log', { name: 'Thread' })).toBeTruthy();
   });
+
+  it('live and resumeLabel replace the defaults', () => {
+    render(<MessageList live="off" resumeLabel="Latest">{items}</MessageList>);
+    const log = screen.getByRole('log');
+    expect(log.getAttribute('aria-live')).toBe('off');
+    scrollLog(log, { top: 0 });
+    expect(screen.getByRole('button', { name: 'Latest' })).toBeTruthy();
+  });
+
+  // Placing needs layout: the Windowed story tests it in a browser.
+  it('windowed mounts the end of a long list, keeps every row an li of the log, and is silent unless asked', () => {
+    const { rerender } = render(
+      <MessageList windowed>
+        {null}
+        <li key="first">First</li>
+        {Array.from({ length: 5000 }, (_, i) => <li key={i}>{`Message ${i}`}</li>)}
+        <li>Last</li>
+      </MessageList>,
+    );
+    const log = screen.getByRole('log');
+    expect(log.getAttribute('aria-live')).toBe('off');
+    expect(log.children.length).toBeLessThan(60);
+    expect([...log.children].every((child) => child.tagName === 'LI')).toBe(true);
+    expect(log.lastElementChild!.textContent).toBe('Last');
+    expect(log.firstElementChild!.getAttribute('aria-hidden')).toBe('true');
+    rerender(<MessageList windowed live="polite"><li key="a">Only</li></MessageList>);
+    expect(log.getAttribute('aria-live')).toBe('polite');
+    expect([...log.children].map((child) => child.textContent)).toEqual(['Only']);
+  });
+
+  it('the skeleton is hidden from assistive technology', () => {
+    const { container } = render(<MessageList.Skeleton lines={2} className="mine" />);
+    const skeleton = container.firstElementChild!;
+    expect(skeleton.getAttribute('aria-hidden')).toBe('true');
+    expect(skeleton.children).toHaveLength(2);
+    expect(skeleton.classList).toContain('mine');
+  });
 });

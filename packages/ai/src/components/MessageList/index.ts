@@ -1,2 +1,2 @@
 export { MessageList } from './MessageList';
-export type { MessageListProps, MessageListScrollState } from './MessageList';
+export type { MessageListProps, MessageListScrollState, MessageListSkeletonProps } from './MessageList';
