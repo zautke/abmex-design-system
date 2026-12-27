@@ -22,7 +22,7 @@ function UsePressDemo({ onPress, ...options }: UsePressDemoProps) {
       >
         Press me
       </div>
-      <Text as="output" tone="muted" className="font-mono text-sm">
+      <Text as="output" tone="muted" className="font-mono text-xs">
         {isPressed ? 'pressed' : 'not pressed'}, {count} {count === 1 ? 'press' : 'presses'}
       </Text>
     </div>

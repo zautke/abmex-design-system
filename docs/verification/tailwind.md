@@ -389,7 +389,7 @@ Storybook ids are the component's docs entry (Storybook MCP `docs-list`).
 
 ## (c) Tokens → Tailwind utility
 
-513 items: 262 covered, 251 declined, 0 missing
+514 items: 262 covered, 252 declined, 0 missing
 
 | item | primary source | ABMEX implementation | Storybook | status |
 |---|---|---|---|---|
@@ -574,6 +574,7 @@ Storybook ids are the component's docs entry (Storybook MCP `docs-list`).
 | `--cev-danger-soft-dark` (cev.tokens.css) | packages/themes/src/cev/cev.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
 | `--cev-graphite` (cev.tokens.css) | packages/themes/src/cev/cev.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
 | `--cev-emphasis-soft-dark` (cev.tokens.css) | packages/themes/src/cev/cev.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--cev-coal` (cev.tokens.css) | packages/themes/src/cev/cev.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
 | `--cev-ink` (cev.tokens.css) | packages/themes/src/cev/cev.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
 | `--cev-onyx` (cev.tokens.css) | packages/themes/src/cev/cev.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
 | `--cev-soot` (cev.tokens.css) | packages/themes/src/cev/cev.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |

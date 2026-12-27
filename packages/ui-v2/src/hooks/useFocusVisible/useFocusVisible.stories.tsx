@@ -10,7 +10,7 @@ function UseFocusVisibleDemo(props: UseFocusVisibleDemoProps) {
   return (
     <div className="flex flex-col items-start gap-2">
       <Text tone="muted" size="sm">Click anywhere on the page, then press Tab.</Text>
-      <Text as="output" className="font-mono text-sm" data-focus-visible={isFocusVisible || undefined}>
+      <Text as="output" className="font-mono text-xs" data-focus-visible={isFocusVisible || undefined}>
         isFocusVisible: {String(isFocusVisible)}
       </Text>
     </div>

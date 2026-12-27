@@ -52,7 +52,7 @@ export function SecretField(input: SecretFieldProps) {
         <TextField.Input
           type={revealed ? 'text' : 'password'}
           {...(placeholder ? { placeholder } : {})}
-          className={cn(!unstyled && 'pr-9 font-mono')}
+          className={cn(!unstyled && 'pr-9 font-mono text-xs')}
         />
         <Button
           unstyled={unstyled}

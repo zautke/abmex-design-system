@@ -29,7 +29,7 @@ function UseObjectRefDemo({ placeholder = 'Type, then select' }: UseObjectRefDem
   return (
     <div className="flex flex-col items-start gap-2">
       <Field placeholder={placeholder} onSelect={report} ref={(el) => { parentElement.current = el; }} />
-      <Text as="output" tone="muted" className="font-mono text-sm">{seen}</Text>
+      <Text as="output" tone="muted" className="font-mono text-xs">{seen}</Text>
     </div>
   );
 }

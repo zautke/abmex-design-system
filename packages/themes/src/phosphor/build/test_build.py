@@ -35,6 +35,8 @@ class GeneratorTest(unittest.TestCase):
             self.assertEqual(passed.returncode, 0, passed.stdout + passed.stderr)
             self.assertIn('208 pairs checked, 0 failing', passed.stdout)
             css = (build.parent / 'phosphor.tokens.css').read_text()
+            # mono size: element selectors, or Tailwind's preflight (code, kbd, samp, pre at 1em) wins and code is 16px
+            self.assertIn('  code, kbd, samp, pre, :where(.font-mono) { font-size: 0.75rem; }', (build.parent / 'phosphor.tailwind.css').read_text())
             # committed outputs are the generator's outputs: a generator edit that moves them shows in review
             for name in ('phosphor.tokens.css', 'phosphor.tailwind.css', 'react-aria.tailwind.css', 'tokens.json'):
                 self.assertEqual((build.parent / name).read_text(), (SRC / 'phosphor' / name).read_text(), name)
@@ -69,7 +71,7 @@ class GeneratorTest(unittest.TestCase):
         tw = (out / 'phosphor.tailwind.css').read_text()
         styles = {s['name']: s for g in json.loads((out / 'tokens.json').read_text())['type']['groups'] for s in g['styles']}
         self.assertEqual({n: styles[n]['fontSize'] for n in ('content', 'body', 'mono', 'mono-sm', 'mono-emphasis')},
-                         {'content': '0.875rem', 'body': '0.875rem', 'mono': '0.75rem', 'mono-sm': '0.75rem', 'mono-emphasis': '0.75rem'})
+                         {'content': '0.875rem', 'body': '0.875rem', 'mono': '0.75rem', 'mono-sm': '0.6875rem', 'mono-emphasis': '0.75rem'})
         self.assertIn('--text-content: var(--text-sm);', tw)
         for name, style in styles.items():
             if name == 'content':

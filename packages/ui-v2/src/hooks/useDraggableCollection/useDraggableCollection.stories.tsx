@@ -114,7 +114,7 @@ export function ReorderableList({ selectionMode = 'multiple', isDisabled = false
       <ul {...mergeProps(listBoxProps, collectionProps)} ref={ref} className="flex w-56 flex-col gap-1 rounded-base border border-border p-1">
         {keys.map((key, i) => <Option key={key} rowKey={key} isLast={i === keys.length - 1} state={state} dragState={dragState} dropState={dropState} />)}
       </ul>
-      <Text as="output" tone="muted" className="font-mono text-sm">{last}</Text>
+      <Text as="output" tone="muted" className="font-mono text-xs">{last}</Text>
     </div>
   );
 }

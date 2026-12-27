@@ -65,7 +65,8 @@ Org rule (owner, 2026-12-26 and 2026-12-27; kb `protocols/design-system/protocol
 |---|---|---|
 | Content: control and form labels, fields, list rows, tabs, messages | `text-sm`, or its semantic name `text-content` | 0.875rem (14px), line 1.25rem |
 | Content that is prose | `text-body` | 0.875rem (14px), line 1.375rem |
-| Monospace: code, terminal output, ids, numbers in data | `font-mono` with `text-mono`, or `text-mono-sm` for a tighter line | 0.75rem (12px) |
+| Monospace: code, terminal output, ids, numbers in data | `font-mono`, `code`, `kbd`, `samp`, `pre` with no size, or `text-mono` | 0.75rem (12px) |
+| Monospace in dense rows | `text-mono-sm` | 0.6875rem (11px) |
 | Headings, and what is meant to stand out | `text-title`, `text-display-*`, or a stock step above `text-sm` | 1rem and up |
 | Secondary metadata: a badge, a caption, a count | `text-label`, `text-xs`, `text-2xs` | 0.75rem to 0.6875rem |
 

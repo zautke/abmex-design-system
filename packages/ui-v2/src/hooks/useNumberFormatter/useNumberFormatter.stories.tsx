@@ -12,7 +12,7 @@ interface UseNumberFormatterDemoProps extends Pick<Intl.NumberFormatOptions, 'st
 
 function FormattedNumber({ value, ...options }: Intl.NumberFormatOptions & { value: number }) {
   const formatter = useNumberFormatter(options);
-  return <Text as="output" className="font-mono text-sm">{formatter.format(value)}</Text>;
+  return <Text as="output" className="font-mono text-xs">{formatter.format(value)}</Text>;
 }
 
 /** Calls useNumberFormatter in the given locale and formats `value`. */

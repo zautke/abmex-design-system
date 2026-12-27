@@ -9,7 +9,7 @@ import { tv } from 'tailwind-variants';
 import { mergeClassName, useDefaults, type StyleContract } from '../../contract/contract';
 
 /** Keyboard's look as a recipe (OD-1). */
-export const keyboardVariants = tv({ base: 'ms-auto font-mono text-sm text-fg-muted' });
+export const keyboardVariants = tv({ base: 'ms-auto font-mono text-xs text-fg-muted' });
 
 export type KeyboardOwnProps = StyleContract;
 

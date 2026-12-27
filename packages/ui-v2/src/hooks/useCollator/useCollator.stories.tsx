@@ -15,8 +15,8 @@ function SortedWords(options: Intl.CollatorOptions) {
   const sorted = [...WORDS].sort(collator.compare);
   return (
     <div className="flex flex-col items-start gap-2">
-      <ol className="flex flex-wrap gap-2 font-mono text-sm">{sorted.map((w) => <li key={w} className="rounded-base bg-surface-2 px-2 py-1 text-fg">{w}</li>)}</ol>
-      <Text as="output" tone="muted" className="font-mono text-sm">"resume" equals "résumé": {String(collator.compare('resume', 'résumé') === 0)}</Text>
+      <ol className="flex flex-wrap gap-2 font-mono text-xs">{sorted.map((w) => <li key={w} className="rounded-base bg-surface-2 px-2 py-1 text-fg">{w}</li>)}</ol>
+      <Text as="output" tone="muted" className="font-mono text-xs">"resume" equals "résumé": {String(collator.compare('resume', 'résumé') === 0)}</Text>
     </div>
   );
 }

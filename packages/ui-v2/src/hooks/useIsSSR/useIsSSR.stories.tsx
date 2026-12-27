@@ -13,7 +13,7 @@ interface UseIsSSRDemoProps {
 function UseIsSSRDemo({ serverText = 'Rendered on the server', clientText = 'Rendered in the browser' }: UseIsSSRDemoProps) {
   const isSSR = useIsSSR();
   return (
-    <Text as="output" className="font-mono text-sm">
+    <Text as="output" className="font-mono text-xs">
       isSSR: {String(isSSR)}. {isSSR ? serverText : clientText}
     </Text>
   );

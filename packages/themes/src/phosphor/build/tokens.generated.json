@@ -913,7 +913,7 @@
      },
      {
       "name": "mono-sm",
-      "fontSize": "0.75rem",
+      "fontSize": "0.6875rem",
       "lineHeight": "1.125rem",
       "fontWeight": 400,
       "usage": "Status lines, key hints (ctrl+p), table numerics."

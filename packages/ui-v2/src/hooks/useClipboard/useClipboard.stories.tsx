@@ -27,7 +27,7 @@ function UseClipboardDemo({ text = '', onCopy, onPaste, ...options }: UseClipboa
       <div {...clipboardProps} role="textbox" aria-readonly tabIndex={0} aria-label="Clipboard target" className="rounded-base border border-border bg-surface-2 px-4 py-2 text-fg">
         Focus me, then copy (⌘C or Ctrl+C) or paste
       </div>
-      <Text as="output" tone="muted" className="font-mono text-sm">{last}</Text>
+      <Text as="output" tone="muted" className="font-mono text-xs">{last}</Text>
     </div>
   );
 }

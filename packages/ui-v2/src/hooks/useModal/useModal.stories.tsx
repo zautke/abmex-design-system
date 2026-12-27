@@ -35,7 +35,7 @@ function UseModalDemo({ isDisabled = false }: UseModalDemoProps) {
   return (
     <OverlayProvider className="flex items-center gap-3">
       <Button onPress={() => setOpen(true)}>Open modal</Button>
-      <Text as="output" tone="muted" className="font-mono text-sm">{open ? 'open' : 'closed'}</Text>
+      <Text as="output" tone="muted" className="font-mono text-xs">{open ? 'open' : 'closed'}</Text>
       {open && <OverlayContainer><LegacyModal isDisabled={isDisabled} onClose={() => setOpen(false)} /></OverlayContainer>}
     </OverlayProvider>
   );

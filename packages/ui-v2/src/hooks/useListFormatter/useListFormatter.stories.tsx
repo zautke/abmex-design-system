@@ -12,7 +12,7 @@ interface UseListFormatterDemoProps extends Pick<Intl.ListFormatOptions, 'type' 
 
 function FormattedList({ items, ...options }: Intl.ListFormatOptions & { items: string[] }) {
   const formatter = useListFormatter(options);
-  return <Text as="output" className="font-mono text-sm">{formatter.format(items)}</Text>;
+  return <Text as="output" className="font-mono text-xs">{formatter.format(items)}</Text>;
 }
 
 /** Calls useListFormatter in the given locale and joins the items. */

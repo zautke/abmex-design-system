@@ -242,8 +242,8 @@ DURATIONS = [('default' if n == 'duration' else n, 'duration' if n == 'duration'
 V1_EASES = ('pop-in', 'pop-out')
 EASES = [('base' if n == 'ease' else n.removeprefix('ease-').removesuffix('-ease'), n) for n, t in MOTION.items() if t['$type'] == 'cubicBezier']
 # The type scale (tokens.json type.groups), one text-<name> utility per style. Owner, 2026-12-27: content text is
-# 14px (text-sm; `content` is its semantic name, `body` the same size for prose), monospace text is 12px, and
-# anything larger is a heading or meant to stand out.
+# 14px (text-sm; `content` is its semantic name, `body` the same size for prose), monospace text is 12px
+# (11px in dense rows), and anything larger is a heading or meant to stand out.
 TYPE_GROUPS = [
      {'name':'Display','family':'display','styles':[
        {'name':'display-xl','fontSize':'2.5rem','lineHeight':'2.75rem','fontWeight':600,'letterSpacing':'-0.025em','usage':'Page and hero titles, one per view.','sample':'Conversation initiation'},
@@ -257,7 +257,7 @@ TYPE_GROUPS = [
        {'name':'label','fontSize':'0.75rem','lineHeight':'1rem','fontWeight':500,'letterSpacing':'0.01em','usage':'Secondary metadata: badges, captions, counts. Control and form labels are `text-content`.'}]},
      {'name':'Data','family':'mono','styles':[
        {'name':'mono','fontSize':'0.75rem','lineHeight':'1.25rem','fontWeight':400,'usage':'Code, terminal output, token counts, hex values, IDs.','sample':'158,029 tokens · 15% used'},
-       {'name':'mono-sm','fontSize':'0.75rem','lineHeight':'1.125rem','fontWeight':400,'usage':'Status lines, key hints (ctrl+p), table numerics.'},
+       {'name':'mono-sm','fontSize':'0.6875rem','lineHeight':'1.125rem','fontWeight':400,'usage':'Status lines, key hints (ctrl+p), table numerics.'},
        {'name':'mono-emphasis','fontSize':'0.75rem','lineHeight':'1.25rem','fontWeight':400,'fontStyle':'italic','usage':'Victor Mono cursive italic in `emphasis-soft-fg` for emphasis inside data.'}]}]
 def type_step(t):
     name = f"  --text-{t['name']}"
@@ -401,7 +401,13 @@ tw = HEADER.format(title='Tailwind v4 layer') + '''
     letter-spacing: var(--display-tracking);
     color: var(--fg-strong);
   }
+  /* Mono is 0.75rem unless a text-* utility says otherwise: Victor Mono's x-height is 0.618em against
+   * Rethink Sans's 0.496em, so 0.75rem mono stands level with, a hair above, 0.875rem body text. In a heading it follows the heading.
+   * Element selectors, not :where(): Tailwind's preflight sets `code, kbd, samp, pre` to 1em and must lose. */
   :where(code, kbd, samp, pre) { font-family: var(--font-mono); }
+  code, kbd, samp, pre, :where(.font-mono) { font-size: 0.75rem; }
+  :where(pre) code { font-size: 1em; }
+  :is(h1, h2, h3, h4) :is(code, kbd, samp) { font-size: 0.8em; }
   :where(em, i) { color: var(--emphasis-soft-fg); }
   :where(a:not([class])) { color: var(--link); text-underline-offset: 0.2em; }
   ::selection { background-color: var(--selection); color: var(--fg-strong); }

@@ -353,8 +353,20 @@ Release 0.0.41 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 599 · fix(ui-v2): Sidebar trigger and rail follow the id given to Sidebar.Content
   - 600 · chore(release): storybook receipt for 0.0.41
 
-## Task: feat/typography-tokens — content text is 14px, monospace text is 12px
+## Task: fix/mono-12-ai-push-search-total — mono text at 12px, the dark CEV menu, and two client bugs
 
-Owner order 2026-12-27: `text-sm` (0.875rem, 14px) is the primary text size, `text-body` is the same size under its own name, and monospace text is 0.75rem (12px). **This changes existing looks on purpose:** `text-body` goes from 0.9375rem to 0.875rem; `text-mono` and `text-mono-emphasis` go from 0.8125rem to 0.75rem. New: `text-content`, the semantic name of `text-sm`. The type scale in `@abmex/themes/phosphor/tokens.json` is now written by the generator, so it lists the sizes and weights the CSS has.
+Owner request 2026-12-26. Mono text without a size inherited 16px from the browser; it is now 0.75rem everywhere. In dark CEV a hovered menu row had the menu's own colour and could not be seen. Fixes [#81](https://github.com/zautke/abmex-design-system/issues/81) and [#82](https://github.com/zautke/abmex-design-system/issues/82).
+
+Release 0.0.42 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, `@abmex/ui-v2` in lockstep; `@abmex/ai` 0.0.6; `@abmex/search` 0.0.2. themes: unsized `font-mono`, `code`, `kbd`, `samp` and `pre` are 0.75rem, `text-mono` and `text-mono-emphasis` go from 0.8125rem to 0.75rem, `text-mono-sm` from 0.75rem to 0.6875rem; dark CEV `--overlay` is `#1f1f1f`. ui-v2: `Keyboard`, `ColorField` and `SecretField` use 0.75rem for mono text. ai: a push in one log no longer makes a push of another log in the same browser return without sending. search: the built-in fusion no longer reports a total when an arm holds more hits than it returned.
+  - 607 · fix(ai): the push lock is per log, so another log in the same browser still sends (#81)
+  - 608 · fix(search): an arm whose total is above its hits counts as truncated (#82)
+  - 609 · feat(themes): mono text is 0.75rem by default; dark cev menus show the hovered row
+  - 610 · fix: mono size beats Tailwind's reset; fused search stops past the pool (review of #85)
+  - 611 · chore(release): storybook receipt for 0.0.42
+
+## Task: feat/typography-tokens — content text is 14px, and the token catalogue agrees with the CSS
+
+Owner order 2026-12-27: `text-sm` (0.875rem, 14px) is the primary text size and `text-body` is the same size under its own name; monospace text is 12px (done in 0.0.42). **This changes an existing look on purpose:** `text-body` goes from 0.9375rem to 0.875rem. New: `text-content`, the semantic name of `text-sm`. The type scale in `@abmex/themes/phosphor/tokens.json` is now written by the generator, so it lists the sizes and weights the CSS has. In `@abmex/ui-v2`, a size class of the type scale no longer removes the text colour beside it.
   - 607 · docs(changelog): open task feat/typography-tokens
   - 608 · feat(themes): content text is 14px, monospace is 12px; text-content; the generator writes the catalogue's type scale
+  - 615 · Merge remote-tracking branch 'origin/development' into feat/typography-tokens
