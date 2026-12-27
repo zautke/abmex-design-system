@@ -349,3 +349,4 @@ Release 0.0.41 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 587 · fix(themes): demo selected row in claude light; Tailwind coverage report for the new gate
   - 588 · chore(release): storybook receipt for 0.0.40
   - 597 · merge: origin/development (0.0.40, claude theme) into feat/ui-v2-sidebar, versions cut to 0.0.41
+  - 598 · chore(release): storybook receipt for 0.0.41
