@@ -30,3 +30,18 @@ export function fakeClient(answer: (request: CEVSearchRequest) => Partial<CEVSea
 }
 
 export const formatScore = (hit: CEVSearchHit) => ({ text: `${Math.round((hit.score / (hit.scoreMax ?? 1)) * 100)}%`, explanation: `Rank fusion score ${hit.score.toPrecision(3)}` });
+
+const THREADS = ['Cheese sauce', 'Fondue for eight', 'Melting points', 'Processed cheese at home'];
+/** An archive of 48 messages in four conversations; answers like a backend: `limit`, `filters.role`, `hasMore`, `total`. */
+export const archiveClient = (): CEVSearchClient & { requests: CEVSearchRequest[] } =>
+  fakeClient((request) => {
+    const role = (request.filters as { role?: string } | undefined)?.role;
+    const all: CEVSearchHit[] = Array.from({ length: 48 }, (_, index) => {
+      const author = index % 2 ? 'assistant' : 'user';
+      const lead = 'Earlier we compared starch, gelatin and plain emulsifying salts for texture. '.repeat(index % 3);
+      const text = `${lead}Whisk in sodium citrate, about ${2 + (index % 4)}% of the cheese by weight, then add the cheese off the heat.`;
+      return { ...HITS[0]!, id: `a${index}`, title: THREADS[(index * index) % 4]!, titleMarked: undefined, snippet: { text, marked: text.replace('sodium citrate', '<mark>sodium citrate</mark>') }, score: 1 / (61 + index), meta: { author } } as CEVSearchHit;
+    }).filter((hit) => !role || (hit.meta as { author: string }).author === role);
+    const limit = request.limit ?? 20;
+    return { hits: all.slice(0, limit), total: all.length, hasMore: all.length > limit };
+  });

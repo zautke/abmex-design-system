@@ -189,7 +189,7 @@ export function useCEVSearch<F = Record<string, unknown>, H extends CEVSearchHit
       (error: unknown) => {
         if (controller.signal.aborted) return;
         // Hits already shown for this query survive a failure to load more of them.
-        setSettled((last) => ({ key, base, requested, error, ...(last?.base === base && last.requested < requested && last.response ? { response: last.response } : {}) }));
+        setSettled((last) => (last?.base === base && last.requested < requested && last.response ? { key, base, requested: last.requested, response: last.response, error } : { key, base, requested, error }));
         emitSettled({ request, error });
       },
     );

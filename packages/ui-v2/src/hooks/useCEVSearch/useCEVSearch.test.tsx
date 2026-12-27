@@ -160,4 +160,58 @@ describe('useCEVSearch', () => {
     await new Promise((resolve) => setTimeout(resolve, 20));
     expect(search).toHaveBeenCalledTimes(1);
   });
+
+  it('reports a pre-filled query once at mount; an empty field reports nothing', async () => {
+    const onQueryChange = vi.fn();
+    const { client } = deferredClient();
+    const { rerender } = setup({ client, defaultInputValue: ' foo ', onQueryChange });
+    rerender({ limit: 5 });
+    expect(onQueryChange.mock.calls).toEqual([['foo']]);
+    const none = vi.fn();
+    setup({ client, onQueryChange: none });
+    expect(none).not.toHaveBeenCalled();
+  });
+
+  it('negative: text in IME composition is not sent until it is committed', async () => {
+    const { client, calls } = deferredClient();
+    const { result } = setup({ client });
+    act(() => result.current.compositionProps.onCompositionStart());
+    act(() => result.current.setInputValue('に'));
+    await act(() => new Promise((resolve) => setTimeout(resolve, 20)));
+    expect(calls).toHaveLength(0);
+    act(() => { result.current.setInputValue('日本'); result.current.compositionProps.onCompositionEnd(); });
+    await waitFor(() => expect(calls.map((call) => call.request.query)).toEqual(['日本']));
+  });
+
+  it('flush sends the input at once, and once', async () => {
+    const { client, calls } = deferredClient();
+    const onQueryChange = vi.fn();
+    const { result } = setup({ client, debounce: 60_000, onQueryChange });
+    act(() => result.current.setInputValue('a'));
+    act(() => result.current.flush());
+    act(() => result.current.flush());
+    expect(calls).toHaveLength(1);
+    expect(onQueryChange.mock.calls).toEqual([['a']]);
+  });
+
+  it('loadMore: the rows survive loading and repeated failures; a new query starts at one page', async () => {
+    const { client, calls } = deferredClient();
+    const { result } = setup({ client, defaultInputValue: 'a', limit: 2, maxLimit: 10 });
+    await act(async () => calls[0]!.resolve({ ...response(calls[0]!.request, ['1', '2']), hasMore: true }));
+    expect(result.current).toMatchObject({ canLoadMore: true, isLoadingMore: false });
+    act(() => result.current.loadMore());
+    expect(result.current).toMatchObject({ state: 'loading', isLoadingMore: true, isStale: false });
+    for (const attempt of [1, 2]) {
+      await act(async () => calls[attempt]!.reject(new Error('down')));
+      expect(result.current.state).toBe('error');
+      expect(result.current.data!.hits).toHaveLength(2);
+      act(() => result.current.retry());
+    }
+    await act(async () => calls[3]!.resolve(response(calls[3]!.request, ['1', '2', '3'])));
+    // The backend does not say: a request it did not fill is the end.
+    expect(result.current).toMatchObject({ state: 'done', canLoadMore: false });
+    act(() => result.current.setInputValue('b'));
+    await waitFor(() => expect(calls).toHaveLength(5));
+    expect(calls.map((call) => call.request.limit)).toEqual([2, 4, 4, 4, 2]);
+  });
 });

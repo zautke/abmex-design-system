@@ -373,3 +373,4 @@ Release 0.0.43 (patch, merge into `development`): `@abmex/themes` and `@abmex/ui
   - 614 · chore(release): 0.0.43
   - 615 · chore(release): storybook receipt for 0.0.43
   - 617 · docs(requirements): CEVSearch; useCEVSearch and mergeClients carry it
+  - 618 · feat(ui-v2): CEVSearch groups, shows more, filters, links and recovers from an empty answer

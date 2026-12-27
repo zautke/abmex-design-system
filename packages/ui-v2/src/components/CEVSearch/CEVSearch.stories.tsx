@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { expect, fn, screen, waitFor } from 'storybook/test';
 import { Button } from '../Button';
 import { CEVSearch, type CEVSearchProps } from './CEVSearch';
-import { fakeClient, formatScore, respond } from './fixtures';
+import { archiveClient, fakeClient, formatScore, respond } from './fixtures';
 
 const client = fakeClient();
 
@@ -40,6 +40,10 @@ const meta = preview.meta({
     formatScore: { control: false },
     labels: { control: false },
     slotProps: { control: false },
+    toolbar: { control: false },
+    activeFilters: { control: false },
+    groupBy: { control: false },
+    getHref: { control: false },
     className: { control: false },
     ref: { control: false },
   },
@@ -189,5 +193,68 @@ export const ModalPresentation = meta.story({
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
     await userEvent.click(open);
     await waitFor(() => expect(screen.getAllByRole('option')).toHaveLength(3));
+  },
+});
+
+/** `maxLimit` above `limit`: Show more follows the list and asks again for more hits; the rows stay while it loads. */
+export const ShowMore = meta.story({
+  args: { client: archiveClient(), limit: 5, maxLimit: 15 },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.type(canvas.getByRole('searchbox'), 'sodium citrate');
+    await waitFor(() => expect(canvas.getAllByRole('option')).toHaveLength(5));
+    await userEvent.click(canvas.getByRole('button', { name: 'Show more' }));
+    await waitFor(() => expect(canvas.getAllByRole('option')).toHaveLength(10));
+  },
+});
+
+/** `groupBy`: one heading per conversation, in the order of its best hit; a card does not repeat the heading. */
+export const Grouped = meta.story({
+  args: { client: archiveClient(), limit: 8, groupBy: (hit) => ({ id: hit.title, title: hit.title }) },
+  play: async ({ canvas, args, userEvent }) => {
+    await userEvent.type(canvas.getByRole('searchbox'), 'sodium citrate');
+    await waitFor(() => expect(canvas.getAllByRole('option')).toHaveLength(8));
+    await userEvent.keyboard('{ArrowDown}{Enter}');
+    await expect(args.onAction).toHaveBeenCalledWith(expect.objectContaining({ id: 'a0' }), { position: 1, query: 'sodium citrate', mode: 'hybrid' });
+  },
+});
+
+/** No matches: the other modes are one press away, beside the list. The component never switches by itself. */
+export const EmptyWithActions = meta.story({
+  args: { client: fakeClient((request) => (request.mode === 'semantic' ? {} : { hits: [] })) },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.type(canvas.getByRole('searchbox'), 'that sauce trick');
+    await userEvent.click(await canvas.findByRole('button', { name: 'Search in Semantic' }));
+    await waitFor(() => expect(canvas.getAllByRole('option')).toHaveLength(3));
+    await expect(canvas.getByRole('searchbox')).toHaveFocus();
+  },
+});
+
+const ROLES = [{ id: 'user', label: 'Me' }, { id: 'assistant', label: 'Assistant' }];
+
+function FiltersDemo(props: CEVSearchProps) {
+  const [role, setRole] = useState<string>();
+  return (
+    <CEVSearch
+      {...props}
+      filters={role ? { role } : {}}
+      toolbar={ROLES.map((entry) => <Button key={entry.id} size="sm" variant="ghost" onPress={() => setRole(entry.id)}>{entry.label}</Button>)}
+      activeFilters={ROLES.filter((entry) => entry.id === role)}
+      onRemoveFilter={() => setRole(undefined)}
+      onClearFilters={() => setRole(undefined)}
+    />
+  );
+}
+
+/** The application's filter controls in `toolbar`, and the filters in effect as removable tags. */
+export const Filters = meta.story({
+  args: { client: archiveClient(), limit: 30, groupBy: (hit) => ({ id: hit.title, title: hit.title }) },
+  render: (args) => <FiltersDemo {...(args as CEVSearchProps)} />,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.type(canvas.getByRole('searchbox'), 'sodium citrate');
+    await waitFor(() => expect(canvas.getAllByRole('option')).toHaveLength(30));
+    await userEvent.click(canvas.getByRole('button', { name: 'Assistant' }));
+    await waitFor(() => expect(canvas.getAllByRole('option')).toHaveLength(24));
+    await userEvent.click(canvas.getByRole('button', { name: /^Remove filter Assistant/ }));
+    await waitFor(() => expect(canvas.getAllByRole('option')).toHaveLength(30));
   },
 });

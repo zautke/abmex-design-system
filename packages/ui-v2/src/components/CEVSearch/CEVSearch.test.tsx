@@ -80,9 +80,9 @@ describe('CEVSearch (compound over SearchComboBox; the client is injected)', () 
     expect(highlighted.textContent).toContain('Emulsifying salts');
     expect(highlighted.className).toContain('data-highlighted:bg-surface-3');
     await user.keyboard('{Enter}');
-    expect(onAction).toHaveBeenCalledWith(HITS[1]);
+    expect(onAction).toHaveBeenCalledWith(HITS[1], { position: 2, query: 'roux', mode: 'hybrid' });
     await user.click(options()[2]!);
-    expect(onAction).toHaveBeenLastCalledWith(HITS[2]);
+    expect(onAction).toHaveBeenLastCalledWith(HITS[2], { position: 3, query: 'roux', mode: 'hybrid' });
   });
 
   it('a degraded answer shows the warning beside the hits', async () => {
@@ -121,8 +121,11 @@ describe('CEVSearch (compound over SearchComboBox; the client is injected)', () 
     await waitFor(() => expect(options()).toHaveLength(3));
     const alert = document.querySelector('[data-slot="cev-search-sources"]')!;
     expect(alert.getAttribute('role')).toBe('alert');
-    expect(alert.textContent).toBe('Search failedexport: HTTP 500');
-    expect(screen.queryByRole('button', { name: 'Retry' })).toBeNull();
+    expect(alert.textContent).toBe('Search failedexport: HTTP 500Retry');
+    // Retry asks again and leaves the caret in the field, not on <body>.
+    await user.click(screen.getByRole('button', { name: 'Retry' }));
+    await waitFor(() => expect(client.requests).toHaveLength(2));
+    expect(document.activeElement).toBe(screen.getByRole('searchbox'));
   });
 
   it('negative: a failed source with no hits from the others is not reported as "no matches"', async () => {
@@ -206,5 +209,142 @@ describe('CEVSearch (compound over SearchComboBox; the client is injected)', () 
     await user.type(field, 'a');
     await waitFor(() => expect(options()).toHaveLength(3));
     expect(screen.getByRole('listbox').className).toContain('mine-list');
+  });
+
+  it('the clear button shows only with text, empties the field and keeps the caret there', async () => {
+    const user = userEvent.setup();
+    mount();
+    const field = screen.getByRole('searchbox') as HTMLInputElement;
+    expect(screen.queryByRole('button', { name: 'Clear search' })).toBeNull();
+    await user.type(field, 'a');
+    await user.click(screen.getByRole('button', { name: 'Clear search' }));
+    expect(field.value).toBe('');
+    expect(document.activeElement).toBe(field);
+    await waitFor(() => expect(options()).toHaveLength(0));
+  });
+
+  it('an option is named by its title and described by its snippet, not by the whole card', async () => {
+    const client = fakeClient();
+    render(<CEVSearch client={client} debounce={0} defaultInputValue="a" formatScore={formatScore} />);
+    const option = await screen.findByRole('option', { name: 'Sodium citrate ratios' });
+    expect(document.getElementById(option.getAttribute('aria-describedby')!)!.textContent).toBe(HITS[0]!.snippet.text);
+  });
+
+  it('a compact card cuts a long snippet around its first match, never inside one; verbose shows all of it', async () => {
+    const marked = `${'before '.repeat(100)}<mark>needle</mark> ${'after '.repeat(100)}`;
+    const long = { ...HITS[0]!, snippet: { text: marked.replace(/<.?mark>/g, ''), marked } };
+    const client = fakeClient(() => ({ hits: [long] }));
+    const { rerender } = render(<CEVSearch client={client} debounce={0} defaultInputValue="a" />);
+    const snippet = () => document.querySelector('[data-slot="search-result-card-snippet"]')!;
+    await waitFor(() => expect(options()).toHaveLength(1));
+    expect(snippet().textContent!.length).toBeLessThan(300);
+    expect(snippet().textContent!.indexOf('needle')).toBeLessThan(45);
+    expect(snippet().querySelector('mark')!.textContent).toBe('needle');
+    expect(snippet().textContent).toMatch(/^….*…$/);
+    rerender(<CEVSearch client={client} debounce={0} defaultInputValue="a" density="verbose" />);
+    expect(snippet().textContent).toBe(long.snippet.text);
+    // The cut lands inside a match: the match stays whole and no delimiter shows.
+    const edge = { ...HITS[0]!, snippet: { text: '', marked: `<mark>x</mark>${'y'.repeat(262)}<mark>straddles</mark>${'z'.repeat(50)}` } };
+    cleanup();
+    render(<CEVSearch client={fakeClient(() => ({ hits: [edge] }))} debounce={0} defaultInputValue="a" />);
+    await waitFor(() => expect(options()).toHaveLength(1));
+    expect([...snippet().querySelectorAll('mark')].map((mark) => mark.textContent)).toEqual(['x', 'straddles']);
+    expect(snippet().textContent).not.toContain('<');
+  });
+
+  it('the summary says "top" only when there is more, and its timing is not read aloud', async () => {
+    const { rerender } = render(<CEVSearch client={fakeClient(() => ({ hasMore: false }))} debounce={0} limit={3} defaultInputValue="a" />);
+    const status = () => document.querySelector('[data-slot="search-combo-box-status"], [role="status"]')!;
+    await waitFor(() => expect(status().textContent).toBe('3 hits · hybrid · 12 ms'));
+    expect(status().querySelector('[aria-hidden="true"]')!.textContent).toBe(' · 12 ms');
+    rerender(<CEVSearch key="more" client={fakeClient(() => ({ hasMore: true }))} debounce={0} limit={3} defaultInputValue="a" />);
+    await waitFor(() => expect(status().textContent).toBe('top 3 hits · hybrid · 12 ms'));
+  });
+
+  it('a failure is announced by its alert only, not by the status as well', async () => {
+    render(<CEVSearch client={fakeClient(() => new Error('down'))} debounce={0} defaultInputValue="a" />);
+    await screen.findByRole('alert');
+    expect(screen.getAllByText('Search failed')).toHaveLength(1);
+  });
+
+  it('Show more asks for more from the top, keeps the rows, stops at maxLimit; without maxLimit there is none', async () => {
+    const user = userEvent.setup();
+    const many = (count: number) => Array.from({ length: count }, (_, i) => ({ ...HITS[0]!, id: `h${i}` }));
+    const client = fakeClient((request) => ({ hits: many(request.limit!), hasMore: true }));
+    render(<CEVSearch client={client} debounce={0} limit={2} maxLimit={5} defaultInputValue="a" />);
+    await waitFor(() => expect(options()).toHaveLength(2));
+    await user.click(screen.getByRole('button', { name: 'Show more' }));
+    expect(options().length).toBeGreaterThanOrEqual(2);
+    await waitFor(() => expect(options()).toHaveLength(4));
+    await user.click(screen.getByRole('button', { name: 'Show more' }));
+    await waitFor(() => expect(options()).toHaveLength(5));
+    expect(client.requests.map((request) => [request.limit, request.offset])).toEqual([[2, undefined], [4, undefined], [5, undefined]]);
+    expect(screen.queryByRole('button', { name: 'Show more' })).toBeNull();
+    cleanup();
+    render(<CEVSearch client={client} debounce={0} limit={2} defaultInputValue="a" />);
+    await waitFor(() => expect(options()).toHaveLength(2));
+    expect(screen.queryByRole('button', { name: 'Show more' })).toBeNull();
+  });
+
+  it('groupBy lists hits under one heading per group, in the order of the best hit; Enter still picks the hit by its rank', async () => {
+    const user = userEvent.setup();
+    const onAction = vi.fn();
+    const hits = [{ ...HITS[0]!, id: 'a1', title: 'Cheese' }, { ...HITS[1]!, id: 'b1', title: 'Salts' }, { ...HITS[2]!, id: 'a2', title: 'Cheese' }];
+    render(<CEVSearch client={fakeClient(() => ({ hits }))} debounce={0} defaultInputValue="a" groupBy={(hit) => ({ id: hit.title, title: hit.title })} onAction={onAction} />);
+    await waitFor(() => expect(options()).toHaveLength(3));
+    expect(screen.getAllByRole('group').filter((group) => group.dataset.slot === 'list-box-section' || group.className.includes('CEVSearch-Group')).map((group) => group.querySelectorAll('[role="option"]').length)).toEqual([2, 1]);
+    expect([...document.querySelectorAll('[data-slot="cev-search-group-header"]')].map((header) => header.textContent)).toEqual(['Cheese2', 'Salts1']);
+    // The card does not repeat the heading, and the option keeps its name.
+    expect(document.querySelector('[data-slot="search-result-card-title"]')).toBeNull();
+    expect(screen.getAllByRole('option', { name: 'Cheese' })).toHaveLength(2);
+    await user.click(screen.getByRole('searchbox'));
+    await user.keyboard('{ArrowDown}{ArrowDown}{Enter}');
+    expect(onAction).toHaveBeenCalledWith(hits[2], { position: 3, query: 'a', mode: 'hybrid' });
+  });
+
+  it('an empty answer offers the other modes and clearing the filters, beside the list; the caret stays in the field', async () => {
+    const user = userEvent.setup();
+    const onClearFilters = vi.fn();
+    const client = fakeClient((request) => (request.mode === 'semantic' ? {} : { hits: [] }));
+    render(<CEVSearch client={client} debounce={0} defaultInputValue="zzz" activeFilters={[{ id: 'role', label: 'Assistant' }]} onClearFilters={onClearFilters} />);
+    await user.click(await screen.findByRole('button', { name: 'Clear filters' }));
+    expect(onClearFilters).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole('button', { name: 'Search in Hybrid' })).toBeNull();
+    expect(screen.getByRole('listbox').contains(screen.getByRole('button', { name: 'Search in Semantic' }))).toBe(false);
+    await user.click(screen.getByRole('button', { name: 'Search in Semantic' }));
+    await waitFor(() => expect(options()).toHaveLength(3));
+    expect(document.activeElement).toBe(screen.getByRole('searchbox'));
+  });
+
+  it('toolbar and active filters: the tags remove one filter; without onRemoveFilter they cannot be removed', async () => {
+    const user = userEvent.setup();
+    const onRemoveFilter = vi.fn();
+    const filters = [{ id: 'role', label: 'Assistant' }, { id: 'after', label: 'Since May' }];
+    const { rerender } = render(<CEVSearch client={fakeClient()} toolbar={<button type="button">Date</button>} activeFilters={filters} onRemoveFilter={onRemoveFilter} />);
+    expect(screen.getByRole('button', { name: 'Date' })).toBeTruthy();
+    await user.click(screen.getByRole('button', { name: /^Remove filter Since May/ }));
+    expect(onRemoveFilter).toHaveBeenCalledWith('after');
+    rerender(<CEVSearch client={fakeClient()} activeFilters={filters} />);
+    expect(screen.queryByRole('button', { name: /^Remove filter/ })).toBeNull();
+    expect(screen.getByText('Assistant')).toBeTruthy();
+  });
+
+  it('getHref makes a hit a link; a hit without one is a plain option', async () => {
+    render(<CEVSearch client={fakeClient()} debounce={0} defaultInputValue="a" getHref={(hit) => (hit.id === 'm1' ? '/c/1?msg=m1' : undefined)} />);
+    await waitFor(() => expect(options()).toHaveLength(3));
+    expect(options()[0]!.getAttribute('href') ?? options()[0]!.dataset.href).toBe('/c/1?msg=m1');
+    expect(options()[1]!.getAttribute('href') ?? options()[1]!.dataset.href ?? null).toBeNull();
+  });
+
+  it('hits of an earlier query are marked while the next one loads', async () => {
+    const user = userEvent.setup();
+    let count = 0;
+    const client = { search: (request: Parameters<typeof respond>[0]) => (count++ === 0 ? Promise.resolve(respond(request)) : new Promise<never>(() => undefined)) };
+    render(<CEVSearch client={client} debounce={0} defaultInputValue="a" />);
+    await waitFor(() => expect(options()).toHaveLength(3));
+    expect(screen.getByRole('listbox').dataset.stale).toBeUndefined();
+    await user.type(screen.getByRole('searchbox'), 'b');
+    expect(screen.getByRole('listbox').dataset.stale).toBe('true');
+    expect(options()).toHaveLength(3);
   });
 });
