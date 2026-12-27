@@ -392,3 +392,4 @@ Release 0.0.43 (patch, merge into `development`): `@abmex/themes` and `@abmex/ui
   - 620 · Merge origin/development into feat/ui-v2-joined-toggle-group
   - 626 · Merge feat/ui-v2-joined-toggle-group into feat/ui-v2-code-block-controls
   - 627 · fix(ui-v2): CodeBlock's floating bar lies on the file name's row
+  - 628 · fix(ui-v2): CodeBlock shortens a long file name before the language

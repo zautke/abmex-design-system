@@ -42,7 +42,8 @@ export const codeBlockVariants = tv({
       },
     },
     // Whether a header (the file name) is there for the floating bar to lie on.
-    named: { true: {}, false: {} },
+    // A long name shortens before the language does.
+    named: { true: { language: 'max-w-1/3 shrink-0' }, false: {} },
   },
   compoundVariants: [
     // The whole bar shows and hides, not the copy button alone; where nothing can hover, it stays.
