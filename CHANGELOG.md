@@ -353,3 +353,4 @@ Release 0.0.41 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 599 · fix(ui-v2): Sidebar trigger and rail follow the id given to Sidebar.Content
   - 600 · chore(release): storybook receipt for 0.0.41
   - 607 · fix(ai): the push lock is per log, so another log in the same browser still sends (#81)
+  - 608 · fix(search): an arm whose total is above its hits counts as truncated (#82)

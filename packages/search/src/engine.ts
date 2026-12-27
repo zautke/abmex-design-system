@@ -26,6 +26,8 @@ export interface SearchEngineOptions<F = Record<string, unknown>, M = unknown> {
 }
 
 const DEFAULT_LIMIT = 10;
+/** An arm that holds more than it returned: it said so, or its total is above its hits. */
+const truncated = (list: ArmResult) => list.hasMore === true || (list.total ?? 0) > list.hits.length;
 const defaultPool = (limit: number, offset: number) => Math.max(50, (limit + offset) * 2);
 const defaultDegrade = (_mode: SearchMode, error: unknown): SearchDegraded => ({
   reason: 'error',
@@ -54,7 +56,7 @@ export function createSearchEngine<F = Record<string, unknown>, M = unknown>(opt
         ...keywordList,
         hits: keywordList.hits.slice(offset, offset + limit),
         // The page is cut from the candidate pool, so more exist when the pool holds more or the arm said so.
-        hasMore: keywordList.hits.length > offset + limit || keywordList.hasMore === true,
+        hasMore: keywordList.hits.length > offset + limit || truncated(keywordList),
         mode: 'fulltext',
         degraded: semanticList.degraded ?? { reason: 'error', warning: 'semantic search unavailable; showing keyword results' },
       };
@@ -68,8 +70,8 @@ export function createSearchEngine<F = Record<string, unknown>, M = unknown>(opt
     return {
       hits: all.slice(offset, offset + limit).map((entry) => ({ ...entry.item, score: entry.score, scoreKind: 'rrf' as const, scoreMax: rrfMax(k), ranks: entry.ranks })),
       // An arm that holds more than the pool makes the fused count a floor, not a total.
-      ...(keywordList.hasMore || semanticList.hasMore ? {} : { total: all.length }),
-      hasMore: all.length > offset + limit || keywordList.hasMore === true || semanticList.hasMore === true,
+      ...(truncated(keywordList) || truncated(semanticList) ? {} : { total: all.length }),
+      hasMore: all.length > offset + limit || truncated(keywordList) || truncated(semanticList),
       stats: { keyword: keywordList.hits.length, semantic: semanticList.hits.length, fused: all.length },
     };
   };
