@@ -336,3 +336,4 @@ Release 0.0.40 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 584 · Merge remote-tracking branch 'origin/development' into feat/theme-claude
   - 585 · fix(themes): claude surface-3 carries body and muted text at 4.5:1; the contrast gate checks surface-3
   - 586 · test(themes): pair counts of the wider contrast gate
+  - 587 · feat(themes): cev without pure white; menus take the lightest ground

@@ -23,8 +23,8 @@
     "cev-charcoal": "#333333",
     "cev-iron": "#404040",
     "cev-pewter": "#a0a0a0",
-    "cev-mist": "#ededed",
-    "cev-white": "#ffffff",
+    "cev-mist": "#e5e5e5",
+    "cev-frost": "#f7f7f7",
     "cev-ash": "#666666",
     "cev-ember": "#ff6b35",
     "cev-scarlet": "#f44336",
@@ -50,39 +50,39 @@
     "cev-emphasis-soft-fg-dark": "#8493aa"
    },
    "light": {
-    "cev-white": "#ffffff",
-    "cev-linen": "#f7f6f3",
-    "cev-bone": "#efede8",
-    "cev-sand": "#e4e1da",
-    "cev-stone": "#cfcbc2",
+    "cev-milk": "#fcfcfa",
+    "cev-linen": "#f4f3ef",
+    "cev-bone": "#eceae4",
+    "cev-sand": "#e1ded6",
+    "cev-stone": "#ccc8bf",
     "cev-taupe": "#5c5a55",
     "cev-soot": "#2a2926",
     "cev-ink": "#1a1a1a",
-    "cev-khaki": "#8a877f",
-    "cev-rust": "#c54303",
-    "cev-crimson": "#d32f2f",
+    "cev-khaki": "#87847c",
+    "cev-rust": "#c24203",
+    "cev-crimson": "#d02c2d",
     "cev-forest": "#2e7d32",
     "cev-tangerine": "#ed6c02",
-    "cev-cerulean": "#0676b5",
+    "cev-cerulean": "#0073b2",
     "cev-slate-deep": "#4a5568",
-    "cev-primary-hover-light": "#b03b02",
-    "cev-primary-soft-light": "#f5dfd8",
-    "cev-primary-soft-fg-light": "#b33c02",
-    "cev-danger-hover-light": "#c31920",
-    "cev-danger-soft-light": "#f7dedb",
-    "cev-danger-soft-fg-light": "#c41c22",
+    "cev-primary-hover-light": "#ae3a02",
+    "cev-primary-soft-light": "#f2dcd5",
+    "cev-primary-soft-fg-light": "#b03b01",
+    "cev-danger-hover-light": "#c0151e",
+    "cev-danger-soft-light": "#f4dbd8",
+    "cev-danger-soft-fg-light": "#c2181f",
     "cev-success-hover-light": "#1e7024",
-    "cev-success-soft-light": "#dbe6db",
-    "cev-success-soft-fg-light": "#227328",
+    "cev-success-soft-light": "#d8e4d8",
+    "cev-success-soft-fg-light": "#217126",
     "cev-warning-hover-light": "#d86201",
-    "cev-warning-soft-light": "#f9e5da",
-    "cev-warning-soft-fg-light": "#aa4b00",
-    "cev-info-hover-light": "#0368a1",
-    "cev-info-soft-light": "#dbe5ee",
-    "cev-info-soft-fg-light": "#0569a3",
+    "cev-warning-soft-light": "#f7e2d7",
+    "cev-warning-soft-fg-light": "#a74a01",
+    "cev-info-hover-light": "#03669e",
+    "cev-info-soft-light": "#d8e2ea",
+    "cev-info-soft-fg-light": "#0067a0",
     "cev-emphasis-hover-light": "#3e495b",
-    "cev-emphasis-soft-light": "#dfdfe0",
-    "cev-copper": "#e56800"
+    "cev-emphasis-soft-light": "#dcddde",
+    "cev-copper": "#e26600"
    }
   },
   "tokens": [
@@ -90,31 +90,31 @@
     "name": "bg",
     "value": {
      "dark": "#0a0a0a",
-     "light": "#ffffff"
+     "light": "#fcfcfa"
     },
     "usage": "App background (deep phosphor-black / bone paper). Ground for `fg`, `fg-strong`, `fg-muted`.",
     "identity": {
      "dark": "cev-onyx",
-     "light": "cev-white"
+     "light": "cev-milk"
     }
    },
    {
     "name": "bg-sunken",
     "value": {
      "dark": "#0a0a0a",
-     "light": "#ffffff"
+     "light": "#fcfcfa"
     },
     "usage": "Recessed wells below the app ground: code blocks, terminal output, inset sidebars.",
     "identity": {
      "dark": "cev-onyx",
-     "light": "cev-white"
+     "light": "cev-milk"
     }
    },
    {
     "name": "surface",
     "value": {
      "dark": "#1a1a1a",
-     "light": "#f7f6f3"
+     "light": "#f4f3ef"
     },
     "usage": "The muted surface: sidebar, inspector, Questions block, cards (shadcn `card`, HeroUI `surface`). Ground for every text token.",
     "identity": {
@@ -126,7 +126,7 @@
     "name": "surface-2",
     "value": {
      "dark": "#2a2a2a",
-     "light": "#efede8"
+     "light": "#eceae4"
     },
     "usage": "Raised fill: the prompt/input block, active tab, hovered rows, secondary buttons.",
     "identity": {
@@ -138,7 +138,7 @@
     "name": "surface-3",
     "value": {
      "dark": "#333333",
-     "light": "#e4e1da"
+     "light": "#e1ded6"
     },
     "usage": "Pressed / selected neutral fill, segmented-control thumb.",
     "identity": {
@@ -150,19 +150,19 @@
     "name": "overlay",
     "value": {
      "dark": "#2a2a2a",
-     "light": "#efede8"
+     "light": "#fcfcfa"
     },
     "usage": "Floating layers: popover, menu, tooltip, dialog. One step above `surface`.",
     "identity": {
      "dark": "cev-graphite",
-     "light": "cev-bone"
+     "light": "cev-milk"
     }
    },
    {
     "name": "field",
     "value": {
      "dark": "#1a1a1a",
-     "light": "#f7f6f3"
+     "light": "#f4f3ef"
     },
     "usage": "Input, textarea and select background (the raised green of the prompt block).",
     "identity": {
@@ -174,7 +174,7 @@
     "name": "border",
     "value": {
      "dark": "#404040",
-     "light": "#cfcbc2"
+     "light": "#ccc8bf"
     },
     "usage": "Hairline: card edges, dividers, table rules. Decorative only (below 3:1 by design).",
     "identity": {
@@ -197,7 +197,7 @@
    {
     "name": "fg",
     "value": {
-     "dark": "#ededed",
+     "dark": "#e5e5e5",
      "light": "#2a2926"
     },
     "usage": "Body text: golden khaki (dark) / olive ink (light) on every ground, including the muted `surface`.",
@@ -209,19 +209,19 @@
    {
     "name": "fg-strong",
     "value": {
-     "dark": "#ffffff",
+     "dark": "#f7f7f7",
      "light": "#1a1a1a"
     },
     "usage": "Headings, active labels, values on every ground.",
     "identity": {
-     "dark": "cev-white",
+     "dark": "cev-frost",
      "light": "cev-ink"
     }
    },
    {
     "name": "fg-sage",
     "value": {
-     "dark": "#ededed",
+     "dark": "#e5e5e5",
      "light": "#2a2926"
     },
     "usage": "Secondary text role: sage (dark) / forest ink (light). Inactive tabs, neutral values, table body in dense data.",
@@ -246,7 +246,7 @@
     "name": "fg-disabled",
     "value": {
      "dark": "#666666",
-     "light": "#8a877f"
+     "light": "#87847c"
     },
     "usage": "Disabled labels only (WCAG-exempt).",
     "identity": {
@@ -258,7 +258,7 @@
     "name": "folder",
     "value": {
      "dark": "#1a1a1a",
-     "light": "#f7f6f3"
+     "light": "#f4f3ef"
     },
     "usage": "Manila folder: tab strip, inactive tabs and the frame that wraps the paper pane.",
     "identity": {
@@ -270,7 +270,7 @@
     "name": "paper",
     "value": {
      "dark": "#2a2a2a",
-     "light": "#efede8"
+     "light": "#eceae4"
     },
     "usage": "Paper lying on the folder: the active tab and the pane it opens (ivory in light).",
     "identity": {
@@ -282,7 +282,7 @@
     "name": "folder-edge",
     "value": {
      "dark": "#404040",
-     "light": "#cfcbc2"
+     "light": "#ccc8bf"
     },
     "usage": "Hairline dividers between folder tabs. Decorative only.",
     "identity": {
@@ -294,19 +294,19 @@
     "name": "page",
     "value": {
      "dark": "#0a0a0a",
-     "light": "#ffffff"
+     "light": "#fcfcfa"
     },
     "usage": "Ground the folder sits on (app page behind the frame).",
     "identity": {
      "dark": "cev-onyx",
-     "light": "cev-white"
+     "light": "cev-milk"
     }
    },
    {
     "name": "primary",
     "value": {
      "dark": "#ff6b35",
-     "light": "#c54303"
+     "light": "#c24203"
     },
     "usage": "Mint / deep jade: the one saturated color; the brand signal. Primary buttons, active nav, toggles on, progress. As text it holds 4.5:1 on `bg`/`surface`.",
     "identity": {
@@ -318,7 +318,7 @@
     "name": "primary-fg",
     "value": {
      "dark": "#0a0a0a",
-     "light": "#f7f6f3"
+     "light": "#f4f3ef"
     },
     "usage": "Text and icons on a `primary` or `primary-hover` fill.",
     "identity": {
@@ -330,7 +330,7 @@
     "name": "primary-hover",
     "value": {
      "dark": "#fe8860",
-     "light": "#b03b02"
+     "light": "#ae3a02"
     },
     "usage": "Hover / pressed state of a `primary` fill.",
     "identity": {
@@ -342,7 +342,7 @@
     "name": "primary-soft",
     "value": {
      "dark": "#3a2821",
-     "light": "#f5dfd8"
+     "light": "#f2dcd5"
     },
     "usage": "Tinted background for primary badges, alerts and selected rows.",
     "identity": {
@@ -354,7 +354,7 @@
     "name": "primary-soft-fg",
     "value": {
      "dark": "#fe6c37",
-     "light": "#b33c02"
+     "light": "#b03b01"
     },
     "usage": "Primary text that reads on `primary-soft`, `bg`, `surface` and `surface-2` (4.5:1).",
     "identity": {
@@ -366,7 +366,7 @@
     "name": "danger",
     "value": {
      "dark": "#f44336",
-     "light": "#d32f2f"
+     "light": "#d02c2d"
     },
     "usage": "Matte brick: destructive actions, invalid fields, error text. As text it holds 4.5:1 on `bg`/`surface`.",
     "identity": {
@@ -378,7 +378,7 @@
     "name": "danger-fg",
     "value": {
      "dark": "#0a0a0a",
-     "light": "#f7f6f3"
+     "light": "#f4f3ef"
     },
     "usage": "Text and icons on a `danger` or `danger-hover` fill.",
     "identity": {
@@ -390,7 +390,7 @@
     "name": "danger-hover",
     "value": {
      "dark": "#ff5b4c",
-     "light": "#c31920"
+     "light": "#c0151e"
     },
     "usage": "Hover / pressed state of a `danger` fill.",
     "identity": {
@@ -402,7 +402,7 @@
     "name": "danger-soft",
     "value": {
      "dark": "#3a2420",
-     "light": "#f7dedb"
+     "light": "#f4dbd8"
     },
     "usage": "Tinted background for danger badges, alerts and selected rows.",
     "identity": {
@@ -414,7 +414,7 @@
     "name": "danger-soft-fg",
     "value": {
      "dark": "#fe5748",
-     "light": "#c41c22"
+     "light": "#c2181f"
     },
     "usage": "Danger text that reads on `danger-soft`, `bg`, `surface` and `surface-2` (4.5:1).",
     "identity": {
@@ -438,7 +438,7 @@
     "name": "success-fg",
     "value": {
      "dark": "#0a0a0a",
-     "light": "#f7f6f3"
+     "light": "#f4f3ef"
     },
     "usage": "Text and icons on a `success` or `success-hover` fill.",
     "identity": {
@@ -462,7 +462,7 @@
     "name": "success-soft",
     "value": {
      "dark": "#263026",
-     "light": "#dbe6db"
+     "light": "#d8e4d8"
     },
     "usage": "Tinted background for success badges, alerts and selected rows.",
     "identity": {
@@ -474,7 +474,7 @@
     "name": "success-soft-fg",
     "value": {
      "dark": "#66bb6a",
-     "light": "#227328"
+     "light": "#217126"
     },
     "usage": "Success text that reads on `success-soft`, `bg`, `surface` and `surface-2` (4.5:1).",
     "identity": {
@@ -522,7 +522,7 @@
     "name": "warning-soft",
     "value": {
      "dark": "#392e22",
-     "light": "#f9e5da"
+     "light": "#f7e2d7"
     },
     "usage": "Tinted background for warning badges, alerts and selected rows.",
     "identity": {
@@ -534,7 +534,7 @@
     "name": "warning-soft-fg",
     "value": {
      "dark": "#ffa726",
-     "light": "#aa4b00"
+     "light": "#a74a01"
     },
     "usage": "Warning text that reads on `warning-soft`, `bg`, `surface` and `surface-2` (4.5:1).",
     "identity": {
@@ -546,7 +546,7 @@
     "name": "info",
     "value": {
      "dark": "#29b6f6",
-     "light": "#0676b5"
+     "light": "#0073b2"
     },
     "usage": "Matte slate-cyan: neutral notices, help, links to docs. As text it holds 4.5:1 on `bg`/`surface`.",
     "identity": {
@@ -558,7 +558,7 @@
     "name": "info-fg",
     "value": {
      "dark": "#0a0a0a",
-     "light": "#f7f6f3"
+     "light": "#f4f3ef"
     },
     "usage": "Text and icons on a `info` or `info-hover` fill.",
     "identity": {
@@ -570,7 +570,7 @@
     "name": "info-hover",
     "value": {
      "dark": "#53c4fe",
-     "light": "#0368a1"
+     "light": "#03669e"
     },
     "usage": "Hover / pressed state of a `info` fill.",
     "identity": {
@@ -582,7 +582,7 @@
     "name": "info-soft",
     "value": {
      "dark": "#233038",
-     "light": "#dbe5ee"
+     "light": "#d8e2ea"
     },
     "usage": "Tinted background for info badges, alerts and selected rows.",
     "identity": {
@@ -594,7 +594,7 @@
     "name": "info-soft-fg",
     "value": {
      "dark": "#2ab6f6",
-     "light": "#0569a3"
+     "light": "#0067a0"
     },
     "usage": "Info text that reads on `info-soft`, `bg`, `surface` and `surface-2` (4.5:1).",
     "identity": {
@@ -618,7 +618,7 @@
     "name": "emphasis-fg",
     "value": {
      "dark": "#0a0a0a",
-     "light": "#f7f6f3"
+     "light": "#f4f3ef"
     },
     "usage": "Text and icons on a `emphasis` or `emphasis-hover` fill.",
     "identity": {
@@ -642,7 +642,7 @@
     "name": "emphasis-soft",
     "value": {
      "dark": "#27292b",
-     "light": "#dfdfe0"
+     "light": "#dcddde"
     },
     "usage": "Tinted background for emphasis badges, alerts and selected rows.",
     "identity": {
@@ -666,7 +666,7 @@
     "name": "focus",
     "value": {
      "dark": "#ff6b35",
-     "light": "#c54303"
+     "light": "#c24203"
     },
     "usage": "Focus ring, 0.125rem (2px) solid with 0.125rem offset; 3:1 on every ground.",
     "identity": {
@@ -678,7 +678,7 @@
     "name": "link",
     "value": {
      "dark": "#fe6c37",
-     "light": "#b33c02"
+     "light": "#b03b01"
     },
     "usage": "Inline links on any ground.",
     "identity": {
@@ -690,7 +690,7 @@
     "name": "selection",
     "value": {
      "dark": "#3a2821",
-     "light": "#f5dfd8"
+     "light": "#f2dcd5"
     },
     "usage": "Text selection and highlighted search matches.",
     "identity": {
@@ -702,19 +702,19 @@
     "name": "code-bg",
     "value": {
      "dark": "#0a0a0a",
-     "light": "#ffffff"
+     "light": "#fcfcfa"
     },
     "usage": "Code surface: blends toward app bg, bordered by `border`.",
     "identity": {
      "dark": "cev-onyx",
-     "light": "cev-white"
+     "light": "cev-milk"
     }
    },
    {
     "name": "code-string",
     "value": {
      "dark": "#ffa726",
-     "light": "#aa4b00"
+     "light": "#a74a01"
     },
     "usage": "Quoted text in code: strings, attribute values, regular expressions. Holds 4.5:1 on `code-bg`; `warning` is a fill and does not.",
     "identity": {
@@ -738,7 +738,7 @@
     "name": "chart-1",
     "value": {
      "dark": "#ff6b35",
-     "light": "#c54303"
+     "light": "#c24203"
     },
     "usage": "Categorical series 1; 3:1 on `surface` in both themes.",
     "identity": {
@@ -750,7 +750,7 @@
     "name": "chart-2",
     "value": {
      "dark": "#29b6f6",
-     "light": "#0676b5"
+     "light": "#0073b2"
     },
     "usage": "Categorical series 2; 3:1 on `surface` in both themes.",
     "identity": {
@@ -774,7 +774,7 @@
     "name": "chart-4",
     "value": {
      "dark": "#ffa726",
-     "light": "#e56800"
+     "light": "#e26600"
     },
     "usage": "Categorical series 4; 3:1 on `surface` in both themes.",
     "identity": {
@@ -786,7 +786,7 @@
     "name": "chart-5",
     "value": {
      "dark": "#f44336",
-     "light": "#d32f2f"
+     "light": "#d02c2d"
     },
     "usage": "Categorical series 5; 3:1 on `surface` in both themes.",
     "identity": {

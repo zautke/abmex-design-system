@@ -125,9 +125,9 @@ ID = {th: identities(th) for th in R}
 for th, extra in (getattr(P, 'EXTRA', None) or {}).items():
     for n, h in extra.items():
         if ID[th][1].setdefault(n, h) != h: raise SystemExit(f'{th}: identity {n!r} bound to {ID[th][1][n]} and {h}')
-# Owner ruling 2026-12-24: never pure white, always a slight offset. cev predates it.
+# Owner ruling 2026-12-24: never pure white, always a slight offset.
 for th in ID:
-    if FAMILY != 'cev' and '#ffffff' in ID[th][1].values(): raise SystemExit(f'{th}: pure white; use an off-white')
+    if '#ffffff' in ID[th][1].values(): raise SystemExit(f'{th}: pure white; use an off-white')
 _all = {}
 for th in ID:
     for n, h in ID[th][1].items():

@@ -1,6 +1,11 @@
 """CEV palette — the claude-export-viewer theme as an ABMEX theme family.
 
-Anchors are the app's own hexes (src/styles/tokens/identity.css at v0.2.0),
+Anchors are the app's own hexes (src/styles/tokens/identity.css at v0.2.0), except where the
+app used pure white, which the org never does (owner ruling 2026-12-24). The light ground is an
+off-white of the linen hue, and every neutral above it moves down by the same OKLCH lightness
+(0.010), so the steps between page, card and raised fill stay as they were. Menus and dialogs
+take the ground's off-white: the layer nearest the reader is the lightest, and a hovered row
+shows on it. In dark, strong and body text both move down 0.024. Anchors are
 converted to OKLCH so the shared resolve() derives every -fg/-hover/-soft/-soft-fg
 role exactly as it does for Phosphor. Build: `python3 build/build.py -f cev`.
 
@@ -24,17 +29,17 @@ DARK_HEX = {
   'bg': '#0a0a0a', 'bg-sunken': '#0a0a0a', 'surface': '#1a1a1a', 'surface-2': '#2a2a2a',
   'surface-3': '#333333', 'overlay': '#2a2a2a', 'field': '#1a1a1a',
   'border': '#404040', 'border-strong': '#a0a0a0',
-  'fg': '#ededed', 'fg-strong': '#ffffff', 'fg-sage': '#ededed', 'fg-muted': '#a0a0a0', 'fg-disabled': '#666666',
+  'fg': '#e5e5e5', 'fg-strong': '#f7f7f7', 'fg-sage': '#e5e5e5', 'fg-muted': '#a0a0a0', 'fg-disabled': '#666666',
   'folder': '#1a1a1a', 'paper': '#2a2a2a', 'folder-edge': '#404040', 'page': '#0a0a0a',
   'primary': '#ff6b35', 'danger': '#f44336', 'success': '#66bb6a', 'warning': '#ffa726',
   'info': '#29b6f6', 'emphasis': '#718096',
 }
 LIGHT_HEX = {
-  'bg': '#ffffff', 'bg-sunken': '#ffffff', 'surface': '#f7f6f3', 'surface-2': '#efede8',
-  'surface-3': '#e4e1da', 'overlay': '#efede8', 'field': '#f7f6f3',
-  'border': '#cfcbc2', 'border-strong': '#5c5a55',
-  'fg': '#2a2926', 'fg-strong': '#1a1a1a', 'fg-sage': '#2a2926', 'fg-muted': '#5c5a55', 'fg-disabled': '#8a877f',
-  'folder': '#f7f6f3', 'paper': '#efede8', 'folder-edge': '#cfcbc2', 'page': '#ffffff',
+  'bg': '#fcfcfa', 'bg-sunken': '#fcfcfa', 'surface': '#f4f3ef', 'surface-2': '#eceae4',
+  'surface-3': '#e1ded6', 'overlay': '#fcfcfa', 'field': '#f4f3ef',
+  'border': '#ccc8bf', 'border-strong': '#5c5a55',
+  'fg': '#2a2926', 'fg-strong': '#1a1a1a', 'fg-sage': '#2a2926', 'fg-muted': '#5c5a55', 'fg-disabled': '#87847c',
+  'folder': '#f4f3ef', 'paper': '#eceae4', 'folder-edge': '#ccc8bf', 'page': '#fcfcfa',
   'primary': '#d9541f', 'danger': '#d32f2f', 'success': '#2e7d32', 'warning': '#ed6c02',
   'info': '#0288d1', 'emphasis': '#4a5568',
 }
@@ -46,9 +51,8 @@ def darken_to(spec, role, against, target):
     L, C, H = spec[role]
     return (fit_L(C, H, against, target, False, 0.0, L), C, H)
 
-# Light primary and info: paper text on the fill (and the fill as text on surface) must reach AA.
-LIGHT['primary'] = darken_to(LIGHT, 'primary', LIGHT_HEX['surface'], 4.6)
-LIGHT['info'] = darken_to(LIGHT, 'info', LIGHT_HEX['surface'], 4.6)
+# Light primary, danger and info: paper text on the fill (and the fill as text on surface) must reach AA.
+for _role in ('primary', 'danger', 'info'): LIGHT[_role] = darken_to(LIGHT, _role, LIGHT_HEX['surface'], 4.6)
 
 def resolve(): return _resolve(DARK, LIGHT)
 
@@ -98,13 +102,13 @@ ROOT_BLOCK = '''/* Non-color tokens (cev overrides; everything else comes from p
 # so build.py's one-hex-one-name gates hold by construction.
 ANCHOR_NAMES = {
   '#0a0a0a': 'cev-onyx', '#1a1a1a': 'cev-ink', '#2a2a2a': 'cev-graphite', '#333333': 'cev-charcoal',
-  '#404040': 'cev-iron', '#a0a0a0': 'cev-pewter', '#ededed': 'cev-mist', '#ffffff': 'cev-white',
+  '#404040': 'cev-iron', '#a0a0a0': 'cev-pewter', '#e5e5e5': 'cev-mist', '#f7f7f7': 'cev-frost', '#fcfcfa': 'cev-milk',
   '#666666': 'cev-ash', '#ff6b35': 'cev-ember', '#f44336': 'cev-scarlet', '#66bb6a': 'cev-clover',
   '#ffa726': 'cev-amber', '#29b6f6': 'cev-cyan', '#718096': 'cev-slate',
-  '#f7f6f3': 'cev-linen', '#efede8': 'cev-bone', '#e4e1da': 'cev-sand', '#cfcbc2': 'cev-stone',
-  '#5c5a55': 'cev-taupe', '#2a2926': 'cev-soot', '#8a877f': 'cev-khaki', '#d32f2f': 'cev-crimson',
+  '#f4f3ef': 'cev-linen', '#eceae4': 'cev-bone', '#e1ded6': 'cev-sand', '#ccc8bf': 'cev-stone',
+  '#5c5a55': 'cev-taupe', '#2a2926': 'cev-soot', '#87847c': 'cev-khaki',
   '#2e7d32': 'cev-forest', '#ed6c02': 'cev-tangerine', '#4a5568': 'cev-slate-deep',
-  hexof(LIGHT['primary']): 'cev-rust', hexof(LIGHT['info']): 'cev-cerulean',
+  hexof(LIGHT['primary']): 'cev-rust', hexof(LIGHT['info']): 'cev-cerulean', hexof(LIGHT['danger']): 'cev-crimson',
   hexof(CHARTS['light'][3]): 'cev-copper',
 }
 

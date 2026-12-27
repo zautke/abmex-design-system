@@ -15,8 +15,8 @@
 [data-theme="cev"],
 [data-theme="cev"][data-mode="dark"],
 [data-theme="cev"] [data-mode="dark"] {
-  --cev-white: oklch(1.0000 0 0); /* #ffffff */
-  --cev-mist: oklch(0.9461 0 0); /* #ededed */
+  --cev-frost: oklch(0.9761 0 0); /* #f7f7f7 */
+  --cev-mist: oklch(0.9219 0 0); /* #e5e5e5 */
   --cev-warning-hover-dark: oklch(0.8425 0.1212 69.94); /* #febd6f */
   --cev-amber: oklch(0.7972 0.1638 69.62); /* #ffa726 */
   --cev-info-hover-dark: oklch(0.7792 0.1308 234.46); /* #53c4fe */
@@ -56,33 +56,33 @@
   --cev-slate-deep: oklch(0.4474 0.0343 261.32); /* #4a5568 */
   --cev-taupe: oklch(0.4678 0.0083 88.70); /* #5c5a55 */
   --cev-success-hover-light: oklch(0.4797 0.1355 144.10); /* #1e7024 */
-  --cev-success-soft-fg-light: oklch(0.4899 0.1347 144.25); /* #227328 */
-  --cev-info-hover-light: oklch(0.4975 0.1202 243.42); /* #0368a1 */
-  --cev-info-soft-fg-light: oklch(0.5014 0.1214 243.79); /* #0569a3 */
-  --cev-primary-hover-light: oklch(0.5155 0.1619 39.65); /* #b03b02 */
-  --cev-primary-soft-fg-light: oklch(0.5218 0.1641 39.60); /* #b33c02 */
-  --cev-danger-hover-light: oklch(0.5231 0.2005 26.47); /* #c31920 */
+  --cev-success-soft-fg-light: oklch(0.4837 0.1341 144.04); /* #217126 */
+  --cev-info-hover-light: oklch(0.4908 0.1185 243.41); /* #03669e */
+  --cev-info-soft-fg-light: oklch(0.4941 0.1204 243.40); /* #0067a0 */
+  --cev-primary-hover-light: oklch(0.5109 0.1607 39.56); /* #ae3a02 */
+  --cev-danger-hover-light: oklch(0.5153 0.1999 26.41); /* #c0151e */
+  --cev-primary-soft-fg-light: oklch(0.5155 0.1620 39.77); /* #b03b01 */
+  --cev-danger-soft-fg-light: oklch(0.5206 0.2002 26.56); /* #c2181f */
+  --cev-warning-soft-fg-light: oklch(0.5212 0.1406 48.42); /* #a74a01 */
   --cev-forest: oklch(0.5234 0.1347 144.17); /* #2e7d32 */
-  --cev-danger-soft-fg-light: oklch(0.5267 0.1997 26.39); /* #c41c22 */
-  --cev-warning-soft-fg-light: oklch(0.5274 0.1430 48.30); /* #aa4b00 */
-  --cev-cerulean: oklch(0.5439 0.1304 243.24); /* #0676b5 */
-  --cev-rust: oklch(0.5605 0.1761 39.59); /* #c54303 */
-  --cev-crimson: oklch(0.5680 0.2002 26.41); /* #d32f2f */
-  --cev-khaki: oklch(0.6236 0.0123 89.77); /* #8a877f */
+  --cev-cerulean: oklch(0.5343 0.1304 243.46); /* #0073b2 */
+  --cev-rust: oklch(0.5543 0.1739 39.63); /* #c24203 */
+  --cev-crimson: oklch(0.5601 0.1997 26.34); /* #d02c2d */
+  --cev-khaki: oklch(0.6135 0.0124 89.78); /* #87847c */
   --cev-warning-hover-light: oklch(0.6316 0.1703 48.55); /* #d86201 */
-  --cev-copper: oklch(0.6595 0.1783 48.48); /* #e56800 */
+  --cev-copper: oklch(0.6522 0.1769 48.26); /* #e26600 */
   --cev-tangerine: oklch(0.6770 0.1827 48.41); /* #ed6c02 */
-  --cev-stone: oklch(0.8428 0.0131 86.84); /* #cfcbc2 */
-  --cev-emphasis-soft-light: oklch(0.9039 0.0013 286.37); /* #dfdfe0 */
-  --cev-sand: oklch(0.9101 0.0100 87.47); /* #e4e1da */
-  --cev-success-soft-light: oklch(0.9136 0.0188 145.42); /* #dbe6db */
-  --cev-info-soft-light: oklch(0.9170 0.0163 245.10); /* #dbe5ee */
-  --cev-primary-soft-light: oklch(0.9196 0.0262 38.46); /* #f5dfd8 */
-  --cev-danger-soft-light: oklch(0.9202 0.0280 25.86); /* #f7dedb */
-  --cev-warning-soft-light: oklch(0.9350 0.0265 50.86); /* #f9e5da */
-  --cev-bone: oklch(0.9463 0.0070 88.64); /* #efede8 */
-  --cev-linen: oklch(0.9731 0.0041 91.45); /* #f7f6f3 */
-  --cev-white: oklch(1.0000 0 0); /* #ffffff */
+  --cev-stone: oklch(0.8335 0.0131 86.84); /* #ccc8bf */
+  --cev-emphasis-soft-light: oklch(0.8971 0.0017 247.84); /* #dcddde */
+  --cev-sand: oklch(0.9007 0.0113 89.73); /* #e1ded6 */
+  --cev-success-soft-light: oklch(0.9065 0.0206 145.40); /* #d8e4d8 */
+  --cev-info-soft-light: oklch(0.9076 0.0154 241.79); /* #d8e2ea */
+  --cev-primary-soft-light: oklch(0.9105 0.0262 38.46); /* #f2dcd5 */
+  --cev-danger-soft-light: oklch(0.9111 0.0281 25.87); /* #f4dbd8 */
+  --cev-warning-soft-light: oklch(0.9268 0.0275 49.58); /* #f7e2d7 */
+  --cev-bone: oklch(0.9369 0.0083 91.49); /* #eceae4 */
+  --cev-linen: oklch(0.9638 0.0054 95.10); /* #f4f3ef */
+  --cev-milk: oklch(0.9905 0.0026 106.45); /* #fcfcfa */
 }
 /* theme-editor: identities-end */
 
@@ -109,9 +109,9 @@
   --field: var(--cev-ink); /* #1a1a1a */
   --border: var(--cev-iron); /* #404040 */
   --border-strong: var(--cev-pewter); /* #a0a0a0 */
-  --fg: var(--cev-mist); /* #ededed */
-  --fg-strong: var(--cev-white); /* #ffffff */
-  --fg-sage: var(--cev-mist); /* #ededed */
+  --fg: var(--cev-mist); /* #e5e5e5 */
+  --fg-strong: var(--cev-frost); /* #f7f7f7 */
+  --fg-sage: var(--cev-mist); /* #e5e5e5 */
   --fg-muted: var(--cev-pewter); /* #a0a0a0 */
   --fg-disabled: var(--cev-ash); /* #666666 */
   /* Folder */
@@ -179,74 +179,74 @@
 [data-theme="cev"] [data-mode="light"] {
   color-scheme: light;
   /* Neutrals */
-  --bg: var(--cev-white); /* #ffffff */
-  --bg-sunken: var(--cev-white); /* #ffffff */
-  --surface: var(--cev-linen); /* #f7f6f3 */
-  --surface-2: var(--cev-bone); /* #efede8 */
-  --surface-3: var(--cev-sand); /* #e4e1da */
-  --overlay: var(--cev-bone); /* #efede8 */
-  --field: var(--cev-linen); /* #f7f6f3 */
-  --border: var(--cev-stone); /* #cfcbc2 */
+  --bg: var(--cev-milk); /* #fcfcfa */
+  --bg-sunken: var(--cev-milk); /* #fcfcfa */
+  --surface: var(--cev-linen); /* #f4f3ef */
+  --surface-2: var(--cev-bone); /* #eceae4 */
+  --surface-3: var(--cev-sand); /* #e1ded6 */
+  --overlay: var(--cev-milk); /* #fcfcfa */
+  --field: var(--cev-linen); /* #f4f3ef */
+  --border: var(--cev-stone); /* #ccc8bf */
   --border-strong: var(--cev-taupe); /* #5c5a55 */
   --fg: var(--cev-soot); /* #2a2926 */
   --fg-strong: var(--cev-ink); /* #1a1a1a */
   --fg-sage: var(--cev-soot); /* #2a2926 */
   --fg-muted: var(--cev-taupe); /* #5c5a55 */
-  --fg-disabled: var(--cev-khaki); /* #8a877f */
+  --fg-disabled: var(--cev-khaki); /* #87847c */
   /* Folder */
-  --folder: var(--cev-linen); /* #f7f6f3 */
-  --paper: var(--cev-bone); /* #efede8 */
-  --folder-edge: var(--cev-stone); /* #cfcbc2 */
-  --page: var(--cev-white); /* #ffffff */
+  --folder: var(--cev-linen); /* #f4f3ef */
+  --paper: var(--cev-bone); /* #eceae4 */
+  --folder-edge: var(--cev-stone); /* #ccc8bf */
+  --page: var(--cev-milk); /* #fcfcfa */
   /* Primary */
-  --primary: var(--cev-rust); /* #c54303 */
-  --primary-fg: var(--cev-linen); /* #f7f6f3 */
-  --primary-hover: var(--cev-primary-hover-light); /* #b03b02 */
-  --primary-soft: var(--cev-primary-soft-light); /* #f5dfd8 */
-  --primary-soft-fg: var(--cev-primary-soft-fg-light); /* #b33c02 */
+  --primary: var(--cev-rust); /* #c24203 */
+  --primary-fg: var(--cev-linen); /* #f4f3ef */
+  --primary-hover: var(--cev-primary-hover-light); /* #ae3a02 */
+  --primary-soft: var(--cev-primary-soft-light); /* #f2dcd5 */
+  --primary-soft-fg: var(--cev-primary-soft-fg-light); /* #b03b01 */
   /* Danger */
-  --danger: var(--cev-crimson); /* #d32f2f */
-  --danger-fg: var(--cev-linen); /* #f7f6f3 */
-  --danger-hover: var(--cev-danger-hover-light); /* #c31920 */
-  --danger-soft: var(--cev-danger-soft-light); /* #f7dedb */
-  --danger-soft-fg: var(--cev-danger-soft-fg-light); /* #c41c22 */
+  --danger: var(--cev-crimson); /* #d02c2d */
+  --danger-fg: var(--cev-linen); /* #f4f3ef */
+  --danger-hover: var(--cev-danger-hover-light); /* #c0151e */
+  --danger-soft: var(--cev-danger-soft-light); /* #f4dbd8 */
+  --danger-soft-fg: var(--cev-danger-soft-fg-light); /* #c2181f */
   /* Success */
   --success: var(--cev-forest); /* #2e7d32 */
-  --success-fg: var(--cev-linen); /* #f7f6f3 */
+  --success-fg: var(--cev-linen); /* #f4f3ef */
   --success-hover: var(--cev-success-hover-light); /* #1e7024 */
-  --success-soft: var(--cev-success-soft-light); /* #dbe6db */
-  --success-soft-fg: var(--cev-success-soft-fg-light); /* #227328 */
+  --success-soft: var(--cev-success-soft-light); /* #d8e4d8 */
+  --success-soft-fg: var(--cev-success-soft-fg-light); /* #217126 */
   /* Warning */
   --warning: var(--cev-tangerine); /* #ed6c02 */
   --warning-fg: var(--cev-ink); /* #1a1a1a */
   --warning-hover: var(--cev-warning-hover-light); /* #d86201 */
-  --warning-soft: var(--cev-warning-soft-light); /* #f9e5da */
-  --warning-soft-fg: var(--cev-warning-soft-fg-light); /* #aa4b00 */
+  --warning-soft: var(--cev-warning-soft-light); /* #f7e2d7 */
+  --warning-soft-fg: var(--cev-warning-soft-fg-light); /* #a74a01 */
   /* Info */
-  --info: var(--cev-cerulean); /* #0676b5 */
-  --info-fg: var(--cev-linen); /* #f7f6f3 */
-  --info-hover: var(--cev-info-hover-light); /* #0368a1 */
-  --info-soft: var(--cev-info-soft-light); /* #dbe5ee */
-  --info-soft-fg: var(--cev-info-soft-fg-light); /* #0569a3 */
+  --info: var(--cev-cerulean); /* #0073b2 */
+  --info-fg: var(--cev-linen); /* #f4f3ef */
+  --info-hover: var(--cev-info-hover-light); /* #03669e */
+  --info-soft: var(--cev-info-soft-light); /* #d8e2ea */
+  --info-soft-fg: var(--cev-info-soft-fg-light); /* #0067a0 */
   /* Emphasis */
   --emphasis: var(--cev-slate-deep); /* #4a5568 */
-  --emphasis-fg: var(--cev-linen); /* #f7f6f3 */
+  --emphasis-fg: var(--cev-linen); /* #f4f3ef */
   --emphasis-hover: var(--cev-emphasis-hover-light); /* #3e495b */
-  --emphasis-soft: var(--cev-emphasis-soft-light); /* #dfdfe0 */
+  --emphasis-soft: var(--cev-emphasis-soft-light); /* #dcddde */
   --emphasis-soft-fg: var(--cev-slate-deep); /* #4a5568 */
   /* Utility */
-  --focus: var(--cev-rust); /* #c54303 */
-  --link: var(--cev-primary-soft-fg-light); /* #b33c02 */
-  --selection: var(--cev-primary-soft-light); /* #f5dfd8 */
-  --code-bg: var(--cev-white); /* #ffffff */
-  --code-string: var(--cev-warning-soft-fg-light); /* #aa4b00 */
+  --focus: var(--cev-rust); /* #c24203 */
+  --link: var(--cev-primary-soft-fg-light); /* #b03b01 */
+  --selection: var(--cev-primary-soft-light); /* #f2dcd5 */
+  --code-bg: var(--cev-milk); /* #fcfcfa */
+  --code-string: var(--cev-warning-soft-fg-light); /* #a74a01 */
   --scrollbar: var(--cev-taupe); /* #5c5a55 */
   /* Charts */
-  --chart-1: var(--cev-rust); /* #c54303 */
-  --chart-2: var(--cev-cerulean); /* #0676b5 */
+  --chart-1: var(--cev-rust); /* #c24203 */
+  --chart-2: var(--cev-cerulean); /* #0073b2 */
   --chart-3: var(--cev-forest); /* #2e7d32 */
-  --chart-4: var(--cev-copper); /* #e56800 */
-  --chart-5: var(--cev-crimson); /* #d32f2f */
+  --chart-4: var(--cev-copper); /* #e26600 */
+  --chart-5: var(--cev-crimson); /* #d02c2d */
   /* Effects */
   --backdrop: rgba(0, 0, 0, 0.32);
   --shadow-surface: 0 0.0625rem 0.1875rem rgba(0, 0, 0, 0.08);
