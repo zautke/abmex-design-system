@@ -339,3 +339,4 @@ Owner rule 2026-12-26: every component a consumer imports gets a written require
   - 589 · docs(requirements): MarkdownRenderer requirement and audit
   - 590 · docs(requirements): Button requirement and audit
   - 591 · docs(requirements): Select requirement and audit
+  - 592 · docs(requirements): PromptComposer requirement and audit
