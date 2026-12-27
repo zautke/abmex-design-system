@@ -41,7 +41,7 @@ A design system needs every row below. "Status" is the state of the web output t
 | Size | control heights, icon sizes, icon-button sizes, measure (reading width) | Missing |
 | Radius | `radius` (utility `rounded-base`), `radius-field` (`rounded-field`), `tab-flare` (`rounded-tab-flare`), `rounded-full` | Present. The names `radius-sm`, `-md`, `-lg` are not used: they are Tailwind's stock names with other values (see the rule below) |
 | Border and ring | `border-width`, `ring-width`, `ring-offset` | Present; utilities `border-hairline`, `outline-focus-ring`, `outline-offset-focus-ring`, `ring-focus-ring`, `ring-offset-focus-ring` (named so they never shadow the `focus` colour) |
-| Typography | families; a type scale of `text-<step>` with size and line height; weights; tracking | Present. Families (`font-sans`, `font-display`, `font-mono`), `font-display-weight`, `tracking-display`, `text-2xs` (0.6875rem, 11px) below Tailwind's stock scale, which is used unchanged above it, and the named scale from `tokens.json`: `text-display-xl`, `-lg`, `-md`, `text-title`, `text-body`, `text-body-sm`, `text-label`, `text-mono`, `text-mono-sm`, `text-mono-emphasis`, each with its line height, weight and tracking |
+| Typography | families; a type scale of `text-<step>` with size and line height; weights; tracking | Present. Families (`font-sans`, `font-serif`, `font-display`, `font-mono`), `font-display-weight`, `tracking-display`, `text-2xs` (0.6875rem, 11px) below Tailwind's stock scale, which is used unchanged above it, and the named scale from `tokens.json`: `text-display-xl`, `-lg`, `-md`, `text-title`, `text-body`, `text-body-sm`, `text-label`, `text-mono`, `text-mono-sm`, `text-mono-emphasis`, each with its line height, weight and tracking |
 | Shadow and elevation | `shadow-<level>`, `overlay-shadow` | Partial |
 | Stacking layers | `layer-base`, `layer-sticky`, `layer-dropdown`, `layer-overlay`, `layer-modal`, `layer-toast`, `layer-tooltip` | Present (`scale.tokens.json`); utilities `z-layer-<name>` |
 | Opacity | `opacity-disabled`, `opacity-muted`, `opacity-scrim` | Present (`scale.tokens.json`); utilities of the same names |
@@ -75,7 +75,7 @@ A theme is the combination of three choices. Each is set by its own attribute, a
 
 | Axis | Attribute | Values | Owns |
 |---|---|---|---|
-| Family | `data-theme` | Phosphor when absent (the controller writes the identity `neutral` today, which has no CSS of its own), `cev`, later families and runtime user themes | Identities, the role-to-identity mapping, fonts, base radius |
+| Family | `data-theme` | Phosphor when absent (the controller writes the identity `neutral` today, which has no CSS of its own), `cev`, `claude`, later families and runtime user themes | Identities, the role-to-identity mapping, fonts, base radius |
 | Mode | `data-mode` | `dark`, `light` (preference may be `system`, resolved before paint) | Which value each role takes within the family |
 | Style (reserved) | `data-style` | none yet; candidates are a glass and a high-contrast style | Surface treatment only: blur, border weight, shadow |
 
@@ -86,7 +86,7 @@ Rules:
 - **Scopes nest.** Any element can carry the attributes and its subtree re-resolves, so a light panel can sit in a dark page.
 - **Switching is an attribute change.** No re-render and no remount; component output does not depend on the theme. [CF-31]
 - **The pre-paint script and the controller agree.** The inline script that prevents a flash writes the same attributes the controller writes, including the family.
-- **Every family defines every role.** A family that omits a role fails the build. A new family is a class 2 change and passes the same contrast gate.
+- **Every family defines every role.** A family that omits a role fails the build. A new family is a class 2 change, passes the same contrast gate, and has a theme demo in which every role and every colour of the family does a real job (`scripts/theme_demo.py --check`, part of `pnpm check`; kb `protocols/design-system/protocol-theme-demo`).
 - **Runtime user themes** are a family whose values are injected at run time. They use the same role names and the same selectors as built-in families, including `data-mode`. The second palette generator in `@abmex/ui` (`themePalette.ts`) converges on the same family vocabulary as the build-time generator; today its selectors omit `data-mode`.
 - **Persistence belongs to the consumer.** The controller accepts a storage key or a storage object; the system ships no default key.
 - **Theme toggles show three states** when the preference can be `system`.

@@ -28,7 +28,7 @@
  *  Data viz   --chart-1 … --chart-5
  *  Effects    --shadow-surface --shadow-field --shadow-overlay
  *  Shape/type --radius --border-width --ring-width --ring-offset
- *             --font-sans --font-display --font-mono
+ *             --font-sans --font-serif --font-display --font-mono
  *             --display-weight --display-tracking --duration --ease
  */
 :root,

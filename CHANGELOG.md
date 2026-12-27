@@ -321,6 +321,16 @@ Release 0.0.39 (patch, merge into `development`): `@abmex/ai` 0.0.5 (readable wa
   - 566 · fix(ai): ProviderSettingsPanel draws warning text in --warning-soft-fg; governance rule warning-as-text
   - 567 · chore(release): 0.0.39
   - 568 · chore(release): storybook receipt for 0.0.39
+
+## Task: feat/theme-claude — the `claude` theme family and the org default fonts
+
+Owner request 2026-12-24: a third theme family, `claude`, with a light and a dark mode, built from every colour in the owner's two reference images. The styleguide records the org default fonts: Rethink Sans (sans), Newsreader (serif) and Victor Mono (mono), all variable.
+
+Release 0.0.40 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, `@abmex/ui-v2` in lockstep; `@abmex/ai` and `@abmex/search` unchanged. themes gains the `claude` family (`@abmex/themes/claude/*`, light and dark), the Newsreader font files and `--font-serif`; ui and ui-v2 have no code change.
+  - 570 · docs(governance): org default fonts; open task feat/theme-claude
+  - 571 · feat(themes): claude theme family from the owner's screenshots; Newsreader and --font-serif; never pure white
+  - 572 · feat(themes): theme demo page and its check, for every family
+  - 573 · docs(continuity): feat/theme-claude handoff
   - 575 · Merge remote-tracking branch 'origin/development' into claude/post-publish-0.0.37
   - 578 · Merge remote-tracking branch 'origin/development' into claude/post-publish-0.0.39
 
@@ -328,8 +338,14 @@ Release 0.0.39 (patch, merge into `development`): `@abmex/ai` 0.0.5 (readable wa
 
 `Sidebar` moves from the frozen `@abmex/ui` to `@abmex/ui-v2` on the Base Component Contract 1.0: collapse (to nothing, or to icons), a resize rail by pointer and keyboard, and the parts Header, Content, Footer, Group, GroupLabel, Item, Trigger and Rail. New and off unless asked for: `Sidebar.Content` takes `infiniteScroll`, which loads the next page of a configurable `pageSize` as the end of the list comes near, until the caller says there is no more; a failed page stops it and offers a retry. `@abmex/ui` is unchanged. The stale 1.0.0 promotion commit on `main` is merged back without content, so `development` can be promoted again.
 
-Release 0.0.40 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, `@abmex/ui-v2` in lockstep (ui-v2 gains `Sidebar`, `useSidebar` and `sidebarVariants`); `@abmex/ai` and `@abmex/search` unchanged.
+Release 0.0.41 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, `@abmex/ui-v2` in lockstep (ui-v2 gains `Sidebar`, `useSidebar` and `sidebarVariants`); `@abmex/ai` and `@abmex/search` unchanged.
   - 583 · docs(changelog): open task feat/ui-v2-sidebar
   - 584 · feat(ui-v2): Sidebar from the frozen @abmex/ui, with opt-in infinite scroll on Sidebar.Content
   - 585 · chore(release): 0.0.40
   - 586 · fix(ui-v2): Sidebar rail focus and hover, collapsed centering, loading after a same-render page
+  - 584 · Merge remote-tracking branch 'origin/development' into feat/theme-claude
+  - 585 · fix(themes): claude surface-3 carries body and muted text at 4.5:1; the contrast gate checks surface-3
+  - 586 · test(themes): pair counts of the wider contrast gate
+  - 587 · fix(themes): demo selected row in claude light; Tailwind coverage report for the new gate
+  - 588 · chore(release): storybook receipt for 0.0.40
+  - 597 · merge: origin/development (0.0.40, claude theme) into feat/ui-v2-sidebar, versions cut to 0.0.41
