@@ -381,3 +381,4 @@ Release 0.0.43 (patch, merge into `development`): `@abmex/themes` and `@abmex/ui
   - 614 · feat(ui-v2): joined ToggleButtonGroup, icon-only ToggleButton, six glyphs (checks not run yet)
   - 615 · fix(ui-v2): icon-only ToggleButton is square; the parity test knows the new glyphs
   - 620 · Merge origin/development into feat/ui-v2-joined-toggle-group
+  - 621 · docs(verification): Tailwind coverage report
