@@ -104,7 +104,7 @@ export function CopyButton(input: CopyButtonProps) {
         }
       }}
     >
-      {iconOnly ? <Mark /> : <span aria-live="polite">{result === 'copied' ? copiedLabel : label}</span>}
+      {iconOnly ? <Mark unstyled={props.unstyled} /> : <span aria-live="polite">{result === 'copied' ? copiedLabel : label}</span>}
     </Button>
   );
   if (!iconOnly) return button;

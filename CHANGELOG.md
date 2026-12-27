@@ -376,3 +376,5 @@ Release 0.0.42 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 615 · docs(changelog): open task feat/ui-v2-code-block-controls
   - 616 · feat(ui-v2): CodeBlock floating look, icon controls, JSON formatting, height cap; icon-only CopyButton (checks not run yet)
   - 617 · test(ui-v2): formatJson comparison reads escapes
+  - 615 · fix(ui-v2): icon-only ToggleButton is square; the parity test knows the new glyphs
+  - 619 · Merge branch 'feat/ui-v2-joined-toggle-group' into feat/ui-v2-code-block-controls; fix the unstyled controls and the measuring leftover

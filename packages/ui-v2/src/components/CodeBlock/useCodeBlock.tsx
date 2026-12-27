@@ -183,10 +183,11 @@ function useTallerThan(maxHeight: string | undefined) {
     if (!el || !maxHeight) return setTaller(false);
     const measure = () => {
       // Cut to the limit for the reading only, so an expanded block can be compared with it too.
-      const { maxHeight: before } = el.style;
+      const before = el.getAttribute('style');
       el.style.maxHeight = maxHeight;
       const next = el.scrollHeight > el.clientHeight + 1;
-      el.style.maxHeight = before;
+      if (before === null) el.removeAttribute('style');
+      else el.setAttribute('style', before);
       setTaller(next);
     };
     measure();
@@ -244,15 +245,15 @@ export function useCodeBlock(input: CodeBlockProps, defaultHighlighter?: Compone
     label: slotProps?.[key]?.['aria-label'] ?? label,
   });
   const expandLabel = slotProps?.expand?.label ?? 'Show all lines';
-  const extra = slotProps?.controls?.children;
+  const { children: extra, ...controlsProps } = slotProps?.controls ?? {};
   const controls = (
     <>
       {extra}
       {wrapControl && (
-        <Control {...control('wrap', 'code-block-wrap', 'abmex-CodeBlock-Wrap', 'Wrap long lines')} isSelected={wrap} onChange={setWrap}><WrapGlyph /></Control>
+        <Control {...control('wrap', 'code-block-wrap', 'abmex-CodeBlock-Wrap', 'Wrap long lines')} isSelected={wrap} onChange={setWrap}><WrapGlyph unstyled={unstyled} /></Control>
       )}
       {lineNumbersControl && (
-        <Control {...control('lineNumbers', 'code-block-line-numbers', 'abmex-CodeBlock-LineNumbers', 'Line numbers')} isSelected={showLineNumbers} onChange={setShowLineNumbers}><HashGlyph /></Control>
+        <Control {...control('lineNumbers', 'code-block-line-numbers', 'abmex-CodeBlock-LineNumbers', 'Line numbers')} isSelected={showLineNumbers} onChange={setShowLineNumbers}><HashGlyph unstyled={unstyled} /></Control>
       )}
       {taller && (
         <TooltipTrigger>
@@ -262,7 +263,7 @@ export function useCodeBlock(input: CodeBlockProps, defaultHighlighter?: Compone
             unstyled={unstyled}
             aria-expanded={expanded}
             {...mergeSlotProps<SlotPart, undefined>(part('code-block-expand', 'abmex-CodeBlock-Expand', ''), slotProps?.expand, undefined)}
-            icon={expanded ? <CollapseGlyph /> : <ExpandGlyph />}
+            icon={expanded ? <CollapseGlyph unstyled={unstyled} /> : <ExpandGlyph unstyled={unstyled} />}
             onPress={() => setExpanded(!expanded)}
           />
           <Tooltip unstyled={unstyled}>{expandLabel}</Tooltip>
@@ -282,7 +283,7 @@ export function useCodeBlock(input: CodeBlockProps, defaultHighlighter?: Compone
   );
   // Today's header holds the copy button directly; the group appears with the first control that joins it.
   const grouped = floating || extra || wrapControl || lineNumbersControl || taller;
-  const bar = grouped ? <div {...mergeSlotProps(part('code-block-controls', 'abmex-CodeBlock-Controls', styles.controls()), { ...slotProps?.controls, children: undefined }, undefined)}>{controls}</div> : controls;
+  const bar = grouped ? <div {...mergeSlotProps(part('code-block-controls', 'abmex-CodeBlock-Controls', styles.controls()), controlsProps, undefined)}>{controls}</div> : controls;
   return (
     <div data-slot="code-block" {...props} className={cn('abmex-CodeBlock', !unstyled && styles.root(), className)}>
       {(!floating || fileName) && (

@@ -256,6 +256,6 @@ describe('CodeBlock controls', () => {
   it('unstyled reaches the controls', () => {
     layout(500);
     const { container } = render(<CodeBlock unstyled variant="floating" fileName="a" value="x" maxHeight="20rem" wrapControl lineNumbersControl />);
-    for (const el of container.querySelectorAll('[data-slot]')) expect([...el.classList].every((cls) => cls.startsWith('abmex-')), `${el.getAttribute('data-slot')}: ${el.className}`).toBe(true);
+    for (const el of container.querySelectorAll('[data-slot]')) expect([...el.classList].filter((cls) => !cls.startsWith('abmex-')), el.getAttribute('data-slot')!).toEqual([]);
   });
 });
