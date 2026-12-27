@@ -335,3 +335,4 @@ Owner rule 2026-12-26: every component a consumer imports gets a written require
   - 585 · docs(requirements): RecordList requirement and audit
   - 586 · docs(requirements): RecordBlock requirement and audit
   - 587 · docs(requirements): SplitLayout requirement and audit
+  - 588 · docs(requirements): ChatBubble requirement and audit
