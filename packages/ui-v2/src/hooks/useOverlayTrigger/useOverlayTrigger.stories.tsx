@@ -16,7 +16,7 @@ function UseOverlayTriggerDemo({ type = 'dialog', defaultOpen = false, onOpenCha
   return (
     <div className="flex flex-col items-start gap-2">
       <Button {...triggerProps} ref={triggerRef}>{state.isOpen ? 'Close' : 'Open'} overlay</Button>
-      <Text as="output" tone="muted" className="font-mono text-sm">
+      <Text as="output" tone="muted" className="font-mono text-xs">
         aria-haspopup: {String(triggerProps['aria-haspopup'])}, aria-expanded: {String(triggerProps['aria-expanded'])}
       </Text>
       {state.isOpen && (

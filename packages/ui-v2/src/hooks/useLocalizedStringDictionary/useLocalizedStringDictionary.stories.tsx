@@ -12,7 +12,7 @@ const STRINGS = {
 function Lookup({ stringKey }: { stringKey: 'close' | 'search' }) {
   const dictionary = useLocalizedStringDictionary(STRINGS, '@abmex/ui-v2-story');
   const { locale } = useLocale();
-  return <Text as="output" className="font-mono text-sm">{locale}: {dictionary.getStringForLocale(stringKey, locale)}</Text>;
+  return <Text as="output" className="font-mono text-xs">{locale}: {dictionary.getStringForLocale(stringKey, locale)}</Text>;
 }
 
 interface UseLocalizedStringDictionaryDemoProps {

@@ -15,7 +15,7 @@ function UseContextMenuDemo({ onContextMenu }: UseContextMenuDemoProps) {
       <div {...contextMenuProps} role="button" tabIndex={0} className="rounded-base border border-border bg-surface-2 px-4 py-2 text-fg select-none">
         Right-click, long-press, or focus and press Shift+F10
       </div>
-      <Text as="output" tone="muted" className="font-mono text-sm">{last}</Text>
+      <Text as="output" tone="muted" className="font-mono text-xs">{last}</Text>
     </div>
   );
 }

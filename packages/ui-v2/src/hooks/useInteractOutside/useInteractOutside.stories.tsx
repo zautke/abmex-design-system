@@ -14,7 +14,7 @@ function UseInteractOutsideDemo({ onInteractOutside, ...options }: UseInteractOu
   return (
     <div className="flex flex-col items-start gap-2">
       <div ref={ref} className="rounded-base border border-border bg-surface-2 px-4 py-2 text-fg">Click anywhere outside this panel</div>
-      <Text as="output" tone="muted" className="font-mono text-sm">{count} interactions outside</Text>
+      <Text as="output" tone="muted" className="font-mono text-xs">{count} interactions outside</Text>
     </div>
   );
 }

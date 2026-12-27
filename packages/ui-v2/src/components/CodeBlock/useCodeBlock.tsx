@@ -93,7 +93,7 @@ const ALIASES: Readonly<Record<string, string>> = { 'c++': 'cpp', 'c#': 'csharp'
 const lookup = (table: Readonly<Record<string, string>> | undefined, name: string) => (table && Object.hasOwn(table, name) ? table[name] : undefined);
 
 /** The highlighter's own inline styles, reset so the body part and tokens own the look. */
-const highlighterStyle = { margin: 0, padding: 0, background: 'transparent', fontFamily: 'var(--font-mono)', maxWidth: '100%' } as const;
+const highlighterStyle = { margin: 0, padding: 0, background: 'transparent', fontFamily: 'var(--font-mono)', fontSize: 'inherit', maxWidth: '100%' } as const;
 const WRAP = { whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' } as const;
 const SCROLL = { whiteSpace: 'pre', overflowWrap: 'normal' } as const;
 

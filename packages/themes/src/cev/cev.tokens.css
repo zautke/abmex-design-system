@@ -44,6 +44,7 @@
   --cev-danger-soft-dark: oklch(0.2867 0.0347 30.69); /* #3a2420 */
   --cev-graphite: oklch(0.2850 0 0); /* #2a2a2a */
   --cev-emphasis-soft-dark: oklch(0.2797 0.0047 247.99); /* #27292b */
+  --cev-coal: oklch(0.2393 0 0); /* #1f1f1f */
   --cev-ink: oklch(0.2178 0 0); /* #1a1a1a */
   --cev-onyx: oklch(0.1448 0 0); /* #0a0a0a */
 }
@@ -105,7 +106,7 @@
   --surface: var(--cev-ink); /* #1a1a1a */
   --surface-2: var(--cev-graphite); /* #2a2a2a */
   --surface-3: var(--cev-charcoal); /* #333333 */
-  --overlay: var(--cev-graphite); /* #2a2a2a */
+  --overlay: var(--cev-coal); /* #1f1f1f */
   --field: var(--cev-ink); /* #1a1a1a */
   --border: var(--cev-iron); /* #404040 */
   --border-strong: var(--cev-pewter); /* #a0a0a0 */

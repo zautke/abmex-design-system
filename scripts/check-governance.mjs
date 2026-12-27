@@ -5,6 +5,7 @@
 // --update, so the baseline never overstates what is allowed.
 // Rules and their sources: docs/governance/ENFORCEMENT.md.
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { join, relative, sep } from 'node:path';
 import { parseArgs } from 'node:util';
 import { fileURLToPath } from 'node:url';
@@ -123,6 +124,20 @@ if (values.list) {
     for (const [file, n] of Object.entries(files)) console.log(`  ${n}\t${file}`);
   }
   process.exit(0);
+}
+
+// @abmex/ui is frozen (owner, 2026-12-08). This is the git tree of packages/ui as it was frozen;
+// it is not part of the baseline, so --update cannot admit a change. Only the owner lifts the freeze.
+const FROZEN_UI_TREE = '113f580a5b670d651f26cd9f2792c6b1cce5ce8d';
+const git = (...args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' }).trim();
+const uiTree = git('write-tree', '--prefix=packages/ui/');
+const uiDirty = git('ls-files', '--modified', '--others', '--exclude-standard', '--', 'packages/ui'); // the staged state is in the tree
+if (uiTree !== FROZEN_UI_TREE || uiDirty) {
+  console.error('FROZEN  packages/ui (@abmex/ui) was changed. It takes no change of any kind; port what you need to packages/ui-v2.');
+  if (uiTree !== FROZEN_UI_TREE) console.error(`        tree is ${uiTree}, frozen at ${FROZEN_UI_TREE}`);
+  if (uiDirty) console.error(uiDirty.replace(/^/gm, '        '));
+  console.error('        Restore it: git restore --source=origin/development --staged --worktree -- packages/ui');
+  process.exit(1);
 }
 
 const baseline = JSON.parse(readFileSync(BASELINE, 'utf8'));

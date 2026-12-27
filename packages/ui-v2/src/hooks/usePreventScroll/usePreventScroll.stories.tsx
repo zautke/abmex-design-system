@@ -18,7 +18,7 @@ function UsePreventScrollDemo({ isDisabled = true }: UsePreventScrollDemoProps) 
       <Text tone="muted" size="sm">{isDisabled ? 'Scrolling is allowed.' : 'The page is locked: try to scroll.'}</Text>
       <div className="flex items-center gap-2">
         <Button variant="outline" size="sm" onPress={() => setOverflow(`html overflow: ${getComputedStyle(document.documentElement).overflow}`)}>Check</Button>
-        <Text as="output" tone="muted" className="font-mono text-sm">{overflow}</Text>
+        <Text as="output" tone="muted" className="font-mono text-xs">{overflow}</Text>
       </div>
     </div>
   );

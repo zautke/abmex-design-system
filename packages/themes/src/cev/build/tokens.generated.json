@@ -21,6 +21,7 @@
     "cev-ink": "#1a1a1a",
     "cev-graphite": "#2a2a2a",
     "cev-charcoal": "#333333",
+    "cev-coal": "#1f1f1f",
     "cev-iron": "#404040",
     "cev-pewter": "#a0a0a0",
     "cev-mist": "#ededed",
@@ -149,12 +150,12 @@
    {
     "name": "overlay",
     "value": {
-     "dark": "#2a2a2a",
+     "dark": "#1f1f1f",
      "light": "#efede8"
     },
     "usage": "Floating layers: popover, menu, tooltip, dialog. One step above `surface`.",
     "identity": {
-     "dark": "cev-graphite",
+     "dark": "cev-coal",
      "light": "cev-bone"
     }
    },
@@ -885,7 +886,7 @@
     "styles": [
      {
       "name": "mono",
-      "fontSize": "0.8125rem",
+      "fontSize": "0.75rem",
       "lineHeight": "1.25rem",
       "fontWeight": 400,
       "usage": "Code, terminal output, token counts, hex values, IDs.",
@@ -893,14 +894,14 @@
      },
      {
       "name": "mono-sm",
-      "fontSize": "0.75rem",
+      "fontSize": "0.6875rem",
       "lineHeight": "1.125rem",
       "fontWeight": 400,
       "usage": "Status lines, key hints (ctrl+p), table numerics."
      },
      {
       "name": "mono-emphasis",
-      "fontSize": "0.8125rem",
+      "fontSize": "0.75rem",
       "lineHeight": "1.25rem",
       "fontWeight": 400,
       "fontStyle": "italic",

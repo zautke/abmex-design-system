@@ -17,7 +17,7 @@ function UseFocusRingDemo(props: UseFocusRingDemoProps) {
       >
         Click me, then Tab to me
       </button>
-      <Text as="output" tone="muted" className="font-mono text-sm">isFocused: {String(isFocused)}, isFocusVisible: {String(isFocusVisible)}</Text>
+      <Text as="output" tone="muted" className="font-mono text-xs">isFocused: {String(isFocused)}, isFocusVisible: {String(isFocusVisible)}</Text>
     </div>
   );
 }

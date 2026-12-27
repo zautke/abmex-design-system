@@ -22,7 +22,7 @@ function UseCEVSearchDemo({ mode = 'hybrid', ...options }: UseCEVSearchDemoProps
   return (
     <div className="flex w-80 flex-col gap-2">
       <Input aria-label="Query" placeholder="Type to search" value={search.inputValue} onChange={(event) => search.setInputValue(event.target.value)} />
-      <Text as="output" tone="muted" className="font-mono text-sm">
+      <Text as="output" tone="muted" className="font-mono text-xs">
         state: {search.state} · query: “{search.query}” · hits: {search.data?.hits.length ?? 0}{search.isStale ? ' (stale)' : ''}
       </Text>
     </div>

@@ -39,7 +39,7 @@ function UseMoveDemo({ step = 5, onMove, ...events }: UseMoveDemoProps) {
           style={{ left: `${position.x}%`, top: `${position.y}%` }}
         />
       </div>
-      <Text as="output" tone="muted" className="font-mono text-sm">
+      <Text as="output" tone="muted" className="font-mono text-xs">
         x {Math.round(position.x)}%, y {Math.round(position.y)}%{moving ? ', moving' : ''}
       </Text>
     </div>

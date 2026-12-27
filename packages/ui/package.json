@@ -1,9 +1,9 @@
 {
   "name": "@abmex/ui",
-  "version": "0.0.41+600",
+  "version": "0.0.42+611",
   "description": "Reusable React AI-chat UI components on HeroUI v3 \u2014 presentation only, extracted from Merlyn (WXT MV3 extension).",
   "type": "module",
-  "private": false,
+  "private": true,
   "license": "MIT",
   "sideEffects": [
     "**/*.css"
