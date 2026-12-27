@@ -323,3 +323,8 @@ Release 0.0.39 (patch, merge into `development`): `@abmex/ai` 0.0.5 (readable wa
   - 568 · chore(release): storybook receipt for 0.0.39
   - 575 · Merge remote-tracking branch 'origin/development' into claude/post-publish-0.0.37
   - 578 · Merge remote-tracking branch 'origin/development' into claude/post-publish-0.0.39
+
+## Task: docs/component-requirements-audit — written requirements and audit for the components a records-and-chat consumer needs
+
+Owner rule 2026-12-26: every component a consumer imports gets a written requirement first, then one of three states: fulfilled, to be extended, or to be built. This task adds `docs/requirements/` (one file per component, with an index), and writes the org content-size rule (`text-sm`, the size of the "New Chat" label) into the token rules. Documents only: no package source, no release.
+  - 580 · docs(changelog): open task docs/component-requirements-audit
