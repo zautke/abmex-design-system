@@ -389,7 +389,7 @@ Storybook ids are the component's docs entry (Storybook MCP `docs-list`).
 
 ## (c) Tokens → Tailwind utility
 
-512 items: 262 covered, 250 declined, 0 missing
+513 items: 262 covered, 251 declined, 0 missing
 
 | item | primary source | ABMEX implementation | Storybook | status |
 |---|---|---|---|---|
@@ -689,10 +689,10 @@ Storybook ids are the component's docs entry (Storybook MCP `docs-list`).
 | `--claude-salmon` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
 | `--claude-shrimp` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
 | `--claude-fern` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-limestone` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
 | `--claude-peach` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
 | `--claude-cornflower` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
 | `--claude-apricot` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
-| `--claude-limestone` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
 | `--claude-sky` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
 | `--claude-coral` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
 | `--claude-clay` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
@@ -735,6 +735,7 @@ Storybook ids are the component's docs entry (Storybook MCP `docs-list`).
 | `--claude-marine` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
 | `--claude-brick` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
 | `--claude-grape` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
+| `--claude-graystone` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
 | `--claude-russet` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
 | `--claude-ruby` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
 | `--claude-plum` (claude.tokens.css) | packages/themes/src/claude/claude.tokens.css | — | — | declined: Layer 1 identity: components use the role that aliases it, never the identity (STYLEGUIDE 3, TOKENS.md) |
