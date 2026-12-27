@@ -29,6 +29,7 @@ Owner rule, 2026-12-26: for every component a consumer imports, the requirement 
 | [InlineAlert](InlineAlert.md) | 2 | ui-v2 | Design system | 2 |
 | [Icon](Icon.md) and Glyph | 2 | ui-v2 | Design system | 1 |
 | [CopyButton](CopyButton.md) | 2 | ui-v2 | Design system; blogg for the icon | 3 |
+| [CEVSearch](CEVSearch.md) and `useCEVSearch` | 2 | ui-v2, search | Design system (requirement approved 2026-12-27, shipped in 0.0.44) | see file |
 
 No component is in state 1.
 

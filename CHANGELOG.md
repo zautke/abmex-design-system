@@ -409,3 +409,4 @@ Owner rule 2026-12-26: every component a consumer imports gets a written require
   - 596 · docs(requirements): index, content-size list and leak check
   - 597 · docs(changelog): restore the line for commit 593
   - 643 · Merge origin/development into docs/component-requirements-audit
+  - 644 · docs(requirements): index CEVSearch
