@@ -363,3 +363,8 @@ Release 0.0.42 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 609 · feat(themes): mono text is 0.75rem by default; dark cev menus show the hovered row
   - 610 · fix: mono size beats Tailwind's reset; fused search stops past the pool (review of #85)
   - 611 · chore(release): storybook receipt for 0.0.42
+
+## Task: feat/windowed-message-list — `useWindowedRows`, and a `MessageList` that stays fast at any length
+
+New hook `useWindowedRows` in `@abmex/ui-v2`: it mounts only the rows near the viewport of a scrolling list whose rows have any height, keeps the reader's place when rows above change or are added, and stays at the end while the last row grows. `MessageList` in `@abmex/ai` uses it with `windowed`, and gains `estimateRowSize`, `live`, `resumeLabel` and `MessageList.Skeleton`. Without `windowed` it works as before. Requirement: `docs/requirements/MessageList.md` (pull request #78). New surface (class 2), approved by the owner on 2026-12-26 with the plan that names it.
+  - 613 · docs(changelog): open task feat/windowed-message-list
