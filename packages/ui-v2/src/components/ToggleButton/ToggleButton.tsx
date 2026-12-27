@@ -9,7 +9,9 @@ import { buttonVariants } from '../Button/Button';
 export const toggleButtonVariants = tv({
   extend: buttonVariants,
   base: 'selected:bg-primary-soft selected:text-primary-soft-fg',
-  variants: { iconOnly: { true: 'aspect-square px-0' } },
+  variants: { iconOnly: { true: '' } },
+  // Compound, because Button's variants (`px-3`) come after this recipe's own.
+  compoundVariants: [{ iconOnly: true, class: 'aspect-square px-0' }],
   defaultVariants: { variant: 'outline', size: 'md' },
 });
 
