@@ -221,15 +221,15 @@ function Content({ className, children, infiniteScroll, slotProps, ...props }: S
       className={cn(mergeClassName(className, unstyled, 'abmex-Sidebar-Content', sidebarVariants().content()), collapsed && !icons && 'hidden')}
     >
       {children}
-      {infiniteScroll ? <LoadMore {...infiniteScroll} unstyled={unstyled} slot={slotProps?.loadMore} /> : null}
+      {infiniteScroll ? <LoadMore {...infiniteScroll} content={children} unstyled={unstyled} slot={slotProps?.loadMore} /> : null}
     </div>
   );
 }
 
 function LoadMore({
   hasMore, onLoadMore, pageSize = 50, isLoading = false, isError = false, scrollOffset = 1,
-  loadingLabel = 'Loading more…', errorLabel = 'Could not load more.', retryLabel = 'Retry', unstyled, slot,
-}: SidebarInfiniteScroll & StyleContract & { slot?: HTMLAttributes<HTMLElement> & SlotPart }) {
+  loadingLabel = 'Loading more…', errorLabel = 'Could not load more.', retryLabel = 'Retry', content, unstyled, slot,
+}: SidebarInfiniteScroll & StyleContract & { content: ReactNode; slot?: HTMLAttributes<HTMLElement> & SlotPart }) {
   const sentinel = useRef<HTMLDivElement>(null);
   const [pending, setPending] = useState(false);
   const [rejected, setRejected] = useState(false);
@@ -246,8 +246,9 @@ function LoadMore({
   const latest = useRef(load);
   useEffect(() => { latest.current = load; });
 
-  // A new observer after every page reports the sentinel again, so pages that do not fill the
-  // view are followed by the next one, until there is no more.
+  // A new observer after every page, or change of content, reports the sentinel again, so pages
+  // that do not fill the view are followed by the next one, until there is no more. `content`
+  // covers a page that arrives in the same render as its loading state.
   useEffect(() => {
     const end = sentinel.current;
     if (!end || !hasMore || loading || failed) return;
@@ -258,7 +259,7 @@ function LoadMore({
     }, { root: end.parentElement, rootMargin: `0% 0% ${scrollOffset * 100}% 0%` });
     observer.observe(end);
     return () => observer.disconnect();
-  }, [hasMore, loading, failed, scrollOffset]);
+  }, [hasMore, loading, failed, scrollOffset, content]);
 
   const row = mergeSlotProps({ 'data-slot': 'sidebar-load-more', className: cn('abmex-Sidebar-LoadMore', !unstyled && sidebarVariants().loadMore()) } as SlotPart, slot, undefined);
   return (
@@ -295,7 +296,7 @@ function Item({ label, description, icon, active = false, trailing, children, cl
   const { unstyled, icons } = usePart('Item');
   const styles = sidebarVariants();
   const Action = (props.href ? RACLink : RACButton) as typeof RACButton;
-  const action = mergeSlotProps({ 'data-slot': 'sidebar-item-action', className: cn('abmex-Sidebar-ItemAction', !unstyled && styles.itemAction()) } as SlotPart, slotProps?.action, undefined);
+  const action = mergeSlotProps({ 'data-slot': 'sidebar-item-action', className: cn('abmex-Sidebar-ItemAction', !unstyled && styles.itemAction(), !unstyled && icons && 'justify-center') } as SlotPart, slotProps?.action, undefined);
   const end = mergeSlotProps({ 'data-slot': 'sidebar-item-trailing', className: cn('abmex-Sidebar-ItemTrailing', !unstyled && styles.itemTrailing()) } as SlotPart, slotProps?.trailing, undefined);
   return (
     <div data-slot="sidebar-item" data-active={active || undefined} className={mergeClassName(className, unstyled, 'abmex-Sidebar-Item', styles.item())}>
@@ -331,7 +332,7 @@ function Trigger({ className, children, ...props }: SidebarTriggerProps) {
       aria-expanded={!collapsed}
       aria-controls={contentId}
       {...mergeProps(props, { onPress: () => setCollapsed(!collapsed) })}
-      className={composeClassName(className, unstyled, 'abmex-Sidebar-Trigger', () => sidebarVariants().trigger())}
+      className={composeClassName(className, unstyled, 'abmex-Sidebar-Trigger', () => cn(sidebarVariants().trigger(), collapsed && 'self-center'))}
     >
       {children ?? (
         <svg aria-hidden viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" className="rtl:-scale-x-100">
@@ -372,7 +373,6 @@ function Rail({ className, step = 10, ...props }: SidebarRailProps) {
   return (
     <div
       data-slot="sidebar-rail"
-      data-rac
       role="separator"
       tabIndex={0}
       aria-orientation="vertical"

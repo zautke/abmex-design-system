@@ -28,7 +28,7 @@ function Workspace(props: SidebarProps) {
         </Sidebar.Group>
         <Sidebar.Group aria-label="Recent">
           <Sidebar.GroupLabel>Recent</Sidebar.GroupLabel>
-          <Sidebar.Item label="Quarterly report" description="12 pages" icon={PAGE} trailing={<IconButton size="sm" variant="ghost" aria-label="Remove Quarterly report"><TrashGlyph /></IconButton>} />
+          <Sidebar.Item label="Quarterly report" description="12 pages" icon={PAGE} trailing={<IconButton size="sm" variant="ghost" label="Remove Quarterly report" icon={<TrashGlyph />} />} />
         </Sidebar.Group>
       </Sidebar.Content>
     </Sidebar>
@@ -48,6 +48,7 @@ const meta = preview.meta({
 /** Groups of links and buttons, a trigger that collapses the sidebar, and a rail that resizes it. */
 export const Default = meta.story({
   play: async ({ canvas, userEvent, args }) => {
+    await expect(canvas.getByRole('button', { name: 'Remove Quarterly report' }).querySelector('svg')).toBeVisible();
     await userEvent.click(canvas.getByRole('button', { name: 'Collapse sidebar' }));
     await expect(args.onCollapsedChange).toHaveBeenLastCalledWith(true);
     await userEvent.click(canvas.getByRole('button', { name: 'Expand sidebar' }));
@@ -55,10 +56,17 @@ export const Default = meta.story({
   },
 });
 
-/** Collapsed to icons: the items keep their names for assistive technology. */
+const middle = (element: Element) => { const box = element.getBoundingClientRect(); return box.left + box.width / 2; };
+
+/** Collapsed to icons: the icons sit in the middle of the column, and the items keep their names for assistive technology. */
 export const CollapsedToIcons = meta.story({
   args: { defaultCollapsed: true },
-  play: async ({ canvas }) => { await expect(canvas.getByRole('link', { name: 'Projects' })).toBeVisible(); },
+  play: async ({ canvas }) => {
+    const column = middle(canvas.getByRole('navigation', { name: 'Workspace' }));
+    for (const glyph of [canvas.getByRole('link', { name: 'Projects' }), canvas.getByRole('button', { name: 'Expand sidebar' })]) {
+      await expect(Math.abs(middle(glyph.querySelector('svg')!) - column)).toBeLessThan(2);
+    }
+  },
 });
 
 export const EndSide = meta.story({ args: { side: 'end' } });
@@ -69,8 +77,10 @@ export const KeyboardResize = meta.story({
     <div className="flex h-64 bg-bg"><Sidebar aria-label="Workspace" {...args}><Sidebar.Content><WidthReadout /></Sidebar.Content></Sidebar></div>
   ),
   play: async ({ canvas, userEvent, args }) => {
-    canvas.getByRole('separator').focus();
+    const rail = canvas.getByRole('separator');
+    rail.focus();
     await userEvent.keyboard('{End}');
+    await expect(getComputedStyle(rail).backgroundColor).not.toBe('rgba(0, 0, 0, 0)'); // keyboard focus is visible
     await expect(args.onWidthChange).toHaveBeenLastCalledWith(480);
     await expect(canvas.getByText('480 pixels wide')).toBeVisible();
   },
@@ -101,7 +111,7 @@ function PagedList({ total, pageSize = 50, scrollOffset, failsAt }: PagedProps) 
         <Sidebar.Header>{shown} of {total} loaded</Sidebar.Header>
         <Sidebar.Content data-testid="scroller" infiniteScroll={{ hasMore: shown < total, onLoadMore, pageSize, scrollOffset }}>
           <Sidebar.Group aria-label="Documents">
-            {Array.from({ length: shown }, (_, index) => <Sidebar.Item key={index} label={`Document ${index + 1}`} description={`${(index % 9) + 1} pages`} icon={PAGE} />)}
+            {Array.from({ length: shown }, (_, index) => <Sidebar.Item key={index} label={`Document ${index + 1}`} description={`${(index % 8) + 2} pages`} icon={PAGE} />)}
           </Sidebar.Group>
         </Sidebar.Content>
       </Sidebar>

@@ -332,3 +332,4 @@ Release 0.0.40 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 583 · docs(changelog): open task feat/ui-v2-sidebar
   - 584 · feat(ui-v2): Sidebar from the frozen @abmex/ui, with opt-in infinite scroll on Sidebar.Content
   - 585 · chore(release): 0.0.40
+  - 586 · fix(ui-v2): Sidebar rail focus and hover, collapsed centering, loading after a same-render page

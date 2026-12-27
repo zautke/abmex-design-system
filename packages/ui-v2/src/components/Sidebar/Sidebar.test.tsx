@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { useState } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -152,6 +153,22 @@ describe('Sidebar.Content infiniteScroll', () => {
     rerender(paged({ hasMore: true, onLoadMore, isLoading: false }));
     await reachEnd();
     expect(onLoadMore).toHaveBeenCalledTimes(2);
+  });
+
+  it('goes on after a page that arrives in the same render as its loading state', async () => {
+    function InMemory() {
+      const [count, setCount] = useState(1);
+      return (
+        <Sidebar><Sidebar.Content infiniteScroll={{ hasMore: count < 3, onLoadMore: () => setCount((n) => n + 1) }}>
+          {Array.from({ length: count }, (_, i) => <Sidebar.Item key={i} label={`Item ${i + 1}`} />)}
+        </Sidebar.Content></Sidebar>
+      );
+    }
+    render(<InMemory />);
+    await reachEnd();
+    await reachEnd();
+    expect(screen.getByRole('button', { name: 'Item 3' })).toBeTruthy();
+    expect(FakeObserver.live).toHaveLength(0);
   });
 
   it.each([

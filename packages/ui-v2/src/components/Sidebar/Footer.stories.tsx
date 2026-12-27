@@ -10,6 +10,7 @@ const meta = preview.meta({
   render: (args) => (
     <div className="flex h-64 bg-bg">
       <Sidebar aria-label="Workspace" showTrigger={false} showRail={false}>
+        <Sidebar.Content><Sidebar.Item label="Projects" /></Sidebar.Content>
         <Sidebar.Footer {...args} />
       </Sidebar>
     </div>
