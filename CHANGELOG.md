@@ -337,3 +337,4 @@ Release 0.0.40 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 585 · fix(themes): claude surface-3 carries body and muted text at 4.5:1; the contrast gate checks surface-3
   - 586 · test(themes): pair counts of the wider contrast gate
   - 587 · fix(themes): demo selected row in claude light; Tailwind coverage report for the new gate
+  - 588 · chore(release): storybook receipt for 0.0.40
