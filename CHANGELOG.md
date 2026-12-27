@@ -95,6 +95,7 @@ Release 0.0.22 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 359 · merge: development 0.0.21 into docs/post-publish-records-0.0.19-0.0.20
   - 360 · chore(release): 0.0.22
   - 404 · chore(release): 0.0.23
+
 ## Task: feat/ui-v2-form-section — FormSection in @abmex/ui-v2; Braisenly form controls mapped to ui-v2 (retargets PR #32)
 
 Owner decision 2026-12-20: the Braisenly form controls land in `@abmex/ui-v2`, not in frozen v1 `@abmex/ui`, so the governance baseline does not grow. ui-v2 already covers eight of the nine donor controls; this task adds the missing one, `FormSection`, and records the donor-to-ui-v2 mapping in `INTAKE.md`.
@@ -372,3 +373,11 @@ Release 0.0.43 (patch, merge into `development`): `@abmex/themes` and `@abmex/ui
   - 613 · chore(ui)!: @abmex/ui is frozen and enforced: private, no version, no publish, no change
   - 614 · chore(release): 0.0.43
   - 615 · chore(release): storybook receipt for 0.0.43
+
+## Task: feat/ui-v2-split-layout — `LayoutContainer` puts two panes side by side when there is room
+
+`LayoutContainer` in `@abmex/ui-v2` takes `display="split"`: two equal panes, side by side from `splitAt` (45rem) of the container's own width and stacked below it, each scrolling by itself. A hidden pane leaves the whole layout to the other, and neither is remounted. Other displays are unchanged. Requirement: `docs/requirements/SplitLayout.md` (pull request #78).
+  - 613 · docs(changelog): open task feat/ui-v2-split-layout
+  - 614 · feat(ui-v2): LayoutContainer display=split, two panes by container width (checks not run yet)
+  - 615 · test(ui-v2): split panes have unique names; Tailwind coverage report
+  - 620 · Merge origin/development into feat/ui-v2-split-layout

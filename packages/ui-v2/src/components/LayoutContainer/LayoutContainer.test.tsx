@@ -16,4 +16,18 @@ describe('LayoutContainer (structural atom)', () => {
     expect(ref.current?.tagName).toBe('NAV');
     expect(ref.current?.className).toBe('abmex-LayoutContainer min-w-0 flex flex-row gap-2 items-center');
   });
+
+  it('split: the threshold and the gap reach the columns; other displays get no style', () => {
+    const { container, rerender } = render(<LayoutContainer display="split" gap="sm" style={{ height: '10rem' }}><p>a</p><p>b</p></LayoutContainer>);
+    const root = container.firstElementChild as HTMLElement;
+    expect(root.style.getPropertyValue('--split-at')).toBe('45rem');
+    expect(root.style.getPropertyValue('--split-gap')).toBe('calc(var(--spacing) * 2)');
+    expect(root.style.height).toBe('10rem');
+    expect(root.classList).toContain('auto-rows-fr');
+    expect(root.hasAttribute('splitat')).toBe(false);
+    rerender(<LayoutContainer display="split" splitAt="30rem" />);
+    expect(root.style.getPropertyValue('--split-at')).toBe('30rem');
+    rerender(<LayoutContainer display="grid" splitAt="30rem" />);
+    expect(root.getAttribute('style') ?? '').toBe('');
+  });
 });
