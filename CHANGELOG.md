@@ -370,3 +370,4 @@ Owner order 2026-12-27: `text-sm` (0.875rem, 14px) is the primary text size and 
   - 607 · docs(changelog): open task feat/typography-tokens
   - 608 · feat(themes): content text is 14px, monospace is 12px; text-content; the generator writes the catalogue's type scale
   - 615 · Merge remote-tracking branch 'origin/development' into feat/typography-tokens
+  - 616 · docs(verification): Tailwind coverage report
