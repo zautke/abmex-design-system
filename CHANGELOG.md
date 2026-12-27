@@ -363,3 +363,8 @@ Release 0.0.42 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 609 · feat(themes): mono text is 0.75rem by default; dark cev menus show the hovered row
   - 610 · fix: mono size beats Tailwind's reset; fused search stops past the pool (review of #85)
   - 611 · chore(release): storybook receipt for 0.0.42
+
+## Task: feat/ui-v2-joined-toggle-group — a joined `ToggleButtonGroup`, icon-only `ToggleButton`, six glyphs
+
+`ToggleButtonGroup` in `@abmex/ui-v2` takes `variant="joined"`: one frame, one hairline between options, and a bar under the selected option, so the selection is not shown by colour alone. `ToggleButton` takes `iconOnly`, a square button for an icon named by `aria-label`. New glyphs: `WrapGlyph`, `ColumnsGlyph`, `CopyGlyph`, `CheckGlyph`, `ExpandGlyph`, `CollapseGlyph`. Defaults keep today's look. Requirements: `docs/requirements/OutputSelector.md` G1 to G5 and `Icon.md` G1 (pull request #78).
+  - 613 · docs(changelog): open task feat/ui-v2-joined-toggle-group
