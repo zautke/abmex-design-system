@@ -243,6 +243,11 @@ describe('CEVSearch (compound over SearchComboBox; the client is injected)', () 
     expect(snippet().textContent).toMatch(/^….*…$/);
     rerender(<CEVSearch client={client} debounce={0} defaultInputValue="a" density="verbose" />);
     expect(snippet().textContent).toBe(long.snippet.text);
+    // A text that fits, whose match the two-line clamp would hide, starts near the match too.
+    cleanup();
+    render(<CEVSearch client={fakeClient(() => ({ hits: [{ ...HITS[0]!, snippet: { text: '', marked: `${'before '.repeat(25)}<mark>needle</mark>` } }] }))} debounce={0} defaultInputValue="a" />);
+    await waitFor(() => expect(options()).toHaveLength(1));
+    expect(snippet().textContent!.indexOf('needle')).toBeLessThan(35);
     // The cut lands inside a match: the match stays whole and no delimiter shows.
     const edge = { ...HITS[0]!, snippet: { text: '', marked: `<mark>x</mark>${'y'.repeat(262)}<mark>straddles</mark>${'z'.repeat(50)}` } };
     cleanup();

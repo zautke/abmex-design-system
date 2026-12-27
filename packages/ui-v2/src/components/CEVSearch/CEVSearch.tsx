@@ -269,14 +269,15 @@ function groupHits<H>(hits: H[], groupBy: (hit: H) => { id: string; title: strin
 
 const OPEN = '<mark>';
 const CLOSE = '</mark>';
-/** A compact card shows two lines: about this much of a long text, starting just before the first match. */
+/** A compact card shows two lines. A text is cut to about EXCERPT; a match past the first line's worth (VISIBLE) starts it LEAD before the match. */
 const EXCERPT = 280;
-const LEAD = 40;
+const VISIBLE = 60;
+const LEAD = 30;
 
 function excerpt(text: string): string {
-  if (text.length <= EXCERPT) return text;
   const match = text.indexOf(OPEN);
-  let start = Math.max(0, match - LEAD);
+  let start = match > VISIBLE ? match - LEAD : 0;
+  if (start === 0 && text.length <= EXCERPT) return text;
   if (start > 0) {
     const word = text.indexOf(' ', start);
     if (word >= 0 && word < match) start = word + 1;
@@ -565,21 +566,28 @@ function DefaultHit<H extends CEVSearchHit>({ hit, density, highlighted, unstyle
 }) {
   const score = formatScore?.(hit);
   const cut = density === 'compact' ? excerpt : (text: string) => text;
+  const scoreText = score ? <SearchResultCard.Score explanation={score.explanation}>{score.text}</SearchResultCard.Score> : null;
+  const snippet = <Text slot="description"><HighlightedText unstyled={unstyled} startSel={OPEN} stopSel={CLOSE} value={hit.snippet.marked ? cut(hit.snippet.marked) : null} fallback={cut(hit.snippet.text)} /></Text>;
   return (
     <SearchResultCard unstyled={unstyled} density={density} highlighted={highlighted} data-source={hit.source} className={className}>
       {/* The option's name is the title and its description the snippet, not the whole card. */}
       {titled ? null : <VisuallyHidden><Text slot="label">{hit.title}</Text></VisuallyHidden>}
-      {titled || score ? (
-        <SearchResultCard.Header>
-          <SearchResultCard.Title title={titled ? hit.title : undefined}>
-            {titled ? <Text slot="label"><HighlightedText unstyled={unstyled} startSel={OPEN} stopSel={CLOSE} value={hit.titleMarked ?? null} fallback={hit.title} /></Text> : null}
-          </SearchResultCard.Title>
-          {score ? <SearchResultCard.Score explanation={score.explanation}>{score.text}</SearchResultCard.Score> : null}
+      {titled ? (
+        <>
+          <SearchResultCard.Header>
+            <SearchResultCard.Title title={hit.title}>
+              <Text slot="label"><HighlightedText unstyled={unstyled} startSel={OPEN} stopSel={CLOSE} value={hit.titleMarked ?? null} fallback={hit.title} /></Text>
+            </SearchResultCard.Title>
+            {scoreText}
+          </SearchResultCard.Header>
+          <SearchResultCard.Snippet>{snippet}</SearchResultCard.Snippet>
+        </>
+      ) : (
+        <SearchResultCard.Header className={unstyled ? undefined : 'items-start'}>
+          <SearchResultCard.Snippet className={unstyled ? undefined : 'mt-0 flex-1'}>{snippet}</SearchResultCard.Snippet>
+          {scoreText}
         </SearchResultCard.Header>
-      ) : null}
-      <SearchResultCard.Snippet>
-        <Text slot="description"><HighlightedText unstyled={unstyled} startSel={OPEN} stopSel={CLOSE} value={hit.snippet.marked ? cut(hit.snippet.marked) : null} fallback={cut(hit.snippet.text)} /></Text>
-      </SearchResultCard.Snippet>
+      )}
     </SearchResultCard>
   );
 }

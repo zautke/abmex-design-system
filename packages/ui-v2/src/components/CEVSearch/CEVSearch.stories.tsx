@@ -63,7 +63,7 @@ export const Default = meta.story({
     await expect(first.querySelector('[data-highlighted]')).not.toBeNull();
     await expect(field).toHaveFocus();
     await userEvent.keyboard('{Enter}');
-    await expect(args.onAction).toHaveBeenCalledWith(expect.objectContaining({ id: 'm1' }));
+    await expect(args.onAction).toHaveBeenCalledWith(expect.objectContaining({ id: 'm1' }), { position: 1, query: 'sodium citrate', mode: 'hybrid' });
   },
 });
 

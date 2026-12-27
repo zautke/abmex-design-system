@@ -40,7 +40,7 @@ export const archiveClient = (): CEVSearchClient & { requests: CEVSearchRequest[
       const author = index % 2 ? 'assistant' : 'user';
       const lead = 'Earlier we compared starch, gelatin and plain emulsifying salts for texture. '.repeat(index % 3);
       const text = `${lead}Whisk in sodium citrate, about ${2 + (index % 4)}% of the cheese by weight, then add the cheese off the heat.`;
-      return { ...HITS[0]!, id: `a${index}`, title: THREADS[(index * index) % 4]!, titleMarked: undefined, snippet: { text, marked: text.replace('sodium citrate', '<mark>sodium citrate</mark>') }, score: 1 / (61 + index), meta: { author } } as CEVSearchHit;
+      return { ...HITS[0]!, id: `a${index}`, title: THREADS[[0, 1, 0, 2, 1, 0, 3, 2][index % 8]!]!, titleMarked: undefined, snippet: { text, marked: text.replace('sodium citrate', '<mark>sodium citrate</mark>') }, score: 1 / (61 + index), meta: { author } } as CEVSearchHit;
     }).filter((hit) => !role || (hit.meta as { author: string }).author === role);
     const limit = request.limit ?? 20;
     return { hits: all.slice(0, limit), total: all.length, hasMore: all.length > limit };
