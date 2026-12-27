@@ -120,16 +120,11 @@ jobs:
       - name: Resolve dist-tag
         run: |
           set -euo pipefail
-          VERSION=$(node -p "require('./packages/ui/package.json').version")
-          THEMES=$(node -p "require('./packages/themes/package.json').version")
-          if [ "$VERSION" != "$THEMES" ]; then
-            echo "::error::lockstep broken: ui=$VERSION themes=$THEMES"; exit 1
-          fi
-          if [ -f packages/ui-v2/package.json ]; then
-            UIV2=$(node -p "require('./packages/ui-v2/package.json').version")
-            if [ "$VERSION" != "$UIV2" ]; then
-              echo "::error::lockstep broken: ui=$VERSION ui-v2=$UIV2"; exit 1
-            fi
+          # @abmex/ui is frozen: private, outside the lockstep, never published again.
+          VERSION=$(node -p "require('./packages/themes/package.json').version")
+          UIV2=$(node -p "require('./packages/ui-v2/package.json').version")
+          if [ "$VERSION" != "$UIV2" ]; then
+            echo "::error::lockstep broken: themes=$VERSION ui-v2=$UIV2"; exit 1
           fi
           REF="${GITHUB_REF#refs/heads/}"
           if [ "$REF" = main ] || [ "$REF" = development ]; then

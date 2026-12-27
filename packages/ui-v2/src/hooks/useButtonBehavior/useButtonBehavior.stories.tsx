@@ -16,7 +16,7 @@ function ButtonBehaviorDemo({ disabled, semantics }: ButtonBehaviorInput) {
       {semantics === 'button' && <button ref={ref as React.RefObject<HTMLButtonElement>} {...props} className={look}>{label}</button>}
       {semantics === 'link' && <a ref={ref as React.RefObject<HTMLAnchorElement>} href="#activated" {...props} className={look}>{label}</a>}
       {semantics === 'custom' && <div ref={ref as React.RefObject<HTMLDivElement>} {...props} className={look}>{label}</div>}
-      <Text className="font-mono" size="sm" role="status">{log.length ? `activated by: ${log.join(', ')}` : 'Click it, or focus it and press Enter or Space'}</Text>
+      <Text className="font-mono" role="status">{log.length ? `activated by: ${log.join(', ')}` : 'Click it, or focus it and press Enter or Space'}</Text>
     </div>
   );
 }

@@ -16,7 +16,7 @@ function UseFocusWithinDemo({ onFocusWithinChange, ...options }: UseFocusWithinD
         <input aria-label="First name" placeholder="First name" className="rounded-field border border-border bg-surface px-3 py-1 text-fg" />
         <input aria-label="Last name" placeholder="Last name" className="rounded-field border border-border bg-surface px-3 py-1 text-fg" />
       </div>
-      <Text as="output" tone="muted" className="font-mono text-sm">focus within: {String(within)}</Text>
+      <Text as="output" tone="muted" className="font-mono text-xs">focus within: {String(within)}</Text>
     </div>
   );
 }

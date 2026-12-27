@@ -14,7 +14,7 @@ function UseIdDemo({ id }: UseIdDemoProps) {
     <div className="flex w-64 flex-col gap-1">
       <label htmlFor={inputId} className="text-sm text-fg">Labelled through useId</label>
       <input id={inputId} className="rounded-field border border-border bg-surface px-3 py-1 text-fg" />
-      <Text as="output" tone="muted" className="font-mono text-sm">id: {inputId}</Text>
+      <Text as="output" tone="muted" className="font-mono text-xs">id: {inputId}</Text>
     </div>
   );
 }

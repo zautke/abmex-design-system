@@ -35,6 +35,7 @@
   "Select": { "Label": "Select.Label", "Button": "Select.Trigger", "SelectValue": "Select.Value", "Indicator": "Select.Indicator", "Popover": "Select.Popover", "ListBox": "Select.ListBox", "Description": "Select.Description", "FieldError": "Select.FieldError" },
   "SharedElementTransition": { "SharedElement": "SharedElement" },
   "Sheet": { "SheetTrigger": "SheetTrigger", "SheetOverlay": "Sheet.Overlay", "SheetBackdrop": "Sheet.Backdrop", "SheetContent": "Sheet.Content" },
+  "Sidebar": { "SidebarHeader": "Sidebar.Header", "SidebarContent": "Sidebar.Content", "SidebarFooter": "Sidebar.Footer", "SidebarGroup": "Sidebar.Group", "SidebarGroupLabel": "Sidebar.GroupLabel", "SidebarItem": "Sidebar.Item", "SidebarTrigger": "Sidebar.Trigger", "SidebarRail": "Sidebar.Rail" },
   "Slider": { "Label": "Slider.Label", "SliderOutput": "Slider.Output", "SliderTrack": "Slider.Track", "SliderFill": "Slider.Fill", "SliderThumb": "Slider.Thumb" },
   "Switch": { "SwitchField": "Switch.Field", "SwitchButton": "Switch.Button" },
   "Table": { "TableHeader": "Table.Header", "Column": "Table.Column", "ColumnResizer": "Table.ColumnResizer", "TableBody": "Table.Body", "Row": "Table.Row", "Cell": "Table.Cell", "TableFooter": "Table.Footer", "TableLoadMoreItem": "Table.LoadMoreItem", "DropIndicator": "Table.DropIndicator" },

@@ -19,7 +19,7 @@ function OverflowEdgesDemo({ axis, items }: { axis: OverflowAxis; items: number 
           <div key={i} className="flex-none rounded-base bg-surface-2 px-3 py-2 text-fg">Item {i + 1}</div>
         ))}
       </div>
-      <Text className="font-mono" size="sm" role="status">start: {String(edges.start)} · end: {String(edges.end)}</Text>
+      <Text className="font-mono" role="status">start: {String(edges.start)} · end: {String(edges.end)}</Text>
       <Text tone="muted" size="sm">Scroll the box; a highlighted border marks an edge with clipped content.</Text>
     </div>
   );

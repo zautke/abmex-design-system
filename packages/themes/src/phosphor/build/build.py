@@ -89,12 +89,14 @@ INTENT_NOTE = {
  'info': 'Matte slate-cyan: neutral notices, help, links to docs.',
  'emphasis': 'Mauve: italic emphasis, highlights in prose, a fourth category hue.',
 }
+INTENT_NOTE.update(getattr(P, 'INTENT_NOTE', {}))  # a family describes its own colours
 for i, n in INTENT_NOTE.items():
     USAGE[i] = n + ' As text it holds 4.5:1 on `bg`/`surface`.' if i not in ('warning',) else n
     USAGE[f'{i}-fg'] = f'Text and icons on a `{i}` or `{i}-hover` fill.'
     USAGE[f'{i}-hover'] = f'Hover / pressed state of a `{i}` fill.'
     USAGE[f'{i}-soft'] = f'Tinted background for {i} badges, alerts and selected rows.'
     USAGE[f'{i}-soft-fg'] = f'{i.capitalize()} text that reads on `{i}-soft`, `bg`, `surface` and `surface-2` (4.5:1).'
+USAGE.update(getattr(P, 'USAGE', {}))
 for i in range(1,6): USAGE[f'chart-{i}'] = f'Categorical series {i}; 3:1 on `surface` in both themes.'
 
 # ---------------------------------------------------------------- identity layer (Layer 1)
@@ -119,6 +121,13 @@ def identities(th):
         name_hex[n] = h
     return role_id, name_hex
 ID = {th: identities(th) for th in R}
+# Colours a family publishes as identities without giving them a role: {mode: {name: hex}}.
+for th, extra in (getattr(P, 'EXTRA', None) or {}).items():
+    for n, h in extra.items():
+        if ID[th][1].setdefault(n, h) != h: raise SystemExit(f'{th}: identity {n!r} bound to {ID[th][1][n]} and {h}')
+# Owner ruling 2026-12-24: never pure white, always a slight offset. cev predates it.
+for th in ID:
+    if FAMILY != 'cev' and '#ffffff' in ID[th][1].values(): raise SystemExit(f'{th}: pure white; use an off-white')
 _all = {}
 for th in ID:
     for n, h in ID[th][1].items():
@@ -179,6 +188,7 @@ ROOT_BLOCK = fam('ROOT_BLOCK', '''/* Non-color tokens (theme-independent) */
   --ring-width: 0.125rem;
   --ring-offset: 0.125rem;
   --font-sans: "Rethink Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Newsreader", ui-serif, Georgia, serif;
   --font-display: "Rethink Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Victor Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --display-weight: 600;
@@ -242,9 +252,9 @@ TYPE_GROUPS = [
        {'name':'body-sm','fontSize':'0.8125rem','lineHeight':'1.25rem','fontWeight':400,'usage':'Dense UI, helper text in `fg-muted`.'},
        {'name':'label','fontSize':'0.75rem','lineHeight':'1rem','fontWeight':500,'letterSpacing':'0.01em','usage':'Form labels, badges, button text at sm size.'}]},
      {'name':'Data','family':'mono','styles':[
-       {'name':'mono','fontSize':'0.8125rem','lineHeight':'1.25rem','fontWeight':400,'usage':'Code, terminal output, token counts, hex values, IDs.','sample':'158,029 tokens · 15% used'},
-       {'name':'mono-sm','fontSize':'0.75rem','lineHeight':'1.125rem','fontWeight':400,'usage':'Status lines, key hints (ctrl+p), table numerics.'},
-       {'name':'mono-emphasis','fontSize':'0.8125rem','lineHeight':'1.25rem','fontWeight':400,'fontStyle':'italic','usage':'Victor Mono cursive italic in `emphasis-soft-fg` for emphasis inside data.'}]}]
+       {'name':'mono','fontSize':'0.75rem','lineHeight':'1.25rem','fontWeight':400,'usage':'Code, terminal output, token counts, hex values, IDs.','sample':'158,029 tokens · 15% used'},
+       {'name':'mono-sm','fontSize':'0.6875rem','lineHeight':'1.125rem','fontWeight':400,'usage':'Status lines, key hints (ctrl+p), table numerics.'},
+       {'name':'mono-emphasis','fontSize':'0.75rem','lineHeight':'1.25rem','fontWeight':400,'fontStyle':'italic','usage':'Victor Mono cursive italic in `emphasis-soft-fg` for emphasis inside data.'}]}]
 TYPE_SCALE = [l for g in TYPE_GROUPS for t in g['styles'] for l in
               [f"  --text-{t['name']}: {t['fontSize']};", f"  --text-{t['name']}--line-height: {t['lineHeight']};",
                f"  --text-{t['name']}--font-weight: {t['fontWeight']};"]
@@ -286,7 +296,7 @@ tw = HEADER.format(title='Tailwind v4 layer') + '''
 @theme inline {
 ''' + '\n'.join(f'  --color-{k}: var(--{k});' for k in colors) + '''
 
-  /* --font-sans / --font-mono: Tailwind's own keys; the theme's unlayered
+  /* --font-sans / --font-mono / --font-serif: Tailwind's own keys; the theme's unlayered
    * :root values win over Tailwind's layered defaults, so no alias is needed. */
   --font-display: var(--font-display);
 
@@ -317,7 +327,7 @@ tw = HEADER.format(title='Tailwind v4 layer') + '''
 
   /* The type scale (tokens.json type.groups): text-display-xl … text-mono-sm,
    * each with its line height, weight and tracking. Font family stays a
-   * separate utility (font-display, font-sans, font-mono). */
+   * separate utility (font-display, font-sans, font-serif, font-mono). */
 ''' + '\n'.join(TYPE_SCALE) + '''
 }
 
@@ -382,7 +392,13 @@ tw = HEADER.format(title='Tailwind v4 layer') + '''
     letter-spacing: var(--display-tracking);
     color: var(--fg-strong);
   }
+  /* Mono is 0.75rem unless a text-* utility says otherwise: Victor Mono's x-height is 0.618em against
+   * Rethink Sans's 0.496em, so 0.75rem mono stands as tall as 0.9375rem body text. In a heading it follows the heading.
+   * Element selectors, not :where(): Tailwind's preflight sets `code, kbd, samp, pre` to 1em and must lose. */
   :where(code, kbd, samp, pre) { font-family: var(--font-mono); }
+  code, kbd, samp, pre, :where(.font-mono) { font-size: 0.75rem; }
+  :where(pre) code { font-size: 1em; }
+  :is(h1, h2, h3, h4) :is(code, kbd, samp) { font-size: 0.8em; }
   :where(em, i) { color: var(--emphasis-soft-fg); }
   :where(a:not([class])) { color: var(--link); text-underline-offset: 0.2em; }
   ::selection { background-color: var(--selection); color: var(--fg-strong); }
@@ -568,7 +584,7 @@ tmpl = HEADER.format(title='adapter template (the interface contract)') + '''
  *  Data viz   --chart-1 … --chart-5
  *  Effects    --shadow-surface --shadow-field --shadow-overlay
  *  Shape/type --radius --border-width --ring-width --ring-offset
- *             --font-sans --font-display --font-mono
+ *             --font-sans --font-serif --font-display --font-mono
  *             --display-weight --display-tracking --duration --ease
  */
 ''' + f'{SEL} {{\n' + '''  /* --library-background: var(--bg); */
@@ -592,6 +608,7 @@ tokens = {
  'type': {
    'fonts': [],
    'families': {'sans': '"Rethink Sans", ui-sans-serif, system-ui, sans-serif',
+                'serif': '"Newsreader", ui-serif, Georgia, serif',
                 'display': '"Rethink Sans", ui-sans-serif, system-ui, sans-serif',
                 'mono': '"Victor Mono", ui-monospace, SFMono-Regular, Menlo, monospace'},
    'groups': TYPE_GROUPS},
@@ -616,6 +633,8 @@ for th in R:
     grounds = ['bg','bg-sunken','surface','surface-2','overlay','field','folder','paper','page']
     for t in ['fg','fg-strong','fg-sage','fg-muted','link']:
         for g in grounds: PAIRS.append((th,t,g,4.5))
+        # Tooltips and highlighted cards put body and muted text on surface-3. Phosphor dark muted reaches 4.0 there (known, open).
+        if t != 'link' and not (FAMILY == 'phosphor' and t == 'fg-muted'): PAIRS.append((th,t,'surface-3',4.5))
     for i in INTENTS:
         PAIRS += [(th,f'{i}-fg',i,4.5),(th,f'{i}-fg',f'{i}-hover',4.5)]
         for g in [f'{i}-soft','bg','surface','surface-2']: PAIRS.append((th,f'{i}-soft-fg',g,4.5))

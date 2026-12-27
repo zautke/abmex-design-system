@@ -19,8 +19,8 @@
  * a fifth alternation fires neither variant.
  * Redefines any earlier
  * `dark` variant (e.g. HeroUI's), so import this file AFTER @heroui/styles. */
-@custom-variant dark (&:not(:where(:is([data-mode="light"]), :is([data-mode="light"]) *)), &:where(:is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode])):not([data-mode="light"])), :is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode])):not([data-mode="light"])) *):not(:where(:is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode])):not([data-mode="light"])) :is([data-mode="light"]), :is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode])):not([data-mode="light"])) :is([data-mode="light"]) *)), &:where(:is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode])):not([data-mode="light"])) :is([data-mode="light"]) :is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode])):not([data-mode="light"])), :is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode])):not([data-mode="light"])) :is([data-mode="light"]) :is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode])):not([data-mode="light"])) *):not(:where(:is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode])):not([data-mode="light"])) :is([data-mode="light"]) :is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode])):not([data-mode="light"])) :is([data-mode="light"]), :is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode])):not([data-mode="light"])) :is([data-mode="light"]) :is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode])):not([data-mode="light"])) :is([data-mode="light"]) *)));
-@custom-variant light (&:where(:is([data-mode="light"]), :is([data-mode="light"]) *):not(:where(:is([data-mode="light"]) :is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode])):not([data-mode="light"])), :is([data-mode="light"]) :is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode])):not([data-mode="light"])) *)), &:where(:is([data-mode="light"]) :is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode])):not([data-mode="light"])) :is([data-mode="light"]), :is([data-mode="light"]) :is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode])):not([data-mode="light"])) :is([data-mode="light"]) *):not(:where(:is([data-mode="light"]) :is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode])):not([data-mode="light"])) :is([data-mode="light"]) :is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode])):not([data-mode="light"])), :is([data-mode="light"]) :is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode])):not([data-mode="light"])) :is([data-mode="light"]) :is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode])):not([data-mode="light"])) *)));
+@custom-variant dark (&:not(:where(:is([data-mode="light"]), :is([data-mode="light"]) *)), &:where(:is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode]), [data-theme="claude"]:not([data-mode])):not([data-mode="light"])), :is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode]), [data-theme="claude"]:not([data-mode])):not([data-mode="light"])) *):not(:where(:is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode]), [data-theme="claude"]:not([data-mode])):not([data-mode="light"])) :is([data-mode="light"]), :is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode]), [data-theme="claude"]:not([data-mode])):not([data-mode="light"])) :is([data-mode="light"]) *)), &:where(:is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode]), [data-theme="claude"]:not([data-mode])):not([data-mode="light"])) :is([data-mode="light"]) :is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode]), [data-theme="claude"]:not([data-mode])):not([data-mode="light"])), :is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode]), [data-theme="claude"]:not([data-mode])):not([data-mode="light"])) :is([data-mode="light"]) :is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode]), [data-theme="claude"]:not([data-mode])):not([data-mode="light"])) *):not(:where(:is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode]), [data-theme="claude"]:not([data-mode])):not([data-mode="light"])) :is([data-mode="light"]) :is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode]), [data-theme="claude"]:not([data-mode])):not([data-mode="light"])) :is([data-mode="light"]), :is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode]), [data-theme="claude"]:not([data-mode])):not([data-mode="light"])) :is([data-mode="light"]) :is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode]), [data-theme="claude"]:not([data-mode])):not([data-mode="light"])) :is([data-mode="light"]) *)));
+@custom-variant light (&:where(:is([data-mode="light"]), :is([data-mode="light"]) *):not(:where(:is([data-mode="light"]) :is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode]), [data-theme="claude"]:not([data-mode])):not([data-mode="light"])), :is([data-mode="light"]) :is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode]), [data-theme="claude"]:not([data-mode])):not([data-mode="light"])) *)), &:where(:is([data-mode="light"]) :is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode]), [data-theme="claude"]:not([data-mode])):not([data-mode="light"])) :is([data-mode="light"]), :is([data-mode="light"]) :is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode]), [data-theme="claude"]:not([data-mode])):not([data-mode="light"])) :is([data-mode="light"]) *):not(:where(:is([data-mode="light"]) :is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode]), [data-theme="claude"]:not([data-mode])):not([data-mode="light"])) :is([data-mode="light"]) :is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode]), [data-theme="claude"]:not([data-mode])):not([data-mode="light"])), :is([data-mode="light"]) :is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode]), [data-theme="claude"]:not([data-mode])):not([data-mode="light"])) :is([data-mode="light"]) :is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode]), [data-theme="claude"]:not([data-mode])):not([data-mode="light"])) *)));
 
 /* Phosphor-native utilities: bg-surface, text-fg-muted, border-border,
  * ring-focus, shadow-overlay, rounded-base, font-display … */
@@ -86,7 +86,7 @@
   --color-chart-5: var(--chart-5);
   --color-backdrop: var(--backdrop);
 
-  /* --font-sans / --font-mono: Tailwind's own keys; the theme's unlayered
+  /* --font-sans / --font-mono / --font-serif: Tailwind's own keys; the theme's unlayered
    * :root values win over Tailwind's layered defaults, so no alias is needed. */
   --font-display: var(--font-display);
 
@@ -146,7 +146,7 @@
 
   /* The type scale (tokens.json type.groups): text-display-xl … text-mono-sm,
    * each with its line height, weight and tracking. Font family stays a
-   * separate utility (font-display, font-sans, font-mono). */
+   * separate utility (font-display, font-sans, font-serif, font-mono). */
   --text-display-xl: 2.5rem;
   --text-display-xl--line-height: 2.75rem;
   --text-display-xl--font-weight: 600;
@@ -172,13 +172,13 @@
   --text-label--line-height: 1rem;
   --text-label--font-weight: 500;
   --text-label--letter-spacing: 0.01em;
-  --text-mono: 0.8125rem;
+  --text-mono: 0.75rem;
   --text-mono--line-height: 1.25rem;
   --text-mono--font-weight: 400;
-  --text-mono-sm: 0.75rem;
+  --text-mono-sm: 0.6875rem;
   --text-mono-sm--line-height: 1.125rem;
   --text-mono-sm--font-weight: 400;
-  --text-mono-emphasis: 0.8125rem;
+  --text-mono-emphasis: 0.75rem;
   --text-mono-emphasis--line-height: 1.25rem;
   --text-mono-emphasis--font-weight: 400;
 }
@@ -265,7 +265,13 @@
     letter-spacing: var(--display-tracking);
     color: var(--fg-strong);
   }
+  /* Mono is 0.75rem unless a text-* utility says otherwise: Victor Mono's x-height is 0.618em against
+   * Rethink Sans's 0.496em, so 0.75rem mono stands as tall as 0.9375rem body text. In a heading it follows the heading.
+   * Element selectors, not :where(): Tailwind's preflight sets `code, kbd, samp, pre` to 1em and must lose. */
   :where(code, kbd, samp, pre) { font-family: var(--font-mono); }
+  code, kbd, samp, pre, :where(.font-mono) { font-size: 0.75rem; }
+  :where(pre) code { font-size: 1em; }
+  :is(h1, h2, h3, h4) :is(code, kbd, samp) { font-size: 0.8em; }
   :where(em, i) { color: var(--emphasis-soft-fg); }
   :where(a:not([class])) { color: var(--link); text-underline-offset: 0.2em; }
   ::selection { background-color: var(--selection); color: var(--fg-strong); }

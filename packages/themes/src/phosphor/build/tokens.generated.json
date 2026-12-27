@@ -821,6 +821,7 @@
   "fonts": [],
   "families": {
    "sans": "\"Rethink Sans\", ui-sans-serif, system-ui, sans-serif",
+   "serif": "\"Newsreader\", ui-serif, Georgia, serif",
    "display": "\"Rethink Sans\", ui-sans-serif, system-ui, sans-serif",
    "mono": "\"Victor Mono\", ui-monospace, SFMono-Regular, Menlo, monospace"
   },
@@ -897,7 +898,7 @@
     "styles": [
      {
       "name": "mono",
-      "fontSize": "0.8125rem",
+      "fontSize": "0.75rem",
       "lineHeight": "1.25rem",
       "fontWeight": 400,
       "usage": "Code, terminal output, token counts, hex values, IDs.",
@@ -905,14 +906,14 @@
      },
      {
       "name": "mono-sm",
-      "fontSize": "0.75rem",
+      "fontSize": "0.6875rem",
       "lineHeight": "1.125rem",
       "fontWeight": 400,
       "usage": "Status lines, key hints (ctrl+p), table numerics."
      },
      {
       "name": "mono-emphasis",
-      "fontSize": "0.8125rem",
+      "fontSize": "0.75rem",
       "lineHeight": "1.25rem",
       "fontWeight": 400,
       "fontStyle": "italic",

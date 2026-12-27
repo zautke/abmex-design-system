@@ -154,6 +154,43 @@ describe('client ⇄ gateway', () => {
     client.close();
   });
 
+  it('a push in progress holds back its own log only, not another log in the same browser', async () => {
+    const held = new Set<string>();
+    vi.stubGlobal('navigator', {
+      locks: {
+        request: async (name: string, _opts: unknown, run: (lock: object | null) => Promise<unknown>) => {
+          if (held.has(name)) return run(null);
+          held.add(name);
+          try {
+            return await run({ name });
+          } finally {
+            held.delete(name);
+          }
+        },
+      },
+    });
+    let release!: () => void;
+    const gate = new Promise<void>((resolve) => (release = resolve));
+    const source = (origin: string) => {
+      let acked = 0;
+      const row = { ...makeEvent(KvSet, aggregateFor.app(), { key: 'a', value: 1 }, 1), seq: 1, hash: 'h' };
+      return { origin: async () => origin, ackedSeq: async () => acked, readAfter: async (after: number) => (after < 1 ? [row] : []), setAckedSeq: async (seq: number) => void (acked = seq) };
+    };
+    const send = (from: ReturnType<typeof source>, wait?: Promise<void>) =>
+      push(from as never, { gatewayUrl: 'http://gw', secret: SECRET, ctx: 'test', fetch: (async () => (await wait, new Response(JSON.stringify({ ackedSeq: 1 }), { status: 200 }))) as typeof fetch });
+    try {
+      const one = source('one');
+      const first = send(one, gate);
+      await new Promise((resolve) => setTimeout(resolve, 10));
+      expect(await send(source('two'))).toMatchObject({ pushed: 1, ackedSeq: 1 });
+      expect(await send(one)).toMatchObject({ pushed: 0, ackedSeq: 0 });
+      release();
+      expect(await first).toMatchObject({ pushed: 1, ackedSeq: 1 });
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it('append is all-or-nothing when a later row cannot be stored', async () => {
     const { client } = await harness('t7');
     const ok = makeEvent(KvSet, aggregateFor.app(), { key: 'a', value: 1 }, 1);

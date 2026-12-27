@@ -86,11 +86,25 @@ describe('createSearchEngine', () => {
     expect(page2.hits.map((entry) => entry.id)).toEqual(['c']);
     expect(page2.hasMore).toBe(false);
     // An arm with more than the pool: no total is claimed, more is reported, and a deep page still asks for enough.
-    const deep = vi.fn(async () => ({ hits: [hit('a', 9)], hasMore: true }));
+    const deep = vi.fn(async (request: { limit?: number }) => ({ hits: Array.from({ length: request.limit! }, (_, i) => hit(`d${i}`, 9)), hasMore: true }));
     const capped = await createSearchEngine({ fulltext: deep, semantic }).search({ query: 'q', mode: 'hybrid', limit: 20, offset: 480 });
     expect(capped.hasMore).toBe(true);
     expect(capped.total).toBeUndefined();
     expect(deep).toHaveBeenCalledWith(expect.objectContaining({ limit: 1000 }), undefined);
+  });
+  it('an arm whose total is above its hits is truncated, with or without hasMore', async () => {
+    const fulltext = async () => ({ hits: [hit('a', 9)], total: 1000 });
+    const semantic = arm([hit('b', 0.9, { scoreKind: 'cosine' })]);
+    const out = await createSearchEngine({ fulltext, semantic }).search({ query: 'q', mode: 'hybrid' });
+    expect(out.hasMore).toBe(true);
+    expect(out.total).toBeUndefined();
+    const swapped = await createSearchEngine({ fulltext: arm([hit('b', 1)]), semantic: fulltext }).search({ query: 'q', mode: 'hybrid' });
+    expect(swapped.hasMore).toBe(true);
+    expect(swapped.total).toBeUndefined();
+    // Past what the arms returned there is nothing to serve, so a reader must stop.
+    expect(await createSearchEngine({ fulltext, semantic }).search({ query: 'q', mode: 'hybrid', offset: 100 })).toMatchObject({ hits: [], hasMore: false });
+    const fellBack = async () => ({ hits: [], degraded: { reason: 'error' as const, warning: 'down' } });
+    expect(await createSearchEngine({ fulltext, semantic: fellBack }).search({ query: 'q', mode: 'hybrid' })).toMatchObject({ mode: 'fulltext', total: 1000, hasMore: true });
   });
   it('negative: a semantic arm that already fell back is not fused; its notice is kept', async () => {
     const inner = createSearchEngine({ fulltext: arm([hit('f', 1)]), semantic: async () => { throw new Error('embedder unreachable'); } });
@@ -196,6 +210,20 @@ describe('mergeClients', () => {
     expect(out).toMatchObject({ requestedMode: 'hybrid', mode: 'fulltext', degraded, sources: { export: { degraded } } });
   });
   it('negative: fails when every source fails', async () => {
+    // total and hasMore pass through; a source that does not say leaves them out.
+    const some = client({ hits: [hit('a', 1)], total: 50, hasMore: true });
+    const all = client({ hits: [hit('b', 1)], total: 1, hasMore: false });
+    const silent = client({ hits: [hit('c', 1)] });
+    const ask = (clients: Parameters<typeof mergeClients>[0]) => mergeClients(clients).search({ query: 'q', mode: 'hybrid' });
+    expect(await ask({ some, all })).toMatchObject({ total: 51, hasMore: true });
+    expect(await ask({ all })).toMatchObject({ total: 1, hasMore: false });
+    expect((await ask({ some, silent })).hasMore).toBe(true);
+    expect(await ask({ all, silent })).not.toHaveProperty('hasMore');
+    expect(await ask({ some, silent })).not.toHaveProperty('total');
+    // Two sources that together exceed the limit, neither of which filled it: nothing is left.
+    const two = client({ hits: [hit('a', 1), hit('b', 1)] });
+    expect((await mergeClients({ x: two, y: two }).search({ query: 'q', mode: 'hybrid', limit: 3 })).hasMore).toBe(false);
+    expect((await mergeClients({ x: two, y: two }).search({ query: 'q', mode: 'hybrid', limit: 2 })).hasMore).toBe(true);
     await expect(mergeClients({ a: failing, b: failing }).search({ query: 'q', mode: 'hybrid' })).rejects.toThrow('HTTP 500');
   });
 });

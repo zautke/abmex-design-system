@@ -24,9 +24,9 @@ export const SideBySide = meta.story({
 interface NestedArgs { outerMode: PaneMode; outerFamily: PaneFamily; innerMode: PaneMode; innerFamily: PaneFamily }
 
 // Phosphor has no family selector of its own, so a Phosphor scope cannot be
-// nested inside a CEV one: CEV's role tokens match every descendant scope.
-// With a CEV outer pane the inner family control is hidden and the inner pane
-// is CEV, with a note saying why.
+// nested inside another family: that family's role tokens match every descendant scope.
+// With such an outer pane the inner family control is hidden and the inner pane
+// takes the outer family, with a note saying why.
 export const NestedFlip = meta.story({
   args: { outerMode: 'dark', outerFamily: 'phosphor', innerMode: 'light', innerFamily: 'phosphor' } satisfies NestedArgs,
   argTypes: {
@@ -35,7 +35,7 @@ export const NestedFlip = meta.story({
     innerFamily: { ...paneArgTypes('inner').innerFamily, if: { arg: 'outerFamily', eq: 'phosphor' } },
   },
   render: ({ outerMode, outerFamily, innerMode, innerFamily }) => {
-    const inner: PaneFamily = outerFamily === 'cev' ? 'cev' : innerFamily;
+    const inner: PaneFamily = outerFamily === 'phosphor' ? innerFamily : outerFamily;
     return (
       <div style={{ padding: 'calc(var(--spacing) * 6)' }}>
         <Pane mode={outerMode} family={outerFamily} style={{ padding: 'calc(var(--spacing) * 4)', background: 'var(--bg)' }}>
@@ -43,9 +43,9 @@ export const NestedFlip = meta.story({
           <Pane mode={innerMode} family={inner} style={{ marginBlockStart: 'calc(var(--spacing) * 4)' }}>
             <Specimen title={`Inner scope (${innerMode}, ${inner}) nested inside the outer one`} />
           </Pane>
-          {outerFamily === 'cev' && (
+          {outerFamily !== 'phosphor' && (
             <p role="note" style={{ margin: 'calc(var(--spacing) * 4) 0 0', color: 'var(--fg-muted)' }}>
-              The inner pane is CEV too: Phosphor has no family selector of its own, so it cannot be nested inside a CEV scope.
+              The inner pane is {outerFamily} too: Phosphor has no family selector of its own, so it cannot be nested inside another family.
             </p>
           )}
         </Pane>

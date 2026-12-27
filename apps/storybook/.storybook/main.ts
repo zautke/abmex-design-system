@@ -145,7 +145,7 @@ export default defineMain({
           { find: /^@abmex\/storybook\/preview$/, replacement: `${app}/.storybook/preview.tsx` },
           { find: /^@abmex\/themes$/, replacement: local('packages/themes/src/index.ts') },
           { find: /^@abmex\/themes\/motion$/, replacement: local('packages/themes/src/motion.ts') },
-          { find: /^@abmex\/themes\/(phosphor|cev)\/(.*)$/, replacement: local('packages/themes/src/$1/$2') },
+          { find: /^@abmex\/themes\/(phosphor|cev|claude)\/(.*)$/, replacement: local('packages/themes/src/$1/$2') },
           { find: /^@abmex\/ui$/, replacement: local('packages/ui/src/index.ts') },
           { find: /^@abmex\/ui-v2$/, replacement: local('packages/ui-v2/src/index.ts') },
           { find: /^@abmex\/ui-v2\/experimental\/(.*)$/, replacement: local('packages/ui-v2/src/experimental/$1/index.ts') },
