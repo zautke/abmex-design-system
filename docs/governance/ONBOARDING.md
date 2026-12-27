@@ -4,6 +4,7 @@ What an agent does at the start of every session that touches the design system,
 
 Do the steps in order, before the first edit.
 
+0. **Read the kb root notes `OrgPolicies` and `MessageBoard`** (project `master-kb`), all of both: the org's fundamental protocols, what is frozen, and what every agent must know today. Subagents too; the lead puts it at the top of the brief.
 1. **Read [TERMS.md](TERMS.md).** All of it. Use those words, in those senses, in everything you write.
 2. **Read the last five entries of the blackboard**, knowledge base note `projects/shared-design-system/blackboard`, to learn who the lead is, what is in flight and what was just decided.
 3. **Append one onboarding line to the blackboard**: timestamp, model, repository and branch, the task in one sentence. If the knowledge base is unreachable, stage the line under `~/.claude/deferred-kb-sync/` and carry on.

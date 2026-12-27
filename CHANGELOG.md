@@ -363,3 +363,12 @@ Release 0.0.42 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 609 · feat(themes): mono text is 0.75rem by default; dark cev menus show the hovered row
   - 610 · fix: mono size beats Tailwind's reset; fused search stops past the pool (review of #85)
   - 611 · chore(release): storybook receipt for 0.0.42
+
+## Task: chore/freeze-ui — the freeze of `@abmex/ui` is enforced
+
+Owner, 2026-12-27: agents kept adding to the frozen package. `packages/ui` is now private and outside the version lockstep, so nothing publishes it again (0.0.42 is its last version), and `check-governance.mjs` fails on any change to it. The rules that asked for new stories and versions there are gone. `CLAUDE.md` and the onboarding start with the kb root notes `OrgPolicies` and `MessageBoard`.
+
+Release 0.0.43 (patch, merge into `development`): `@abmex/themes` and `@abmex/ui-v2` in lockstep, no code change; `@abmex/ai` and `@abmex/search` unchanged. First release without `@abmex/ui`.
+  - 613 · chore(ui)!: @abmex/ui is frozen and enforced: private, no version, no publish, no change
+  - 614 · chore(release): 0.0.43
+  - 615 · chore(release): storybook receipt for 0.0.43
