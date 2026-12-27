@@ -362,3 +362,4 @@ Release 0.0.42 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 608 · fix(search): an arm whose total is above its hits counts as truncated (#82)
   - 609 · feat(themes): mono text is 0.75rem by default; dark cev menus show the hovered row
   - 610 · fix: mono size beats Tailwind's reset; fused search stops past the pool (review of #85)
+  - 611 · chore(release): storybook receipt for 0.0.42
