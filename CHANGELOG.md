@@ -372,3 +372,8 @@ Release 0.0.43 (patch, merge into `development`): `@abmex/themes` and `@abmex/ui
   - 613 · chore(ui)!: @abmex/ui is frozen and enforced: private, no version, no publish, no change
   - 614 · chore(release): 0.0.43
   - 615 · chore(release): storybook receipt for 0.0.43
+
+## Task: feat/sidebar-ccc-rebuild — `Sidebar` composed from the system
+
+Owner, 2026-12-26: the Sidebar of 0.0.41 breaks the Composable Compound Components rules. The requirement comes first (`docs/requirements/Sidebar.md`); then it is rebuilt from `@abmex/ui-v2` components, with load-more as its own part on `GridList`.
+  - 617 · docs(requirements): Sidebar, composed from the system
