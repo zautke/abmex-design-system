@@ -21,7 +21,7 @@
     "claude-ink": "#141413",
     "claude-graphite": "#282827",
     "claude-iron": "#313131",
-    "claude-steel": "#515151",
+    "claude-lead": "#3c3c3c",
     "claude-shale": "#383836",
     "claude-basalt": "#2c2c2b",
     "claude-flint": "#3d3d3c",
@@ -29,7 +29,7 @@
     "claude-oat": "#c3c2b7",
     "claude-milk": "#f9f9f7",
     "claude-platinum": "#c1c1c1",
-    "claude-limestone": "#a5a39a",
+    "claude-limestone": "#aaa79e",
     "claude-zinc": "#5a5a5a",
     "claude-slate": "#262626",
     "claude-gunmetal": "#373737",
@@ -55,9 +55,9 @@
     "claude-lilac": "#c2abfe",
     "claude-aubergine": "#3c3945",
     "claude-soot": "#222221",
-    "claude-lead": "#3c3c3c",
     "claude-moss": "#4c4c49",
     "claude-granite": "#4c4c4a",
+    "claude-steel": "#515151",
     "claude-pumice": "#898781",
     "claude-nickel": "#8f8f8f",
     "claude-tin": "#949493",
@@ -78,7 +78,7 @@
     "claude-bark": "#373734",
     "claude-jet": "#0a0a0a",
     "claude-anthracite": "#3b3b3b",
-    "claude-pewter": "#6b6b6b",
+    "claude-graystone": "#656565",
     "claude-dune": "#96948f",
     "claude-fog": "#e8e8e8",
     "claude-terracotta": "#af5032",
@@ -110,6 +110,7 @@
     "claude-ink": "#141413",
     "claude-charcoal": "#232323",
     "claude-smoke": "#3b3b3a",
+    "claude-pewter": "#6b6b6b",
     "claude-stone": "#7c7a74",
     "claude-ash": "#7f7f7f",
     "claude-pumice": "#898781",
@@ -175,12 +176,12 @@
    {
     "name": "surface-3",
     "value": {
-     "dark": "#515151",
+     "dark": "#3c3c3c",
      "light": "#e5e5e4"
     },
-    "usage": "Selected row, pressed neutral fill, the empty part of a meter.",
+    "usage": "Strongest neutral fill: highlighted card, tooltip, pressed state, the empty part of a meter.",
     "identity": {
-     "dark": "claude-steel",
+     "dark": "claude-lead",
      "light": "claude-pearl"
     }
    },
@@ -271,13 +272,13 @@
    {
     "name": "fg-muted",
     "value": {
-     "dark": "#a5a39a",
-     "light": "#6b6b6b"
+     "dark": "#aaa79e",
+     "light": "#656565"
     },
     "usage": "Secondary text, captions, placeholders: 4.5:1 on every ground up to `surface-2`.",
     "identity": {
      "dark": "claude-limestone",
-     "light": "claude-pewter"
+     "light": "claude-graystone"
     }
    },
    {

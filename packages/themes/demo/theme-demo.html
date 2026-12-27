@@ -14,7 +14,7 @@
   --d-heading: var(--fg-strong); --d-selected-text: var(--fg-strong); --d-menu-text: var(--fg-strong); --d-model-text: var(--fg-sage);
   --d-chip-text: var(--fg-sage); --d-quiet-link: var(--fg-muted);
   --d-tab-icon: var(--fg-muted); --d-row-icon: var(--fg-muted); --d-field-icon: var(--fg-muted); --d-section-icon: var(--fg-muted);
-  --d-tab-active: var(--paper); --d-avatar: var(--surface-3); --d-badge: var(--bg-sunken);
+  --d-selected: var(--surface-3); --d-tab-active: var(--paper); --d-avatar: var(--surface-3); --d-badge: var(--bg-sunken);
   --d-menu-edge: var(--border); --d-menu-rule: var(--border);
   --d-dot-idle: var(--fg-muted); --d-dot-faint: var(--border-strong); --d-dot-unread: var(--info); --d-dot-attention: var(--warning); --d-merged: var(--emphasis);
   --d-window-close: var(--danger); --d-window-minimise: var(--warning); --d-window-zoom: var(--success);
@@ -24,7 +24,7 @@
   --d-heading: var(--claude-mist); --d-selected-text: var(--claude-milk); --d-menu-text: var(--claude-milk); --d-model-text: var(--claude-silver);
   --d-chip-text: var(--claude-platinum); --d-quiet-link: var(--claude-tin);
   --d-tab-icon: var(--claude-pumice); --d-row-icon: var(--claude-nickel); --d-field-icon: var(--claude-sandstone); --d-section-icon: var(--claude-driftwood);
-  --d-tab-active: var(--claude-zinc); --d-avatar: var(--claude-lead); --d-badge: var(--claude-soot);
+  --d-selected: var(--claude-steel); --d-tab-active: var(--claude-zinc); --d-avatar: var(--claude-lead); --d-badge: var(--claude-soot);
   --d-menu-edge: var(--claude-granite); --d-menu-rule: var(--claude-granite);
   --d-dot-idle: var(--claude-pumice); --d-dot-faint: var(--claude-moss); --d-dot-unread: var(--claude-sky); --d-dot-attention: var(--claude-sunflower); --d-merged: var(--claude-wisteria);
   --d-window-close: var(--claude-coral); --d-window-minimise: var(--claude-marigold); --d-window-zoom: var(--claude-fern);
@@ -77,7 +77,7 @@ main { max-width: 84rem; margin: 0 auto; padding: 2rem 1.5rem 5rem; display: gri
 .side .seg { display: grid; grid-template-columns: repeat(3, 1fr); margin-bottom: 0.5rem; } .side .seg button { justify-content: center; padding-inline: 0.25rem; }
 .item { display: flex; align-items: center; gap: 0.5rem; width: 100%; padding: 0.3125rem 0.5rem; border: 0; border-radius: var(--radius); background: transparent; color: var(--fg); text-align: start; }
 .item:hover, .item.is-hover { background: var(--surface-2); color: var(--fg-muted); }
-.item[aria-current="page"] { background: var(--surface-3); color: var(--d-selected-text); }
+.item[aria-current="page"] { background: var(--d-selected); color: var(--d-selected-text); }
 .label { display: flex; justify-content: space-between; padding: 1rem 0.5rem 0.25rem; font-size: 0.75rem; color: var(--fg-muted); } .label svg { color: var(--d-section-icon); }
 .dot { width: 0.4375rem; height: 0.4375rem; margin-inline: 0.28rem; border-radius: 50%; flex: none; }
 .dot.idle { background: var(--d-dot-idle); } .dot.faint { background: var(--d-dot-faint); } .dot.unread { background: var(--d-dot-unread); } .dot.attention { background: var(--d-dot-attention); }

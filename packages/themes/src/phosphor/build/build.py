@@ -627,6 +627,8 @@ for th in R:
     grounds = ['bg','bg-sunken','surface','surface-2','overlay','field','folder','paper','page']
     for t in ['fg','fg-strong','fg-sage','fg-muted','link']:
         for g in grounds: PAIRS.append((th,t,g,4.5))
+        # Tooltips and highlighted cards put body and muted text on surface-3. Phosphor dark muted reaches 4.0 there (known, open).
+        if t != 'link' and not (FAMILY == 'phosphor' and t == 'fg-muted'): PAIRS.append((th,t,'surface-3',4.5))
     for i in INTENTS:
         PAIRS += [(th,f'{i}-fg',i,4.5),(th,f'{i}-fg',f'{i}-hover',4.5)]
         for g in [f'{i}-soft','bg','surface','surface-2']: PAIRS.append((th,f'{i}-soft-fg',g,4.5))

@@ -334,3 +334,4 @@ Release 0.0.40 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 575 · Merge remote-tracking branch 'origin/development' into claude/post-publish-0.0.37
   - 578 · Merge remote-tracking branch 'origin/development' into claude/post-publish-0.0.39
   - 584 · Merge remote-tracking branch 'origin/development' into feat/theme-claude
+  - 585 · fix(themes): claude surface-3 carries body and muted text at 4.5:1; the contrast gate checks surface-3

@@ -70,7 +70,7 @@ def fitted(h, grounds, target, lighter):
     return (fit_L(C, H, worst, target, lighter, *((L, 1.0) if lighter else (0.0, L))), C, H)
 
 DARK_HEX = {
-  'bg': '#1f1f1e', 'bg-sunken': '#141413', 'surface': '#282827', 'surface-2': '#313131', 'surface-3': '#515151',
+  'bg': '#1f1f1e', 'bg-sunken': '#141413', 'surface': '#282827', 'surface-2': '#313131', 'surface-3': '#3c3c3c',
   'overlay': '#383836', 'field': '#2c2c2b', 'border': '#3d3d3c', 'border-strong': '#817f77',
   'fg': '#c3c2b7', 'fg-strong': '#f9f9f7', 'fg-sage': '#c1c1c1', 'fg-muted': '#97958c', 'fg-disabled': '#5a5a5a',
   'folder': '#262626', 'paper': '#313131', 'folder-edge': '#373737', 'page': '#1f1f1e',
@@ -87,7 +87,10 @@ LIGHT_HEX = {
 }
 DARK = {k: lch(h) for k, h in DARK_HEX.items()}
 LIGHT = {k: lch(h) for k, h in LIGHT_HEX.items()}
-DARK['fg-muted'] = fitted(DARK_HEX['fg-muted'], [DARK_HEX['overlay']], 4.6, True)
+# Muted text also sits on the strongest neutral fill (hovered cards, tooltips), so it is fitted to that. The app's own
+# selected row, steel, is too light for it: steel stays an identity, for a row whose text is fg-strong.
+DARK['fg-muted'] = fitted(DARK_HEX['fg-muted'], [DARK_HEX['surface-3']], 4.6, True)
+LIGHT['fg-muted'] = fitted(LIGHT_HEX['fg-muted'], [LIGHT_HEX['surface-3']], 4.6, False)
 # Light accents are read as text on the ground, a row and a hovered row; the measured ones are fills and icons.
 for role in ('primary', 'danger', 'success', 'info', 'emphasis'):
     LIGHT[role] = fitted(LIGHT_HEX[role], [LIGHT_HEX[g] for g in ('bg', 'surface', 'surface-2')], 4.6, False)
@@ -112,7 +115,7 @@ USAGE = {
  'bg': 'App ground: coal (dark) / paper (light). The largest area on screen.',
  'surface': 'Cards, session rows and the inspector: one step off the ground.',
  'surface-2': 'Raised fill: tab track, hovered rows, chips, secondary buttons.',
- 'surface-3': 'Selected row, pressed neutral fill, the empty part of a meter.',
+ 'surface-3': 'Strongest neutral fill: highlighted card, tooltip, pressed state, the empty part of a meter.',
  'field': 'Input, textarea and prompt background.',
  'fg': 'Body text: oat (dark) / bark (light), on every ground.',
  'fg-sage': 'Secondary text: chip labels, table cells, chart legends.',
@@ -161,7 +164,7 @@ DERIVED = {
     'emphasis-soft': 'claude-aubergine',
   },
   'light': {
-    'primary': 'claude-terracotta', 'focus': 'claude-terracotta', 'chart-1': 'claude-terracotta', 'primary-hover': 'claude-brick',
+    'fg-muted': 'claude-graystone', 'primary': 'claude-terracotta', 'focus': 'claude-terracotta', 'chart-1': 'claude-terracotta', 'primary-hover': 'claude-brick',
     'primary-soft': 'claude-blush', 'selection': 'claude-blush', 'primary-soft-fg': 'claude-russet', 'link': 'claude-russet',
     'danger': 'claude-crimson', 'danger-hover': 'claude-ruby', 'danger-soft': 'claude-rose', 'danger-soft-fg': 'claude-cherry',
     'success': 'claude-emerald', 'chart-3': 'claude-emerald', 'success-hover': 'claude-pine', 'success-soft': 'claude-sage',

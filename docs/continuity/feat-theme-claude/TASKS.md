@@ -1,6 +1,6 @@
 # Tasks: feat/theme-claude
 
-- [x] Measure both screenshots; palette, 202 contrast pairs, 0 failing
+- [x] Measure both screenshots; palette, 210 contrast pairs, 0 failing
 - [x] Newsreader files, licence and `--font-serif` in `@abmex/themes`
 - [x] Styleguide: default fonts, never pure white; generator rejects pure white (`cev` exempt)
 - [x] `claude` in the Storybook family toolbar, pane controls and a `Families / Claude` story

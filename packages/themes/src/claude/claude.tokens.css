@@ -30,10 +30,10 @@
   --claude-salmon: oklch(0.7373 0.1604 23.10); /* #ff7c79 */
   --claude-shrimp: oklch(0.7329 0.1617 22.73); /* #fe7a78 */
   --claude-fern: oklch(0.7311 0.1927 147.39); /* #37c75a */
+  --claude-limestone: oklch(0.7282 0.0132 91.56); /* #aaa79e */
   --claude-peach: oklch(0.7228 0.1318 37.84); /* #eb8667 */
   --claude-cornflower: oklch(0.7185 0.1349 250.22); /* #5da9f5 */
   --claude-apricot: oklch(0.7183 0.1312 38.48); /* #e98565 */
-  --claude-limestone: oklch(0.7145 0.0130 96.49); /* #a5a39a */
   --claude-sky: oklch(0.7092 0.1351 250.28); /* #5aa6f2 */
   --claude-coral: oklch(0.6914 0.1984 22.89); /* #ff5c5f */
   --claude-clay: oklch(0.6739 0.1316 38.12); /* #da7758 */
@@ -81,6 +81,7 @@
   --claude-marine: oklch(0.4988 0.1351 250.36); /* #1065ac */
   --claude-brick: oklch(0.5018 0.1316 38.41); /* #a04324 */
   --claude-grape: oklch(0.5040 0.1614 296.22); /* #6f4ab4 */
+  --claude-graystone: oklch(0.5068 0 0); /* #656565 */
   --claude-russet: oklch(0.5098 0.1322 37.94); /* #a34527 */
   --claude-ruby: oklch(0.5115 0.1984 22.95); /* #be122a */
   --claude-plum: oklch(0.5146 0.1624 296.16); /* #724db8 */
@@ -142,7 +143,7 @@
   --bg-sunken: var(--claude-ink); /* #141413 */
   --surface: var(--claude-graphite); /* #282827 */
   --surface-2: var(--claude-iron); /* #313131 */
-  --surface-3: var(--claude-steel); /* #515151 */
+  --surface-3: var(--claude-lead); /* #3c3c3c */
   --overlay: var(--claude-shale); /* #383836 */
   --field: var(--claude-basalt); /* #2c2c2b */
   --border: var(--claude-flint); /* #3d3d3c */
@@ -150,7 +151,7 @@
   --fg: var(--claude-oat); /* #c3c2b7 */
   --fg-strong: var(--claude-milk); /* #f9f9f7 */
   --fg-sage: var(--claude-platinum); /* #c1c1c1 */
-  --fg-muted: var(--claude-limestone); /* #a5a39a */
+  --fg-muted: var(--claude-limestone); /* #aaa79e */
   --fg-disabled: var(--claude-zinc); /* #5a5a5a */
   /* Folder */
   --folder: var(--claude-slate); /* #262626 */
@@ -229,7 +230,7 @@
   --fg: var(--claude-bark); /* #373734 */
   --fg-strong: var(--claude-jet); /* #0a0a0a */
   --fg-sage: var(--claude-anthracite); /* #3b3b3b */
-  --fg-muted: var(--claude-pewter); /* #6b6b6b */
+  --fg-muted: var(--claude-graystone); /* #656565 */
   --fg-disabled: var(--claude-dune); /* #96948f */
   /* Folder */
   --folder: var(--claude-bone); /* #f1f1f0 */

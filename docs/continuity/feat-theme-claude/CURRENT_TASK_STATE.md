@@ -10,7 +10,7 @@ Updated: 2026-12-26 (largo, Claude Opus 5.6, chatgpt-index session `970b67b5`)
 
 ## Waiting for the owner
 
-1. **Release with these colours?** Six were moved to the nearest passing shade of the same hue: dark muted text `#97958c` to `#a5a39a`; light primary `#da7758` to `#af5032`, danger `#ff5c5f` to `#ce2a38`, success `#37c75a` to `#047e2e`, emphasis `#8f6bd9` to `#7c57c3`; light info `#1f6fb7`, from the dark blue `#5aa6f2`, because the light screenshot has no blue. The owner has seen the preview and the demo page and has not answered.
+1. **Release with these colours?** Six were moved to the nearest passing shade of the same hue: dark muted text `#97958c` to `#aaa79e`, light muted text `#6b6b6b` to `#656565`; light primary `#da7758` to `#af5032`, danger `#ff5c5f` to `#ce2a38`, success `#37c75a` to `#047e2e`, emphasis `#8f6bd9` to `#7c57c3`; light info `#1f6fb7`, from the dark blue `#5aa6f2`, because the light screenshot has no blue. The owner has seen the preview and the demo page and has not answered.
 2. **Remove pure white from `cev` too?** It breaks the new rule and is exempt for now; changing it slightly alters claude-export-viewer.
 
 Do not merge or publish before the answer to 1.
