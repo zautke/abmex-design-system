@@ -84,3 +84,7 @@ Read latest CEV board including report and baseline PR#3 decision; posted XT-MSG
 ## 2026-12-22
 
 - publish 0.0.37+535 success https://github.com/zautke/abmex-design-system/actions/runs/50966805107 — registry ok (ui+themes 0.0.37 present, `latest` -> 0.0.37, provenance https://slsa.dev/provenance/v1; all steps success)
+
+## 2026-12-24
+
+- publish 0.0.39+568 success https://github.com/zautke/abmex-design-system/actions/runs/51617183443 — registry ok (ui+themes 0.0.39 present, `latest` -> 0.0.39, provenance https://slsa.dev/provenance/v1; all steps success)
