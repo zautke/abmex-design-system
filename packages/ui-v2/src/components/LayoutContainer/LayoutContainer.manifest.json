@@ -21,17 +21,24 @@
     },
     {
       "prop": "as",
-      "values": "'div' | 'section' | \u2026 | 'fieldset'",
+      "values": "'div' | 'section' | … | 'fieldset'",
       "default": "'div'",
       "part": "Root",
       "note": "structural element choice (OD-1)"
     },
     {
       "prop": "display",
-      "values": "'flex' | 'grid' | 'block'",
+      "values": "'flex' | 'grid' | 'block' | 'split'",
       "default": "'flex'",
       "part": "Root",
-      "note": "ABMEX-owned"
+      "note": "ABMEX-owned; split: two equal panes, side by side from splitAt, stacked below"
+    },
+    {
+      "prop": "splitAt",
+      "values": "CSS length in rem",
+      "default": "'45rem'",
+      "part": "Root",
+      "note": "container width from which split is side by side"
     },
     {
       "prop": "direction",

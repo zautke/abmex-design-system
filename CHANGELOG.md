@@ -368,3 +368,4 @@ Release 0.0.42 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
 
 `LayoutContainer` in `@abmex/ui-v2` takes `display="split"`: two equal panes, side by side from `splitAt` (45rem) of the container's own width and stacked below it, each scrolling by itself. A hidden pane leaves the whole layout to the other, and neither is remounted. Other displays are unchanged. Requirement: `docs/requirements/SplitLayout.md` (pull request #78).
   - 613 · docs(changelog): open task feat/ui-v2-split-layout
+  - 614 · feat(ui-v2): LayoutContainer display=split, two panes by container width (checks not run yet)
