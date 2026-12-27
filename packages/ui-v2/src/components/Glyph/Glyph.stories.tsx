@@ -1,5 +1,5 @@
 import preview from '@abmex/storybook/preview';
-import { ArrowUpGlyph, EyeGlyph, EyeOffGlyph, ExternalLinkGlyph, Glyph, MessageSquareGlyph, MoreVerticalGlyph, PencilGlyph, PlusGlyph, SearchGlyph, SquareGlyph, TrashGlyph, XGlyph, WrapGlyph, ColumnsGlyph, CopyGlyph, CheckGlyph, ExpandGlyph, CollapseGlyph } from './index';
+import { ArrowUpGlyph, EyeGlyph, EyeOffGlyph, ExternalLinkGlyph, Glyph, MessageSquareGlyph, MoreVerticalGlyph, PencilGlyph, PlusGlyph, SearchGlyph, SquareGlyph, TrashGlyph, XGlyph, WrapGlyph, ColumnsGlyph, CopyGlyph, CheckGlyph, ExpandGlyph, CollapseGlyph, HashGlyph } from './index';
 
 // Glyph is the base: any SVG shapes on a 24x24 grid. The ready-made glyphs below are documented under Glyph/<Name>.
 const meta = preview.meta({
@@ -15,7 +15,7 @@ export const Set = meta.story({
   // The ready-made glyphs draw their own shapes and take no children.
   render: ({ children: _shapes, ...args }) => (
     <div className="flex flex-wrap gap-4 text-fg">
-      {[XGlyph, PlusGlyph, SearchGlyph, PencilGlyph, TrashGlyph, MoreVerticalGlyph, MessageSquareGlyph, EyeGlyph, EyeOffGlyph, ExternalLinkGlyph, ArrowUpGlyph, SquareGlyph, WrapGlyph, ColumnsGlyph, CopyGlyph, CheckGlyph, ExpandGlyph, CollapseGlyph].map((Item) => (
+      {[XGlyph, PlusGlyph, SearchGlyph, PencilGlyph, TrashGlyph, MoreVerticalGlyph, MessageSquareGlyph, EyeGlyph, EyeOffGlyph, ExternalLinkGlyph, ArrowUpGlyph, SquareGlyph, WrapGlyph, ColumnsGlyph, CopyGlyph, CheckGlyph, ExpandGlyph, CollapseGlyph, HashGlyph].map((Item) => (
         <Item key={Item.name} {...args} />
       ))}
     </div>

@@ -26,6 +26,23 @@ describe('CopyButton (compound on Button)', () => {
     expect(screen.getByText('Copy')).toBeTruthy();
   });
 
+  it('iconOnly: named by label, one width, and the result is announced beside the button, failure included', async () => {
+    const user = userEvent.setup();
+    const { container, rerender } = render(<CopyButton iconOnly label="Copy id" value="x" onCopy={async () => {}} resetAfter={50} />);
+    const button = screen.getByRole('button', { name: 'Copy id' });
+    const live = container.querySelector('[aria-live]')!;
+    expect(button.contains(live)).toBe(false);
+    expect(button.textContent).toBe('');
+    expect(button.classList).toContain('aspect-square');
+    await user.click(button);
+    await waitFor(() => expect(live.textContent).toBe('Copied'));
+    await waitFor(() => expect(live.textContent).toBe(''));
+    rerender(<CopyButton iconOnly label="Copy id" value="x" onCopy={async () => { throw new Error('denied'); }} />);
+    await user.click(button);
+    await waitFor(() => expect(live.textContent).toBe('Not copied'));
+    expect(screen.getByRole('button', { name: 'Copy id' })).toBe(button);
+  });
+
   describe('on a plain-HTTP origin (no Clipboard API)', () => {
     const press = async (props: Partial<CopyButtonProps>) => {
       const user = userEvent.setup();

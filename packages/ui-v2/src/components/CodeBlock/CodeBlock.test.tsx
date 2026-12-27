@@ -8,10 +8,14 @@ import { expectAnatomy } from '../../contract/__tests__/anatomy';
 import * as entry from './index';
 import { CodeBlock } from './index';
 import { CodeBlock as LightCodeBlock } from './light';
+import { formatJson } from './formatJson';
 import { prismTokens } from './prismTokens';
 import manifest from './CodeBlock.manifest.json';
 
 afterEach(cleanup);
+
+/** What renders when no new option is set. */
+const DEFAULT_PARTS = new Set(['code-block', 'code-block-header', 'code-block-language', 'code-block-copy', 'code-block-body']);
 
 describe('CodeBlock (compound on CopyButton, Prism highlighting)', () => {
   it('exports the component and its recipe; the package root does not re-export it (heavy dependency behind its subpath)', () => {
@@ -22,7 +26,7 @@ describe('CodeBlock (compound on CopyButton, Prism highlighting)', () => {
 
   it('renders every part with no provider, highlights tokens, and shows the language (CF-02, CF-27)', () => {
     const { container } = render(<CodeBlock language="ts" value={'const a = 1; // one'} />);
-    expectAnatomy(container, manifest, { all: true });
+    expect(expectAnatomy(container, manifest)).toEqual(DEFAULT_PARTS);
     expect(screen.getByText('ts').getAttribute('data-slot')).toBe('code-block-language');
     expect(container.querySelector('pre code')?.textContent).toBe('const a = 1; // one');
     // Inline-style mode: the keyword's colour is the --primary token.
@@ -122,7 +126,7 @@ describe('CodeBlock (compound on CopyButton, Prism highlighting)', () => {
 
   it('the light entry shows plain code until it gets a highlighter, and never imports the full build', async () => {
     const { container, rerender } = render(<LightCodeBlock language="ts" value="const a = 1;" wrap={false} />);
-    expectAnatomy(container, manifest, { all: true });
+    expect(expectAnatomy(container, manifest)).toEqual(DEFAULT_PARTS);
     expect(code(container).textContent).toBe('const a = 1;');
     expect(container.querySelector('.token')).toBeNull();
     expect(container.querySelector('pre')!.tabIndex).toBe(0);
@@ -133,5 +137,125 @@ describe('CodeBlock (compound on CopyButton, Prism highlighting)', () => {
     for (const file of ['light/index.ts', 'useCodeBlock.tsx']) {
       expect(readFileSync(resolve(process.cwd(), 'packages/ui-v2/src/components/CodeBlock', file), 'utf8')).not.toMatch(/from 'react-syntax-highlighter/);
     }
+  });
+});
+
+describe('formatJson: white space is the only thing that changes', () => {
+  const bare = (text: string) => (text.match(/"[^"\\\\]*(?:\\\\.[^"\\\\]*)*"|\S/g) ?? []).join('');
+  it.each([
+    ['a 20-digit integer', '{"id":12345678901234567890}', '{\n  "id": 12345678901234567890\n}'],
+    ['duplicate keys', '{"a":1,"a":2}', '{\n  "a": 1,\n  "a": 2\n}'],
+    ['1.0 and exponents', '[1.0,1E+2,-0]', '[\n  1.0,\n  1E+2,\n  -0\n]'],
+    ['escapes and structure inside strings', String.raw`{"k":"a\u00e9 \" {,}: [ \\"}`, '{\n  "k": ' + String.raw`"a\u00e9 \" {,}: [ \\"` + '\n}'],
+    ['empty containers', '{"a":{},"b":[ ]}', '{\n  "a": {},\n  "b": []\n}'],
+    ['nesting', '[[1],{"a":[true,null]}]', '[\n  [\n    1\n  ],\n  {\n    "a": [\n      true,\n      null\n    ]\n  }\n]'],
+    ['a bare value', ' "x" ', '"x"'],
+  ])('%s', (_name, text, expected) => {
+    expect(formatJson(text)).toBe(expected);
+    expect(bare(formatJson(text))).toBe(bare(text));
+    expect(formatJson(expected)).toBe(expected);
+  });
+  it('negative: text that is not valid JSON comes back unchanged', () => {
+    for (const text of ['{"a":1,}', "{'a':1}", '{"a":1} trailing', '', 'NaN']) expect(formatJson(text)).toBe(text);
+  });
+  it('a string of a million characters', () => {
+    const text = JSON.stringify({ body: 'a\\n"'.repeat(250_000) });
+    expect(formatJson(text)).toBe(`{\n  "body": ${text.slice(8, -1)}\n}`);
+  });
+});
+
+describe('CodeBlock controls', () => {
+  const pre = () => document.querySelector('pre')!;
+  /** jsdom lays nothing out: a body whose content is `content` tall, cut to 100 when it has a max height. */
+  const layout = (content: number) => {
+    vi.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockReturnValue(content);
+    vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockImplementation(function (this: HTMLElement) { return this.style.maxHeight ? Math.min(100, content) : content; });
+  };
+  afterEach(() => { vi.restoreAllMocks(); });
+
+  it('format shows indented JSON and copies the value as given', async () => {
+    const user = userEvent.setup();
+    const onCopy = vi.fn(async () => {});
+    const value = '{"id":12345678901234567890}';
+    const { container, rerender } = render(<CodeBlock language="json" value={value} format slotProps={{ copy: { onCopy } }} />);
+    expect(container.querySelector('code')!.textContent).toBe('{\n  "id": 12345678901234567890\n}');
+    await user.click(screen.getByRole('button', { name: 'Copy json code' }));
+    expect(onCopy).toHaveBeenCalledWith(value);
+    rerender(<CodeBlock language="ts" value={value} format />);
+    expect(container.querySelector('code')!.textContent).toBe(value);
+  });
+
+  it('wrap control: an icon button with a name and a pressed state; keyboard toggles it; controlled can refuse', async () => {
+    const user = userEvent.setup();
+    const onWrapChange = vi.fn();
+    const { rerender } = render(<CodeBlock value="x" wrapControl onWrapChange={onWrapChange} />);
+    const button = screen.getByRole('button', { name: 'Wrap long lines' });
+    expect(button.textContent).toBe('');
+    expect(button.getAttribute('aria-pressed')).toBe('true');
+    await user.tab();
+    expect(document.activeElement).toBe(button);
+    expect((await screen.findByRole('tooltip')).textContent).toBe('Wrap long lines');
+    await user.keyboard(' ');
+    expect(onWrapChange).toHaveBeenCalledWith(false);
+    expect([button.getAttribute('aria-pressed'), pre().style.whiteSpace]).toEqual(['false', 'pre']);
+    rerender(<CodeBlock value="x" wrapControl wrap onWrapChange={onWrapChange} />);
+    await user.keyboard(' ');
+    expect(button.getAttribute('aria-pressed')).toBe('true');
+  });
+
+  it('line-number control', async () => {
+    const user = userEvent.setup();
+    const { container } = render(<CodeBlock language="ts" value={'a;\nb;'} lineNumbersControl />);
+    const numbers = () => container.querySelectorAll('.react-syntax-highlighter-line-number').length;
+    expect(numbers()).toBe(0);
+    await user.click(screen.getByRole('button', { name: 'Line numbers' }));
+    expect(numbers()).toBe(2);
+  });
+
+  it('maxHeight cuts taller code in a named box the keyboard reaches; expand removes the cut', async () => {
+    layout(500);
+    const user = userEvent.setup();
+    const onExpandedChange = vi.fn();
+    render(<CodeBlock language="json" value="{}" maxHeight="20rem" onExpandedChange={onExpandedChange} />);
+    const body = screen.getByRole('group', { name: 'json code' });
+    expect([body.style.maxHeight, body.style.overflow, body.tabIndex]).toEqual(['20rem', 'auto', 0]);
+    const expand = screen.getByRole('button', { name: 'Show all lines' });
+    expect(expand.getAttribute('aria-expanded')).toBe('false');
+    await user.click(expand);
+    expect(onExpandedChange).toHaveBeenCalledWith(true);
+    expect(expand.getAttribute('aria-expanded')).toBe('true');
+    expect([body.style.maxHeight, body.hasAttribute('tabindex')]).toEqual(['', false]);
+    await user.click(expand);
+    expect(body.style.maxHeight).toBe('20rem');
+  });
+
+  it('code that fits is not cut and has no expand button, expanded or not', () => {
+    layout(80);
+    render(<><CodeBlock value="x" maxHeight="20rem" /><CodeBlock value="x" maxHeight="20rem" defaultExpanded /></>);
+    expect(screen.queryByRole('button', { name: 'Show all lines' })).toBeNull();
+    expect(screen.queryByRole('group')).toBeNull();
+  });
+
+  it('floating: every control is an icon, the language is not shown, a file name is', () => {
+    layout(500);
+    const { container } = render(<CodeBlock variant="floating" fileName="a.json" language="json" value="{}" maxHeight="20rem" wrapControl lineNumbersControl slotProps={{ controls: { children: <button>Mine</button> } }} />);
+    expect([...expectAnatomy(container, manifest)].sort()).toEqual(manifest.parts.filter((part) => part !== 'code-block-language').sort());
+    expect(screen.getAllByRole('button').map((b) => b.getAttribute('aria-label') ?? b.textContent)).toEqual(['Mine', 'Wrap long lines', 'Line numbers', 'Show all lines', 'Copy json code']);
+    expect(screen.getByText('a.json').getAttribute('data-slot')).toBe('code-block-file-name');
+    cleanup();
+    const bare = render(<CodeBlock variant="floating" value="x" />);
+    expect(bare.container.querySelector('[data-slot="code-block-header"]')).toBeNull();
+  });
+
+  it('highlightLimit: longer code is shown whole, without colours', () => {
+    const { container } = render(<CodeBlock language="ts" value="const a = 1;" highlightLimit={5} />);
+    expect(container.querySelector('.token')).toBeNull();
+    expect(container.querySelector('code')!.textContent).toBe('const a = 1;');
+  });
+
+  it('unstyled reaches the controls', () => {
+    layout(500);
+    const { container } = render(<CodeBlock unstyled variant="floating" fileName="a" value="x" maxHeight="20rem" wrapControl lineNumbersControl />);
+    for (const el of container.querySelectorAll('[data-slot]')) expect([...el.classList].every((cls) => cls.startsWith('abmex-')), `${el.getAttribute('data-slot')}: ${el.className}`).toBe(true);
   });
 });

@@ -5,7 +5,10 @@
   "entry": "@abmex/ui-v2/CopyButton",
   "kind": "compound",
   "composes": [
-    "Button"
+    "Button",
+    "Glyph",
+    "IconButton",
+    "Tooltip"
   ],
   "parts": [
     "copy-button"
@@ -63,6 +66,20 @@
       "default": "false",
       "part": "Root",
       "note": "default copy also works on a plain-HTTP origin"
+    },
+    {
+      "prop": "iconOnly",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "ABMEX-owned; square icon button with a tooltip and a live region beside it"
+    },
+    {
+      "prop": "failedLabel",
+      "values": "string",
+      "default": "'Not copied'",
+      "part": "Root",
+      "note": "iconOnly: announced and shown when the copy fails"
     }
   ],
   "states": {

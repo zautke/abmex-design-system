@@ -13,3 +13,7 @@ export const Default = meta.story({});
 
 /** On a plain-HTTP origin there is no Clipboard API; `insecureFallback` lets the default copy work there. */
 export const InsecureFallback = meta.story({ args: { insecureFallback: true } });
+
+/** For a control bar: an icon that turns into a check mark, or a cross when the copy fails. The tooltip and the announcement carry the words. */
+export const IconOnly = meta.story({ args: { iconOnly: true, label: 'Copy command', variant: 'ghost', onCopy: async () => {} } });
+export const IconOnlyFailed = meta.story({ args: { iconOnly: true, label: 'Copy command', variant: 'ghost', onCopy: async () => { throw new Error('denied'); } } });

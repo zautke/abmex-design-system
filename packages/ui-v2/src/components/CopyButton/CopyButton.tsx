@@ -5,6 +5,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { cn, useDefaults, type StyleContract } from '../../contract/contract';
 import { Button, type ButtonProps } from '../Button/Button';
+import { CheckGlyph, CopyGlyph, XGlyph } from '../Glyph/Glyph';
+import { iconButtonVariants } from '../IconButton/IconButton';
+import { Tooltip, TooltipTrigger } from '../Tooltip/Tooltip';
+import { VisuallyHidden } from '../VisuallyHidden';
 
 export type CopyButtonOwnProps = StyleContract & Pick<ButtonProps, 'variant' | 'size'>;
 
@@ -35,6 +39,14 @@ export interface CopyButtonProps extends Omit<ButtonProps, 'children' | 'onPress
    * @default false
    */
   insecureFallback?: boolean;
+  /**
+   * A square button with a copy icon, which turns into a check mark, or a cross when the copy fails.
+   * `label` (or `aria-label`) names it and shows in its tooltip; the result is announced beside it.
+   * @default false
+   */
+  iconOnly?: boolean;
+  /** Announced, and shown in the tooltip, when the copy of an `iconOnly` button fails. @default 'Not copied' */
+  failedLabel?: string;
   /** Called when the copy fails. */
   onCopyError?: (error: unknown) => void;
 }
@@ -63,29 +75,48 @@ async function writeWithFallback(value: string): Promise<void> {
 }
 
 export function CopyButton(input: CopyButtonProps) {
-  const { value, label = 'Copy', copiedLabel = 'Copied', resetAfter = 2000, insecureFallback = false, onCopy = insecureFallback ? writeWithFallback : writeToClipboard, onCopyError, className, variant = 'outline', size = 'sm', ...props } = useDefaults('CopyButton', input);
-  const [copied, setCopied] = useState(false);
+  const { value, label = 'Copy', copiedLabel = 'Copied', resetAfter = 2000, insecureFallback = false, onCopy = insecureFallback ? writeWithFallback : writeToClipboard, onCopyError, iconOnly = false, failedLabel = 'Not copied', className, variant = iconOnly ? 'ghost' : 'outline', size = 'sm', ...props } = useDefaults('CopyButton', input);
+  const [result, setResult] = useState<'copied' | 'failed'>();
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
-  return (
+  const settle = (next: 'copied' | 'failed') => {
+    setResult(next);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setResult(undefined), resetAfter);
+  };
+  const name = props['aria-label'] ?? label;
+  const Mark = result === 'copied' ? CheckGlyph : result === 'failed' ? XGlyph : CopyGlyph;
+  const button = (
     <Button
       data-slot="copy-button"
       variant={variant}
       size={size}
+      {...(iconOnly ? { 'aria-label': name } : {})}
       {...props}
-      className={(state) => cn('abmex-CopyButton', typeof className === 'function' ? className(state) : className)}
+      className={(state) => cn('abmex-CopyButton', iconOnly && !props.unstyled && iconButtonVariants({ size }), typeof className === 'function' ? className(state) : className)}
       onPress={async () => {
         try {
           await onCopy(value);
-          setCopied(true);
-          clearTimeout(timer.current);
-          timer.current = setTimeout(() => setCopied(false), resetAfter);
+          settle('copied');
         } catch (error) {
+          if (iconOnly) settle('failed');
           onCopyError?.(error);
         }
       }}
     >
-      <span aria-live="polite">{copied ? copiedLabel : label}</span>
+      {iconOnly ? <Mark /> : <span aria-live="polite">{result === 'copied' ? copiedLabel : label}</span>}
     </Button>
+  );
+  if (!iconOnly) return button;
+  const said = result && (result === 'copied' ? copiedLabel : failedLabel);
+  return (
+    <>
+      <TooltipTrigger>
+        {button}
+        <Tooltip unstyled={props.unstyled}>{said ?? name}</Tooltip>
+      </TooltipTrigger>
+      {/* Beside the button: a live region inside a button with an aria-label may not be read. */}
+      <VisuallyHidden aria-live="polite">{said}</VisuallyHidden>
+    </>
   );
 }

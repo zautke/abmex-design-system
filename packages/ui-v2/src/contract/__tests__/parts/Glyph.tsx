@@ -1,5 +1,5 @@
 // Docgen for Glyph's ready-made glyphs (see ./docs.ts).
-import { XGlyph as XGlyphSource, PlusGlyph as PlusGlyphSource, SearchGlyph as SearchGlyphSource, PencilGlyph as PencilGlyphSource, TrashGlyph as TrashGlyphSource, MoreVerticalGlyph as MoreVerticalGlyphSource, MessageSquareGlyph as MessageSquareGlyphSource, EyeGlyph as EyeGlyphSource, EyeOffGlyph as EyeOffGlyphSource, ExternalLinkGlyph as ExternalLinkGlyphSource, ArrowUpGlyph as ArrowUpGlyphSource, SquareGlyph as SquareGlyphSource, WrapGlyph as WrapGlyphSource, ColumnsGlyph as ColumnsGlyphSource, CopyGlyph as CopyGlyphSource, CheckGlyph as CheckGlyphSource, ExpandGlyph as ExpandGlyphSource, CollapseGlyph as CollapseGlyphSource, type GlyphShapeProps } from '../../../components/Glyph/Glyph';
+import { XGlyph as XGlyphSource, PlusGlyph as PlusGlyphSource, SearchGlyph as SearchGlyphSource, PencilGlyph as PencilGlyphSource, TrashGlyph as TrashGlyphSource, MoreVerticalGlyph as MoreVerticalGlyphSource, MessageSquareGlyph as MessageSquareGlyphSource, EyeGlyph as EyeGlyphSource, EyeOffGlyph as EyeOffGlyphSource, ExternalLinkGlyph as ExternalLinkGlyphSource, ArrowUpGlyph as ArrowUpGlyphSource, SquareGlyph as SquareGlyphSource, WrapGlyph as WrapGlyphSource, ColumnsGlyph as ColumnsGlyphSource, CopyGlyph as CopyGlyphSource, CheckGlyph as CheckGlyphSource, ExpandGlyph as ExpandGlyphSource, CollapseGlyph as CollapseGlyphSource, HashGlyph as HashGlyphSource, type GlyphShapeProps } from '../../../components/Glyph/Glyph';
 import type { Part } from './docs';
 
 /** `XGlyph` (ABMEX, no RAC counterpart): a decorative 24x24 stroke glyph on Glyph's base: `aria-hidden`, `currentColor`, sized by `className`. */
@@ -157,6 +157,15 @@ export const ExpandGlyph = ExpandGlyphSource as Part<GlyphShapeProps, {
 }>;
 /** `CollapseGlyph` (ABMEX, no RAC counterpart): a decorative 24x24 stroke glyph on Glyph's base: `aria-hidden`, `currentColor`, sized by `className`. */
 export const CollapseGlyph = CollapseGlyphSource as Part<GlyphShapeProps, {
+  /**
+   * Classes added after the identity class `abmex-Glyph` and the ABMEX default
+   * classes (dropped by `unstyled`).
+   * @default 'abmex-Glyph'
+   */
+  className?: GlyphShapeProps['className'];
+}>;
+/** `HashGlyph` (ABMEX, no RAC counterpart): a decorative 24x24 stroke glyph on Glyph's base: `aria-hidden`, `currentColor`, sized by `className`. */
+export const HashGlyph = HashGlyphSource as Part<GlyphShapeProps, {
   /**
    * Classes added after the identity class `abmex-Glyph` and the ABMEX default
    * classes (dropped by `unstyled`).
