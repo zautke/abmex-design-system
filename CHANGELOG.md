@@ -328,3 +328,4 @@ Release 0.0.39 (patch, merge into `development`): `@abmex/ai` 0.0.5 (readable wa
 
 Owner rule 2026-12-26: every component a consumer imports gets a written requirement first, then one of three states: fulfilled, to be extended, or to be built. This task adds `docs/requirements/` (one file per component, with an index), and writes the org content-size rule (`text-sm`, the size of the "New Chat" label) into the token rules. Documents only: no package source, no release.
   - 580 · docs(changelog): open task docs/component-requirements-audit
+  - 581 · docs(requirements): CodeBlock requirement and audit
