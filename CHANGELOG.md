@@ -363,3 +363,8 @@ Release 0.0.42 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 609 · feat(themes): mono text is 0.75rem by default; dark cev menus show the hovered row
   - 610 · fix: mono size beats Tailwind's reset; fused search stops past the pool (review of #85)
   - 611 · chore(release): storybook receipt for 0.0.42
+
+## Task: feat/ui-v2-split-layout — `LayoutContainer` puts two panes side by side when there is room
+
+`LayoutContainer` in `@abmex/ui-v2` takes `display="split"`: two equal panes, side by side from `splitAt` (45rem) of the container's own width and stacked below it, each scrolling by itself. A hidden pane leaves the whole layout to the other, and neither is remounted. Other displays are unchanged. Requirement: `docs/requirements/SplitLayout.md` (pull request #78).
+  - 613 · docs(changelog): open task feat/ui-v2-split-layout
