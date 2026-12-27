@@ -321,3 +321,4 @@ Release 0.0.39 (patch, merge into `development`): `@abmex/ai` 0.0.5 (readable wa
   - 566 · fix(ai): ProviderSettingsPanel draws warning text in --warning-soft-fg; governance rule warning-as-text
   - 567 · chore(release): 0.0.39
   - 568 · chore(release): storybook receipt for 0.0.39
+  - 575 · Merge remote-tracking branch 'origin/development' into claude/post-publish-0.0.37
