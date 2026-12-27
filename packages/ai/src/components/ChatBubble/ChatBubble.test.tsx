@@ -43,4 +43,13 @@ describe('ChatBubble', () => {
     expect(node!.id).toBe('b1');
     expect(node!.classList).toContain('mine');
   });
+
+  it('announceError={false} shows the error without announcing it; authorLabel is text, not shown', () => {
+    const { container, rerender } = inList(<ChatBubble role="user" error="Not sent." announceError={false} authorLabel="You">Hi</ChatBubble>);
+    expect(screen.queryByRole('alert')).toBeNull();
+    expect(screen.getByRole('listitem').textContent).toBe('You: HiNot sent.');
+    expect(screen.getByText('You:').classList).toContain('sr-only');
+    rerender(<ul><ChatBubble role="user">Hi</ChatBubble></ul>);
+    expect(container.querySelector('.sr-only')).toBeNull();
+  });
 });

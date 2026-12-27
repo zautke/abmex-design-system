@@ -368,3 +368,4 @@ Release 0.0.42 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
 
 `ChatBubble` in `@abmex/ai` takes `authorLabel`, a name read before the message by assistive technology, and `announceError={false}`, for a list that mounts old messages while the reader scrolls and would announce their errors again. Defaults keep today's behaviour. Requirement: `docs/requirements/ChatBubble.md` G2 and G3 (pull request #78).
   - 613 · docs(changelog): open task feat/chat-bubble-announcements
+  - 614 · feat(ai): ChatBubble authorLabel and announceError
