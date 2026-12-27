@@ -1,0 +1,331 @@
+{
+ "url": "http://localhost:43198/?path=/story/abmex-ui-v2-lab-cardstack--default",
+ "platform": "darwin",
+ "headless": false,
+ "cpu_throttle": 1,
+ "load_average_start": 3.9169921875,
+ "clicks": [
+  {
+   "click": 1,
+   "label": "cold",
+   "frames": {
+    "STATE_PRESENTED_ALL": 66,
+    "STATE_NO_UPDATE_DESIRED": 2,
+    "STATE_PRESENTED_PARTIAL": 1
+   },
+   "frame_drop_reasons": {
+    "?": 1
+   },
+   "frame_flags": {
+    "has_compositor_animation": 69,
+    "has_missing_content": 1,
+    "has_main_animation": 11
+   },
+   "draw_frames": 66,
+   "frame_gap_ms": {
+    "median": 16.66,
+    "p95": 18.07,
+    "max": 21.38,
+    "over_25ms": 0
+   },
+   "first_draw_after_click_ms": 14.18,
+   "last_draw_after_click_ms": 1095.04,
+   "worst_gaps_at_ms": [
+    [
+     14,
+     21.4
+    ],
+    [
+     895,
+     20.7
+    ],
+    [
+     645,
+     18.4
+    ]
+   ],
+   "animations_started": 14,
+   "composite_failures": {},
+   "unsupported_properties": {},
+   "work_ms": {
+    "EventDispatch": 3.78,
+    "UpdateLayoutTree": 5.83,
+    "RunTask": 75.23,
+    "FunctionCall": 12.35,
+    "Layout": 0.48,
+    "PrePaint": 4.03,
+    "Paint": 5.34,
+    "Layerize": 2.81,
+    "Commit": 3.43,
+    "UpdateLayer": 0.18,
+    "RasterTask": 2.51,
+    "MinorGC": 1.17
+   },
+   "work_counts": {
+    "UpdateLayoutTree": 75,
+    "Layout": 3,
+    "Paint": 29,
+    "Commit": 36,
+    "RasterTask": 44
+   },
+   "longest_main_task_ms": 4.53,
+   "long_animation_frames": [],
+   "event_timing": [],
+   "layout_shifts": [
+    {
+     "at": 235,
+     "value": 0.00023358800944121668,
+     "input": false,
+     "sources": [
+      {
+       "node": "css-1l36iu0",
+       "from": [
+        653,
+        537,
+        132,
+        40
+       ],
+       "to": [
+        680,
+        537,
+        132,
+        40
+       ]
+      },
+      {
+       "node": "css-1l36iu0",
+       "from": [
+        491,
+        537,
+        101,
+        40
+       ],
+       "to": [
+        518,
+        537,
+        101,
+        40
+       ]
+      },
+      {
+       "node": "css-1l36iu0",
+       "from": [
+        593,
+        537,
+        61,
+        40
+       ],
+       "to": [
+        620,
+        537,
+        61,
+        40
+       ]
+      },
+      {
+       "node": "DIV",
+       "from": [
+        431,
+        548,
+        46,
+        18
+       ],
+       "to": [
+        431,
+        547,
+        73,
+        20
+       ]
+      }
+     ]
+    }
+   ],
+   "page_delta": {
+    "LayoutCount": 3,
+    "RecalcStyleCount": 75,
+    "LayoutDuration": 0.0005,
+    "RecalcStyleDuration": 0.0058,
+    "ScriptDuration": 0.0135,
+    "TaskDuration": 0.0489,
+    "JSHeapUsedSize": 572404,
+    "Nodes": 34,
+    "JSEventListeners": 16
+   },
+   "live_animations_after": 0,
+   "trace": "/private/tmp/claude-503/-Volumes-FLOUNDER-dev-abmex-design-system/8393e537-8956-4c73-b516-c7d5be647137/scratchpad/prof-manager-1/trace-click-1.json",
+   "trace_events": 49430
+  },
+  {
+   "click": 2,
+   "label": "warm",
+   "frames": {
+    "STATE_PRESENTED_ALL": 56,
+    "STATE_NO_UPDATE_DESIRED": 4,
+    "STATE_PRESENTED_PARTIAL": 1
+   },
+   "frame_drop_reasons": {
+    "?": 1
+   },
+   "frame_flags": {
+    "has_compositor_animation": 58,
+    "has_main_animation": 2
+   },
+   "draw_frames": 56,
+   "frame_gap_ms": {
+    "median": 16.69,
+    "p95": 17.39,
+    "max": 20.06,
+    "over_25ms": 0
+   },
+   "first_draw_after_click_ms": 12.19,
+   "last_draw_after_click_ms": 930.63,
+   "worst_gaps_at_ms": [
+    [
+     911,
+     20.1
+    ],
+    [
+     743,
+     18.0
+    ],
+    [
+     776,
+     18.0
+    ]
+   ],
+   "animations_started": 14,
+   "composite_failures": {},
+   "unsupported_properties": {},
+   "work_ms": {
+    "EventDispatch": 1.22,
+    "FunctionCall": 7.68,
+    "RunTask": 58.89,
+    "UpdateLayoutTree": 3.27,
+    "Layout": 0.54,
+    "PrePaint": 2.9,
+    "Paint": 2.7,
+    "Layerize": 3.04,
+    "Commit": 3.54,
+    "UpdateLayer": 0.1,
+    "RasterTask": 0.65,
+    "MinorGC": 0.89
+   },
+   "work_counts": {
+    "UpdateLayoutTree": 37,
+    "Layout": 3,
+    "Paint": 24,
+    "Commit": 37,
+    "RasterTask": 23
+   },
+   "longest_main_task_ms": 3.57,
+   "long_animation_frames": [],
+   "event_timing": [],
+   "layout_shifts": [],
+   "page_delta": {
+    "LayoutCount": 6,
+    "RecalcStyleCount": 42,
+    "LayoutDuration": 0.001,
+    "RecalcStyleDuration": 0.0036,
+    "ScriptDuration": 0.0079,
+    "TaskDuration": 0.0441,
+    "JSHeapUsedSize": 521024,
+    "Nodes": 32,
+    "JSEventListeners": 16
+   },
+   "live_animations_after": 0,
+   "trace": "/private/tmp/claude-503/-Volumes-FLOUNDER-dev-abmex-design-system/8393e537-8956-4c73-b516-c7d5be647137/scratchpad/prof-manager-1/trace-click-2.json",
+   "trace_events": 29190
+  },
+  {
+   "click": 3,
+   "label": "warm",
+   "frames": {
+    "STATE_DROPPED": 1,
+    "STATE_PRESENTED_ALL": 53,
+    "STATE_NO_UPDATE_DESIRED": 2,
+    "STATE_PRESENTED_PARTIAL": 1
+   },
+   "frame_drop_reasons": {
+    "?": 2
+   },
+   "frame_flags": {
+    "has_compositor_animation": 57,
+    "affects_smoothness": 1,
+    "has_missing_content": 1
+   },
+   "draw_frames": 54,
+   "frame_gap_ms": {
+    "median": 16.7,
+    "p95": 17.93,
+    "max": 21.92,
+    "over_25ms": 0
+   },
+   "first_draw_after_click_ms": 9.64,
+   "last_draw_after_click_ms": 899.11,
+   "worst_gaps_at_ms": [
+    [
+     10,
+     21.9
+    ],
+    [
+     880,
+     19.5
+    ],
+    [
+     96,
+     18.2
+    ]
+   ],
+   "animations_started": 14,
+   "composite_failures": {},
+   "unsupported_properties": {},
+   "work_ms": {
+    "EventDispatch": 1.21,
+    "FunctionCall": 9.39,
+    "RunTask": 69.04,
+    "UpdateLayoutTree": 4.06,
+    "Layout": 0.49,
+    "PrePaint": 3.75,
+    "Paint": 3.19,
+    "Layerize": 3.69,
+    "Commit": 3.98,
+    "UpdateLayer": 0.11,
+    "RasterTask": 0.59,
+    "MinorGC": 0.67
+   },
+   "work_counts": {
+    "UpdateLayoutTree": 36,
+    "Layout": 3,
+    "Paint": 24,
+    "Commit": 36,
+    "RasterTask": 22
+   },
+   "longest_main_task_ms": 2.7,
+   "long_animation_frames": [],
+   "event_timing": [],
+   "layout_shifts": [],
+   "page_delta": {
+    "LayoutCount": 3,
+    "RecalcStyleCount": 36,
+    "LayoutDuration": 0.0005,
+    "RecalcStyleDuration": 0.0041,
+    "ScriptDuration": 0.0093,
+    "TaskDuration": 0.0393,
+    "JSHeapUsedSize": 374676,
+    "Nodes": 32,
+    "JSEventListeners": 16
+   },
+   "live_animations_after": 0,
+   "trace": "/private/tmp/claude-503/-Volumes-FLOUNDER-dev-abmex-design-system/8393e537-8956-4c73-b516-c7d5be647137/scratchpad/prof-manager-1/trace-click-3.json",
+   "trace_events": 21913
+  }
+ ],
+ "browser": "Chrome/159.0.8154.113",
+ "heap_bytes_end": 87842444,
+ "dom_counters": {
+  "documents": 4,
+  "nodes": 3972,
+  "jsEventListeners": 633
+ },
+ "load_average_end": 3.5546875
+}

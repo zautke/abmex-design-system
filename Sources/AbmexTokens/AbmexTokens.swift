@@ -148,7 +148,10 @@ public enum AbmexTokens {
         "fast": 0.15,
         "base": 0.25,
         "slow": 0.4,
-        "slower": 0.6
+        "slower": 0.6,
+        "slowest": 0.9,
+        "stagger": 0.04,
+        "essential": 0.2
     ]
     public static let dimensions: [String: Double] = [
         "space-1": 4,

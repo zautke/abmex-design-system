@@ -21,7 +21,8 @@ for (const [name, token] of Object.entries(motion)) {
     // One name per value: --duration-<name>. The older --<name>-duration spelling stays as an alias for one release.
     if (name === 'duration') declarations.push(`  --duration: ${value}${unit};`);
     else declarations.push(`  --duration-${name}: ${value}${unit};`, `  --${name}-duration: var(--duration-${name});`);
-    reduced.push(`    --${name === 'duration' ? name : `duration-${name}`}: 1ms;`);
+    // A token marked `abmex.reducedMotion: keep` is for opacity-only change that must still be seen: it does not collapse.
+    if (token.$extensions?.['abmex.reducedMotion'] !== 'keep') reduced.push(`    --${name === 'duration' ? name : `duration-${name}`}: 1ms;`);
   } else if (token.$type === 'cubicBezier') {
     const values = token.$value;
     if (values.length !== 4 || !values.every(Number.isFinite) || [values[0], values[2]].some(v => v < 0 || v > 1)) throw new Error(`Invalid easing: ${name}`);

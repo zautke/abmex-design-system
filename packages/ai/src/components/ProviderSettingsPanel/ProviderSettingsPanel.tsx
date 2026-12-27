@@ -106,7 +106,7 @@ const svg = { width: '0.6875rem', height: '0.6875rem', viewBox: '0 0 24 24', fil
 function TestIcon({ testState }: { testState: ProviderTestState }) {
   if (testState === 'testing') return <svg {...svg} className="motion-safe:animate-spin"><path d="M21 12a9 9 0 1 1-6.2-8.6" /></svg>;
   if (testState === 'success') return <svg {...svg} className="text-success"><circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" /></svg>;
-  if (testState === 'warning') return <svg {...svg} className="text-warning"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01" /></svg>;
+  if (testState === 'warning') return <svg {...svg} className="text-warning-soft-fg"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01" /></svg>;
   if (testState === 'error') return <svg {...svg} className="text-danger"><circle cx="12" cy="12" r="10" /><path d="m15 9-6 6M9 9l6 6" /></svg>;
   return null;
 }
@@ -205,7 +205,7 @@ export function ProviderSettingsPanel({
       </div>
 
       {(testState === 'error' || testState === 'warning') && testMessage ? (
-        <p className={cn('truncate text-xs', testState === 'warning' ? 'text-warning' : 'text-danger')}>{testMessage}</p>
+        <p className={cn('truncate text-xs', testState === 'warning' ? 'text-warning-soft-fg' : 'text-danger')}>{testMessage}</p>
       ) : null}
     </div>
   );

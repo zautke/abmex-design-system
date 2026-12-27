@@ -1,0 +1,353 @@
+{
+ "url": "http://largo.local:43198/iframe.html?id=abmex-ui-v2-lab-cardstack--default&viewMode=story",
+ "platform": "win32",
+ "headless": false,
+ "cpu_throttle": 1,
+ "load_average_start": null,
+ "clicks": [
+  {
+   "click": 1,
+   "label": "cold",
+   "frames": {
+    "STATE_DROPPED": 15,
+    "STATE_PRESENTED_ALL": 47,
+    "STATE_PRESENTED_PARTIAL": 9,
+    "STATE_NO_UPDATE_DESIRED": 3
+   },
+   "frame_drop_reasons": {
+    "?": 24
+   },
+   "frame_flags": {
+    "has_compositor_animation": 67,
+    "has_main_animation": 11,
+    "affects_smoothness": 9
+   },
+   "draw_frames": 50,
+   "frame_gap_ms": {
+    "median": 16.62,
+    "p95": 33.05,
+    "max": 143.54,
+    "over_25ms": 5
+   },
+   "first_draw_after_click_ms": 107.06,
+   "last_draw_after_click_ms": 1084.57,
+   "worst_gaps_at_ms": [
+    [
+     117,
+     143.5
+    ],
+    [
+     935,
+     34.5
+    ],
+    [
+     267,
+     33.5
+    ]
+   ],
+   "animations_started": 16,
+   "composite_failures": {},
+   "unsupported_properties": {},
+   "work_ms": {
+    "EventDispatch": 59.67,
+    "FunctionCall": 75.52,
+    "UpdateLayoutTree": 10.26,
+    "RunTask": 303.91,
+    "PrePaint": 5.02,
+    "Paint": 108.4,
+    "Layerize": 1.66,
+    "Commit": 5.69,
+    "UpdateLayer": 0.12,
+    "RasterTask": 3.91,
+    "Layout": 17.28,
+    "MinorGC": 27.61
+   },
+   "work_counts": {
+    "UpdateLayoutTree": 38,
+    "Layout": 2,
+    "Paint": 24,
+    "Commit": 31,
+    "RasterTask": 31
+   },
+   "longest_main_task_ms": 64.02,
+   "long_animation_frames": [
+    {
+     "start": 7683.80000000447,
+     "duration": 78.69999999552965,
+     "blocking": 26.9,
+     "render": 28.100000001490116,
+     "scripts": [
+      [
+       "DIV#storybook-root.onpointerover",
+       15
+      ]
+     ]
+    },
+    {
+     "start": 7809.39999999851,
+     "duration": 65.60000000149012,
+     "blocking": 15.1,
+     "render": 1.5,
+     "scripts": [
+      [
+       "DIV#storybook-root.onclick",
+       48
+      ]
+     ]
+    },
+    {
+     "start": 7903.20000000298,
+     "duration": 60.19999999552965,
+     "blocking": 0,
+     "render": 0.5999999940395355,
+     "scripts": [
+      [
+       "PerformanceObserverCallback",
+       16
+      ]
+     ]
+    }
+   ],
+   "event_timing": [
+    {
+     "name": "pointerover",
+     "duration": 184,
+     "delay": 3.7000000029802322,
+     "processing": 16.299999997019768
+    },
+    {
+     "name": "pointerenter",
+     "duration": 184,
+     "delay": 20,
+     "processing": 0
+    },
+    {
+     "name": "pointerenter",
+     "duration": 184,
+     "delay": 20,
+     "processing": 0
+    },
+    {
+     "name": "pointerenter",
+     "duration": 184,
+     "delay": 20,
+     "processing": 0
+    },
+    {
+     "name": "pointerenter",
+     "duration": 184,
+     "delay": 20,
+     "processing": 0
+    },
+    {
+     "name": "pointerenter",
+     "duration": 184,
+     "delay": 20,
+     "processing": 0
+    },
+    {
+     "name": "pointerenter",
+     "duration": 184,
+     "delay": 20,
+     "processing": 0
+    },
+    {
+     "name": "pointerenter",
+     "duration": 184,
+     "delay": 20,
+     "processing": 0
+    },
+    {
+     "name": "pointerenter",
+     "duration": 184,
+     "delay": 20,
+     "processing": 0
+    },
+    {
+     "name": "pointerenter",
+     "duration": 184,
+     "delay": 20,
+     "processing": 0
+    },
+    {
+     "name": "pointerenter",
+     "duration": 184,
+     "delay": 20,
+     "processing": 0
+    },
+    {
+     "name": "mouseover",
+     "duration": 184,
+     "delay": 20,
+     "processing": 0.5
+    },
+    {
+     "name": "pointerdown",
+     "duration": 184,
+     "delay": 20.5,
+     "processing": 4.5
+    },
+    {
+     "name": "mousedown",
+     "duration": 184,
+     "delay": 25,
+     "processing": 0.20000000298023224
+    },
+    {
+     "name": "pointerup",
+     "duration": 264,
+     "delay": 74.39999999850988,
+     "processing": 14.100000001490116
+    },
+    {
+     "name": "mouseup",
+     "duration": 264,
+     "delay": 88.5,
+     "processing": 0.09999999403953552
+    },
+    {
+     "name": "click",
+     "duration": 264,
+     "delay": 88.69999999552965,
+     "processing": 47.80000000447035
+    }
+   ],
+   "layout_shifts": [],
+   "page_delta": {
+    "LayoutCount": 2,
+    "RecalcStyleCount": 40,
+    "LayoutDuration": 0.0174,
+    "RecalcStyleDuration": 0.0124,
+    "ScriptDuration": 0.0627,
+    "TaskDuration": 0.3264,
+    "JSHeapUsedSize": 610808,
+    "Nodes": 0,
+    "JSEventListeners": 30
+   },
+   "live_animations_after": 0,
+   "trace": "C:\\Users\\me\\AppData\\Local\\Temp\\abmex-anim\\run-1\\trace-click-1.json",
+   "trace_events": 33229
+  },
+  {
+   "click": 2,
+   "label": "warm",
+   "frames": {
+    "STATE_PRESENTED_ALL": 56,
+    "STATE_PRESENTED_PARTIAL": 4,
+    "STATE_NO_UPDATE_DESIRED": 1
+   },
+   "frame_drop_reasons": {
+    "?": 4
+   },
+   "frame_flags": {
+    "has_main_animation": 4,
+    "has_compositor_animation": 59,
+    "has_missing_content": 1
+   },
+   "draw_frames": 56,
+   "frame_gap_ms": {
+    "median": 16.69,
+    "p95": 17.61,
+    "max": 20.84,
+    "over_25ms": 0
+   },
+   "first_draw_after_click_ms": 6.44,
+   "last_draw_after_click_ms": 926.1,
+   "worst_gaps_at_ms": [
+    [
+     905,
+     20.8
+    ],
+    [
+     755,
+     18.0
+    ],
+    [
+     138,
+     17.8
+    ]
+   ],
+   "animations_started": 16,
+   "composite_failures": {},
+   "unsupported_properties": {},
+   "work_ms": {
+    "EventDispatch": 16.12,
+    "RunTask": 87.56,
+    "FunctionCall": 16.76,
+    "UpdateLayoutTree": 6.35,
+    "PrePaint": 3.65,
+    "Paint": 2.88,
+    "Layerize": 1.28,
+    "Commit": 4.95,
+    "UpdateLayer": 0.12,
+    "RasterTask": 1.04,
+    "Layout": 0.33,
+    "MinorGC": 1.02
+   },
+   "work_counts": {
+    "UpdateLayoutTree": 36,
+    "Layout": 2,
+    "Paint": 17,
+    "Commit": 34,
+    "RasterTask": 24
+   },
+   "longest_main_task_ms": 12.87,
+   "long_animation_frames": [],
+   "event_timing": [
+    {
+     "name": "pointerdown",
+     "duration": 24,
+     "delay": 0.6000000014901161,
+     "processing": 3.399999998509884
+    },
+    {
+     "name": "mousedown",
+     "duration": 24,
+     "delay": 4,
+     "processing": 0.10000000149011612
+    },
+    {
+     "name": "pointerup",
+     "duration": 32,
+     "delay": 0.5999999940395355,
+     "processing": 0.30000000447034836
+    },
+    {
+     "name": "mouseup",
+     "duration": 32,
+     "delay": 0.8999999985098839,
+     "processing": 0
+    },
+    {
+     "name": "click",
+     "duration": 32,
+     "delay": 0.8999999985098839,
+     "processing": 11.5
+    }
+   ],
+   "layout_shifts": [],
+   "page_delta": {
+    "LayoutCount": 2,
+    "RecalcStyleCount": 36,
+    "LayoutDuration": 0.0004,
+    "RecalcStyleDuration": 0.0063,
+    "ScriptDuration": 0.0153,
+    "TaskDuration": 0.052,
+    "JSHeapUsedSize": 428496,
+    "Nodes": 0,
+    "JSEventListeners": 28
+   },
+   "live_animations_after": 0,
+   "trace": "C:\\Users\\me\\AppData\\Local\\Temp\\abmex-anim\\run-1\\trace-click-2.json",
+   "trace_events": 24217
+  }
+ ],
+ "browser": "Chrome/159.0.8154.113",
+ "heap_bytes_end": 27124480,
+ "dom_counters": {
+  "documents": 1,
+  "nodes": 789,
+  "jsEventListeners": 234
+ },
+ "load_average_end": null
+}

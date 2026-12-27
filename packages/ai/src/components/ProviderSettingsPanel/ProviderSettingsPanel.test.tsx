@@ -72,6 +72,13 @@ describe('ProviderSettingsPanel (on ui-v2 Switch, TextField, Button, StatusDot)'
     expect(screen.getByText('callout')).toBeTruthy();
   });
 
+  it('a warning is drawn in the readable warning text role, icon and message', () => {
+    const { container } = render(<ProviderSettingsPanel {...base} state={CLOUD} testState="warning" testMessage="Partial list" />);
+    expect(screen.getByText('Partial list').classList).toContain('text-warning-soft-fg');
+    expect(container.querySelectorAll('svg.text-warning-soft-fg')).toHaveLength(1);
+    expect(container.querySelector('.text-warning')).toBeNull();
+  });
+
   it('passes className, DOM attributes and ref to the root', () => {
     let node: HTMLDivElement | null = null;
     render(<ProviderSettingsPanel {...base} state={CLOUD} className="mine" id="p" ref={(el) => { node = el; }} />);

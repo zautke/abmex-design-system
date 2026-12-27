@@ -42,6 +42,9 @@
   --animation-duration-base: var(--duration-base);
   --animation-duration-slow: var(--duration-slow);
   --animation-duration-slower: var(--duration-slower);
+  --animation-duration-slowest: var(--duration-slowest);
+  --animation-duration-stagger: var(--duration-stagger);
+  --animation-duration-essential: var(--duration-essential);
   --ease-pop-in: var(--pop-in-ease);
   --ease-pop-out: var(--pop-out-ease);
 }
