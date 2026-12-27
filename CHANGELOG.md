@@ -95,6 +95,7 @@ Release 0.0.22 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 359 · merge: development 0.0.21 into docs/post-publish-records-0.0.19-0.0.20
   - 360 · chore(release): 0.0.22
   - 404 · chore(release): 0.0.23
+
 ## Task: feat/ui-v2-form-section — FormSection in @abmex/ui-v2; Braisenly form controls mapped to ui-v2 (retargets PR #32)
 
 Owner decision 2026-12-20: the Braisenly form controls land in `@abmex/ui-v2`, not in frozen v1 `@abmex/ui`, so the governance baseline does not grow. ui-v2 already covers eight of the nine donor controls; this task adds the missing one, `FormSection`, and records the donor-to-ui-v2 mapping in `INTAKE.md`.
@@ -372,3 +373,10 @@ Release 0.0.43 (patch, merge into `development`): `@abmex/themes` and `@abmex/ui
   - 613 · chore(ui)!: @abmex/ui is frozen and enforced: private, no version, no publish, no change
   - 614 · chore(release): 0.0.43
   - 615 · chore(release): storybook receipt for 0.0.43
+
+## Task: feat/chat-bubble-announcements — `ChatBubble` can name its author, and stay silent about an old error
+
+`ChatBubble` in `@abmex/ai` takes `authorLabel`, a name read before the message by assistive technology, and `announceError={false}`, for a list that mounts old messages while the reader scrolls and would announce their errors again. Defaults keep today's behaviour. Requirement: `docs/requirements/ChatBubble.md` G2 and G3 (pull request #78).
+  - 613 · docs(changelog): open task feat/chat-bubble-announcements
+  - 614 · feat(ai): ChatBubble authorLabel and announceError
+  - 619 · Merge origin/development into feat/chat-bubble-announcements

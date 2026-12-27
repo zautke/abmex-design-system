@@ -59,3 +59,8 @@ export const Conversation = meta.story({
     </>
   ),
 });
+
+/** An old failed message in a windowed list: the author is named for a screen reader, and the error is not announced again. */
+export const NamedAndSilent = meta.story({
+  args: { role: 'user', authorLabel: 'You', children: 'Send the plan to the team.', error: 'Not sent. Try again.', announceError: false },
+});
