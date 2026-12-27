@@ -75,6 +75,15 @@ test('themes ships the cev family and the MUI adapter', async () => {
   await assert.rejects(access(resolve('packages/themes/dist/cev/build')));
 });
 
+test('themes ships the claude family and the three org default fonts', async () => {
+  const css = await readFile(resolve('packages/themes/dist/claude/claude.tokens.css'), 'utf8');
+  assert.match(css, /\[data-theme="claude"\]\[data-mode="light"\]/);
+  await assert.rejects(access(resolve('packages/themes/dist/claude/build')));
+  const fonts = await readFile(resolve('packages/themes/dist/phosphor/phosphor.fonts.css'), 'utf8');
+  for (const family of ['Rethink Sans', 'Newsreader', 'Victor Mono']) assert.ok(fonts.includes(`font-family: "${family}"`), family);
+  for (const [, url] of fonts.matchAll(/url\("([^"]+)"\)/g)) await access(resolve('packages/themes/dist/phosphor', url));
+});
+
 test('Tailwind compiles the phosphor bridge with the cev overlay; dark:/light: follow data-mode', async () => {
   const { compile } = await import('tailwindcss');
   const themes = resolve('packages/themes/dist');

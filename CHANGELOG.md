@@ -321,5 +321,20 @@ Release 0.0.39 (patch, merge into `development`): `@abmex/ai` 0.0.5 (readable wa
   - 566 · fix(ai): ProviderSettingsPanel draws warning text in --warning-soft-fg; governance rule warning-as-text
   - 567 · chore(release): 0.0.39
   - 568 · chore(release): storybook receipt for 0.0.39
+
+## Task: feat/theme-claude — the `claude` theme family and the org default fonts
+
+Owner request 2026-12-24: a third theme family, `claude`, with a light and a dark mode, built from every colour in the owner's two reference images. The styleguide records the org default fonts: Rethink Sans (sans), Newsreader (serif) and Victor Mono (mono), all variable.
+
+Release 0.0.40 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, `@abmex/ui-v2` in lockstep; `@abmex/ai` and `@abmex/search` unchanged. themes gains the `claude` family (`@abmex/themes/claude/*`, light and dark), the Newsreader font files and `--font-serif`; ui and ui-v2 have no code change.
+  - 570 · docs(governance): org default fonts; open task feat/theme-claude
+  - 571 · feat(themes): claude theme family from the owner's screenshots; Newsreader and --font-serif; never pure white
+  - 572 · feat(themes): theme demo page and its check, for every family
+  - 573 · docs(continuity): feat/theme-claude handoff
   - 575 · Merge remote-tracking branch 'origin/development' into claude/post-publish-0.0.37
   - 578 · Merge remote-tracking branch 'origin/development' into claude/post-publish-0.0.39
+  - 584 · Merge remote-tracking branch 'origin/development' into feat/theme-claude
+  - 585 · fix(themes): claude surface-3 carries body and muted text at 4.5:1; the contrast gate checks surface-3
+  - 586 · test(themes): pair counts of the wider contrast gate
+  - 587 · fix(themes): demo selected row in claude light; Tailwind coverage report for the new gate
+  - 588 · chore(release): storybook receipt for 0.0.40

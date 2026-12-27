@@ -20,7 +20,7 @@ for (let i = 0; i < argv.length; i++) {
   else if (a === '-c' || a === '--compare') o.compare = [argv[++i], argv[++i]];
   else { Usage(); process.exit(2); }
 }
-const CONFIGS = [['phosphor', 'dark'], ['phosphor', 'light'], ['cev', 'dark'], ['cev', 'light']];
+const CONFIGS = [['phosphor', 'dark'], ['phosphor', 'light'], ['cev', 'dark'], ['cev', 'light'], ['claude', 'dark'], ['claude', 'light']];
 
 async function record() {
   const index = await (await fetch(`${o.url}/index.json`)).json();
