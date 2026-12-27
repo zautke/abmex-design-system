@@ -66,6 +66,19 @@ describe('Sidebar', () => {
     quiet.mockRestore();
   });
 
+  it('the trigger and the rail control the content under its own id, and under the generated one without it', () => {
+    const content = (id?: string) => <Sidebar><Sidebar.Content id={id}>Body</Sidebar.Content></Sidebar>;
+    const { rerender } = render(content('library'));
+    const controlled = () => [screen.getByRole('button'), screen.getByRole('separator')].map((part) => part.getAttribute('aria-controls'));
+    expect(screen.getByText('Body').id).toBe('library');
+    expect(controlled()).toEqual(['library', 'library']);
+    rerender(content());
+    const generated = screen.getByText('Body').id;
+    expect(generated).toBeTruthy();
+    expect(generated).not.toBe('library');
+    expect(controlled()).toEqual([generated, generated]);
+  });
+
   it('collapses and expands, uncontrolled and controlled', async () => {
     const onCollapsedChange = vi.fn();
     const { rerender } = render(<Sidebar onCollapsedChange={onCollapsedChange}><Sidebar.Content>Body</Sidebar.Content></Sidebar>);

@@ -350,3 +350,4 @@ Release 0.0.41 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 588 · chore(release): storybook receipt for 0.0.40
   - 597 · merge: origin/development (0.0.40, claude theme) into feat/ui-v2-sidebar, versions cut to 0.0.41
   - 598 · chore(release): storybook receipt for 0.0.41
+  - 599 · fix(ui-v2): Sidebar trigger and rail follow the id given to Sidebar.Content

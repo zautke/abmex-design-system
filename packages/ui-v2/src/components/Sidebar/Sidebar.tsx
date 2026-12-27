@@ -82,7 +82,9 @@ interface SidebarScope extends SidebarState, StyleContract {
   side: SidebarSide;
   /** Collapsed, with the items kept as icons. */
   icons: boolean;
+  /** The id of `Sidebar.Content`, for `aria-controls`: its own `id`, else a generated one. */
   contentId: string;
+  nameContent: (id: string | undefined) => void;
 }
 
 const [Scope, usePart] = createCompoundContext<SidebarScope>('Sidebar');
@@ -125,10 +127,12 @@ function Root(input: SidebarProps) {
   const [rawWidth, setRawWidth] = useControllable(widthProp, defaultWidth, onWidthChange);
   const width = clamp(rawWidth);
   const setWidth = useCallback((next: number) => setRawWidth(clamp(next)), [clamp, setRawWidth]);
-  const contentId = useId();
+  const generatedId = useId();
+  const [ownId, nameContent] = useState<string>();
+  const contentId = ownId ?? generatedId;
   const gone = collapsed && collapsedWidth <= 0;
   const scope = useMemo<SidebarScope>(
-    () => ({ unstyled, collapsed, setCollapsed, width, setWidth, minWidth, maxWidth, side, icons: collapsed && collapseToIcons, contentId }),
+    () => ({ unstyled, collapsed, setCollapsed, width, setWidth, minWidth, maxWidth, side, icons: collapsed && collapseToIcons, contentId, nameContent }),
     [unstyled, collapsed, setCollapsed, width, setWidth, minWidth, maxWidth, side, collapseToIcons, contentId],
   );
   return (
@@ -210,12 +214,16 @@ export interface SidebarContentProps extends SidebarSectionProps {
 }
 
 /** The scroll container. Hidden while the sidebar is collapsed, unless it collapses to icons. */
-function Content({ className, children, infiniteScroll, slotProps, ...props }: SidebarContentProps) {
-  const { unstyled, collapsed, icons, contentId } = usePart('Content');
+function Content({ id, className, children, infiniteScroll, slotProps, ...props }: SidebarContentProps) {
+  const { unstyled, collapsed, icons, contentId, nameContent } = usePart('Content');
+  useEffect(() => {
+    nameContent(id);
+    return () => nameContent(undefined);
+  }, [id, nameContent]);
   return (
     <div
       data-slot="sidebar-content"
-      id={contentId}
+      id={id ?? contentId}
       hidden={collapsed && !icons}
       {...props}
       className={cn(mergeClassName(className, unstyled, 'abmex-Sidebar-Content', sidebarVariants().content()), collapsed && !icons && 'hidden')}
