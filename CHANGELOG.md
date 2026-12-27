@@ -332,3 +332,4 @@ Owner rule 2026-12-26: every component a consumer imports gets a written require
   - 582 · docs(requirements): Tabs requirement and audit
   - 583 · docs(requirements): OutputSelector requirement and audit
   - 584 · docs(requirements): MessageList requirement and audit
+  - 585 · docs(requirements): RecordList requirement and audit
