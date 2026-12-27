@@ -56,7 +56,7 @@ export function createSearchEngine<F = Record<string, unknown>, M = unknown>(opt
         ...keywordList,
         hits: keywordList.hits.slice(offset, offset + limit),
         // The page is cut from the candidate pool, so more exist when the pool holds more or the arm said so.
-        hasMore: keywordList.hits.length > offset + limit || truncated(keywordList),
+        hasMore: keywordList.hits.length > offset + limit || (truncated(keywordList) && offset < keywordList.hits.length),
         mode: 'fulltext',
         degraded: semanticList.degraded ?? { reason: 'error', warning: 'semantic search unavailable; showing keyword results' },
       };
@@ -71,7 +71,8 @@ export function createSearchEngine<F = Record<string, unknown>, M = unknown>(opt
       hits: all.slice(offset, offset + limit).map((entry) => ({ ...entry.item, score: entry.score, scoreKind: 'rrf' as const, scoreMax: rrfMax(k), ranks: entry.ranks })),
       // An arm that holds more than the pool makes the fused count a floor, not a total.
       ...(truncated(keywordList) || truncated(semanticList) ? {} : { total: all.length }),
-      hasMore: all.length > offset + limit || truncated(keywordList) || truncated(semanticList),
+      // A page past the pool is empty: claiming more there would make a reader page forever.
+      hasMore: all.length > offset + limit || ((truncated(keywordList) || truncated(semanticList)) && offset < all.length),
       stats: { keyword: keywordList.hits.length, semantic: semanticList.hits.length, fused: all.length },
     };
   };

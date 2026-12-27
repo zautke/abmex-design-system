@@ -393,10 +393,12 @@ tw = HEADER.format(title='Tailwind v4 layer') + '''
     color: var(--fg-strong);
   }
   /* Mono is 0.75rem unless a text-* utility says otherwise: Victor Mono's x-height is 0.618em against
-   * Rethink Sans's 0.496em, so 0.75rem mono stands as tall as 0.9375rem body text. In a heading it follows the heading. */
+   * Rethink Sans's 0.496em, so 0.75rem mono stands as tall as 0.9375rem body text. In a heading it follows the heading.
+   * Element selectors, not :where(): Tailwind's preflight sets `code, kbd, samp, pre` to 1em and must lose. */
   :where(code, kbd, samp, pre) { font-family: var(--font-mono); }
-  :where(code, kbd, samp, pre, .font-mono) { font-size: 0.75rem; }
-  :where(h1, h2, h3, h4) :where(code, kbd, samp) { font-size: 0.8em; }
+  code, kbd, samp, pre, :where(.font-mono) { font-size: 0.75rem; }
+  :where(pre) code { font-size: 1em; }
+  :is(h1, h2, h3, h4) :is(code, kbd, samp) { font-size: 0.8em; }
   :where(em, i) { color: var(--emphasis-soft-fg); }
   :where(a:not([class])) { color: var(--link); text-underline-offset: 0.2em; }
   ::selection { background-color: var(--selection); color: var(--fg-strong); }
