@@ -43,6 +43,7 @@ export interface PushResult {
   error?: TransportError;
 }
 
+/** Prefix of the Web Lock name; the source log's origin follows, so logs in one browser do not block each other. */
 export const PUSH_LOCK = 'abmex-ai:push';
 
 /** Wire row: `seq`, envelope fields, `hash`; payload in wire form (bytes as `{ $bytes }`). */
@@ -57,7 +58,7 @@ export function toWireRow(row: LogEventRow): Record<string, unknown> {
 export async function push(source: PushSource, opts: PushOptions): Promise<PushResult> {
   const run = () => drain(source, opts);
   if (typeof navigator !== 'undefined' && navigator.locks) {
-    const r = await navigator.locks.request(PUSH_LOCK, { ifAvailable: true }, async (lock) => (lock ? run() : undefined));
+    const r = await navigator.locks.request(`${PUSH_LOCK}:${await source.origin()}`, { ifAvailable: true }, async (lock) => (lock ? run() : undefined));
     return r ?? { pushed: 0, batches: 0, ackedSeq: await source.ackedSeq() };
   }
   return run();

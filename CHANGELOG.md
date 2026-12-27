@@ -353,9 +353,21 @@ Release 0.0.41 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 599 · fix(ui-v2): Sidebar trigger and rail follow the id given to Sidebar.Content
   - 600 · chore(release): storybook receipt for 0.0.41
 
+## Task: fix/mono-12-ai-push-search-total — mono text at 12px, the dark CEV menu, and two client bugs
+
+Owner request 2026-12-26. Mono text without a size inherited 16px from the browser; it is now 0.75rem everywhere. In dark CEV a hovered menu row had the menu's own colour and could not be seen. Fixes [#81](https://github.com/zautke/abmex-design-system/issues/81) and [#82](https://github.com/zautke/abmex-design-system/issues/82).
+
+Release 0.0.42 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, `@abmex/ui-v2` in lockstep; `@abmex/ai` 0.0.6; `@abmex/search` 0.0.2. themes: unsized `font-mono`, `code`, `kbd`, `samp` and `pre` are 0.75rem, `text-mono` and `text-mono-emphasis` go from 0.8125rem to 0.75rem, `text-mono-sm` from 0.75rem to 0.6875rem; dark CEV `--overlay` is `#1f1f1f`. ui-v2: `Keyboard`, `ColorField` and `SecretField` use 0.75rem for mono text. ai: a push in one log no longer makes a push of another log in the same browser return without sending. search: the built-in fusion no longer reports a total when an arm holds more hits than it returned.
+  - 607 · fix(ai): the push lock is per log, so another log in the same browser still sends (#81)
+  - 608 · fix(search): an arm whose total is above its hits counts as truncated (#82)
+  - 609 · feat(themes): mono text is 0.75rem by default; dark cev menus show the hovered row
+  - 610 · fix: mono size beats Tailwind's reset; fused search stops past the pool (review of #85)
+  - 611 · chore(release): storybook receipt for 0.0.42
+
 ## Task: feat/ui-v2-tabs-folder — `Tabs` gains the folder look, an overflow scroller, `density`, and hidden kept panels
 
 `Tabs` in `@abmex/ui-v2` takes the folder tab bar that until now existed only in the frozen `@abmex/ui`: `variant="folder"` draws paper tabs on a folder strip, the strip scrolls inside itself when the tabs do not fit, and a panel kept mounted with `shouldForceMount` is hidden while inactive. `variant` defaults to `plain`, today's look, so existing uses do not change. Requirement: `docs/requirements/Tabs.md`, G1 to G5 (pull request #78).
   - 580 · docs(changelog): open task feat/ui-v2-tabs-folder
   - 581 · feat(ui-v2): Tabs folder look, overflow strip, density (checks not run yet)
   - 609 · Merge remote-tracking branch 'origin/development' into feat/ui-v2-tabs-folder
+  - 616 · Merge remote-tracking branch 'origin/development' into feat/ui-v2-tabs-folder

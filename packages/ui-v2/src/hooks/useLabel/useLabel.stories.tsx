@@ -16,7 +16,7 @@ function UseLabelDemo({ label, 'aria-label': ariaLabel }: UseLabelDemoProps) {
     <div className="flex w-64 flex-col gap-1">
       {label && <label {...labelProps} className="text-sm text-fg">{label}</label>}
       <input {...fieldProps} className="rounded-field border border-border bg-surface px-3 py-1 text-fg" />
-      <Text as="output" tone="muted" className="font-mono text-sm">
+      <Text as="output" tone="muted" className="font-mono text-xs">
         {fieldProps['aria-labelledby'] ? 'labelled by the <label>' : `aria-label: ${fieldProps['aria-label'] ?? 'none'}`}
       </Text>
     </div>

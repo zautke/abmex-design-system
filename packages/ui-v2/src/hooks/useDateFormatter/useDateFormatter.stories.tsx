@@ -13,7 +13,7 @@ const INSTANT = new Date(Date.UTC(2026, 11, 10, 15, 30));
 
 function FormattedDate(options: DateFormatterOptions) {
   const formatter = useDateFormatter(options);
-  return <Text as="output" className="font-mono text-sm">{formatter.format(INSTANT)}</Text>;
+  return <Text as="output" className="font-mono text-xs">{formatter.format(INSTANT)}</Text>;
 }
 
 /** Calls useDateFormatter in the given locale and formats 2026-12-10 15:30 UTC. */

@@ -21,7 +21,7 @@ function ReadlineKeysDemo({ initial }: { initial: string }) {
         <TextField.TextArea ref={ref} rows={3} onKeyDown={onKeyDown} />
         <TextField.Description>Try Ctrl+A, Ctrl+E, Ctrl+K, Ctrl+U, Ctrl+W, Ctrl+Y, Alt+B and Alt+F.</TextField.Description>
       </TextField>
-      <Text className="font-mono" size="sm" role="status">last chord: {last} · length: {value.length}</Text>
+      <Text className="font-mono" role="status">last chord: {last} · length: {value.length}</Text>
     </div>
   );
 }
