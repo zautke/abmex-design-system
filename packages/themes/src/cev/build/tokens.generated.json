@@ -856,11 +856,18 @@
       "usage": "Card titles, table headers in prose layouts."
      },
      {
+      "name": "content",
+      "stock": "sm",
+      "fontSize": "0.875rem",
+      "lineHeight": "1.25rem",
+      "usage": "Primary text size: controls, fields, rows, messages. The semantic name of `text-sm`; sets no weight."
+     },
+     {
       "name": "body",
-      "fontSize": "0.9375rem",
+      "fontSize": "0.875rem",
       "lineHeight": "1.375rem",
       "fontWeight": 400,
-      "usage": "Default UI and prose text in `fg`."
+      "usage": "Prose in `fg`: the content size with a taller line."
      },
      {
       "name": "body-sm",
@@ -875,7 +882,7 @@
       "lineHeight": "1rem",
       "fontWeight": 500,
       "letterSpacing": "0.01em",
-      "usage": "Form labels, badges, button text at sm size."
+      "usage": "Secondary metadata: badges, captions, counts. Control and form labels are `text-content`."
      }
     ]
    },
@@ -885,7 +892,7 @@
     "styles": [
      {
       "name": "mono",
-      "fontSize": "0.8125rem",
+      "fontSize": "0.75rem",
       "lineHeight": "1.25rem",
       "fontWeight": 400,
       "usage": "Code, terminal output, token counts, hex values, IDs.",
@@ -900,7 +907,7 @@
      },
      {
       "name": "mono-emphasis",
-      "fontSize": "0.8125rem",
+      "fontSize": "0.75rem",
       "lineHeight": "1.25rem",
       "fontWeight": 400,
       "fontStyle": "italic",

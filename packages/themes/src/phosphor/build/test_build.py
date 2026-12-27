@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Run generator in isolation; contrast failures must fail the process."""
+import json
 import pathlib
 import re
 import shutil
@@ -25,15 +26,20 @@ class GeneratorTest(unittest.TestCase):
             for name in ('build.py', 'palette.py', 'palette_cev.py', 'palette_claude.py', 'color.py'):  # palette_*: the bridge lists every family's default scope
                 shutil.copyfile(pathlib.Path(__file__).with_name(name), build / name)
             shutil.copyfile(SRC / 'motion.tokens.json', pathlib.Path(directory) / 'motion.tokens.json')  # motion utilities
+            # a catalogue whose type scale has drifted: the generator puts it right
+            catalogue = json.loads((SRC / 'phosphor' / 'tokens.json').read_text())
+            catalogue['type']['groups'] = []
+            (build.parent / 'tokens.json').write_text(json.dumps(catalogue))
             command = [sys.executable, str(build / 'build.py')]
             passed = subprocess.run(command, cwd=directory, capture_output=True, text=True)
             self.assertEqual(passed.returncode, 0, passed.stdout + passed.stderr)
             self.assertIn('208 pairs checked, 0 failing', passed.stdout)
             css = (build.parent / 'phosphor.tokens.css').read_text()
             # committed outputs are the generator's outputs: a generator edit that moves them shows in review
-            for name in ('phosphor.tokens.css', 'phosphor.tailwind.css', 'react-aria.tailwind.css'):
+            for name in ('phosphor.tokens.css', 'phosphor.tailwind.css', 'react-aria.tailwind.css', 'tokens.json'):
                 self.assertEqual((build.parent / name).read_text(), (SRC / 'phosphor' / name).read_text(), name)
             self.assert_tailwind_coverage(build.parent)
+            self.assert_type_scale(build.parent)
             self.assertIn('--folder:', css)
             self.assertIn('--tab-flare:', css)
             self.assertNotIn('--ph-', css)
@@ -58,6 +64,19 @@ class GeneratorTest(unittest.TestCase):
             self.assertNotEqual(failed.returncode, 0)
             self.assertIn('208 pairs checked, 208 failing', failed.stdout, failed.stderr)
 
+    def assert_type_scale(self, out):
+        """Owner, 2026-12-27: content is 14px, monospace is 12px; the catalogue lists what the CSS has."""
+        tw = (out / 'phosphor.tailwind.css').read_text()
+        styles = {s['name']: s for g in json.loads((out / 'tokens.json').read_text())['type']['groups'] for s in g['styles']}
+        self.assertEqual({n: styles[n]['fontSize'] for n in ('content', 'body', 'mono', 'mono-sm', 'mono-emphasis')},
+                         {'content': '0.875rem', 'body': '0.875rem', 'mono': '0.75rem', 'mono-sm': '0.75rem', 'mono-emphasis': '0.75rem'})
+        self.assertIn('--text-content: var(--text-sm);', tw)
+        for name, style in styles.items():
+            if name == 'content':
+                continue
+            for key, value in (('', style['fontSize']), ('--line-height', style['lineHeight']), ('--font-weight', style['fontWeight'])):
+                self.assertIn(f'--text-{name}{key}: {value};', tw)
+
     def assert_tailwind_coverage(self, out):
         """Every token a component can use reaches a utility in the Tailwind theme file or the React Aria layer."""
         tw = (out / 'phosphor.tailwind.css').read_text()
@@ -78,7 +97,7 @@ class GeneratorTest(unittest.TestCase):
                 self.assertIn(f'var({name})', both, f'{css} {name}')
         for name in ('--radius', '--tab-flare', '--border-width', '--ring-width', '--ring-offset', '--display-weight', '--display-tracking'):
             self.assertIn(f'var({name})', tw, name)
-        for step in ('display-xl', 'title', 'body', 'label', 'mono-sm'):
+        for step in ('display-xl', 'title', 'content', 'body', 'label', 'mono-sm'):
             self.assertIn(f'--text-{step}: ', tw, step)
         # the React Aria layer: plugin and animations, and only there (v1 imports the theme file)
         self.assertIn('@plugin "tailwindcss-react-aria-components";', rac)

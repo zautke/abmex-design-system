@@ -10,7 +10,13 @@ import { createContext, createElement, useContext, useMemo, type ComponentType, 
 import { CollectionRendererContext } from 'react-aria-components/CollectionBuilder';
 import { composeRenderProps } from 'react-aria-components/composeRenderProps';
 import type { ClassNameOrFunction } from 'react-aria-components';
-import { twMerge } from 'tailwind-merge';
+import { extendTailwindMerge } from 'tailwind-merge';
+
+// The theme's type scale. tailwind-merge reads an unknown `text-<name>` as a colour, so without this
+// `text-content` would remove the `text-fg` beside it.
+const twMerge = extendTailwindMerge({
+  extend: { theme: { text: ['display-xl', 'display-lg', 'display-md', 'title', 'content', 'body', 'body-sm', 'label', 'mono', 'mono-sm', 'mono-emphasis'] } },
+});
 
 /** Class merge with Tailwind conflict resolution: a later class wins a conflict. */
 export function cn(...inputs: ClassValue[]): string {
