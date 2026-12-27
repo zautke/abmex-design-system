@@ -1,4 +1,6 @@
-# @abmex/ui
+# @abmex/ui (FROZEN)
+
+> **Frozen since 2026-12-08, by the owner.** No change of any kind lands here: no code, no stories, no version, no publish, no new consumer. 0.0.42 is the last version. What you need from it is ported to [`@abmex/ui-v2`](../ui-v2). `scripts/check-governance.mjs` fails on any change to this directory.
 
 Reusable React UI components, including AI-chat families built on [HeroUI v3](https://heroui.com) and independent ABMEX primitives and Sidebar parts. Chat families originate in [Merlyn](../../README.md); the [Sidebar guide](./Sidebar.md) covers public parts, working compositions, styling and state ownership.
 
