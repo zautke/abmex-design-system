@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import tokens from '@abmex/themes/phosphor/tokens.json';
 import preview from '../../.storybook/preview';
 import { TokenTable, page } from './TokenTable';
@@ -49,7 +50,7 @@ export const Scale = meta.story({
                 <span>{style.fontSize} / {style.lineHeight} · {style.fontWeight}</span>
               </div>
               <div>
-                <div style={{ fontFamily: `var(--font-${style.family || group.family})`, fontSize: style.fontSize, lineHeight: style.lineHeight, fontWeight: Number(style.fontWeight), letterSpacing: style.letterSpacing, fontStyle: style.fontStyle, color: 'var(--fg-strong)' }}>
+                <div style={{ fontFamily: `var(--font-${style.family || group.family})`, fontSize: style.fontSize, lineHeight: style.lineHeight, fontWeight: style.fontWeight as CSSProperties['fontWeight'], letterSpacing: style.letterSpacing, fontStyle: style.fontStyle, color: 'var(--fg-strong)' }}>
                   {specimen || style.sample || 'The quick brown fox jumps over the lazy dog'}
                 </div>
                 <div style={{ color: 'var(--fg-muted)', fontSize: '0.75rem' }}>{style.usage}</div>

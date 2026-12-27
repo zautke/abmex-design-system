@@ -1,7 +1,14 @@
 import { createElement, type HTMLAttributes } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import { mergeSlotProps, partOf } from './contract';
+import tokens from '../../../themes/src/phosphor/tokens.json';
+import { cn, mergeSlotProps, partOf } from './contract';
+
+describe('cn: the type scale is sizes, not colours', () => {
+  it.each(tokens.type.groups.flatMap((group) => group.styles.map((style) => style.name)))('text-%s keeps the colour and replaces the size', (name) => {
+    expect(cn('text-xs text-fg', `text-${name}`)).toBe(`text-fg text-${name}`);
+  });
+});
 
 describe('mergeSlotProps (OD-2, MUI model)', () => {
   const own: HTMLAttributes<HTMLSpanElement> = { className: 'h-4 text-fg', style: { opacity: 1, color: 'red' }, title: 'own', role: 'img' };

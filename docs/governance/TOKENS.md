@@ -8,7 +8,7 @@ A token is governed like a component: it has one home, one name, a lifecycle, an
 
 All tokens are authored in `@abmex/themes`. `@abmex/ui` and `@abmex/ai` contain no token definitions except the component tokens described in section 2, and apps define only app tokens that alias system tokens.
 
-Generated files are never edited by hand. A file is either a source or an output, and its header says which. (Today `phosphor/tokens.json` is called generated in one document and hand-curated in another; it is to be made an output of the generator.)
+Generated files are never edited by hand. A file is either a source or an output, and its header says which. `phosphor/tokens.json` is both: the generator writes its type scale (`type.groups`), and the rest is hand-curated until it, too, is made an output.
 
 ## 2. Three token layers
 
@@ -41,7 +41,7 @@ A design system needs every row below. "Status" is the state of the web output t
 | Size | control heights, icon sizes, icon-button sizes, measure (reading width) | Missing |
 | Radius | `radius` (utility `rounded-base`), `radius-field` (`rounded-field`), `tab-flare` (`rounded-tab-flare`), `rounded-full` | Present. The names `radius-sm`, `-md`, `-lg` are not used: they are Tailwind's stock names with other values (see the rule below) |
 | Border and ring | `border-width`, `ring-width`, `ring-offset` | Present; utilities `border-hairline`, `outline-focus-ring`, `outline-offset-focus-ring`, `ring-focus-ring`, `ring-offset-focus-ring` (named so they never shadow the `focus` colour) |
-| Typography | families; a type scale of `text-<step>` with size and line height; weights; tracking | Present. Families (`font-sans`, `font-serif`, `font-display`, `font-mono`), `font-display-weight`, `tracking-display`, `text-2xs` (0.6875rem, 11px) below Tailwind's stock scale, which is used unchanged above it, and the named scale from `tokens.json`: `text-display-xl`, `-lg`, `-md`, `text-title`, `text-body`, `text-body-sm`, `text-label`, `text-mono`, `text-mono-sm`, `text-mono-emphasis`, each with its line height, weight and tracking |
+| Typography | families; a type scale of `text-<step>` with size and line height; weights; tracking | Present. Families (`font-sans`, `font-serif`, `font-display`, `font-mono`), `font-display-weight`, `tracking-display`, `text-2xs` (0.6875rem, 11px) below Tailwind's stock scale, which is used unchanged above it, and the named scale from `tokens.json`: `text-display-xl`, `-lg`, `-md`, `text-title`, `text-content` (another name for `text-sm`), `text-body`, `text-body-sm`, `text-label`, `text-mono`, `text-mono-sm`, `text-mono-emphasis`, each with its line height, weight and tracking (`text-content` sets no weight, like `text-sm`). Which to use: "Text sizes" below |
 | Shadow and elevation | `shadow-<level>`, `overlay-shadow` | Partial |
 | Stacking layers | `layer-base`, `layer-sticky`, `layer-dropdown`, `layer-overlay`, `layer-modal`, `layer-toast`, `layer-tooltip` | Present (`scale.tokens.json`); utilities `z-layer-<name>` |
 | Opacity | `opacity-disabled`, `opacity-muted`, `opacity-scrim` | Present (`scale.tokens.json`); utilities of the same names |
@@ -56,6 +56,24 @@ Rules for categories:
 - **The smallest text step is 0.6875rem (11px).** No `3xs` at 0.625rem (10px).
 - **Reduced motion is handled in the motion tokens.** Under `prefers-reduced-motion`, duration tokens collapse to near zero in one place, so no component needs its own guard for token-driven motion.
 - **Colour contrast is a build gate.** Every role pair that is meant to be used together is audited at generation time and the build fails under 4.5:1 for text and 3:1 for control boundaries. A new role declares its pairs.
+
+### Text sizes
+
+Org rule (owner, 2026-12-26 and 2026-12-27; kb `protocols/design-system/protocol-standard-content-font-size-is-the-new-chat-label-size-org-wide`): **content text is 14px; anything bigger serves a prominent or heading purpose; monospace text is 12px.**
+
+| Text | Utility | Size |
+|---|---|---|
+| Content: control and form labels, fields, list rows, tabs, messages | `text-sm`, or its semantic name `text-content` | 0.875rem (14px), line 1.25rem |
+| Content that is prose | `text-body` | 0.875rem (14px), line 1.375rem |
+| Monospace: code, terminal output, ids, numbers in data | `font-mono`, `code`, `kbd`, `samp`, `pre` with no size, or `text-mono` | 0.75rem (12px) |
+| Monospace in dense rows | `text-mono-sm` | 0.6875rem (11px) |
+| Headings, and what is meant to stand out | `text-title`, `text-display-*`, or a stock step above `text-sm` | 1rem and up |
+| Secondary metadata: a badge, a caption, a count | `text-label`, `text-xs`, `text-2xs` | 0.75rem to 0.6875rem |
+
+- `text-sm` is Tailwind's stock step, used unchanged. `text-content` points at it, so the two cannot differ. It is not called `text-primary`, because that utility is the `primary` colour.
+- Weight is free: a label may be medium. The size does not change with it.
+- The ruling does not speak about metadata; it stays below the content size and never holds body text or a control label.
+- The sizes are written once, in `TYPE_GROUPS` of `packages/themes/src/phosphor/build/build.py`. The generator writes them to the Tailwind theme file and to `tokens.json`, and `test_build.py` fails when the two differ or when content or monospace leaves its size.
 
 ### Units
 

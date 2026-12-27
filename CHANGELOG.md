@@ -95,6 +95,7 @@ Release 0.0.22 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 359 · merge: development 0.0.21 into docs/post-publish-records-0.0.19-0.0.20
   - 360 · chore(release): 0.0.22
   - 404 · chore(release): 0.0.23
+
 ## Task: feat/ui-v2-form-section — FormSection in @abmex/ui-v2; Braisenly form controls mapped to ui-v2 (retargets PR #32)
 
 Owner decision 2026-12-20: the Braisenly form controls land in `@abmex/ui-v2`, not in frozen v1 `@abmex/ui`, so the governance baseline does not grow. ui-v2 already covers eight of the nine donor controls; this task adds the missing one, `FormSection`, and records the donor-to-ui-v2 mapping in `INTAKE.md`.
@@ -372,8 +373,6 @@ Release 0.0.43 (patch, merge into `development`): `@abmex/themes` and `@abmex/ui
   - 613 · chore(ui)!: @abmex/ui is frozen and enforced: private, no version, no publish, no change
   - 614 · chore(release): 0.0.43
   - 615 · chore(release): storybook receipt for 0.0.43
-  - 617 · docs(requirements): CEVSearch; useCEVSearch and mergeClients carry it
-  - 618 · feat(ui-v2): CEVSearch groups, shows more, filters, links and recovers from an empty answer
 
 ## Task: feat/search-refinements — CEVSearch: nine defects, groups, Show more, filters, links
 
@@ -385,3 +384,15 @@ Release 0.0.44 (patch, merge into `development`): `@abmex/themes` and `@abmex/ui
   - 621 · fix(ui-v2): CEVSearch keeps focus, hits and paging right in the edge cases of the review (#94)
   - 622 · test(ui-v2): a CEVSearch story for hits that are links (#94)
   - 623 · chore(release): storybook receipt for 0.0.44
+
+## Task: feat/typography-tokens — content text is 14px, and the token catalogue agrees with the CSS
+
+Owner order 2026-12-27: `text-sm` (0.875rem, 14px) is the primary text size and `text-body` is the same size under its own name; monospace text is 12px (done in 0.0.42). **This changes an existing look on purpose:** `text-body` goes from 0.9375rem to 0.875rem. New: `text-content`, the semantic name of `text-sm`. The type scale in `@abmex/themes/phosphor/tokens.json` is now written by the generator, so it lists the sizes and weights the CSS has. In `@abmex/ui-v2`, a size class of the type scale no longer removes the text colour beside it.
+  - 607 · docs(changelog): open task feat/typography-tokens
+  - 608 · feat(themes): content text is 14px, monospace is 12px; text-content; the generator writes the catalogue's type scale
+  - 615 · Merge remote-tracking branch 'origin/development' into feat/typography-tokens
+  - 616 · docs(verification): Tailwind coverage report
+  - 621 · Merge origin/development into feat/typography-tokens
+  - 617 · docs(requirements): CEVSearch; useCEVSearch and mergeClients carry it
+  - 618 · feat(ui-v2): CEVSearch groups, shows more, filters, links and recovers from an empty answer
+  - 630 · Merge origin/development into feat/typography-tokens

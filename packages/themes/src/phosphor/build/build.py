@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Phosphor theme generator — one source (palette.py) → every artifact.
-Outputs: ../*.css (drop-in), build/tokens.generated.json (seed for ../tokens.json, which is hand-curated after generation), build/contrast.json.
+Outputs: ../*.css (drop-in), build/tokens.generated.json, build/contrast.json,
+and the type scale (type.groups) of ../tokens.json, whose other parts are hand-curated.
 Other families (-f/--family <name>, palette_<name>.py) emit only <name>.tokens.css plus json into src/<name>/; they reuse the phosphor Tailwind bridge."""
 import json, os, math, argparse, importlib
 from color import *
@@ -240,7 +241,9 @@ DURATIONS = [('default' if n == 'duration' else n, 'duration' if n == 'duration'
 # would reorder its compiled output, so they live in the React Aria layer instead.
 V1_EASES = ('pop-in', 'pop-out')
 EASES = [('base' if n == 'ease' else n.removeprefix('ease-').removesuffix('-ease'), n) for n, t in MOTION.items() if t['$type'] == 'cubicBezier']
-# The type scale (tokens.json type.groups), one text-<name> utility per style.
+# The type scale (tokens.json type.groups), one text-<name> utility per style. Owner, 2026-12-27: content text is
+# 14px (text-sm; `content` is its semantic name, `body` the same size for prose), monospace text is 12px
+# (11px in dense rows), and anything larger is a heading or meant to stand out.
 TYPE_GROUPS = [
      {'name':'Display','family':'display','styles':[
        {'name':'display-xl','fontSize':'2.5rem','lineHeight':'2.75rem','fontWeight':600,'letterSpacing':'-0.025em','usage':'Page and hero titles, one per view.','sample':'Conversation initiation'},
@@ -248,17 +251,23 @@ TYPE_GROUPS = [
        {'name':'display-md','fontSize':'1.25rem','lineHeight':'1.625rem','fontWeight':600,'letterSpacing':'-0.015em','usage':'Panel and dialog titles.'}]},
      {'name':'Text','family':'sans','styles':[
        {'name':'title','fontSize':'1rem','lineHeight':'1.5rem','fontWeight':600,'usage':'Card titles, table headers in prose layouts.'},
-       {'name':'body','fontSize':'0.9375rem','lineHeight':'1.375rem','fontWeight':400,'usage':'Default UI and prose text in `fg`.'},
+       {'name':'content','stock':'sm','fontSize':'0.875rem','lineHeight':'1.25rem','usage':'Primary text size: controls, fields, rows, messages. The semantic name of `text-sm`; sets no weight.'},
+       {'name':'body','fontSize':'0.875rem','lineHeight':'1.375rem','fontWeight':400,'usage':'Prose in `fg`: the content size with a taller line.'},
        {'name':'body-sm','fontSize':'0.8125rem','lineHeight':'1.25rem','fontWeight':400,'usage':'Dense UI, helper text in `fg-muted`.'},
-       {'name':'label','fontSize':'0.75rem','lineHeight':'1rem','fontWeight':500,'letterSpacing':'0.01em','usage':'Form labels, badges, button text at sm size.'}]},
+       {'name':'label','fontSize':'0.75rem','lineHeight':'1rem','fontWeight':500,'letterSpacing':'0.01em','usage':'Secondary metadata: badges, captions, counts. Control and form labels are `text-content`.'}]},
      {'name':'Data','family':'mono','styles':[
        {'name':'mono','fontSize':'0.75rem','lineHeight':'1.25rem','fontWeight':400,'usage':'Code, terminal output, token counts, hex values, IDs.','sample':'158,029 tokens · 15% used'},
        {'name':'mono-sm','fontSize':'0.6875rem','lineHeight':'1.125rem','fontWeight':400,'usage':'Status lines, key hints (ctrl+p), table numerics.'},
        {'name':'mono-emphasis','fontSize':'0.75rem','lineHeight':'1.25rem','fontWeight':400,'fontStyle':'italic','usage':'Victor Mono cursive italic in `emphasis-soft-fg` for emphasis inside data.'}]}]
-TYPE_SCALE = [l for g in TYPE_GROUPS for t in g['styles'] for l in
-              [f"  --text-{t['name']}: {t['fontSize']};", f"  --text-{t['name']}--line-height: {t['lineHeight']};",
-               f"  --text-{t['name']}--font-weight: {t['fontWeight']};"]
-              + ([f"  --text-{t['name']}--letter-spacing: {t['letterSpacing']};"] if 'letterSpacing' in t else [])]
+def type_step(t):
+    name = f"  --text-{t['name']}"
+    # A name for a Tailwind stock step points at it, so the two cannot differ.
+    if 'stock' in t:
+        stock = f"--text-{t['stock']}"
+        return [f'{name}: var({stock});', f'{name}--line-height: var({stock}--line-height);']
+    keys = {'': 'fontSize', '--line-height': 'lineHeight', '--font-weight': 'fontWeight', '--letter-spacing': 'letterSpacing'}
+    return [f'{name}{suffix}: {t[key]};' for suffix, key in keys.items() if key in t]
+TYPE_SCALE = [line for g in TYPE_GROUPS for t in g['styles'] for line in type_step(t)]
 SEL = ':root,\n[data-theme],\n[data-mode]'
 colors = ORDER + ['backdrop']
 _D, _L = ', '.join(PHOS_DARK.split(',\n')[1:]), ', '.join(PHOS_LIGHT.split(',\n'))  # :root is the default, not a scope
@@ -393,7 +402,7 @@ tw = HEADER.format(title='Tailwind v4 layer') + '''
     color: var(--fg-strong);
   }
   /* Mono is 0.75rem unless a text-* utility says otherwise: Victor Mono's x-height is 0.618em against
-   * Rethink Sans's 0.496em, so 0.75rem mono stands as tall as 0.9375rem body text. In a heading it follows the heading.
+   * Rethink Sans's 0.496em, so 0.75rem mono stands level with, a hair above, 0.875rem body text. In a heading it follows the heading.
    * Element selectors, not :where(): Tailwind's preflight sets `code, kbd, samp, pre` to 1em and must lose. */
   :where(code, kbd, samp, pre) { font-family: var(--font-mono); }
   code, kbd, samp, pre, :where(.font-mono) { font-size: 0.75rem; }
@@ -625,6 +634,15 @@ tokens = {
              'shadow-field':'Inputs.','shadow-overlay':'Popovers, menus, dialogs.'}[k]} for k in SHADOW['dark']]},
 }
 json.dump(tokens, open(os.path.join(BUILD, 'tokens.generated.json'),'w',encoding='utf-8',newline=chr(10)), indent=1, ensure_ascii=False)
+CATALOGUE = os.path.join(OUT, 'tokens.json')
+if PHOSPHOR and os.path.exists(CATALOGUE):
+    catalogue = json.load(open(CATALOGUE, encoding='utf-8'))
+    shape = {'letterSpacing': '0', 'fontStyle': 'normal', 'opticalSize': None, 'family': '', 'sample': ''}
+    catalogue['type']['groups'] = [
+        {'name': g['name'], 'family': g['family'], 'note': '',
+         'styles': [{'name': t['name'], 'fontSize': t['fontSize'], 'lineHeight': t['lineHeight'], 'fontWeight': str(t.get('fontWeight', 'inherit')),
+                     **{k: t.get(k, v) for k, v in shape.items()}, 'usage': t['usage']} for t in g['styles']]} for g in TYPE_GROUPS]
+    json.dump(catalogue, open(CATALOGUE, 'w', encoding='utf-8', newline=chr(10)), indent=1, ensure_ascii=False)
 
 # ---------------------------------------------------------------- contrast audit
 PAIRS = []
