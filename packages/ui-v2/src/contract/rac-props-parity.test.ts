@@ -25,6 +25,7 @@ const ROLE: Record<string, string> = {
   'FormSection.Title': '',
   // SearchComboBox names its parts by role: the field, the live status line, the result list.
   'SearchComboBox.Field': 'SearchField', 'SearchComboBox.Status': 'Text', 'SearchComboBox.List': 'ListBox',
+  'Sidebar.Trigger': 'Button',
 };
 /** Labels (or `Root.Part` paths) with no RAC counterpart, with the reason. */
 const LAYOUT_CLASS = 'a Virtualizer layout class (RAC\'s object, held identical by exports-coverage.test.ts), not a component with props';
@@ -47,6 +48,14 @@ const NOT_RAC: Record<string, string> = {
   'FormSection.Title': 'the native <legend> of a <fieldset>; RAC has no fieldset',
   'FormSection.Content': 'a layout <div> inside a <fieldset>; RAC has no fieldset',
   'FormSection.Actions': 'a layout <div> inside a <fieldset>; RAC has no fieldset',
+  // Sidebar has no RAC counterpart; only its Trigger is a RAC component as it is.
+  'Sidebar.Header': 'an ABMEX <div>, not RAC Header',
+  'Sidebar.Content': 'an ABMEX <div>, the scroll container',
+  'Sidebar.Footer': 'an ABMEX <div>',
+  'Sidebar.Group': 'an ABMEX <div role="group">, not RAC Group (no focus or hover state)',
+  'Sidebar.GroupLabel': 'an ABMEX <div>',
+  'Sidebar.Item': 'an ABMEX row: a RAC Link or Button by `href`, beside a trailing cell',
+  'Sidebar.Rail': 'an ABMEX separator on useMove; RAC Separator is static',
   // Glyph's ready-made glyphs are ABMEX <svg> elements; RAC ships no icons.
   ...Object.fromEntries(['X', 'Plus', 'Search', 'Pencil', 'Trash', 'MoreVertical', 'MessageSquare', 'Eye', 'EyeOff', 'ExternalLink', 'ArrowUp', 'Square'].map((name) => [`${name}Glyph`, 'an ABMEX decorative <svg>; RAC has no icons'])),
 };

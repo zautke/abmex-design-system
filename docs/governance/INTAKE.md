@@ -52,7 +52,7 @@ Ordered by rating. Each row merges what several donor projects offer for the sam
 | 12 | `SegmentedControl` | A spaced look and a way to show a stored value outside the presets, which removes Merlyn's last native `ButtonGroup` uses | Merlyn | 5 | S |
 | 13 | `Button` | `loading` state | donor-braisenly-ui | 4 | S |
 | 14 | `useReadlineKeys` | Additional bindings | donor-design-system | 5 | S |
-| 15 | Sidebar (open pull request #21) | Visual features and a keyboard-operable resize rail from the donor projects | donor-design-system, donor-braisenly-design | 5 | M |
+| 15 | Sidebar (open pull request #21) | Visual features and a keyboard-operable resize rail from the donor projects. **Moved to `@abmex/ui-v2` 2026-12-26** as `Sidebar` (branch `feat/ui-v2-sidebar`), from `@abmex/ui`, with opt-in infinite scroll | donor-design-system, donor-braisenly-design | 5 | M |
 | 16 | Component demo | Merlyn's catalogue of 59 previews as the seed for stories. **Covered 2026-12-07** by the Storybook in `apps/storybook` (pull request #33): every export has stories written from the system's own tests and props; the previews were evidence for realistic props only and none was copied | Merlyn | 5 | M |
 
 ## Wave 2: imports

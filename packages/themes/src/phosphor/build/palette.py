@@ -108,12 +108,12 @@ def resolve(dark_spec=DARK, light_spec=LIGHT):
             ink = res['bg'] if dark else res['fg-strong']
             paper = res['surface'] if not dark else res['fg-strong']
             res[f'{i}-fg'] = ink if wcag(ink, res[i]) >= wcag(paper, res[i]) else paper
-            hov = (Lc + (0.045 if dark else -0.045), Cc, Hc)
+            hov = t.get(f'{i}-hover') or (Lc + (0.045 if dark else -0.045), Cc, Hc)
             res[f'{i}-hover'] = hexof(hov); lch[f'{i}-hover'] = hov
-            # soft tint: opaque blend toward surface in OKLab
+            # soft tint: opaque blend toward surface in OKLab, unless the spec gives one
             soft_amt = 0.16 if dark else 0.13
             sL, sC = mix_lc(t['surface'], t[i], soft_amt)
-            soft = (sL, sC, Hc); res[f'{i}-soft'] = hexof(soft); lch[f'{i}-soft'] = soft
+            soft = t.get(f'{i}-soft') or (sL, sC, Hc); res[f'{i}-soft'] = hexof(soft); lch[f'{i}-soft'] = soft
             # soft foreground: text-safe on soft, bg and surface
             grounds = [res[f'{i}-soft'], res['bg'], res['surface'], res['surface-2']]
             sf = None

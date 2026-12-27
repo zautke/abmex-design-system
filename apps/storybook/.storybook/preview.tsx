@@ -9,6 +9,7 @@ import * as Stately from 'react-stately';
 import './preview.css';
 import '../src/storybook.css';
 import '@abmex/themes/cev/cev.tokens.css';
+import '@abmex/themes/claude/claude.tokens.css';
 import '../src/abmex-skin.css';
 import { docsComponents } from '../src/docs/AbmexDocsBlocks';
 import { formatSnippet } from '../src/docs/formatSnippet';
@@ -29,13 +30,13 @@ for (const [name, value] of [...Object.entries(RAC), ...Object.entries(Stately)]
 // passes it without the excess-property error.
 const docsOverrides = { components: docsComponents };
 
-// Family is the second theme axis: no data-theme means Phosphor, `cev` selects CEV.
+// Family is the second theme axis: no data-theme means Phosphor, `cev` and `claude` select theirs.
 // It is written on <html>, the same element the mode toolbar writes data-mode on,
 // so portalled overlays (popovers, dialogs, toasts) are themed too.
 const withFamily: Decorator = (Story, context) => {
   const root = document.documentElement;
-  if (context.globals.family === 'cev') root.setAttribute('data-theme', 'cev');
-  else root.removeAttribute('data-theme');
+  if (context.globals.family === 'phosphor') root.removeAttribute('data-theme');
+  else root.setAttribute('data-theme', context.globals.family as string);
   return <Story />;
 };
 
@@ -71,6 +72,7 @@ export default definePreview({
         items: [
           { value: 'phosphor', title: 'Phosphor' },
           { value: 'cev', title: 'CEV' },
+          { value: 'claude', title: 'Claude' },
         ],
         dynamicTitle: true,
       },

@@ -7,7 +7,7 @@ packages (pnpm pack, as publish does) and fails when:
   1. ui-v2's packed @abmex/themes range does not name the packed themes version;
   2. a @abmex/themes/<path> that ui-v2 imports does not resolve, through the packed themes
      exports map, to a file inside the packed themes;
-  3. a CSS file under packages/themes/src/{phosphor,cev} has no counterpart in the packed dist
+  3. a CSS file under packages/themes/src/{phosphor,cev,claude} has no counterpart in the packed dist
      (consumers load these themselves, e.g. phosphor/react-aria.tailwind.css).
 Run after `pnpm build`. Standard library only.
 """
@@ -91,7 +91,7 @@ def check(root, themes_tarball=None):
 
     for css in sorted((root / "packages/themes/src").rglob("*.css")):
         rel = css.relative_to(root / "packages/themes/src").as_posix()
-        if rel.split("/")[0] in ("phosphor", "cev") and "/build/" not in f"/{rel}" and f"dist/{rel}" not in themes_files:
+        if rel.split("/")[0] in ("phosphor", "cev", "claude") and "/build/" not in f"/{rel}" and f"dist/{rel}" not in themes_files:
             failures.append(f"packed themes {themes['version']} lacks dist/{rel} (source packages/themes/src/{rel})")
 
     for f in dict.fromkeys(failures):

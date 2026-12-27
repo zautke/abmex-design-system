@@ -20,7 +20,7 @@ describe('muiThemeOptions', () => {
   it('references only roles every family defines', () => {
     const palette = muiThemeOptions().colorSchemes.dark.palette;
     expect(varsIn(palette).length).toBeGreaterThan(20);
-    for (const family of ['phosphor', 'cev']) expect(missing(palette, roleNames(family))).toEqual([]);
+    for (const family of ['phosphor', 'cev', 'claude']) expect(missing(palette, roleNames(family))).toEqual([]);
   });
 
   it('reports a role no family defines', () => {
