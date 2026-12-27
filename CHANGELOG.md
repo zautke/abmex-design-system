@@ -95,6 +95,7 @@ Release 0.0.22 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 359 · merge: development 0.0.21 into docs/post-publish-records-0.0.19-0.0.20
   - 360 · chore(release): 0.0.22
   - 404 · chore(release): 0.0.23
+
 ## Task: feat/ui-v2-form-section — FormSection in @abmex/ui-v2; Braisenly form controls mapped to ui-v2 (retargets PR #32)
 
 Owner decision 2026-12-20: the Braisenly form controls land in `@abmex/ui-v2`, not in frozen v1 `@abmex/ui`, so the governance baseline does not grow. ui-v2 already covers eight of the nine donor controls; this task adds the missing one, `FormSection`, and records the donor-to-ui-v2 mapping in `INTAKE.md`.
@@ -364,6 +365,15 @@ Release 0.0.42 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 610 · fix: mono size beats Tailwind's reset; fused search stops past the pool (review of #85)
   - 611 · chore(release): storybook receipt for 0.0.42
 
+## Task: chore/freeze-ui — the freeze of `@abmex/ui` is enforced
+
+Owner, 2026-12-27: agents kept adding to the frozen package. `packages/ui` is now private and outside the version lockstep, so nothing publishes it again (0.0.42 is its last version), and `check-governance.mjs` fails on any change to it. The rules that asked for new stories and versions there are gone. `CLAUDE.md` and the onboarding start with the kb root notes `OrgPolicies` and `MessageBoard`.
+
+Release 0.0.43 (patch, merge into `development`): `@abmex/themes` and `@abmex/ui-v2` in lockstep, no code change; `@abmex/ai` and `@abmex/search` unchanged. First release without `@abmex/ui`.
+  - 613 · chore(ui)!: @abmex/ui is frozen and enforced: private, no version, no publish, no change
+  - 614 · chore(release): 0.0.43
+  - 615 · chore(release): storybook receipt for 0.0.43
+
 ## Task: feat/ui-v2-tabs-folder — `Tabs` gains the folder look, an overflow scroller, `density`, and hidden kept panels
 
 `Tabs` in `@abmex/ui-v2` takes the folder tab bar that until now existed only in the frozen `@abmex/ui`: `variant="folder"` draws paper tabs on a folder strip, the strip scrolls inside itself when the tabs do not fit, and a panel kept mounted with `shouldForceMount` is hidden while inactive. `variant` defaults to `plain`, today's look, so existing uses do not change. Requirement: `docs/requirements/Tabs.md`, G1 to G5 (pull request #78).
@@ -373,3 +383,4 @@ Release 0.0.42 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 616 · Merge remote-tracking branch 'origin/development' into feat/ui-v2-tabs-folder
   - 617 · test(ui-v2): the SSR check knows a tab panel's tab stop; Tailwind coverage report
   - 618 · refactor(ui-v2): folder Tabs compose Button and Glyph for the scroll buttons (CCC-2)
+  - 623 · Merge origin/development into feat/ui-v2-tabs-folder
