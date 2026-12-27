@@ -40,6 +40,13 @@
       "note": "ABMEX-owned"
     },
     {
+      "prop": "iconOnly",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "ABMEX-owned; square, for one icon; the button needs an aria-label"
+    },
+    {
       "prop": "isSelected / defaultSelected / onChange",
       "values": "boolean",
       "default": "false",
