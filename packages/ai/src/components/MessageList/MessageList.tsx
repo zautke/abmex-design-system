@@ -1,6 +1,7 @@
 // MessageList: the scrolling log of messages. Owns the auto-scroll contract: follow the tail until the
 // user scrolls away, then hold position until they ask to resume or send a message.
-import { useEffect, useRef, useState, type HTMLAttributes, type ReactNode, type Ref } from 'react';
+import { Fragment, isValidElement, useEffect, useMemo, useRef, useState, type HTMLAttributes, type Key, type ReactNode, type Ref } from 'react';
+import { useWindowedRows } from '@abmex/ui-v2';
 import { Button } from '@abmex/ui-v2/Button';
 import { cn } from '../cn';
 
@@ -38,6 +39,24 @@ export interface MessageListProps extends Omit<HTMLAttributes<HTMLDivElement>, '
   onScrollStateChange?: (state: MessageListScrollState) => void;
   /** Set false to suppress the built-in resume pill and render your own. */
   showResumeButton?: boolean;
+  /** Text of the resume pill. @default '↓ Resume' */
+  resumeLabel?: ReactNode;
+  /**
+   * Whether assistive technology reads new messages as they arrive. A `windowed` list mounts old messages while the
+   * reader scrolls, and a live region would read those aloud too: set `off` there and announce finished replies yourself.
+   * @default 'polite', or 'off' with `windowed`
+   */
+  live?: 'polite' | 'off';
+  /**
+   * Mount only the messages near the viewport, for conversations of any length. Every child must then be one element
+   * with a `key`, directly or in an array; a fragment counts as one child and does not work. The list follows its end
+   * by itself while a message grows, needs no `scrollKey` for that, and holds the reader's place when messages are added
+   * or change height above it. Choose it when the list mounts: changing it later starts the list again.
+   * @default false
+   */
+  windowed?: boolean;
+  /** `windowed`: the likely height of a message not shown yet, in CSS pixels. The nearer the truth, the steadier the scrollbar. @default 80 */
+  estimateRowSize?: number | ((index: number) => number);
   /** Accessible name of the log. @default 'Chat history' */
   label?: string;
   /**
@@ -48,17 +67,73 @@ export interface MessageListProps extends Omit<HTMLAttributes<HTMLDivElement>, '
   ref?: Ref<HTMLDivElement>;
 }
 
-export function MessageList({
+const LOG = 'relative flex min-w-0 flex-1 flex-col gap-2 overflow-y-auto overflow-x-hidden px-3 py-4';
+
+/** The pill that returns a list to its end. v1 exported it as ScrollResumeButton; here it is private. */
+function ResumeButton({ onPress, children }: { onPress: () => void; children: ReactNode }) {
+  return (
+    <Button
+      variant="outline"
+      size="sm"
+      onPress={onPress}
+      className="absolute bottom-3 right-3 z-10 rounded-full bg-overlay text-xs text-fg-muted shadow-sm hover:text-fg-strong"
+    >
+      {children}
+    </Button>
+  );
+}
+
+/** The children as rows with their keys. Walks nested arrays, as React does, without copying a single element. */
+function rowsOf(children: ReactNode, path = ''): { key: Key; node: ReactNode }[] {
+  if (!Array.isArray(children)) return children == null || typeof children === 'boolean' ? [] : [{ key: (isValidElement(children) && children.key) || `${path}.`, node: children }];
+  return children.flatMap((child: ReactNode, i) => {
+    if (Array.isArray(child)) return rowsOf(child, `${path}.${i}`);
+    if (child == null || typeof child === 'boolean') return [];
+    return { key: (isValidElement(child) && child.key) || `${path}.${i}`, node: child };
+  });
+}
+
+type LogProps = Pick<MessageListProps, 'children' | 'scrollKey' | 'lastFromUser' | 'onScrollStateChange' | 'showResumeButton' | 'resumeLabel' | 'label' | 'live' | 'estimateRowSize'>;
+
+function WindowedLog({ children, scrollKey, lastFromUser, onScrollStateChange, showResumeButton, resumeLabel, label, live, estimateRowSize = 80 }: LogProps) {
+  const rows = useMemo(() => rowsOf(children), [children]);
+  const { scrollerProps, items, atEnd, scrollToEnd } = useWindowedRows<HTMLUListElement>({ keys: useMemo(() => rows.map((row) => row.key), [rows]), estimateSize: estimateRowSize });
+  // Refs, not deps: each effect answers one change only.
+  const latest = useRef({ lastFromUser, onScrollStateChange });
+  latest.current = { lastFromUser, onScrollStateChange };
+  useEffect(() => {
+    if (latest.current.lastFromUser) scrollToEnd();
+  }, [scrollKey, scrollToEnd]);
+  const reported = useRef(true);
+  useEffect(() => {
+    if (reported.current === atEnd) return;
+    reported.current = atEnd;
+    latest.current.onScrollStateChange?.({ atBottom: atEnd, frozen: !atEnd });
+  }, [atEnd]);
+  return (
+    <>
+      <ul {...scrollerProps} role="log" aria-label={label} aria-live={live} tabIndex={0} className={cn(LOG, '*:shrink-0')}>
+        {items.map((item) =>
+          item.type === 'row'
+            ? <Fragment key={item.key}>{rows[item.index]!.node}</Fragment>
+            : <li key={item.key} role="presentation" aria-hidden style={{ height: item.size }} />)}
+      </ul>
+      {showResumeButton && !atEnd && <ResumeButton onPress={scrollToEnd}>{resumeLabel}</ResumeButton>}
+    </>
+  );
+}
+
+function FullLog({
   children,
   scrollKey,
   streaming = false,
   lastFromUser = false,
   onScrollStateChange,
-  showResumeButton = true,
-  label = 'Chat history',
-  className,
-  ...props
-}: MessageListProps) {
+  showResumeButton,
+  resumeLabel,
+  label,
+  live,
+}: LogProps & Pick<MessageListProps, 'streaming'>) {
   const scrollRef = useRef<HTMLUListElement>(null);
   const userFrozen = useRef(false);
   const [showResume, setShowResume] = useState(false);
@@ -107,32 +182,60 @@ export function MessageList({
   };
 
   return (
-    <div data-slot="message-list" {...props} className={cn('abmex-MessageList relative flex min-h-0 min-w-0 flex-1 flex-col', className)}>
+    <>
       <ul
         ref={scrollRef}
         onScroll={handleScroll}
         role="log"
         aria-label={label}
-        aria-live="polite"
+        aria-live={live}
         // `relative`: the scroller must be the containing block of absolutely
         // positioned descendants (e.g. TaskList's `sr-only` status labels).
         // Unpositioned, they resolve against the wrapper above, escape this
         // clip at their static y and inflate every overflow:hidden ancestor.
-        className="relative flex min-w-0 flex-1 flex-col gap-2 overflow-y-auto overflow-x-hidden px-3 py-4"
+        className={LOG}
       >
         {children}
       </ul>
-      {/* The pill that returns a frozen list to the tail. v1 exported it as ScrollResumeButton; here it is private. */}
-      {showResumeButton && showResume && (
-        <Button
-          variant="outline"
-          size="sm"
-          onPress={resumeScroll}
-          className="absolute bottom-3 right-3 z-10 rounded-full bg-overlay text-xs text-fg-muted shadow-sm hover:text-fg-strong"
-        >
-          ↓ Resume
-        </Button>
-      )}
+      {showResumeButton && showResume && <ResumeButton onPress={resumeScroll}>{resumeLabel}</ResumeButton>}
+    </>
+  );
+}
+
+function Root({
+  windowed = false,
+  live = windowed ? 'off' : 'polite',
+  showResumeButton = true,
+  resumeLabel = '↓ Resume',
+  label = 'Chat history',
+  children, scrollKey, streaming, lastFromUser, onScrollStateChange, estimateRowSize,
+  className,
+  ...props
+}: MessageListProps) {
+  const shared = { children, scrollKey, lastFromUser, onScrollStateChange, showResumeButton, resumeLabel, label, live };
+  return (
+    <div data-slot="message-list" {...props} className={cn('abmex-MessageList relative flex min-h-0 min-w-0 flex-1 flex-col', className)}>
+      {windowed ? <WindowedLog {...shared} estimateRowSize={estimateRowSize} /> : <FullLog {...shared} streaming={streaming} />}
     </div>
   );
 }
+
+export interface MessageListSkeletonProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
+  /** How many lines of text to stand in for. @default 3 */
+  lines?: number;
+}
+
+/** Stands in for a message's text until it is ready; put it inside the bubble. Hidden from assistive technology. */
+function Skeleton({ lines = 3, className, ...props }: MessageListSkeletonProps) {
+  return (
+    <div data-slot="message-list-skeleton" aria-hidden {...props} className={cn('abmex-MessageList-Skeleton w-60 max-w-full text-sm motion-safe:animate-pulse-subtle', className)}>
+      {Array.from({ length: lines }, (_, i) => (
+        // As high as a line of the text it stands for, so the row hardly moves when the text arrives.
+        <div key={i} className="flex h-5 items-center"><span className={cn('h-2 rounded-base bg-surface-3', i === lines - 1 && lines > 1 ? 'w-2/3' : 'w-full')} /></div>
+      ))}
+    </div>
+  );
+}
+
+/** `MessageList` (root) with `.Skeleton`, the placeholder for a message whose text is not ready. */
+export const MessageList = Object.assign(Root, { Skeleton });

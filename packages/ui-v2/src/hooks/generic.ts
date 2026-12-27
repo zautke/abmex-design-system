@@ -6,3 +6,4 @@ export * from './useOverflowEdges';
 export * from './usePersistentState';
 export * from './useReadlineKeys';
 export * from './useTabIndent';
+export * from './useWindowedRows';
