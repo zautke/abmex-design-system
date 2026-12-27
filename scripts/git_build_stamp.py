@@ -18,7 +18,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-PACKAGES = ["packages/themes", "packages/ui", "packages/ui-v2", "packages/ai", "packages/search"]
+# packages/ui is frozen (owner, 2026-12-08): its version never moves again.
+PACKAGES = ["packages/themes", "packages/ui-v2", "packages/ai", "packages/search"]
 VERSION = re.compile(r'("version"\s*:\s*")([^"+]+)(?:\+\d+)?(")')
 
 
