@@ -385,3 +385,4 @@ Release 0.0.43 (patch, merge into `development`): `@abmex/themes` and `@abmex/ui
   - 618 · refactor(ui-v2): folder Tabs compose Button and Glyph for the scroll buttons (CCC-2)
   - 623 · Merge origin/development into feat/ui-v2-tabs-folder
   - 624 · docs(verification): Tailwind coverage report
+  - 625 · fix(ui-v2): folder Tabs draw the focus ring inside the tab

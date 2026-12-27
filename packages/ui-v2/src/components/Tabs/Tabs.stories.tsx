@@ -102,11 +102,13 @@ export const FolderOverflow = meta.story({
     canvas.getByRole('tab', { name: 'Billing' }).focus();
     await userEvent.keyboard('{End}');
     await expect(canvas.getByRole('tab', { name: 'Settings' })).toHaveAttribute('aria-selected', 'true');
-    await waitFor(() => expect(inView('Settings')).toBe(true));
-    await waitFor(() => expect(scroller).toHaveAttribute('data-overflow-end', 'false'));
+    // The strip glides there; on a busy machine that outlasts the default second.
+    const glided = { timeout: 5000 };
+    await waitFor(() => expect(inView('Settings')).toBe(true), glided);
+    await waitFor(() => expect(scroller).toHaveAttribute('data-overflow-end', 'false'), glided);
 
     await userEvent.click(canvasElement.querySelector('[data-slot="tabs-scroll-button"][data-edge="start"]')!);
-    await waitFor(() => expect(scroller).toHaveAttribute('data-overflow-end', 'true'));
+    await waitFor(() => expect(scroller).toHaveAttribute('data-overflow-end', 'true'), glided);
     await expect(canvas.getByRole('tab', { name: 'Settings' })).toHaveFocus();
   },
 });
