@@ -29,7 +29,7 @@ describe('RowSizes', () => {
       expect(sizes.total).toBe(sum - gap);
       for (let i = 0; i < 50; i += 1) {
         const offset = next() * sum;
-        expect(sizes.at(offset)).toBe(starts.findLastIndex((start) => start <= offset));
+        expect(sizes.at(offset)).toBe(starts.filter((start) => start <= offset).length - 1);
       }
       expect([sizes.at(-10), sizes.at(sum + 10)]).toEqual([0, count - 1]);
     }
@@ -52,7 +52,7 @@ describe('useWindowedRows before layout', () => {
 
   it('mounts the end of the list, and one space for the rest', () => {
     render(<List keys={keys(1000)} />);
-    expect(items[0]).toEqual({ type: 'space', key: 'space-start', size: 99_000 - 100 * (items.length - 2) });
+    expect(items[0]).toEqual({ type: 'space', key: 'space-start', size: 100_000 - 100 * (items.length - 1) });
     expect(items.at(-1)).toEqual({ type: 'row', key: 'k999', index: 999 });
     expect(items.length).toBeLessThan(15);
   });

@@ -162,7 +162,7 @@ export const Windowed = meta.story({
     await expect(fromEnd()).toBeLessThan(1);
     log.scrollTop -= 400;
     const resume = await canvas.findByRole('button', { name: '↓ Resume' });
-    await expect(args.onScrollStateChange).toHaveBeenLastCalledWith({ atBottom: false, frozen: true });
+    await waitFor(() => expect(args.onScrollStateChange).toHaveBeenLastCalledWith({ atBottom: false, frozen: true }));
     const place = log.scrollTop;
     await userEvent.click(canvas.getByRole('button', { name: 'Add message' }));
     await expect(log.scrollTop).toBe(place);

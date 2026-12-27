@@ -61,7 +61,7 @@ const { scrollerProps, items, atEnd, scrollToEnd } = useWindowedRows<HTMLUListEl
       },
     },
   },
-  render: (args) => <WindowedDemo {...args} />,
+  render: (args: { count: number; estimateSize: number; overscan: number }) => <WindowedDemo {...args} />,
 });
 
 export const Default = meta.story({});

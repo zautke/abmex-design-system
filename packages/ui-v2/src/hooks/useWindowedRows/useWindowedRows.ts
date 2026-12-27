@@ -47,7 +47,7 @@ const newPlace = (): Place => ({ top: 0, view: FIRST_VIEW, padStart: 0, gap: 0, 
 /**
  * Mounts only the rows near the viewport of a scrolling list. Rows may have any height; each is measured when it mounts.
  *
- * The list opens at its end and follows it: while the reader is within 40px of the end, it stays there as the last row
+ * The list opens at its end and follows it: while the reader is within 40 CSS pixels of the end, it stays there as the last row
  * grows or rows are added. Anywhere else, the first visible row holds its place when rows above it change height or are
  * added. Both happen before paint. A move by the reader always wins. A new list (no key in common) opens at its end.
  *

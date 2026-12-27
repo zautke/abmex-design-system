@@ -93,9 +93,10 @@ function rowsOf(children: ReactNode, path = ''): { key: Key; node: ReactNode }[]
   });
 }
 
-type LogProps = Pick<MessageListProps, 'children' | 'scrollKey' | 'lastFromUser' | 'onScrollStateChange' | 'showResumeButton' | 'resumeLabel' | 'label' | 'live' | 'estimateRowSize'>;
+/** What both kinds of log take from the root, which has filled in the defaults. */
+type LogProps = { [K in 'children' | 'scrollKey' | 'lastFromUser' | 'onScrollStateChange' | 'showResumeButton' | 'resumeLabel' | 'label' | 'live']: MessageListProps[K] | undefined };
 
-function WindowedLog({ children, scrollKey, lastFromUser, onScrollStateChange, showResumeButton, resumeLabel, label, live, estimateRowSize = 80 }: LogProps) {
+function WindowedLog({ children, scrollKey, lastFromUser, onScrollStateChange, showResumeButton, resumeLabel, label, live, estimateRowSize = 80 }: LogProps & { estimateRowSize: MessageListProps['estimateRowSize'] | undefined }) {
   const rows = useMemo(() => rowsOf(children), [children]);
   const { scrollerProps, items, atEnd, scrollToEnd } = useWindowedRows<HTMLUListElement>({ keys: useMemo(() => rows.map((row) => row.key), [rows]), estimateSize: estimateRowSize });
   // Refs, not deps: each effect answers one change only.
@@ -133,7 +134,7 @@ function FullLog({
   resumeLabel,
   label,
   live,
-}: LogProps & Pick<MessageListProps, 'streaming'>) {
+}: LogProps & { streaming: boolean | undefined }) {
   const scrollRef = useRef<HTMLUListElement>(null);
   const userFrozen = useRef(false);
   const [showResume, setShowResume] = useState(false);

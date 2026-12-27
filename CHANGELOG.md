@@ -369,3 +369,4 @@ Release 0.0.42 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
 New hook `useWindowedRows` in `@abmex/ui-v2`: it mounts only the rows near the viewport of a scrolling list whose rows have any height, keeps the reader's place when rows above change or are added, and stays at the end while the last row grows. `MessageList` in `@abmex/ai` uses it with `windowed`, and gains `estimateRowSize`, `live`, `resumeLabel` and `MessageList.Skeleton`. Without `windowed` it works as before. Requirement: `docs/requirements/MessageList.md` (pull request #78). New surface (class 2), approved by the owner on 2026-12-26 with the plan that names it.
   - 613 · docs(changelog): open task feat/windowed-message-list
   - 614 · feat(ui-v2,ai): useWindowedRows; windowed MessageList with live, resumeLabel and a skeleton (checks not run yet)
+  - 615 · fix(ai,ui-v2): types and tests of the windowed list
