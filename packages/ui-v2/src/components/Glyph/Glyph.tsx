@@ -136,3 +136,8 @@ export function ExpandGlyph(props: GlyphShapeProps) {
 export function CollapseGlyph(props: GlyphShapeProps) {
   return <Glyph {...props}><path d="m7 20 5-5 5 5" /><path d="m7 4 5 5 5-5" /></Glyph>;
 }
+
+/** A hash mark: line numbers. */
+export function HashGlyph(props: GlyphShapeProps) {
+  return <Glyph {...props}><path d="M4 9h16" /><path d="M4 15h16" /><path d="M10 3 8 21" /><path d="m16 3-2 18" /></Glyph>;
+}

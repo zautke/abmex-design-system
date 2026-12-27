@@ -390,9 +390,23 @@ Release 0.0.44 (patch, merge into `development`): `@abmex/themes` and `@abmex/ui
 `ToggleButtonGroup` in `@abmex/ui-v2` takes `variant="joined"`: one frame, one hairline between options, and a bar under the selected option, so the selection is not shown by colour alone. `ToggleButton` takes `iconOnly`, a square button for an icon named by `aria-label`. New glyphs: `WrapGlyph`, `ColumnsGlyph`, `CopyGlyph`, `CheckGlyph`, `ExpandGlyph`, `CollapseGlyph`. Defaults keep today's look. Requirements: `docs/requirements/OutputSelector.md` G1 to G5 and `Icon.md` G1 (pull request #78).
   - 613 · docs(changelog): open task feat/ui-v2-joined-toggle-group
   - 614 · feat(ui-v2): joined ToggleButtonGroup, icon-only ToggleButton, six glyphs (checks not run yet)
+
+## Task: feat/ui-v2-code-block-controls — `CodeBlock` takes the blog's look by default, with working icon controls
+
+Owner order 2026-12-27. **This changes the default look of every `CodeBlock`:** nothing above the code, and icon buttons over its top right corner on hover or focus, as in the blog. The bar with the language is `variant="header"`. The controls are parts on `IconButton`: `CodeBlock.CopyButton` (the icon changes to a check mark and back), `.LineNumbersToggle` (the numbers' column opens and closes), `.WrapToggle` and `.ExpandToggle` (glides between the `maxHeight` cut and the whole code); pass them as children to place them yourself. `format` indents JSON by changing white space only, so long integers, duplicate keys and escapes stay exactly as given. Also `fileName`, `highlightLimit`, `iconOnly` on `CopyButton`, and `HashGlyph`. The code's size is the monospace token (`text-mono`, 12px). Requirement: `docs/requirements/CodeBlock.md` (pull request #78).
+  - 615 · docs(changelog): open task feat/ui-v2-code-block-controls
+  - 616 · feat(ui-v2): CodeBlock floating look, icon controls, JSON formatting, height cap; icon-only CopyButton (checks not run yet)
+  - 617 · test(ui-v2): formatJson comparison reads escapes
   - 615 · fix(ui-v2): icon-only ToggleButton is square; the parity test knows the new glyphs
+  - 619 · Merge branch 'feat/ui-v2-joined-toggle-group' into feat/ui-v2-code-block-controls; fix the unstyled controls and the measuring leftover
+  - 620 · docs(verification): Tailwind coverage report
   - 620 · Merge origin/development into feat/ui-v2-joined-toggle-group
+  - 626 · Merge feat/ui-v2-joined-toggle-group into feat/ui-v2-code-block-controls
+  - 627 · fix(ui-v2): CodeBlock's floating bar lies on the file name's row
+  - 628 · fix(ui-v2): CodeBlock shortens a long file name before the language
+  - 629 · feat(ui-v2)!: CodeBlock's default is the blog's look; controls are IconButton parts that animate (checks not run yet)
   - 621 · docs(verification): Tailwind coverage report
   - 617 · docs(requirements): CEVSearch; useCEVSearch and mergeClients carry it
   - 618 · feat(ui-v2): CEVSearch groups, shows more, filters, links and recovers from an empty answer
   - 630 · Merge origin/development into feat/ui-v2-joined-toggle-group
+  - 640 · Merge feat/ui-v2-joined-toggle-group into feat/ui-v2-code-block-controls

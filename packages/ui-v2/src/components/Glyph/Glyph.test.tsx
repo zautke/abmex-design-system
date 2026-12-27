@@ -8,7 +8,7 @@ import manifest from './Glyph.manifest.json';
 
 afterEach(cleanup);
 
-const READY_MADE = ['XGlyph', 'PlusGlyph', 'SearchGlyph', 'PencilGlyph', 'TrashGlyph', 'MoreVerticalGlyph', 'MessageSquareGlyph', 'EyeGlyph', 'EyeOffGlyph', 'ExternalLinkGlyph', 'ArrowUpGlyph', 'SquareGlyph', 'WrapGlyph', 'ColumnsGlyph', 'CopyGlyph', 'CheckGlyph', 'ExpandGlyph', 'CollapseGlyph'] as const;
+const READY_MADE = ['XGlyph', 'PlusGlyph', 'SearchGlyph', 'PencilGlyph', 'TrashGlyph', 'MoreVerticalGlyph', 'MessageSquareGlyph', 'EyeGlyph', 'EyeOffGlyph', 'ExternalLinkGlyph', 'ArrowUpGlyph', 'SquareGlyph', 'WrapGlyph', 'ColumnsGlyph', 'CopyGlyph', 'CheckGlyph', 'ExpandGlyph', 'CollapseGlyph', 'HashGlyph'] as const;
 
 describe('Glyph (presentational atom)', () => {
   it('draws any shapes on the 24x24 stroke grid: decorative, currentColor, sized by className', () => {
