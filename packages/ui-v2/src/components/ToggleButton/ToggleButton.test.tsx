@@ -29,4 +29,14 @@ describe('ToggleButton (atom on RAC ToggleButton)', () => {
     expect(onChange).toHaveBeenCalledWith(true);
     expect(screen.getByRole('button', { name: 'Held' }).getAttribute('aria-pressed')).toBe('false');
   });
+
+  it('iconOnly is square and leaves no attribute; the default is unchanged', () => {
+    render(<><ToggleButton iconOnly aria-label="Wrap"><svg aria-hidden /></ToggleButton><ToggleButton>Bold</ToggleButton></>);
+    const icon = screen.getByRole('button', { name: 'Wrap' });
+    expect(icon.classList).toContain('aspect-square');
+    expect(icon.classList).toContain('px-0');
+    expect(icon.classList).not.toContain('px-3');
+    expect(icon.getAttributeNames().map((name) => name.toLowerCase())).not.toContain('icononly');
+    expect(screen.getByRole('button', { name: 'Bold' }).classList).toContain('px-3');
+  });
 });

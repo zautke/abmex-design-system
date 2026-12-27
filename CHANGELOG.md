@@ -368,3 +368,4 @@ Release 0.0.42 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
 
 `ToggleButtonGroup` in `@abmex/ui-v2` takes `variant="joined"`: one frame, one hairline between options, and a bar under the selected option, so the selection is not shown by colour alone. `ToggleButton` takes `iconOnly`, a square button for an icon named by `aria-label`. New glyphs: `WrapGlyph`, `ColumnsGlyph`, `CopyGlyph`, `CheckGlyph`, `ExpandGlyph`, `CollapseGlyph`. Defaults keep today's look. Requirements: `docs/requirements/OutputSelector.md` G1 to G5 and `Icon.md` G1 (pull request #78).
   - 613 · docs(changelog): open task feat/ui-v2-joined-toggle-group
+  - 614 · feat(ui-v2): joined ToggleButtonGroup, icon-only ToggleButton, six glyphs (checks not run yet)

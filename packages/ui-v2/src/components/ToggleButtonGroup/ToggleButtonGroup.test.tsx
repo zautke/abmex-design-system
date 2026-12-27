@@ -65,4 +65,21 @@ describe('ToggleButtonGroup (atom on RAC ToggleButtonGroup)', () => {
     await user.tab();
     expect(document.activeElement).toBe(screen.getByRole('button', { name: 'After' }));
   });
+
+  it('variant: spaced is the default and keeps its classes; joined is the group\'s, never the button\'s', () => {
+    const group = (props: object) => {
+      render(<ToggleButtonGroup aria-label="Align" {...props}><ToggleButton id="a">A</ToggleButton></ToggleButtonGroup>);
+      const found = { group: [...screen.getByRole('radiogroup').classList].sort(), button: screen.getByRole('radio').className, attribute: screen.getByRole('radiogroup').hasAttribute('variant') };
+      cleanup();
+      return found;
+    };
+    const plain = group({});
+    const joined = group({ variant: 'joined' });
+    expect(plain.group).toEqual(['abmex-ToggleButtonGroup', 'gap-1', 'inline-flex', 'orientation-vertical:flex-col']);
+    expect(joined.group).toContain('*:rounded-none');
+    expect(joined.group).not.toContain('gap-1');
+    expect(joined.button).toBe(plain.button);
+    expect(joined.attribute).toBe(false);
+    expect(group({ variant: 'joined', unstyled: true }).group).toEqual(['abmex-ToggleButtonGroup']);
+  });
 });

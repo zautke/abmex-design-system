@@ -108,3 +108,31 @@ export function ArrowUpGlyph(props: GlyphShapeProps) {
 export function SquareGlyph(props: GlyphShapeProps) {
   return <Glyph {...props}><rect x="5" y="5" width="14" height="14" rx="2" /></Glyph>;
 }
+
+/** Lines of text, the second turning back to the left: word wrap. */
+export function WrapGlyph(props: GlyphShapeProps) {
+  return <Glyph {...props}><path d="M3 6h18" /><path d="M3 12h15a3 3 0 1 1 0 6h-4" /><path d="m16 16-2 2 2 2" /><path d="M3 18h7" /></Glyph>;
+}
+
+/** A frame split into two columns: side by side. */
+export function ColumnsGlyph(props: GlyphShapeProps) {
+  return <Glyph {...props}><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M12 3v18" /></Glyph>;
+}
+
+export function CopyGlyph(props: GlyphShapeProps) {
+  return <Glyph {...props}><rect x="8" y="8" width="14" height="14" rx="2" /><path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2" /></Glyph>;
+}
+
+export function CheckGlyph(props: GlyphShapeProps) {
+  return <Glyph {...props}><path d="M20 6 9 17l-5-5" /></Glyph>;
+}
+
+/** Two chevrons pointing apart: show the whole of something cut short. */
+export function ExpandGlyph(props: GlyphShapeProps) {
+  return <Glyph {...props}><path d="m7 15 5 5 5-5" /><path d="m7 9 5-5 5 5" /></Glyph>;
+}
+
+/** Two chevrons pointing at each other: cut it short again. */
+export function CollapseGlyph(props: GlyphShapeProps) {
+  return <Glyph {...props}><path d="m7 20 5-5 5 5" /><path d="m7 4 5 5 5-5" /></Glyph>;
+}

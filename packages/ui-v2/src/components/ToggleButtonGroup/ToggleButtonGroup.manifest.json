@@ -25,6 +25,13 @@
       "note": "ABMEX-owned; drops token classes only"
     },
     {
+      "prop": "variant",
+      "values": "'spaced' | 'joined'",
+      "default": "'spaced'",
+      "part": "Root",
+      "note": "ABMEX-owned; joined draws one frame with a bar under the selected option"
+    },
+    {
       "prop": "selectionMode",
       "values": "'single' | 'multiple'",
       "default": "'single'",
@@ -70,7 +77,12 @@
   "budget": {
     "gzipBytes": 2048
   },
-  "tokens": [],
+  "tokens": [
+    "--border-width",
+    "--ring-width",
+    "--radius",
+    "--layer-sticky"
+  ],
   "stories": [
     "ABMEX/UI-v2/ToggleButtonGroup"
   ],
