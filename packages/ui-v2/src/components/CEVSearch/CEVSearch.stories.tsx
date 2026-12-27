@@ -218,6 +218,18 @@ export const Grouped = meta.story({
   },
 });
 
+/** `getHref` makes a hit a link, so it opens like any link; a hit without one stays a plain option. */
+export const Links = meta.story({
+  args: { getHref: (hit) => (hit.id === 'm1' ? `#message-${hit.id}` : undefined) },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.type(canvas.getByRole('searchbox'), 'sodium citrate');
+    await waitFor(() => expect(canvas.getAllByRole('option')).toHaveLength(3));
+    const [linked, plain] = canvas.getAllByRole('option');
+    await expect(linked).toHaveAttribute('href', '#message-m1');
+    await expect(plain).not.toHaveAttribute('href');
+  },
+});
+
 /** No matches: the other modes are one press away, beside the list. The component never switches by itself. */
 export const EmptyWithActions = meta.story({
   args: { client: fakeClient((request) => (request.mode === 'semantic' ? {} : { hits: [] })) },
