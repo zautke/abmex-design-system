@@ -380,9 +380,9 @@ Release 0.0.43 (patch, merge into `development`): `@abmex/themes` and `@abmex/ui
   - 613 · docs(changelog): open task feat/ui-v2-joined-toggle-group
   - 614 · feat(ui-v2): joined ToggleButtonGroup, icon-only ToggleButton, six glyphs (checks not run yet)
 
-## Task: feat/ui-v2-code-block-controls — `CodeBlock` takes the blog's look, icon controls, JSON formatting and a height cap
+## Task: feat/ui-v2-code-block-controls — `CodeBlock` takes the blog's look by default, with working icon controls
 
-`CodeBlock` in `@abmex/ui-v2` gains the look of the blog's code block: `variant="floating"` has no header, and its icon buttons lie over the code at the top right. New controls, each an icon with a name, a tooltip and a pressed or expanded state: word wrap (`wrapControl`), line numbers (`lineNumbersControl`) and expand (`maxHeight`). `format` indents JSON by changing white space only, so long integers, duplicate keys and escapes stay exactly as given. Also `fileName`, `highlightLimit`, `slotProps.actions` for the consumer's own controls, `iconOnly` on `CopyButton`, and `HashGlyph`. Defaults keep today's look and behaviour. The code's size follows the monospace token (`text-mono`, 12px, unchanged). Requirement: `docs/requirements/CodeBlock.md` (pull request #78).
+Owner order 2026-12-27. **This changes the default look of every `CodeBlock`:** nothing above the code, and icon buttons over its top right corner on hover or focus, as in the blog. The bar with the language is `variant="header"`. The controls are parts on `IconButton`: `CodeBlock.CopyButton` (the icon changes to a check mark and back), `.LineNumbersToggle` (the numbers' column opens and closes), `.WrapToggle` and `.ExpandToggle` (glides between the `maxHeight` cut and the whole code); pass them as children to place them yourself. `format` indents JSON by changing white space only, so long integers, duplicate keys and escapes stay exactly as given. Also `fileName`, `highlightLimit`, `iconOnly` on `CopyButton`, and `HashGlyph`. The code's size is the monospace token (`text-mono`, 12px). Requirement: `docs/requirements/CodeBlock.md` (pull request #78).
   - 615 · docs(changelog): open task feat/ui-v2-code-block-controls
   - 616 · feat(ui-v2): CodeBlock floating look, icon controls, JSON formatting, height cap; icon-only CopyButton (checks not run yet)
   - 617 · test(ui-v2): formatJson comparison reads escapes
@@ -393,3 +393,4 @@ Release 0.0.43 (patch, merge into `development`): `@abmex/themes` and `@abmex/ui
   - 626 · Merge feat/ui-v2-joined-toggle-group into feat/ui-v2-code-block-controls
   - 627 · fix(ui-v2): CodeBlock's floating bar lies on the file name's row
   - 628 · fix(ui-v2): CodeBlock shortens a long file name before the language
+  - 629 · feat(ui-v2)!: CodeBlock's default is the blog's look; controls are IconButton parts that animate (checks not run yet)

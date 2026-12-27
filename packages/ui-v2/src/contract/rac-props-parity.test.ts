@@ -58,6 +58,7 @@ const NOT_RAC: Record<string, string> = {
   'Sidebar.Rail': 'an ABMEX separator on useMove; RAC Separator is static',
   // Glyph's ready-made glyphs are ABMEX <svg> elements; RAC ships no icons.
   ...Object.fromEntries(['X', 'Plus', 'Search', 'Pencil', 'Trash', 'MoreVertical', 'MessageSquare', 'Eye', 'EyeOff', 'ExternalLink', 'ArrowUp', 'Square', 'Wrap', 'Columns', 'Copy', 'Check', 'Expand', 'Collapse', 'Hash'].map((name) => [`${name}Glyph`, 'an ABMEX decorative <svg>; RAC has no icons'])),
+  ...Object.fromEntries(['CopyButton', 'LineNumbersToggle', 'WrapToggle', 'ExpandToggle'].map((name) => [`CodeBlock.${name}`, 'an ABMEX control on IconButton; RAC has no code block'])),
 };
 /** Roots that live under src/experimental and are not in the package root. */
 const EXPERIMENTAL = new Set(['Toast']);

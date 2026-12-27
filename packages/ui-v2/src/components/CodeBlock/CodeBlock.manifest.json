@@ -4,50 +4,231 @@
   "package": "@abmex/ui-v2",
   "entry": "@abmex/ui-v2/CodeBlock",
   "kind": "compound",
-  "composes": ["CopyButton", "Glyph", "IconButton", "ToggleButton", "Tooltip"],
-  "parts": ["code-block", "code-block-header", "code-block-language", "code-block-copy", "code-block-body", "code-block-file-name", "code-block-controls", "code-block-wrap", "code-block-line-numbers", "code-block-expand"],
+  "composes": [
+    "CopyButton",
+    "Glyph",
+    "IconButton",
+    "Tooltip"
+  ],
+  "parts": [
+    "code-block",
+    "code-block-header",
+    "code-block-file-name",
+    "code-block-language",
+    "code-block-controls",
+    "code-block-copy-button",
+    "code-block-line-numbers-toggle",
+    "code-block-wrap-toggle",
+    "code-block-expand-toggle",
+    "code-block-body"
+  ],
   "partMap": {
     "Root": "code-block",
     "Header": "code-block-header",
-    "Language": "code-block-language",
-    "Copy": "code-block-copy",
-    "Body": "code-block-body",
     "FileName": "code-block-file-name",
+    "Language": "code-block-language",
     "Controls": "code-block-controls",
-    "Wrap": "code-block-wrap",
-    "LineNumbers": "code-block-line-numbers",
-    "Expand": "code-block-expand"
+    "CopyButton": "code-block-copy-button",
+    "LineNumbersToggle": "code-block-line-numbers-toggle",
+    "WrapToggle": "code-block-wrap-toggle",
+    "ExpandToggle": "code-block-expand-toggle",
+    "Body": "code-block-body"
   },
   "options": [
-    { "prop": "unstyled", "values": "boolean", "default": "false", "part": "Root", "note": "ABMEX-owned; reaches the CopyButton" },
-    { "prop": "value", "values": "string", "default": "required", "part": "Root", "note": "the code" },
-    { "prop": "language", "values": "Prism language name", "default": "'text'", "part": "Root", "note": "shown in the header; unknown names highlight as plain text" },
-    { "prop": "slotProps", "values": "{ header, fileName, language, controls, wrap, lineNumbers, expand, copy, body }", "default": "undefined", "part": "Root", "note": "OD-2: props for the internally rendered parts; copy takes CopyButton props including the onCopy seam" },
-    { "prop": "copyVisibility", "values": "'hover' | 'always'", "default": "'hover'", "part": "Root", "note": "always shows the copy button without hover or focus, for touch" },
-    { "prop": "variant", "values": "'header' | 'floating'", "default": "'header'", "part": "Root", "note": "floating: no header, icon controls over the code" },
-    { "prop": "fileName", "values": "string", "default": "undefined", "part": "Root", "note": "shown above the code" },
-    { "prop": "format", "values": "boolean", "default": "false", "part": "Root", "note": "JSON indented by white space only; copy still copies value" },
-    { "prop": "wrap / defaultWrap / onWrapChange", "values": "boolean", "default": "true", "part": "Root", "note": "false scrolls long lines; the code is then a tab stop" },
-    { "prop": "wrapControl", "values": "boolean", "default": "false", "part": "Root", "note": "shows the word-wrap button (aria-pressed)" },
-    { "prop": "showLineNumbers / defaultShowLineNumbers / onShowLineNumbersChange", "values": "boolean", "default": "false", "part": "Root", "note": "needs a highlighter" },
-    { "prop": "lineNumbersControl", "values": "boolean", "default": "false", "part": "Root", "note": "shows the line-number button (aria-pressed)" },
-    { "prop": "maxHeight", "values": "CSS length in rem", "default": "undefined", "part": "Root", "note": "taller code is cut and scrolls; adds the expand button (aria-expanded) only then" },
-    { "prop": "expanded / defaultExpanded / onExpandedChange", "values": "boolean", "default": "false", "part": "Root", "note": "removes the maxHeight cut" },
-    { "prop": "highlightLimit", "values": "number", "default": "no limit", "part": "Root", "note": "characters; longer code is shown without colours" },
-    { "prop": "languageAliases", "values": "Record<string, string>", "default": "undefined", "part": "Root", "note": "extra names for highlighter languages" },
-    { "prop": "highlighter", "values": "react-syntax-highlighter component", "default": "full Prism build", "part": "Root", "note": "no default in @abmex/ui-v2/CodeBlock/light" }
+    {
+      "prop": "unstyled",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "ABMEX-owned; reaches the CopyButton"
+    },
+    {
+      "prop": "value",
+      "values": "string",
+      "default": "required",
+      "part": "Root",
+      "note": "the code"
+    },
+    {
+      "prop": "children",
+      "values": "ReactNode",
+      "default": "the built-in controls",
+      "part": "Root",
+      "note": "the controls in the consumer's order: CodeBlock.CopyButton, .LineNumbersToggle, .WrapToggle, .ExpandToggle, own IconButtons"
+    },
+    {
+      "prop": "language",
+      "values": "Prism language name",
+      "default": "'text'",
+      "part": "Root",
+      "note": "shown in the header; unknown names highlight as plain text"
+    },
+    {
+      "prop": "slotProps",
+      "values": "{ header, fileName, language, controls, copy, body }",
+      "default": "undefined",
+      "part": "Root",
+      "note": "OD-2: props for the internally rendered parts; copy takes CopyButton props including the onCopy seam"
+    },
+    {
+      "prop": "copyVisibility",
+      "values": "'hover' | 'always'",
+      "default": "'hover'",
+      "part": "Root",
+      "note": "always shows the copy button without hover or focus, for touch"
+    },
+    {
+      "prop": "variant",
+      "values": "'floating' | 'header'",
+      "default": "'floating'",
+      "part": "Root",
+      "note": "floating: nothing above the code, icon controls over its corner; header: a bar with the language and the controls"
+    },
+    {
+      "prop": "fileName",
+      "values": "string",
+      "default": "undefined",
+      "part": "Root",
+      "note": "shown above the code"
+    },
+    {
+      "prop": "format",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "JSON indented by white space only; copy still copies value"
+    },
+    {
+      "prop": "wrap / defaultWrap / onWrapChange",
+      "values": "boolean",
+      "default": "true",
+      "part": "Root",
+      "note": "false scrolls long lines; the code is then a tab stop"
+    },
+    {
+      "prop": "wrapControl",
+      "values": "boolean",
+      "default": "true with floating, else false",
+      "part": "Root",
+      "note": "shows the word-wrap button (aria-pressed)"
+    },
+    {
+      "prop": "showLineNumbers / defaultShowLineNumbers / onShowLineNumbersChange",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "needs a highlighter"
+    },
+    {
+      "prop": "lineNumbersControl",
+      "values": "boolean",
+      "default": "true with floating, else false",
+      "part": "Root",
+      "note": "shows the line-number button (aria-pressed)"
+    },
+    {
+      "prop": "maxHeight",
+      "values": "CSS length in rem",
+      "default": "undefined",
+      "part": "Root",
+      "note": "taller code is cut and scrolls; adds the expand button (aria-expanded) only then"
+    },
+    {
+      "prop": "expanded / defaultExpanded / onExpandedChange",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "removes the maxHeight cut"
+    },
+    {
+      "prop": "highlightLimit",
+      "values": "number",
+      "default": "no limit",
+      "part": "Root",
+      "note": "characters; longer code is shown without colours"
+    },
+    {
+      "prop": "languageAliases",
+      "values": "Record<string, string>",
+      "default": "undefined",
+      "part": "Root",
+      "note": "extra names for highlighter languages"
+    },
+    {
+      "prop": "highlighter",
+      "values": "react-syntax-highlighter component",
+      "default": "full Prism build",
+      "part": "Root",
+      "note": "no default in @abmex/ui-v2/CodeBlock/light"
+    }
   ],
-  "states": { "declared": false, "note": "wrap, showLineNumbers and expanded are controllable; CopyButton holds its copied state" },
+  "states": {
+    "declared": false,
+    "note": "wrap, showLineNumbers and expanded are controllable; CopyButton holds its copied state"
+  },
   "formParticipation": false,
   "field": false,
-  "events": { "declared": false, "note": "CopyButton onCopy / onCopyError through slotProps.copy" },
-  "lifecycle": { "status": "draft", "a11yReviewed": null },
-  "budget": { "gzipBytes": 2048, "note": "own code only; react-syntax-highlighter is a dependency behind this subpath" },
-  "tokens": ["--code-bg", "--surface", "--border", "--fg", "--fg-muted", "--font-mono", "--emphasis", "--link", "--primary", "--code-string", "--info", "--success"],
-  "stories": ["ABMEX/UI-v2/CodeBlock"],
-  "native": { "swiftui": "pending" },
+  "events": {
+    "declared": false,
+    "note": "CopyButton onCopy / onCopyError through slotProps.copy"
+  },
+  "lifecycle": {
+    "status": "draft",
+    "a11yReviewed": null
+  },
+  "budget": {
+    "gzipBytes": 2048,
+    "note": "own code only; react-syntax-highlighter is a dependency behind this subpath"
+  },
+  "tokens": [
+    "--code-bg",
+    "--surface",
+    "--border",
+    "--fg",
+    "--fg-muted",
+    "--font-mono",
+    "--emphasis",
+    "--link",
+    "--primary",
+    "--code-string",
+    "--info",
+    "--success",
+    "--duration-base",
+    "--ease-in-cubic",
+    "--ease-out-cubic",
+    "--shadow-surface",
+    "--primary-soft",
+    "--primary-soft-fg",
+    "--layer-sticky"
+  ],
+  "stories": [
+    "ABMEX/UI-v2/CodeBlock"
+  ],
+  "native": {
+    "swiftui": "pending"
+  },
   "coverage": {
-    "exercises": ["CF-01", "CF-02", "CF-07", "CF-10", "CF-27"],
-    "exempt": { "CF-15": "no dot parts", "CF-21": "ui package", "CF-26": "formParticipation=false", "CF-29": "field=false" }
-  }
+    "exercises": [
+      "CF-01",
+      "CF-02",
+      "CF-07",
+      "CF-10",
+      "CF-27",
+      "CF-05",
+      "CF-13",
+      "CF-15"
+    ],
+    "exempt": {
+      "CF-21": "ui package",
+      "CF-26": "formParticipation=false",
+      "CF-29": "field=false"
+    }
+  },
+  "errors": [
+    {
+      "code": "ABMEX_ORPHAN_PART",
+      "name": "OrphanPartError",
+      "when": "a control rendered outside CodeBlock"
+    }
+  ]
 }

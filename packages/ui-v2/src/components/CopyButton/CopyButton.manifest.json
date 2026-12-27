@@ -99,7 +99,10 @@
   "budget": {
     "gzipBytes": 2048
   },
-  "tokens": [],
+  "tokens": [
+    "--duration-essential",
+    "--ease"
+  ],
   "stories": [
     "ABMEX/UI-v2/CopyButton"
   ],

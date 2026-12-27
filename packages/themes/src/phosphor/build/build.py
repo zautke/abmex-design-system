@@ -442,6 +442,32 @@ rac = HEADER.format(title='React Aria layer (Tailwind v4)') + '''
 ''' + '\n'.join(f'  --animation-duration-{n}: var(--{t});' for n, t in DURATIONS) + '''
 ''' + '\n'.join(f'  --ease-{n}: var(--{t});' for n, t in EASES if n in V1_EASES) + '''
 }
+
+/* code-gutter: the line-number column of a code block. The block sets --code-gutter to the column's width, or leaves
+ * it unset for none, and --code-gutter-shown to 1 beside it; they are registered, so the column opens and closes with a transition. Wrapped text stays clear of
+ * the column. The timing function is the block's: it differs between opening and closing. */
+@property --code-gutter { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --code-gutter-shown { syntax: '<number>'; inherits: true; initial-value: 0; }
+@utility code-gutter {
+  transition-property: --code-gutter, --code-gutter-shown;
+  transition-duration: var(--duration-base);
+  & .abmex-CodeBlock-Line {
+    padding-inline-start: var(--code-gutter);
+    text-indent: calc(-1 * var(--code-gutter));
+  }
+  & .react-syntax-highlighter-line-number {
+    display: inline-block;
+    box-sizing: border-box;
+    width: var(--code-gutter);
+    padding-inline-end: min(2ch, var(--code-gutter));
+    overflow: clip;
+    text-align: end;
+    text-indent: 0;
+    vertical-align: bottom;
+    white-space: pre;
+    opacity: var(--code-gutter-shown);
+  }
+}
 '''
 emit(f'{OUT}/react-aria.tailwind.css', rac)
 

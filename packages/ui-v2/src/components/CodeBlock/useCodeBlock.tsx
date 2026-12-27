@@ -2,14 +2,10 @@
 // highlighter: `@abmex/ui-v2/CodeBlock` passes the full Prism build as the
 // default and `@abmex/ui-v2/CodeBlock/light` passes none, so a consumer of the
 // light entry bundles only the languages it registers.
-import { useLayoutEffect, useMemo, useRef, useState, type ComponentType, type CSSProperties, type ElementType, type HTMLAttributes, type ReactNode, type Ref } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentType, type CSSProperties, type ElementType, type HTMLAttributes, type ReactNode, type Ref, type RefObject } from 'react';
 import { tv } from 'tailwind-variants';
 import { cn, mergeSlotProps, useDefaults, type SlotPart, type StyleContract } from '../../contract/contract';
-import { CopyButton, type CopyButtonProps } from '../CopyButton/CopyButton';
-import { CollapseGlyph, ExpandGlyph, HashGlyph, WrapGlyph } from '../Glyph/Glyph';
-import { IconButton, type IconButtonProps } from '../IconButton/IconButton';
-import { ToggleButton, type ToggleButtonProps } from '../ToggleButton/ToggleButton';
-import { Tooltip, TooltipTrigger } from '../Tooltip/Tooltip';
+import { codeBlockParts, CodeBlockContext, type CodeBlockCopyButtonProps, type CodeBlockScope } from './controls';
 import { formatJson } from './formatJson';
 import { prismTokens } from './prismTokens';
 
@@ -19,11 +15,12 @@ export const codeBlockVariants = tv({
     root: 'group relative my-4 min-w-0 max-w-full overflow-hidden rounded-base border border-border bg-code-bg text-fg',
     header: 'flex items-center justify-between gap-2 border-b border-border bg-surface px-4 py-1.5',
     // Names give way to the controls, which never shrink.
-    fileName: 'min-w-0 truncate font-mono text-xs text-fg',
+    fileName: 'min-w-0 truncate font-mono text-fg',
     language: 'min-w-0 truncate font-mono text-2xs text-fg-muted',
     controls: 'flex shrink-0 items-center gap-1',
     copy: 'shrink-0',
-    body: 'min-w-0 max-w-full p-4 text-mono leading-relaxed',
+    // code-gutter: the line numbers' column, which opens and closes (react-aria.tailwind.css of @abmex/themes).
+    body: 'code-gutter min-w-0 max-w-full p-4 font-mono text-mono leading-relaxed',
   },
   variants: {
     copyVisibility: {
@@ -51,7 +48,7 @@ export const codeBlockVariants = tv({
     // A bar that is always there must not lie on the first line.
     { variant: 'floating', copyVisibility: 'always', named: false, class: { body: 'pt-12' } },
   ],
-  defaultVariants: { copyVisibility: 'hover', variant: 'header', named: false },
+  defaultVariants: { copyVisibility: 'hover', variant: 'floating', named: false },
 });
 
 export type CodeBlockOwnProps = StyleContract;
@@ -70,12 +67,13 @@ export interface CodeHighlighterProps {
   wrapLines?: boolean;
   wrapLongLines?: boolean;
   showLineNumbers?: boolean;
+  lineNumberStyle?: CSSProperties;
+  lineProps?: () => HTMLAttributes<HTMLElement>;
   PreTag?: ElementType;
   tabIndex?: number;
 }
 
 type PartProps = HTMLAttributes<HTMLElement> & SlotPart;
-type ControlProps = Partial<Omit<ToggleButtonProps, 'className' | 'style' | 'children' | 'isSelected' | 'onChange'>> & SlotPart;
 
 export interface CodeBlockProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'>, CodeBlockOwnProps {
   /**
@@ -95,11 +93,12 @@ export interface CodeBlockProps extends Omit<HTMLAttributes<HTMLDivElement>, 'ch
    */
   copyVisibility?: 'hover' | 'always';
   /**
-   * `header` has a bar above the code with the language and the controls. `floating` has no bar: the controls are
-   * icons over the top right corner of the code, shown on hover or focus (`copyVisibility`), and the language is not shown.
-   * @default 'header'
+   * `floating` has nothing above the code: the controls are icons over its top right corner, shown on hover or focus
+   * (`copyVisibility`), and the language is not shown. `header` has a bar above the code with the language and the
+   * controls.
+   * @default 'floating'
    */
-  variant?: 'header' | 'floating';
+  variant?: 'floating' | 'header';
   /** A file name or title, shown above the code. */
   fileName?: string;
   /**
@@ -113,14 +112,14 @@ export interface CodeBlockProps extends Omit<HTMLAttributes<HTMLDivElement>, 'ch
   /** Whether long lines wrap at first, when `wrap` is not set. @default true */
   defaultWrap?: boolean;
   onWrapChange?: (wrap: boolean) => void;
-  /** Show the word-wrap button. @default false */
+  /** Show the word-wrap button. @default true with `variant="floating"`, else false */
   wrapControl?: boolean;
   /** Number the lines. Needs a highlighter. Set it to control the state. */
   showLineNumbers?: boolean;
   /** Whether lines are numbered at first, when `showLineNumbers` is not set. @default false */
   defaultShowLineNumbers?: boolean;
   onShowLineNumbersChange?: (showLineNumbers: boolean) => void;
-  /** Show the line-number button. @default false */
+  /** Show the line-number button. @default true with `variant="floating"`, else false */
   lineNumbersControl?: boolean;
   /**
    * A CSS length in rem. Taller code is cut at this height and scrolls, and an expand button removes the
@@ -146,18 +145,18 @@ export interface CodeBlockProps extends Omit<HTMLAttributes<HTMLDivElement>, 'ch
    */
   highlighter?: ComponentType<CodeHighlighterProps>;
   ref?: Ref<HTMLDivElement>;
+  /**
+   * The controls, in place of the built-in ones: `CodeBlock.CopyButton`, `.LineNumbersToggle`, `.WrapToggle` and
+   * `.ExpandToggle`, in your order and beside your own IconButtons.
+   */
+  children?: ReactNode;
   /** The internally rendered parts (OD-2): `copy` takes CopyButton props (its `onCopy` seam included). */
   slotProps?: {
     header?: PartProps;
-    language?: PartProps;
     fileName?: PartProps;
-    /** The group of controls. `children` are the consumer's own, placed before the built-in ones. */
+    language?: PartProps;
     controls?: PartProps;
-    /** `aria-label` (on `expand`, `label`) names the button and shows in its tooltip. */
-    wrap?: ControlProps;
-    lineNumbers?: ControlProps;
-    expand?: Partial<Omit<IconButtonProps, 'className' | 'style' | 'icon' | 'onPress'>> & SlotPart;
-    copy?: Partial<Omit<CopyButtonProps, 'value' | 'className'>> & SlotPart;
+    copy?: CodeBlockCopyButtonProps & SlotPart;
     body?: PartProps;
   };
 }
@@ -178,14 +177,27 @@ function useToggle(controlled: boolean | undefined, initial: boolean, onChange: 
   return [controlled ?? own, (next: boolean) => { setOwn(next); onChange?.(next); }] as const;
 }
 
-/** Whether the code is taller than `maxHeight`, whether or not it is cut to it now. */
-function useTallerThan(maxHeight: string | undefined) {
-  const ref = useRef<HTMLDivElement>(null);
+/** A motion token's value in milliseconds (`250ms`, `.25s`); 0 without the theme. */
+function milliseconds(value: string) {
+  const [, amount, unit] = /^(\d*\.?\d+)(ms|s)$/.exec(value.trim()) ?? [];
+  return amount ? Number(amount) * (unit === 's' ? 1000 : 1) : 0;
+}
+
+/**
+ * The `maxHeight` cut: whether the code is taller than it, cut or not, and the glide between the two heights when
+ * `expanded` changes. The glide opens with an ease-in and closes with an ease-out, like the line numbers, and takes
+ * no time under reduced motion, where the duration token collapses.
+ */
+function useCut(ref: RefObject<HTMLDivElement | null>, maxHeight: string | undefined, expanded: boolean, animated: boolean) {
   const [taller, setTaller] = useState(false);
+  const last = useRef({ expanded, height: 0 });
+  const glide = useRef<Animation>(undefined);
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el || !maxHeight) return setTaller(false);
     const measure = () => {
+      // While it glides, the height is the animation's.
+      if (glide.current?.playState === 'running') return;
       // Cut to the limit for the reading only, so an expanded block can be compared with it too.
       const before = el.getAttribute('style');
       el.style.maxHeight = maxHeight;
@@ -194,38 +206,56 @@ function useTallerThan(maxHeight: string | undefined) {
       else el.setAttribute('style', before);
       setTaller(next);
     };
+    const from = last.current.height;
+    const height = el.offsetHeight;
+    if (last.current.expanded !== expanded && animated && from && from !== height && typeof el.animate === 'function') {
+      const tokens = getComputedStyle(el);
+      const at = (px: number) => ({ height: `${px}px`, maxHeight: `${px}px`, overflow: 'hidden' });
+      glide.current?.cancel();
+      glide.current = el.animate([at(from), at(height)], {
+        duration: milliseconds(tokens.getPropertyValue('--duration-base')),
+        easing: tokens.getPropertyValue(expanded ? '--ease-in-cubic' : '--ease-out-cubic').trim() || 'ease',
+      });
+    }
+    last.current = { expanded, height };
     measure();
     if (typeof ResizeObserver === 'undefined') return;
     const observer = new ResizeObserver(measure);
     observer.observe(el);
     return () => observer.disconnect();
   });
-  return [ref, taller] as const;
+  return taller;
 }
 
-/** An icon button that switches something on and off; its name does not change, its pressed state does. */
-function Control({ label, children, ...props }: Omit<ToggleButtonProps, 'children'> & { label: string; children: ReactNode }) {
-  return (
-    <TooltipTrigger>
-      <ToggleButton variant="ghost" size="sm" iconOnly aria-label={label} {...props}>{children}</ToggleButton>
-      <Tooltip unstyled={props.unstyled}>{label}</Tooltip>
-    </TooltipTrigger>
-  );
+/** Whether to render the line numbers: while they show, and until their column has closed. */
+function useNumbersPresent(ref: RefObject<HTMLDivElement | null>, show: boolean) {
+  const [present, setPresent] = useState(show);
+  if (show && !present) setPresent(true);
+  useEffect(() => {
+    if (show || !present) return;
+    let current = true;
+    const closing = ref.current?.getAnimations?.() ?? [];
+    void Promise.allSettled(closing.map((animation) => animation.finished)).then(() => { if (current) setPresent(false); });
+    return () => { current = false; };
+  }, [ref, show, present]);
+  return show || present;
 }
 
 /** Renders a CodeBlock; `defaultHighlighter` is what the entry supplies. */
 export function useCodeBlock(input: CodeBlockProps, defaultHighlighter?: ComponentType<CodeHighlighterProps>) {
   const {
-    value, language, copyVisibility = 'hover', variant = 'header', fileName, format = false,
-    wrap: wrapProp, defaultWrap = true, onWrapChange, wrapControl = false,
-    showLineNumbers: numbersProp, defaultShowLineNumbers = false, onShowLineNumbersChange, lineNumbersControl = false,
+    value, language, copyVisibility = 'hover', variant = 'floating', fileName, format = false,
+    wrap: wrapProp, defaultWrap = true, onWrapChange, wrapControl = variant === 'floating',
+    showLineNumbers: numbersProp, defaultShowLineNumbers = false, onShowLineNumbersChange, lineNumbersControl = variant === 'floating',
     maxHeight, expanded: expandedProp, defaultExpanded = false, onExpandedChange, highlightLimit = Infinity,
-    languageAliases, highlighter = defaultHighlighter, unstyled, className, slotProps, ...props
+    languageAliases, highlighter = defaultHighlighter, unstyled, className, slotProps, children, ...props
   } = useDefaults('CodeBlock', input);
   const [wrap, setWrap] = useToggle(wrapProp, defaultWrap, onWrapChange);
   const [showLineNumbers, setShowLineNumbers] = useToggle(numbersProp, defaultShowLineNumbers, onShowLineNumbersChange);
   const [expanded, setExpanded] = useToggle(expandedProp, defaultExpanded, onExpandedChange);
-  const [bodyRef, taller] = useTallerThan(maxHeight);
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const taller = useCut(bodyRef, maxHeight, expanded, !unstyled);
+  const numbered = useNumbersPresent(bodyRef, showLineNumbers);
   const name = language || 'text';
   const code = useMemo(() => (format && name === 'json' ? formatJson(value) : value), [format, name, value]);
   const Highlighter = code.length > highlightLimit ? undefined : highlighter;
@@ -244,83 +274,71 @@ export function useCodeBlock(input: CodeBlockProps, defaultHighlighter?: Compone
   // A box that scrolls must be reachable by keyboard.
   const scrollFocus = wrap || cut ? {} : { tabIndex: 0 };
   const cutProps = cut ? { tabIndex: 0, role: 'group', 'aria-label': `${fileName ?? name} code` } : {};
-  const control = (key: 'wrap' | 'lineNumbers', slot: string, identity: string, label: string) => ({
-    ...mergeSlotProps<ControlProps, undefined>({ unstyled, ...part(slot, identity, '') }, slotProps?.[key], undefined),
-    label: slotProps?.[key]?.['aria-label'] ?? label,
-  });
-  const expandLabel = slotProps?.expand?.label ?? 'Show all lines';
-  const { children: extra, ...controlsProps } = slotProps?.controls ?? {};
-  const controls = (
-    <>
-      {extra}
-      {wrapControl && (
-        <Control {...control('wrap', 'code-block-wrap', 'abmex-CodeBlock-Wrap', 'Wrap long lines')} isSelected={wrap} onChange={setWrap}><WrapGlyph unstyled={unstyled} /></Control>
-      )}
-      {lineNumbersControl && (
-        <Control {...control('lineNumbers', 'code-block-line-numbers', 'abmex-CodeBlock-LineNumbers', 'Line numbers')} isSelected={showLineNumbers} onChange={setShowLineNumbers}><HashGlyph unstyled={unstyled} /></Control>
-      )}
-      {taller && (
-        <TooltipTrigger>
-          <IconButton
-            label={expandLabel}
-            size="sm"
-            unstyled={unstyled}
-            aria-expanded={expanded}
-            {...mergeSlotProps<SlotPart, undefined>(part('code-block-expand', 'abmex-CodeBlock-Expand', ''), slotProps?.expand, undefined)}
-            icon={expanded ? <CollapseGlyph unstyled={unstyled} /> : <ExpandGlyph unstyled={unstyled} />}
-            onPress={() => setExpanded(!expanded)}
-          />
-          <Tooltip unstyled={unstyled}>{expandLabel}</Tooltip>
-        </TooltipTrigger>
-      )}
-      <CopyButton
-        unstyled={unstyled}
-        iconOnly={floating}
-        {...mergeSlotProps<Partial<CopyButtonProps> & SlotPart, undefined>(
-          { 'aria-label': `Copy ${name} code`, ...part('code-block-copy', 'abmex-CodeBlock-Copy', styles.copy()) } as Partial<CopyButtonProps> & SlotPart,
-          slotProps?.copy,
-          undefined,
-        )}
-        value={value}
-      />
-    </>
-  );
-  // Today's header holds the copy button directly; the group appears with the first control that joins it.
-  const grouped = floating || extra || wrapControl || lineNumbersControl || taller;
-  const bar = grouped ? <div {...mergeSlotProps(part('code-block-controls', 'abmex-CodeBlock-Controls', styles.controls()), controlsProps, undefined)}>{controls}</div> : controls;
+  const digits = String(code.split('\n').length).length;
+  const bodyStyle = {
+    ...(cut && { maxHeight, overflow: 'auto' }),
+    // The numbers and a gap of two characters; without them the column is closed.
+    ...(showLineNumbers && Highlighter && !unstyled && { '--code-gutter': `${digits + 2}ch`, '--code-gutter-shown': 1 }),
+  } as CSSProperties;
+  // The highlighter sizes the numbers itself; the code-gutter utility does it instead, so that the column can move.
+  const gutter = unstyled ? {} : {
+    lineNumberStyle: { display: undefined, minWidth: undefined, paddingRight: undefined, textAlign: undefined },
+    lineProps: () => ({ className: 'abmex-CodeBlock-Line', style: { display: 'block' } }),
+  };
+  const scope: CodeBlockScope = {
+    unstyled, value, name, iconOnly: floating, copyClass: styles.copy(), wrap, setWrap, showLineNumbers, setShowLineNumbers,
+    canNumber: Boolean(Highlighter), expanded, setExpanded, taller,
+  };
+  const { CopyButton, LineNumbersToggle, WrapToggle, ExpandToggle } = codeBlockParts;
+  const copy = <CopyButton key="copy" {...slotProps?.copy} />;
+  const toggles = [
+    lineNumbersControl && <LineNumbersToggle key="numbers" />,
+    wrapControl && <WrapToggle key="wrap" />,
+    <ExpandToggle key="expand" />,
+  ];
+  // The header holds a lone copy button directly; the group appears with the first control that joins it.
+  const grouped = floating || children !== undefined || wrapControl || lineNumbersControl || taller;
+  const controls = children ?? (floating ? [copy, ...toggles] : [...toggles, copy]);
+  const bar = grouped ? <div {...mergeSlotProps(part('code-block-controls', 'abmex-CodeBlock-Controls', styles.controls()), slotProps?.controls, undefined)}>{controls}</div> : copy;
   return (
-    <div data-slot="code-block" {...props} className={cn('abmex-CodeBlock', !unstyled && styles.root(), className)}>
-      {(!floating || fileName) && (
-        <div {...mergeSlotProps(part('code-block-header', 'abmex-CodeBlock-Header', styles.header()), slotProps?.header, undefined)}>
-          {fileName && <span title={fileName} {...mergeSlotProps(part('code-block-file-name', 'abmex-CodeBlock-FileName', styles.fileName()), slotProps?.fileName, undefined)}>{fileName}</span>}
-          {!floating && <span {...mergeSlotProps(part('code-block-language', 'abmex-CodeBlock-Language', styles.language()), slotProps?.language, undefined)}>{name}</span>}
-          {!floating && bar}
-        </div>
-      )}
-      {floating && bar}
-      <div
-        ref={bodyRef}
-        {...cutProps}
-        {...mergeSlotProps<PartProps, undefined>({ ...part('code-block-body', 'abmex-CodeBlock-Body', styles.body()), ...(cut && { style: { maxHeight, overflow: 'auto' } }) }, slotProps?.body, undefined)}
-      >
-        {Highlighter ? (
-          <Highlighter
-            language={lookup(languageAliases, name) ?? lookup(ALIASES, name) ?? name}
-            style={prismTokens}
-            customStyle={preStyle}
-            codeTagProps={{ style: codeStyle }}
-            wrapLines
-            wrapLongLines={wrap}
-            showLineNumbers={showLineNumbers}
-            PreTag="pre"
-            {...scrollFocus}
-          >
-            {code}
-          </Highlighter>
-        ) : (
-          <pre style={preStyle} {...scrollFocus}><code style={codeStyle}>{code}</code></pre>
+    <CodeBlockContext value={scope}>
+      <div data-slot="code-block" {...props} className={cn('abmex-CodeBlock', !unstyled && styles.root(), className)}>
+        {(!floating || fileName) && (
+          <div {...mergeSlotProps(part('code-block-header', 'abmex-CodeBlock-Header', styles.header()), slotProps?.header, undefined)}>
+            {fileName && <span title={fileName} {...mergeSlotProps(part('code-block-file-name', 'abmex-CodeBlock-FileName', styles.fileName()), slotProps?.fileName, undefined)}>{fileName}</span>}
+            {!floating && <span {...mergeSlotProps(part('code-block-language', 'abmex-CodeBlock-Language', styles.language()), slotProps?.language, undefined)}>{name}</span>}
+            {!floating && bar}
+          </div>
         )}
+        {floating && bar}
+        <div
+          ref={bodyRef}
+          {...cutProps}
+          {...mergeSlotProps<PartProps, undefined>({
+            ...part('code-block-body', 'abmex-CodeBlock-Body', cn(styles.body(), showLineNumbers ? 'ease-in-cubic' : 'ease-out-cubic')),
+            ...(Object.keys(bodyStyle).length > 0 && { style: bodyStyle }),
+          }, slotProps?.body, undefined)}
+        >
+          {Highlighter ? (
+            <Highlighter
+              language={lookup(languageAliases, name) ?? lookup(ALIASES, name) ?? name}
+              style={prismTokens}
+              customStyle={preStyle}
+              codeTagProps={{ style: codeStyle }}
+              wrapLines
+              wrapLongLines={wrap}
+              showLineNumbers={numbered}
+              {...gutter}
+              PreTag="pre"
+              {...scrollFocus}
+            >
+              {code}
+            </Highlighter>
+          ) : (
+            <pre style={preStyle} {...scrollFocus}><code style={codeStyle}>{code}</code></pre>
+          )}
+        </div>
       </div>
-    </div>
+    </CodeBlockContext>
   );
 }
