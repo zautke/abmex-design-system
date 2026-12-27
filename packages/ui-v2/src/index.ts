@@ -75,6 +75,7 @@ export * from './components/SelectionIndicator';
 export * from './components/Separator';
 export * from './components/SharedElementTransition';
 export * from './components/Sheet';
+export * from './components/Sidebar';
 export * from './components/Slider';
 export * from './components/StatusDot';
 export * from './components/Switch';

@@ -328,3 +328,4 @@ Release 0.0.39 (patch, merge into `development`): `@abmex/ai` 0.0.5 (readable wa
 
 `Sidebar` moves from the frozen `@abmex/ui` to `@abmex/ui-v2` on the Base Component Contract 1.0: collapse (to nothing, or to icons), a resize rail by pointer and keyboard, and the parts Header, Content, Footer, Group, GroupLabel, Item, Trigger and Rail. New and off unless asked for: `Sidebar.Content` takes `infiniteScroll`, which loads the next page of a configurable `pageSize` as the end of the list comes near, until the caller says there is no more; a failed page stops it and offers a retry. `@abmex/ui` is unchanged. The stale 1.0.0 promotion commit on `main` is merged back without content, so `development` can be promoted again.
   - 583 · docs(changelog): open task feat/ui-v2-sidebar
+  - 584 · feat(ui-v2): Sidebar from the frozen @abmex/ui, with opt-in infinite scroll on Sidebar.Content

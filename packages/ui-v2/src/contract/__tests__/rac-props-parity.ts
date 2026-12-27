@@ -323,6 +323,7 @@ export type Pairs = [
   Same<Gaps<typeof RAC.SheetOverlay, typeof UI.Sheet.Overlay>>,
   Same<Gaps<typeof RAC.SheetBackdrop, typeof UI.Sheet.Backdrop>>,
   Same<Gaps<typeof RAC.SheetContent, typeof UI.Sheet.Content>>,
+  Same<Gaps<typeof RAC.Button, typeof UI.Sidebar.Trigger>>,
   Same<Gaps<typeof RAC.Label, typeof UI.Slider.Label>>,
   Same<Gaps<typeof RAC.SliderOutput, typeof UI.Slider.Output>>,
   Same<Gaps<typeof RAC.SliderTrack, typeof UI.Slider.Track>>,
