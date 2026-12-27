@@ -371,3 +371,4 @@ Release 0.0.42 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 581 · feat(ui-v2): Tabs folder look, overflow strip, density (checks not run yet)
   - 609 · Merge remote-tracking branch 'origin/development' into feat/ui-v2-tabs-folder
   - 616 · Merge remote-tracking branch 'origin/development' into feat/ui-v2-tabs-folder
+  - 617 · test(ui-v2): the SSR check knows a tab panel's tab stop; Tailwind coverage report

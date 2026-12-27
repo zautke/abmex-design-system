@@ -100,6 +100,12 @@ const MUTATIONS: Mutation[] = [
     matches: (d) => /^data-overflow-(start|end|top|bottom)$/.test(d.attribute) && d.before === null && /^(true|false)$/.test(d.after ?? ''),
   },
   {
+    name: 'tab-panel-tab-stop',
+    reason:
+      'react-aria useTabPanel makes a panel a tab stop only when nothing inside it can take focus, which it can see only once the panel is in the document: the server renders tabindex="0", and a panel that holds a field or a button drops it after mount (react-aria 3.54.0 dist/private/tabs/useTabPanel.mjs)',
+    matches: (d) => d.attribute === 'tabindex' && d.before === '0' && d.after === null && d.element.getAttribute('role') === 'tabpanel' && !!d.element.querySelector('input, button, a[href], select, textarea, [tabindex]'),
+  },
+  {
     name: 'hook-demo-collection-ids',
     reason:
       'A react-aria collection hook demo (useListBox with useDraggableCollection or useDroppableCollection, hook stories ABMEX/UI-v2/Hooks/use*) renders again on the client, and its option ids take a new list id with the same item key',
