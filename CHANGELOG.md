@@ -363,3 +363,8 @@ Release 0.0.42 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 609 · feat(themes): mono text is 0.75rem by default; dark cev menus show the hovered row
   - 610 · fix: mono size beats Tailwind's reset; fused search stops past the pool (review of #85)
   - 611 · chore(release): storybook receipt for 0.0.42
+
+## Task: feat/chat-bubble-announcements — `ChatBubble` can name its author, and stay silent about an old error
+
+`ChatBubble` in `@abmex/ai` takes `authorLabel`, a name read before the message by assistive technology, and `announceError={false}`, for a list that mounts old messages while the reader scrolls and would announce their errors again. Defaults keep today's behaviour. Requirement: `docs/requirements/ChatBubble.md` G2 and G3 (pull request #78).
+  - 613 · docs(changelog): open task feat/chat-bubble-announcements
