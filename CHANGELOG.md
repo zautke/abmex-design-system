@@ -328,3 +328,4 @@ Owner request 2026-12-24: a third theme family, `claude`, with a light and a dar
   - 570 · docs(governance): org default fonts; open task feat/theme-claude
   - 571 · feat(themes): claude theme family from the owner's screenshots; Newsreader and --font-serif; never pure white
   - 572 · feat(themes): theme demo page and its check, for every family
+  - 573 · docs(continuity): feat/theme-claude handoff
