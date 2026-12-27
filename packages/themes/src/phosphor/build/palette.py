@@ -78,23 +78,25 @@ FOLDER = ['folder', 'paper', 'folder-edge', 'page']
 MUTED_HUE = {'dark': 157.8, 'light': 110}
 INTENTS = ['primary','danger','success','warning','info','emphasis']
 
-def resolve():
+def resolve(dark_spec=DARK, light_spec=LIGHT):
+    """Roles left None in a spec are fitted for contrast; given roles are kept as-is."""
     out = {}
-    for name, spec, dark in (('dark', DARK, True), ('light', LIGHT, False)):
+    for name, spec, dark in (('dark', dark_spec, True), ('light', light_spec, False)):
         t = dict(spec)
         hx = lambda k: hexof(t[k])
         # muted text: 4.5:1 on the worst ground it lands on (surface-2 dark / bg-sunken light)
         worst = 'surface-2' if dark else 'surface-3'
         mh = MUTED_HUE[name]
-        t['fg-muted'] = (fit_L(0.030, mh, hx(worst), 4.6, dark), 0.030, mh)
+        if t['fg-muted'] is None: t['fg-muted'] = (fit_L(0.030, mh, hx(worst), 4.6, dark), 0.030, mh)
         # control boundary 3:1 vs field AND surface
-        g = [hx('field'), hx('surface'), hx('bg')]
-        L = None
-        for cand in [i/400 for i in range(400)] if dark else [1-i/400 for i in range(400)]:
-            h = hexof((cand, 0.022, N))
-            if all(wcag(h, x) >= 3.05 for x in g): L = cand; break
-        t['border-strong'] = (round(L,3), 0.022, N)
-        if dark:
+        if t['border-strong'] is None:
+            g = [hx('field'), hx('surface'), hx('bg')]
+            L = None
+            for cand in [i/400 for i in range(400)] if dark else [1-i/400 for i in range(400)]:
+                h = hexof((cand, 0.022, N))
+                if all(wcag(h, x) >= 3.05 for x in g): L = cand; break
+            t['border-strong'] = (round(L,3), 0.022, N)
+        if dark and t['danger'] is None:
             # brick lifted until it reads as text on panel (shadcn uses text-destructive for errors)
             t['danger'] = (fit_L(0.115, 27, hx('surface-2'), 4.6, True, 0.55, 0.9), 0.115, 27)
         res = {k: hexof(v) for k, v in t.items()}
@@ -106,12 +108,12 @@ def resolve():
             ink = res['bg'] if dark else res['fg-strong']
             paper = res['surface'] if not dark else res['fg-strong']
             res[f'{i}-fg'] = ink if wcag(ink, res[i]) >= wcag(paper, res[i]) else paper
-            hov = (Lc + (0.045 if dark else -0.045), Cc, Hc)
+            hov = t.get(f'{i}-hover') or (Lc + (0.045 if dark else -0.045), Cc, Hc)
             res[f'{i}-hover'] = hexof(hov); lch[f'{i}-hover'] = hov
-            # soft tint: opaque blend toward surface in OKLab
+            # soft tint: opaque blend toward surface in OKLab, unless the spec gives one
             soft_amt = 0.16 if dark else 0.13
             sL, sC = mix_lc(t['surface'], t[i], soft_amt)
-            soft = (sL, sC, Hc); res[f'{i}-soft'] = hexof(soft); lch[f'{i}-soft'] = soft
+            soft = t.get(f'{i}-soft') or (sL, sC, Hc); res[f'{i}-soft'] = hexof(soft); lch[f'{i}-soft'] = soft
             # soft foreground: text-safe on soft, bg and surface
             grounds = [res[f'{i}-soft'], res['bg'], res['surface'], res['surface-2']]
             sf = None
@@ -123,7 +125,7 @@ def resolve():
             res[f'{i}-soft-fg'] = hexof(sf); lch[f'{i}-soft-fg'] = sf
         res['focus'] = res['primary']; res['link'] = res['primary-soft-fg']
         res['selection'] = res['primary-soft']
-        res['code-bg'] = res['bg-sunken']
+        res['code-bg'] = res['bg-sunken']; res['code-string'] = res['warning-soft-fg']
         res['scrollbar'] = res['border-strong']
         out[name] = (res, lch)
     return out
@@ -140,7 +142,7 @@ def mix_lc(a, b, amt):
 # Layer 1 (kb concept/two-layer-design-token-architecture): one name per distinct
 # color, named for what the color IS. Roles (Layer 2) alias these with var().
 # Only anchors are listed; every derived role (-fg, -hover, -soft, -soft-fg,
-# focus, link, selection, code-bg, scrollbar, chart-*) must resolve to the same
+# focus, link, selection, code-*, scrollbar, chart-*) must resolve to the same
 # hex as a named identity or name one here — build.py fails otherwise, so a new
 # color can never ship without an identity.
 IDENTITY = {

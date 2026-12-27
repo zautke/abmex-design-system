@@ -8,7 +8,7 @@
  */
 export function themePrePaint(
   storageKey: string,
-  attribute = 'class',
+  attribute = 'data-mode',
   values: { light: string; dark: string } = { light: 'light', dark: 'dark' },
 ) {
   const el = document.documentElement;
@@ -34,11 +34,11 @@ export function themePrePaint(
 /**
  * The pre-paint snippet as an inline-script string:
  * `<script>{themePrePaintScript('app:theme')}</script>`. The attribute cannot be read
- * from CSS this early, so pass it when it is not `'class'`.
+ * from CSS this early, so pass it when it is not `'data-mode'`.
  */
 export function themePrePaintScript(
   storageKey: string,
-  attribute = 'class',
+  attribute = 'data-mode',
   values: { light: string; dark: string } = { light: 'light', dark: 'dark' },
 ) {
   return `(${themePrePaint.toString()})(${JSON.stringify(storageKey)},${JSON.stringify(attribute)},${JSON.stringify(values)});`;

@@ -1,0 +1,140 @@
+{
+  "$schema": "../../../../../specification/checks/manifest.schema.json",
+  "name": "SearchComboBox",
+  "package": "@abmex/ui-v2",
+  "entry": "@abmex/ui-v2/SearchComboBox",
+  "kind": "compound",
+  "composes": [
+    "SearchField",
+    "ListBox",
+    "Text"
+  ],
+  "engine": {
+    "library": "react-aria-components@1.23.0",
+    "export": "Autocomplete",
+    "underlying": "react-aria-components/Autocomplete"
+  },
+  "parts": [
+    "search-combo-box",
+    "search-combo-box-field",
+    "search-combo-box-status",
+    "search-combo-box-list"
+  ],
+  "partMap": {
+    "Root": "search-combo-box",
+    "Field": "search-combo-box-field",
+    "Status": "search-combo-box-status",
+    "List": "search-combo-box-list"
+  },
+  "focusable": "Field",
+  "options": [
+    {
+      "prop": "unstyled",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "ABMEX-owned; reaches every part"
+    },
+    {
+      "prop": "onQueryChange",
+      "values": "(query: string) => void",
+      "default": "undefined",
+      "part": "Root",
+      "note": "ABMEX-owned; the trimmed input value, once it has been stable for `debounce` ms; fires on mount and whenever the trimmed value changes"
+    },
+    {
+      "prop": "debounce",
+      "values": "number (ms)",
+      "default": "200",
+      "part": "Root",
+      "note": "ABMEX-owned; delay before onQueryChange"
+    },
+    {
+      "prop": "loading",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "ABMEX-owned; sets aria-busy and data-loading on List while the consumer loads items"
+    },
+    {
+      "prop": "inputValue / defaultInputValue / onInputChange",
+      "values": "string",
+      "default": "''",
+      "part": "Root",
+      "note": "RAC Autocomplete prop"
+    },
+    {
+      "prop": "disableAutoFocusFirst",
+      "values": "boolean",
+      "default": "true",
+      "part": "Root",
+      "note": "RAC Autocomplete prop; ABMEX default differs from RAC (false) so Enter with nothing highlighted submits the field instead of running the first item"
+    },
+    {
+      "prop": "disableVirtualFocus",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "RAC Autocomplete prop"
+    },
+    {
+      "prop": "filter",
+      "values": "(textValue, inputValue, node) => boolean",
+      "default": "undefined",
+      "part": "Root",
+      "note": "RAC Autocomplete prop; unset means the consumer supplies already-matched items"
+    }
+  ],
+  "states": {
+    "declared": false,
+    "note": "RAC Autocomplete state (input value, virtual focus); loading is a prop"
+  },
+  "formParticipation": false,
+  "field": {
+    "wiring": "rac"
+  },
+  "events": {
+    "declared": false,
+    "note": "RAC events, RAC order: Field onSubmit (Enter with nothing highlighted), List onAction (Enter or press on an item), Root onInputChange; plus onQueryChange after the debounce"
+  },
+  "lifecycle": {
+    "status": "draft",
+    "a11yReviewed": null
+  },
+  "budget": {
+    "gzipBytes": 6144
+  },
+  "tokens": [
+    "--fg-muted"
+  ],
+  "stories": [
+    "ABMEX/UI-v2/SearchComboBox"
+  ],
+  "native": {
+    "swiftui": "pending"
+  },
+  "coverage": {
+    "exercises": [
+      "CF-01",
+      "CF-02",
+      "CF-05",
+      "CF-07",
+      "CF-08",
+      "CF-12",
+      "CF-13",
+      "CF-15",
+      "CF-25",
+      "CF-27"
+    ],
+    "exempt": {
+      "CF-21": "ui package"
+    }
+  },
+  "errors": [
+    {
+      "code": "ABMEX_ORPHAN_PART",
+      "name": "OrphanPartError",
+      "when": "any part rendered outside Root"
+    }
+  ]
+}

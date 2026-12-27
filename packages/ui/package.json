@@ -1,6 +1,6 @@
 {
   "name": "@abmex/ui",
-  "version": "1.0.0",
+  "version": "0.0.41+600",
   "description": "Reusable React AI-chat UI components on HeroUI v3 \u2014 presentation only, extracted from Merlyn (WXT MV3 extension).",
   "type": "module",
   "private": false,
@@ -15,6 +15,7 @@
   "files": [
     "dist",
     "README.md",
+    "Sidebar.md",
     "CHANGELOG.md",
     "package.json"
   ],
@@ -26,6 +27,18 @@
     "./tabs": {
       "types": "./dist/components/tabs/index.d.ts",
       "import": "./dist/components/tabs/index.js"
+    },
+    "./sidebar": {
+      "types": "./dist/components/sidebar/index.d.ts",
+      "import": "./dist/components/sidebar/index.js"
+    },
+    "./state": {
+      "types": "./dist/hooks/usePersistentState.d.ts",
+      "import": "./dist/hooks/usePersistentState.js"
+    },
+    "./primitives": {
+      "types": "./dist/primitives/foundation/index.d.ts",
+      "import": "./dist/primitives/foundation/index.js"
     },
     "./tabs/sortable": {
       "types": "./dist/components/tabs/Sortable.d.ts",
@@ -68,12 +81,14 @@
       "import": "./dist/components/*.js"
     },
     "./styles.css": "./dist/styles.css",
+    "./primitive-manifest.json": "./dist/primitive-manifest.json",
+    "./primitive-options.schema.json": "./dist/primitive-options.schema.json",
     "./tailwind.css": "./dist/tailwind.css",
     "./phosphor/*": "./dist/phosphor/*",
     "./package.json": "./package.json"
   },
   "scripts": {
-    "build": "vite build && node scripts/copy-css.mjs && node scripts/build-css.mjs",
+    "build": "vite build && node scripts/copy-css.mjs && node scripts/build-css.mjs && node scripts/build-primitive-metadata.mjs",
     "typecheck": "tsc --noEmit",
     "check": "pnpm typecheck && pnpm build",
     "prepack": "pnpm build"
@@ -121,7 +136,7 @@
   "devDependencies": {
     "react": "19.2.6",
     "react-dom": "19.2.6",
-    "tailwindcss": "4.3.0",
+    "tailwindcss": "4.3.5",
     "lucide-react": "0.575.0",
     "@dnd-kit/core": "6.3.1",
     "@dnd-kit/sortable": "10.0.0",

@@ -7,7 +7,7 @@ import { StopButton } from './StopButton';
 import { AttachmentStrip, imageFilesFromDataTransfer, type ComposerAttachment } from './AttachmentStrip';
 import { cn } from '../../utils/cn';
 
-const MAX_TEXTAREA_HEIGHT_PX = 120;
+const MAX_TEXTAREA_HEIGHT = '7.5rem';
 
 const DEFAULT_PLACEHOLDER_ENTER_SENDS = 'Ask anything… (⏎ to send, ⇧+⏎ for newline)';
 const DEFAULT_PLACEHOLDER_SHIFT_ENTER_SENDS = 'Ask anything… (⇧+⏎ to send)';
@@ -84,7 +84,8 @@ export function PromptComposer({
     const el = textareaRef.current;
     if (!el) return;
     el.style.height = 'auto';
-    el.style.height = `${Math.min(el.scrollHeight, MAX_TEXTAREA_HEIGHT_PX)}px`;
+    // scrollHeight is a measurement, so it is px; the cap is a length, so it is rem.
+    el.style.height = `min(${el.scrollHeight}px, ${MAX_TEXTAREA_HEIGHT})`;
   }, [value]);
 
   const hasReadyAttachments = attachments.some((a) => a.status === 'ready');

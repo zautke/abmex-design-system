@@ -6,7 +6,7 @@ export * from '@abmex/themes';
 export function createThemeController(options: ThemeControllerOptions = {}): ThemeController {
   const target = options.target ?? (typeof document === 'undefined' ? undefined : document.documentElement);
   const attribute = options.attribute ?? (target?.ownerDocument.defaultView?.getComputedStyle(target)
-    .getPropertyValue('--theme-attribute').trim() || 'class');
+    .getPropertyValue('--theme-attribute').trim() || 'data-mode');
   return createController({ ...options, attribute });
 }
 

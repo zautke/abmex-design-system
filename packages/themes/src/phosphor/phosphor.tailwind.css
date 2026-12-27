@@ -10,13 +10,17 @@
 /* Dark is the default, so `dark:` fires with no scope at all. Nearest-scope
  * rule (Codex PR#15 P2, both directions): an explicit inner scope wins over an
  * outer one in either nesting order —
- *   .light .dark x  → dark utilities fire, light silenced
- *   .dark  .light y → light utilities fire, dark silenced
+ *   light > dark > x  → dark utilities fire, light silenced
+ *   dark > light > y  → light utilities fire, dark silenced
  * so `dark:`/`light:` never disagree with the `--*` token cascade, which
- * resolves by the same nearest-scope CSS inheritance. Redefines any earlier
+ * resolves by the same nearest-scope CSS inheritance. The scopes are the token
+ * selectors themselves, and every family keyed on data-mode gets both variants.
+ * Exact for up to four alternating scopes (root mode plus three nested flips);
+ * a fifth alternation fires neither variant.
+ * Redefines any earlier
  * `dark` variant (e.g. HeroUI's), so import this file AFTER @heroui/styles. */
-@custom-variant dark (&:not(:where(.light, .light *, [data-theme="light"], [data-theme="light"] *)), &:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *):not(:where(.dark .light, .dark .light *, [data-theme="dark"] [data-theme="light"], [data-theme="dark"] [data-theme="light"] *)));
-@custom-variant light (&:where(.light, .light *, [data-theme="light"], [data-theme="light"] *):not(:where(.light .dark, .light .dark *, [data-theme="light"] .dark, [data-theme="light"] .dark *)));
+@custom-variant dark (&:not(:where(:is([data-mode="light"]), :is([data-mode="light"]) *)), &:where(:is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode]), [data-theme="claude"]:not([data-mode])):not([data-mode="light"])), :is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode]), [data-theme="claude"]:not([data-mode])):not([data-mode="light"])) *):not(:where(:is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode]), [data-theme="claude"]:not([data-mode])):not([data-mode="light"])) :is([data-mode="light"]), :is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode]), [data-theme="claude"]:not([data-mode])):not([data-mode="light"])) :is([data-mode="light"]) *)), &:where(:is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode]), [data-theme="claude"]:not([data-mode])):not([data-mode="light"])) :is([data-mode="light"]) :is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode]), [data-theme="claude"]:not([data-mode])):not([data-mode="light"])), :is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode]), [data-theme="claude"]:not([data-mode])):not([data-mode="light"])) :is([data-mode="light"]) :is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode]), [data-theme="claude"]:not([data-mode])):not([data-mode="light"])) *):not(:where(:is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode]), [data-theme="claude"]:not([data-mode])):not([data-mode="light"])) :is([data-mode="light"]) :is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode]), [data-theme="claude"]:not([data-mode])):not([data-mode="light"])) :is([data-mode="light"]), :is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode]), [data-theme="claude"]:not([data-mode])):not([data-mode="light"])) :is([data-mode="light"]) :is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode]), [data-theme="claude"]:not([data-mode])):not([data-mode="light"])) :is([data-mode="light"]) *)));
+@custom-variant light (&:where(:is([data-mode="light"]), :is([data-mode="light"]) *):not(:where(:is([data-mode="light"]) :is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode]), [data-theme="claude"]:not([data-mode])):not([data-mode="light"])), :is([data-mode="light"]) :is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode]), [data-theme="claude"]:not([data-mode])):not([data-mode="light"])) *)), &:where(:is([data-mode="light"]) :is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode]), [data-theme="claude"]:not([data-mode])):not([data-mode="light"])) :is([data-mode="light"]), :is([data-mode="light"]) :is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode]), [data-theme="claude"]:not([data-mode])):not([data-mode="light"])) :is([data-mode="light"]) *):not(:where(:is([data-mode="light"]) :is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode]), [data-theme="claude"]:not([data-mode])):not([data-mode="light"])) :is([data-mode="light"]) :is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode]), [data-theme="claude"]:not([data-mode])):not([data-mode="light"])), :is([data-mode="light"]) :is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode]), [data-theme="claude"]:not([data-mode])):not([data-mode="light"])) :is([data-mode="light"]) :is(:is([data-mode="dark"], [data-theme="cev"]:not([data-mode]), [data-theme="claude"]:not([data-mode])):not([data-mode="light"])) *)));
 
 /* Phosphor-native utilities: bg-surface, text-fg-muted, border-border,
  * ring-focus, shadow-overlay, rounded-base, font-display … */
@@ -73,6 +77,7 @@
   --color-link: var(--link);
   --color-selection: var(--selection);
   --color-code-bg: var(--code-bg);
+  --color-code-string: var(--code-string);
   --color-scrollbar: var(--scrollbar);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
@@ -81,7 +86,7 @@
   --color-chart-5: var(--chart-5);
   --color-backdrop: var(--backdrop);
 
-  /* --font-sans / --font-mono: Tailwind's own keys; the theme's unlayered
+  /* --font-sans / --font-mono / --font-serif: Tailwind's own keys; the theme's unlayered
    * :root values win over Tailwind's layered defaults, so no alias is needed. */
   --font-display: var(--font-display);
 
@@ -90,8 +95,159 @@
   --shadow-overlay: var(--shadow-overlay);
 
   --radius-base: var(--radius);
+  --radius-field: calc(var(--radius) * 1.5);
+  --radius-tab-flare: var(--tab-flare);
   --ease-base: var(--ease);
+  --ease-tab-enter: var(--tab-enter-ease);
+  --ease-tab-exit: var(--tab-exit-ease);
+  --ease-overshoot: var(--ease-overshoot);
+  --ease-anticipate: var(--ease-anticipate);
+  --ease-bounce: var(--ease-bounce);
+  --ease-in-sine: var(--ease-in-sine);
+  --ease-out-sine: var(--ease-out-sine);
+  --ease-in-out-sine: var(--ease-in-out-sine);
+  --ease-in-quad: var(--ease-in-quad);
+  --ease-out-quad: var(--ease-out-quad);
+  --ease-in-out-quad: var(--ease-in-out-quad);
+  --ease-in-cubic: var(--ease-in-cubic);
+  --ease-out-cubic: var(--ease-out-cubic);
+  --ease-in-out-cubic: var(--ease-in-out-cubic);
+  --ease-in-quart: var(--ease-in-quart);
+  --ease-out-quart: var(--ease-out-quart);
+  --ease-in-out-quart: var(--ease-in-out-quart);
+  --ease-in-quint: var(--ease-in-quint);
+  --ease-out-quint: var(--ease-out-quint);
+  --ease-in-out-quint: var(--ease-in-out-quint);
+  --ease-in-expo: var(--ease-in-expo);
+  --ease-out-expo: var(--ease-out-expo);
+  --ease-in-out-expo: var(--ease-in-out-expo);
+  --ease-in-circ: var(--ease-in-circ);
+  --ease-out-circ: var(--ease-out-circ);
+  --ease-in-out-circ: var(--ease-in-out-circ);
+  --ease-in-back: var(--ease-in-back);
+  --ease-out-back: var(--ease-out-back);
+  --ease-in-out-back: var(--ease-in-out-back);
+
+  /* Shape: hairline borders and the focus ring, under names no colour role uses
+   * (`outline-focus` stays the focus colour). */
+  --border-width-hairline: var(--border-width);
+  --outline-width-focus-ring: var(--ring-width);
+  --outline-offset-focus-ring: var(--ring-offset);
+  --ring-width-focus-ring: var(--ring-width);
+  --ring-offset-width-focus-ring: var(--ring-offset);
+
+  /* Display type: font-display-weight, tracking-display. */
+  --font-weight-display-weight: var(--display-weight);
+  --tracking-display: var(--display-tracking);
+
+  /* The smallest text step is 0.6875rem (11px at a 16px root). */
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+
+  /* The type scale (tokens.json type.groups): text-display-xl … text-mono-sm,
+   * each with its line height, weight and tracking. Font family stays a
+   * separate utility (font-display, font-sans, font-serif, font-mono). */
+  --text-display-xl: 2.5rem;
+  --text-display-xl--line-height: 2.75rem;
+  --text-display-xl--font-weight: 600;
+  --text-display-xl--letter-spacing: -0.025em;
+  --text-display-lg: 1.75rem;
+  --text-display-lg--line-height: 2.125rem;
+  --text-display-lg--font-weight: 600;
+  --text-display-lg--letter-spacing: -0.02em;
+  --text-display-md: 1.25rem;
+  --text-display-md--line-height: 1.625rem;
+  --text-display-md--font-weight: 600;
+  --text-display-md--letter-spacing: -0.015em;
+  --text-title: 1rem;
+  --text-title--line-height: 1.5rem;
+  --text-title--font-weight: 600;
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.375rem;
+  --text-body--font-weight: 400;
+  --text-body-sm: 0.8125rem;
+  --text-body-sm--line-height: 1.25rem;
+  --text-body-sm--font-weight: 400;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1rem;
+  --text-label--font-weight: 500;
+  --text-label--letter-spacing: 0.01em;
+  --text-mono: 0.8125rem;
+  --text-mono--line-height: 1.25rem;
+  --text-mono--font-weight: 400;
+  --text-mono-sm: 0.75rem;
+  --text-mono-sm--line-height: 1.125rem;
+  --text-mono-sm--font-weight: 400;
+  --text-mono-emphasis: 0.8125rem;
+  --text-mono-emphasis--line-height: 1.25rem;
+  --text-mono-emphasis--font-weight: 400;
 }
+
+/* Named animations, usable as animate-<name>. Durations and easings are tokens,
+ * so reduced motion collapses them with everything else. */
+@theme {
+  --animate-fade-in: fade-in var(--duration-fast) var(--ease) both;
+  --animate-fade-out: fade-out var(--duration-fast) var(--ease) both;
+  --animate-slide-in-up: slide-in-up var(--duration-base) var(--ease) both;
+  --animate-slide-in-down: slide-in-down var(--duration-base) var(--ease) both;
+  --animate-slide-in-left: slide-in-left var(--duration-base) var(--ease) both;
+  --animate-slide-in-right: slide-in-right var(--duration-base) var(--ease) both;
+  --animate-scale-in: scale-in var(--duration-fast) var(--ease) both;
+  --animate-scale-out: scale-out var(--duration-fast) var(--ease) both;
+  --animate-shimmer: shimmer calc(var(--duration-slower) * 3) linear infinite;
+  --animate-pulse-subtle: pulse-subtle calc(var(--duration-slower) * 3) var(--ease) infinite;
+  --animate-progress-indeterminate: progress-indeterminate calc(var(--duration-slower) * 2) var(--ease) infinite;
+  --animate-shake: shake var(--duration-slow) var(--ease) both;
+  --animate-blink: blink 1s step-end infinite;
+
+  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
+  @keyframes slide-in-up { from { transform: translateY(100%); } to { transform: translateY(0); } }
+  @keyframes slide-in-down { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+  @keyframes slide-in-left { from { transform: translateX(100%); } to { transform: translateX(0); } }
+  @keyframes slide-in-right { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+  @keyframes scale-in { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+  @keyframes scale-out { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(0.9); } }
+  @keyframes shimmer { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
+  @keyframes pulse-subtle { 0%, 100% { opacity: 1; } 50% { opacity: 0.8; } }
+  @keyframes progress-indeterminate { 0% { transform: translateX(-100%); } 100% { transform: translateX(300%); } }
+  @keyframes shake { 0%, 100% { transform: translateX(0); } 10%, 30%, 50%, 70%, 90% { transform: translateX(-0.25rem); } 20%, 40%, 60%, 80% { transform: translateX(0.25rem); } }
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+}
+
+/* A looping animation with a 1ms duration would flicker, so the loops stop
+ * outright under reduced motion instead of collapsing. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-shimmer, .animate-pulse-subtle, .animate-progress-indeterminate { animation: none; }
+}
+
+/* Durations, stacking layers and opacities: one utility per token. A duration
+ * utility sets both the transition and the animation duration. */
+@utility duration-default { transition-duration: var(--duration); animation-duration: var(--duration); }
+@utility duration-tab-enter { transition-duration: var(--duration-tab-enter); animation-duration: var(--duration-tab-enter); }
+@utility duration-tab-exit { transition-duration: var(--duration-tab-exit); animation-duration: var(--duration-tab-exit); }
+@utility duration-theme-transition { transition-duration: var(--duration-theme-transition); animation-duration: var(--duration-theme-transition); }
+@utility duration-mask-fade { transition-duration: var(--duration-mask-fade); animation-duration: var(--duration-mask-fade); }
+@utility duration-pop { transition-duration: var(--duration-pop); animation-duration: var(--duration-pop); }
+@utility duration-toggle { transition-duration: var(--duration-toggle); animation-duration: var(--duration-toggle); }
+@utility duration-instant { transition-duration: var(--duration-instant); animation-duration: var(--duration-instant); }
+@utility duration-fast { transition-duration: var(--duration-fast); animation-duration: var(--duration-fast); }
+@utility duration-base { transition-duration: var(--duration-base); animation-duration: var(--duration-base); }
+@utility duration-slow { transition-duration: var(--duration-slow); animation-duration: var(--duration-slow); }
+@utility duration-slower { transition-duration: var(--duration-slower); animation-duration: var(--duration-slower); }
+@utility duration-slowest { transition-duration: var(--duration-slowest); animation-duration: var(--duration-slowest); }
+@utility duration-stagger { transition-duration: var(--duration-stagger); animation-duration: var(--duration-stagger); }
+@utility duration-essential { transition-duration: var(--duration-essential); animation-duration: var(--duration-essential); }
+@utility z-layer-base { z-index: var(--layer-base); }
+@utility z-layer-sticky { z-index: var(--layer-sticky); }
+@utility z-layer-dropdown { z-index: var(--layer-dropdown); }
+@utility z-layer-overlay { z-index: var(--layer-overlay); }
+@utility z-layer-modal { z-index: var(--layer-modal); }
+@utility z-layer-toast { z-index: var(--layer-toast); }
+@utility z-layer-tooltip { z-index: var(--layer-tooltip); }
+@utility opacity-disabled { opacity: var(--opacity-disabled); }
+@utility opacity-muted { opacity: var(--opacity-muted); }
+@utility opacity-scrim { opacity: var(--opacity-scrim); }
 
 @layer base {
   /* Tailwind v4 defaults borders to currentColor; Phosphor's hairline instead. */

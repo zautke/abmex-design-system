@@ -17,7 +17,7 @@ useEffect(() => releaseNoTransition(), []);
 
 | Export | Notes |
 |---|---|
-| `createThemeController(opts)` | `target` (default `<html>`), `attribute`, `values` (`{light:'light',dark:'dark'}`), `storageKey`, `initial`. Attribute: option → computed `--theme-attribute` → `'class'`. Sets `color-scheme`, tracks `system` via `matchMedia`, adds `html.theme-transitioning` for `--theme-transition-duration`, mirrors `{pref,resolved}` to storage. |
+| `createThemeController(opts)` | `target` (default `<html>`), `attribute`, `values` (`{light:'light',dark:'dark'}`), `storageKey`, `initial`. Attribute: option → computed `--theme-attribute` → `'data-mode'`. Sets `color-scheme`, tracks `system` via `matchMedia`, adds `html.theme-transitioning` for `--theme-transition-duration`, mirrors `{pref,resolved}` to storage. |
 | `useThemeController(opts)` | React binding (`useSyncExternalStore`); options read once. |
 | `ThemeToggle` | `theme`, `onToggle`, `isTransitioning`, `size` (20), `duration` (300 ms). Sun↔moon SMIL path morph (`THEME_ICON_PATHS`, equal command structure); reduced motion skips it. |
 | `ThemeTransitionSlider` | Native range 150–1000/25 on `--theme-transition-duration`; `value` / `onValueChange`. |

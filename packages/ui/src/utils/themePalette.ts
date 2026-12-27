@@ -4,9 +4,9 @@
 // all compute the same CSS.
 //
 // Why a stylesheet and not `documentElement.style`: Phosphor scopes its values
-// per twin (`:root, .dark, [data-theme=dark]` / `.light, [data-theme=light]`)
+// per twin (`:root, [data-mode=dark]` / `[data-mode=light]`)
 // and nests. An inline style on <html> beats every scope, so a dark-twin pick
-// would leak into a nested `.light` region verbatim. Re-declaring on the same
+// would leak into a nested light region verbatim. Re-declaring on the same
 // selectors keeps the twin cascade intact.
 
 import * as culori from 'culori';
@@ -64,6 +64,7 @@ export const FAMILY_ROLE_DEFAULTS: Record<ColorFamily, Record<string, Record<Twi
     'warning-hover': { dark: { l: 0.825, c: 0.0949, h: 69.49 }, light: { l: 0.7159, c: 0.1005, h: 72.42 } },
     'warning-soft': { dark: { l: 0.3357, c: 0.0199, h: 67.06 }, light: { l: 0.9562, c: 0.0176, h: 73.08 } },
     'warning-soft-fg': { dark: { l: 0.7807, c: 0.095, h: 69.84 }, light: { l: 0.5264, c: 0.0998, h: 71.84 } },
+    'code-string': { dark: { l: 0.7807, c: 0.095, h: 69.84 }, light: { l: 0.5264, c: 0.0998, h: 71.84 } },
   },
 };
 
@@ -214,8 +215,8 @@ export function familyRoleVars(colors: Record<ColorFamily, ColorLCH>): Record<Tw
   return out;
 }
 
-const DARK_SCOPE = ':root, .dark, [data-theme="dark"]';
-const LIGHT_SCOPE = '.light, [data-theme="light"]';
+const DARK_SCOPE = ':root, [data-mode="dark"]';
+const LIGHT_SCOPE = '[data-mode="light"]';
 const ANY_SCOPE = `${DARK_SCOPE}, ${LIGHT_SCOPE}`;
 
 const block = (selector: string, vars: Record<string, string>) => {

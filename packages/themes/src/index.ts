@@ -6,7 +6,7 @@ export interface ThemeControllerOptions {
   target?: HTMLElement;
   /** Theme identity, independent of mode. Defaults to neutral. */
   theme?: string;
-  /** Mode attribute; legacy consumers can explicitly select class/data-theme. */
+  /** Mode attribute. Defaults to data-mode, the only mode selector the theme CSS reads. */
   attribute?: string;
   values?: Record<ResolvedTheme, string>;
   /** Persistence is opt-in and uses the target document's storage by default. */

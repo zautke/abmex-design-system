@@ -31,6 +31,7 @@ beforeEach(() => {
   localStorage.clear();
   html.className = '';
   html.removeAttribute('data-theme');
+  html.removeAttribute('data-mode');
   html.removeAttribute('style');
   style = document.createElement('style');
   document.head.append(style);
@@ -55,8 +56,15 @@ describe('createThemeController attribute resolution', () => {
     c.destroy();
   });
 
-  it("falls back to 'class' and swaps value classes", () => {
-    const c = createThemeController({ initial: 'dark', values: { light: 'is-light', dark: 'is-dark' } });
+  it("falls back to 'data-mode'", () => {
+    const d = createThemeController({ initial: 'dark' });
+    expect(d.attribute).toBe('data-mode');
+    expect(html.getAttribute('data-mode')).toBe('dark');
+    d.destroy();
+  });
+
+  it("swaps value classes when the attribute is 'class'", () => {
+    const c = createThemeController({ attribute: 'class', initial: 'dark', values: { light: 'is-light', dark: 'is-dark' } });
     expect(c.attribute).toBe('class');
     expect(html.classList.contains('is-dark')).toBe(true);
     c.setPreference('light', { transition: false });
@@ -75,7 +83,7 @@ describe('createThemeController system preference', () => {
     expect(c.getState()).toMatchObject({ preference: 'system', resolved: 'light' });
     flipSystem(true);
     expect(c.getState().resolved).toBe('dark');
-    expect(html.classList.contains('dark')).toBe(true);
+    expect(html.getAttribute('data-mode')).toBe('dark');
     expect(JSON.parse(localStorage.getItem('t')!)).toEqual({ pref: 'system', resolved: 'dark' });
     expect(seen).toContain('dark');
 
@@ -107,7 +115,7 @@ describe('theme pre-paint snippet', () => {
   it('applies the stored preference and adds no-transition', () => {
     localStorage.setItem('k', JSON.stringify({ pref: 'dark', resolved: 'dark' }));
     new Function(themePrePaintScript('k'))();
-    expect(html.classList.contains('dark')).toBe(true);
+    expect(html.getAttribute('data-mode')).toBe('dark');
     expect(html.classList.contains('no-transition')).toBe(true);
   });
 

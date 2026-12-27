@@ -1,0 +1,79 @@
+{
+  "$schema": "../../../../../specification/checks/manifest.schema.json",
+  "name": "Separator",
+  "package": "@abmex/ui-v2",
+  "entry": "@abmex/ui-v2/Separator",
+  "kind": "atom",
+  "composes": [],
+  "engine": {
+    "library": "react-aria-components@1.23.0",
+    "export": "Separator",
+    "underlying": "react-aria-components/Separator"
+  },
+  "parts": [
+    "separator"
+  ],
+  "partMap": {
+    "Root": "separator"
+  },
+  "options": [
+    {
+      "prop": "unstyled",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "ABMEX-owned; drops token classes only"
+    },
+    {
+      "prop": "orientation",
+      "values": "'horizontal' | 'vertical'",
+      "default": "'horizontal'",
+      "part": "Root",
+      "note": "RAC prop; mirrored as data-orientation"
+    }
+  ],
+  "states": {
+    "declared": false,
+    "note": "stateless"
+  },
+  "formParticipation": false,
+  "field": false,
+  "events": {
+    "declared": false,
+    "note": "RAC events, RAC order (context handler, then local)"
+  },
+  "lifecycle": {
+    "status": "draft",
+    "a11yReviewed": null
+  },
+  "budget": {
+    "gzipBytes": 3072
+  },
+  "tokens": [
+    "--border",
+    "--border-width"
+  ],
+  "stories": [
+    "ABMEX/UI-v2/Separator"
+  ],
+  "native": {
+    "swiftui": "pending"
+  },
+  "coverage": {
+    "exercises": [
+      "CF-01",
+      "CF-02",
+      "CF-05",
+      "CF-07",
+      "CF-08",
+      "CF-12",
+      "CF-27"
+    ],
+    "exempt": {
+      "CF-21": "ui package",
+      "CF-26": "formParticipation=false",
+      "CF-29": "field=false",
+      "CF-15": "atom: no parts"
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "$schema": "../../../../../specification/checks/manifest.schema.json",
+  "name": "Dialog",
+  "package": "@abmex/ui-v2",
+  "entry": "@abmex/ui-v2/Dialog",
+  "kind": "compound",
+  "composes": [
+    "Heading",
+    "Text",
+    "Button"
+  ],
+  "engine": {
+    "library": "react-aria-components@1.23.0",
+    "export": "Dialog",
+    "underlying": "react-aria-components/Dialog"
+  },
+  "parts": [
+    "dialog",
+    "dialog-title",
+    "dialog-description",
+    "dialog-close"
+  ],
+  "partMap": {
+    "Root": "dialog",
+    "Title": "dialog-title",
+    "Description": "dialog-description",
+    "Close": "dialog-close"
+  },
+  "options": [
+    {
+      "prop": "unstyled",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "ABMEX-owned; drops token classes only"
+    },
+    {
+      "prop": "role",
+      "values": "'dialog' | 'alertdialog'",
+      "default": "'dialog'",
+      "part": "Root",
+      "note": "RAC prop"
+    },
+    {
+      "prop": "children",
+      "values": "ReactNode | ({ close }) => ReactNode",
+      "default": "undefined",
+      "part": "Root",
+      "note": "RAC render function"
+    }
+  ],
+  "states": {
+    "declared": false,
+    "note": "RAC OverlayTriggerState from its trigger"
+  },
+  "formParticipation": false,
+  "field": false,
+  "events": {
+    "declared": false,
+    "note": "RAC events, RAC order (context handler, then local)"
+  },
+  "lifecycle": {
+    "status": "draft",
+    "a11yReviewed": null
+  },
+  "budget": {
+    "gzipBytes": 4096
+  },
+  "tokens": [
+    "--fg"
+  ],
+  "stories": [
+    "ABMEX/UI-v2/Dialog"
+  ],
+  "native": {
+    "swiftui": "pending"
+  },
+  "coverage": {
+    "exercises": [
+      "CF-01",
+      "CF-02",
+      "CF-05",
+      "CF-07",
+      "CF-08",
+      "CF-12",
+      "CF-27",
+      "CF-15"
+    ],
+    "exempt": {
+      "CF-21": "ui package",
+      "CF-26": "formParticipation=false",
+      "CF-29": "field=false"
+    }
+  },
+  "errors": [
+    {
+      "code": "ABMEX_ORPHAN_PART",
+      "name": "OrphanPartError",
+      "when": "any part rendered outside Root"
+    }
+  ]
+}

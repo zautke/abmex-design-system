@@ -1,0 +1,128 @@
+{
+  "$schema": "../../../../../specification/checks/manifest.schema.json",
+  "name": "Tabs",
+  "package": "@abmex/ui-v2",
+  "entry": "@abmex/ui-v2/Tabs",
+  "kind": "atom",
+  "composes": [],
+  "engine": {
+    "library": "react-aria-components@1.23.0",
+    "export": "Tabs",
+    "underlying": "react-aria-components/Tabs"
+  },
+  "parts": [
+    "tabs",
+    "tabs-list",
+    "tabs-tab",
+    "tabs-panels",
+    "tabs-panel"
+  ],
+  "partMap": {
+    "Root": "tabs",
+    "List": "tabs-list",
+    "Tab": "tabs-tab",
+    "Panels": "tabs-panels",
+    "Panel": "tabs-panel"
+  },
+  "focusable": "Tab",
+  "options": [
+    {
+      "prop": "unstyled",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "ABMEX-owned; drops token classes only"
+    },
+    {
+      "prop": "selectedKey / defaultSelectedKey / onSelectionChange",
+      "values": "Key",
+      "default": "first tab",
+      "part": "Root",
+      "note": "RAC props"
+    },
+    {
+      "prop": "orientation",
+      "values": "'horizontal' | 'vertical'",
+      "default": "'horizontal'",
+      "part": "Root",
+      "note": "RAC prop"
+    },
+    {
+      "prop": "keyboardActivation",
+      "values": "'automatic' | 'manual'",
+      "default": "'automatic'",
+      "part": "Root",
+      "note": "RAC prop"
+    },
+    {
+      "prop": "disabledKeys",
+      "values": "Iterable<Key>",
+      "default": "undefined",
+      "part": "Root",
+      "note": "RAC prop"
+    },
+    {
+      "prop": "isDisabled",
+      "values": "boolean",
+      "default": "false",
+      "part": "Tab",
+      "note": "RAC prop"
+    }
+  ],
+  "states": {
+    "declared": false,
+    "note": "RAC useTabListState owns selection"
+  },
+  "formParticipation": false,
+  "field": false,
+  "events": {
+    "declared": false,
+    "note": "RAC events, RAC order (context handler, then local)"
+  },
+  "lifecycle": {
+    "status": "draft",
+    "a11yReviewed": null
+  },
+  "budget": {
+    "gzipBytes": 4096
+  },
+  "tokens": [
+    "--fg",
+    "--fg-muted",
+    "--surface-2",
+    "--border",
+    "--radius",
+    "--duration-fast",
+    "--opacity-disabled"
+  ],
+  "stories": [
+    "ABMEX/UI-v2/Tabs"
+  ],
+  "native": {
+    "swiftui": "pending"
+  },
+  "coverage": {
+    "exercises": [
+      "CF-01",
+      "CF-02",
+      "CF-05",
+      "CF-07",
+      "CF-08",
+      "CF-12",
+      "CF-27",
+      "CF-15"
+    ],
+    "exempt": {
+      "CF-21": "ui package",
+      "CF-26": "formParticipation=false",
+      "CF-29": "field=false"
+    }
+  },
+  "errors": [
+    {
+      "code": "ABMEX_ORPHAN_PART",
+      "name": "OrphanPartError",
+      "when": "any part rendered outside Root"
+    }
+  ]
+}

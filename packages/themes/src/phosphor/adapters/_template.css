@@ -7,8 +7,8 @@
 
 /* Any component system can consume Phosphor by mapping ITS variable names to the
  * --* interface below. Rules:
- *  1. Declare the mapping on exactly these selectors (so nested .light/.dark
- *     scopes re-resolve):  :root, .dark, [data-theme="dark"], .light, [data-theme="light"]
+ *  1. Declare the mapping on exactly these selectors (so nested family and mode
+ *     scopes re-resolve):  :root, [data-theme], [data-mode]
  *  2. Map by ROLE, never by name: libraries reuse names (accent, muted) for
  *     different roles. Read the library's docs for what each variable paints.
  *  3. Text-on-fill pairs: always <intent> + <intent>-fg. Tinted pairs: <intent>-soft
@@ -21,20 +21,18 @@
  *             --overlay --field --code-bg
  *  Lines      --border (hairline, decorative) --border-strong (3:1 controls)
  *  Text       --fg --fg-strong --fg-sage --fg-muted --fg-disabled --link
+ *             --code-string (on --code-bg)
  *  Intents    --{primary|danger|success|warning|info|emphasis}
  *             + -fg  -hover  -soft  -soft-fg
  *  Utility    --focus --selection --scrollbar --backdrop
  *  Data viz   --chart-1 … --chart-5
  *  Effects    --shadow-surface --shadow-field --shadow-overlay
  *  Shape/type --radius --border-width --ring-width --ring-offset
- *             --font-sans --font-display --font-mono
+ *             --font-sans --font-serif --font-display --font-mono
  *             --display-weight --display-tracking --duration --ease
  */
 :root,
-.dark,
-[data-theme="dark"],
-.light,
-[data-theme="light"],
+[data-theme],
 [data-mode] {
   /* --library-background: var(--bg); */
   /* --library-primary: var(--primary); */

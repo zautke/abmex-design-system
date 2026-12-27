@@ -1,0 +1,11 @@
+# Runs on adagio: docker --context adagio-ssh compose up -d --build
+# The publish port comes from .env (ABMEX_STORYBOOK_PUBLISH_PORT); no bind mounts.
+name: abmex-storybook
+services:
+  storybook:
+    build: .
+    image: abmex-storybook:local
+    container_name: abmex-storybook
+    ports:
+      - "0.0.0.0:${ABMEX_STORYBOOK_PUBLISH_PORT:?set ABMEX_STORYBOOK_PUBLISH_PORT in .env}:80"
+    restart: unless-stopped

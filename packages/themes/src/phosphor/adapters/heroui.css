@@ -18,10 +18,7 @@
  * Phosphor-only intents (info, emphasis) are available as bg-info etc.
  */
 :root,
-.dark,
-[data-theme="dark"],
-.light,
-[data-theme="light"],
+[data-theme],
 [data-mode] {
   --field-radius: calc(var(--radius) * 1.5);
   --field-border-width: var(--border-width);

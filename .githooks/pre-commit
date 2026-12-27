@@ -1,0 +1,4 @@
+#!/bin/sh
+# Org build number and CHANGELOG line, see scripts/git_build_stamp.py
+PY=$(command -v python3 || command -v python)
+exec "$PY" -B scripts/git_build_stamp.py -m pre-commit

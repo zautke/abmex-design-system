@@ -1,0 +1,30 @@
+{
+  "$schema": "../../../../../specification/checks/manifest.schema.json",
+  "name": "InlineAlert",
+  "package": "@abmex/ui-v2",
+  "entry": "@abmex/ui-v2/InlineAlert",
+  "kind": "atom",
+  "composes": [],
+  "parts": ["inline-alert", "inline-alert-title", "inline-alert-body", "inline-alert-action"],
+  "partMap": { "Root": "inline-alert", "Title": "inline-alert-title", "Body": "inline-alert-body", "Action": "inline-alert-action" },
+  "options": [
+    { "prop": "unstyled", "values": "boolean", "default": "false", "part": "Root", "note": "ABMEX-owned; reaches every part" },
+    { "prop": "tone", "values": "'info' | 'warning' | 'danger'", "default": "'info'", "part": "Root", "note": "colour and live-region role: danger is alert, the others status" },
+    { "prop": "title", "values": "ReactNode", "default": "undefined", "part": "Root", "note": "heading line" },
+    { "prop": "action", "values": "ReactNode", "default": "undefined", "part": "Root", "note": "a control beside the message" },
+    { "prop": "slotProps", "values": "{ title, body, action }", "default": "undefined", "part": "Root", "note": "OD-2: props for the parts" }
+  ],
+  "states": { "declared": false, "note": "stateless" },
+  "formParticipation": false,
+  "field": false,
+  "events": { "declared": false, "note": "none of its own" },
+  "lifecycle": { "status": "draft", "a11yReviewed": null },
+  "budget": { "gzipBytes": 2048 },
+  "tokens": ["--info-soft", "--info-soft-fg", "--warning-soft", "--warning-soft-fg", "--danger-soft", "--danger-soft-fg", "--radius"],
+  "stories": ["ABMEX/UI-v2/InlineAlert"],
+  "native": { "swiftui": "pending" },
+  "coverage": {
+    "exercises": ["CF-01", "CF-02", "CF-07", "CF-10", "CF-25", "CF-27"],
+    "exempt": { "CF-15": "no dot parts", "CF-21": "ui package", "CF-26": "formParticipation=false", "CF-29": "field=false" }
+  }
+}

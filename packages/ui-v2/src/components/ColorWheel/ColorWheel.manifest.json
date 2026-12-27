@@ -1,0 +1,95 @@
+{
+  "$schema": "../../../../../specification/checks/manifest.schema.json",
+  "name": "ColorWheel",
+  "package": "@abmex/ui-v2",
+  "entry": "@abmex/ui-v2/ColorWheel",
+  "kind": "atom",
+  "composes": [],
+  "engine": {
+    "library": "react-aria-components@1.23.0",
+    "export": "ColorWheel",
+    "underlying": "react-aria-components/ColorWheel"
+  },
+  "parts": [
+    "color-wheel",
+    "color-wheel-track"
+  ],
+  "partMap": {
+    "Root": "color-wheel",
+    "Track": "color-wheel-track"
+  },
+  "focusable": "Track",
+  "options": [
+    {
+      "prop": "unstyled",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "ABMEX-owned; reaches every part"
+    },
+    {
+      "prop": "value / defaultValue / onChange / onChangeEnd",
+      "values": "Color | string",
+      "default": "undefined",
+      "part": "Root",
+      "note": "RAC prop"
+    },
+    {
+      "prop": "outerRadius / innerRadius",
+      "values": "number",
+      "default": "required",
+      "part": "Root",
+      "note": "RAC prop"
+    }
+  ],
+  "states": {
+    "declared": false,
+    "note": "RAC useColorWheelState"
+  },
+  "formParticipation": false,
+  "field": false,
+  "events": {
+    "declared": false,
+    "note": "RAC events, RAC order (context handler, then local)"
+  },
+  "lifecycle": {
+    "status": "draft",
+    "a11yReviewed": null
+  },
+  "budget": {
+    "gzipBytes": 6144
+  },
+  "tokens": [
+    "--opacity-disabled"
+  ],
+  "stories": [
+    "ABMEX/UI-v2/ColorWheel"
+  ],
+  "native": {
+    "swiftui": "pending"
+  },
+  "coverage": {
+    "exercises": [
+      "CF-01",
+      "CF-02",
+      "CF-05",
+      "CF-07",
+      "CF-08",
+      "CF-12",
+      "CF-15",
+      "CF-27"
+    ],
+    "exempt": {
+      "CF-21": "ui package",
+      "CF-26": "formParticipation=false",
+      "CF-29": "field=false"
+    }
+  },
+  "errors": [
+    {
+      "code": "ABMEX_ORPHAN_PART",
+      "name": "OrphanPartError",
+      "when": "any part rendered outside Root"
+    }
+  ]
+}

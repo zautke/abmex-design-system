@@ -87,7 +87,7 @@ export function ConversationsDrawer({
         // a transform cannot.
         inert={!isOpen ? true : undefined}
         className={cn(
-          'absolute bottom-0 left-0 top-0 z-50 flex w-3/4 max-w-[280px] flex-col border-r border-drawer-border bg-drawer-bg transition-transform duration-300 ease-in-out',
+          'absolute bottom-0 left-0 top-0 z-50 flex w-3/4 max-w-[17.5rem] flex-col border-r border-drawer-border bg-drawer-bg transition-transform duration-300 ease-in-out',
           isOpen ? 'translate-x-0' : '-translate-x-full',
           className,
         )}

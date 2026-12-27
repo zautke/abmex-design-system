@@ -1,0 +1,54 @@
+{
+  "$schema": "../../../../../specification/checks/manifest.schema.json",
+  "name": "SearchResultCard",
+  "package": "@abmex/ui-v2",
+  "entry": "@abmex/ui-v2/SearchResultCard",
+  "kind": "compound",
+  "composes": ["StatusDot"],
+  "parts": [
+    "search-result-card",
+    "search-result-card-header",
+    "search-result-card-marker",
+    "search-result-card-title",
+    "search-result-card-score",
+    "search-result-card-snippet",
+    "search-result-card-meta",
+    "search-result-card-meta-item",
+    "search-result-card-meta-term",
+    "search-result-card-meta-description"
+  ],
+  "partMap": {
+    "Root": "search-result-card",
+    "Header": "search-result-card-header",
+    "Marker": "search-result-card-marker",
+    "Title": "search-result-card-title",
+    "Score": "search-result-card-score",
+    "Snippet": "search-result-card-snippet",
+    "Meta": "search-result-card-meta",
+    "MetaItem": "search-result-card-meta-item",
+    "MetaTerm": "search-result-card-meta-term",
+    "MetaDescription": "search-result-card-meta-description"
+  },
+  "options": [
+    { "prop": "unstyled", "values": "boolean", "default": "false", "part": "Root", "note": "ABMEX-owned; reaches every part" },
+    { "prop": "density", "values": "'compact' | 'verbose'", "default": "'compact'", "part": "Root", "note": "ABMEX-owned root variant; mirrored to data-density, reaches every part through context (CF-09)" },
+    { "prop": "highlighted", "values": "boolean", "default": "false", "part": "Root", "note": "the focused or active result; mirrored to data-highlighted" },
+    { "prop": "tone", "values": "'success' | 'warning' | 'danger' | 'neutral'", "default": "'neutral'", "part": "Marker", "note": "StatusDot tone; a bg-* class or style.backgroundColor colours it freely" },
+    { "prop": "explanation", "values": "string", "default": "undefined", "part": "Score", "note": "hover title and the text assistive technology reads instead of the short score" },
+    { "prop": "term", "values": "ReactNode", "default": "required", "part": "MetaItem", "note": "the <dt>; children are the <dd>" }
+  ],
+  "states": { "declared": false, "note": "stateless; highlighted is the consumer's (a ListBox.Item's isFocused)" },
+  "formParticipation": false,
+  "field": false,
+  "events": { "declared": false, "note": "none of its own; inside ListBox.Item, the option's onAction" },
+  "lifecycle": { "status": "draft", "a11yReviewed": null },
+  "budget": { "gzipBytes": 2048 },
+  "tokens": ["--fg", "--fg-muted", "--surface", "--surface-2", "--border", "--radius", "--font-mono"],
+  "stories": ["ABMEX/UI-v2/SearchResultCard"],
+  "native": { "swiftui": "pending" },
+  "coverage": {
+    "exercises": ["CF-01", "CF-02", "CF-05", "CF-07", "CF-09", "CF-12", "CF-15", "CF-25", "CF-27"],
+    "exempt": { "CF-21": "ui package", "CF-26": "formParticipation=false", "CF-29": "field=false" }
+  },
+  "errors": [{ "code": "ABMEX_ORPHAN_PART", "name": "OrphanPartError", "when": "any part rendered outside Root" }]
+}

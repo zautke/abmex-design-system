@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "storybook-mcp": {
+      "type": "http",
+      "url": "http://localhost:43188/mcp"
+    },
+    "react-aria": {
+      "type": "stdio",
+      "command": "pnpm",
+      "args": [
+        "--silent",
+        "dlx",
+        "@react-aria/mcp@1.2.1"
+      ]
+    }
+  }
+}

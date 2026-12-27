@@ -19,10 +19,7 @@
  * is the muted text.
  */
 :root,
-.dark,
-[data-theme="dark"],
-.light,
-[data-theme="light"],
+[data-theme],
 [data-mode] {
   --background: var(--bg);
   --foreground: var(--fg);

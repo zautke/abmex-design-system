@@ -1,0 +1,133 @@
+{
+  "$schema": "../../../../../specification/checks/manifest.schema.json",
+  "name": "MermaidDiagram",
+  "package": "@abmex/ui-v2",
+  "entry": "@abmex/ui-v2/MermaidDiagram",
+  "kind": "atom",
+  "composes": [],
+  "parts": [
+    "mermaid-diagram",
+    "mermaid-diagram-caption",
+    "mermaid-diagram-drawing",
+    "mermaid-diagram-source"
+  ],
+  "partMap": {
+    "Root": "mermaid-diagram",
+    "Caption": "mermaid-diagram-caption",
+    "Drawing": "mermaid-diagram-drawing",
+    "Source": "mermaid-diagram-source"
+  },
+  "options": [
+    {
+      "prop": "unstyled",
+      "values": "boolean",
+      "default": "false",
+      "part": "Root",
+      "note": "ABMEX-owned"
+    },
+    {
+      "prop": "value",
+      "values": "string",
+      "default": "required",
+      "part": "Root",
+      "note": "the Mermaid source"
+    },
+    {
+      "prop": "label",
+      "values": "string",
+      "default": "'Diagram'",
+      "part": "Root",
+      "note": "accessible name of the drawing; its description is the source"
+    },
+    {
+      "prop": "caption",
+      "values": "ReactNode",
+      "default": "undefined",
+      "part": "Root",
+      "note": "visible caption"
+    },
+    {
+      "prop": "mode",
+      "values": "'light' | 'dark'",
+      "default": "nearest data-mode",
+      "part": "Root",
+      "note": "a mode change draws again"
+    },
+    {
+      "prop": "securityLevel",
+      "values": "'strict' | 'loose'",
+      "default": "'strict'",
+      "part": "Root",
+      "note": "loose only for trusted sources"
+    },
+    {
+      "prop": "renderSource",
+      "values": "(value) => ReactNode",
+      "default": "plain code",
+      "part": "Root",
+      "note": "shown while loading and when the source does not parse"
+    },
+    {
+      "prop": "onRenderError",
+      "values": "(error) => void",
+      "default": "undefined",
+      "part": "Root",
+      "note": "load, parse or draw failure"
+    },
+    {
+      "prop": "slotProps",
+      "values": "{ caption, drawing, source }",
+      "default": "undefined",
+      "part": "Root",
+      "note": "OD-2"
+    }
+  ],
+  "states": {
+    "declared": false,
+    "note": "Drawing replaces Source once mermaid has drawn the current value"
+  },
+  "formParticipation": false,
+  "field": false,
+  "events": {
+    "declared": false,
+    "note": "onRenderError"
+  },
+  "lifecycle": {
+    "status": "draft",
+    "a11yReviewed": null
+  },
+  "budget": {
+    "gzipBytes": 2048,
+    "note": "own code only; mermaid is an optional peer dependency loaded on first render"
+  },
+  "tokens": [
+    "--surface",
+    "--surface-2",
+    "--border",
+    "--border-strong",
+    "--fg",
+    "--fg-muted",
+    "--font-mono"
+  ],
+  "stories": [
+    "ABMEX/UI-v2/MermaidDiagram"
+  ],
+  "native": {
+    "swiftui": "pending"
+  },
+  "coverage": {
+    "exercises": [
+      "CF-01",
+      "CF-02",
+      "CF-07",
+      "CF-10",
+      "CF-27"
+    ],
+    "exempt": {
+      "CF-15": "no dot parts",
+      "CF-21": "ui package",
+      "CF-26": "formParticipation=false",
+      "CF-29": "field=false"
+    }
+  }
+}
