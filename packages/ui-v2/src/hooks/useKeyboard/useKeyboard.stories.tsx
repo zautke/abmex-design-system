@@ -17,7 +17,7 @@ function UseKeyboardDemo({ onKeyDown, onKeyUp, ...options }: UseKeyboardDemoProp
   return (
     <div className="flex flex-col items-start gap-2">
       <input {...keyboardProps} aria-label="Type here" placeholder="Type here" className="rounded-field border border-border bg-surface px-3 py-1 text-fg" />
-      <Text as="output" tone="muted" className="font-mono text-sm">{log}</Text>
+      <Text as="output" tone="muted" className="font-mono text-xs">{log}</Text>
     </div>
   );
 }

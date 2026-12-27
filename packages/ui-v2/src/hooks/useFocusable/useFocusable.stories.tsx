@@ -15,7 +15,7 @@ function UseFocusableDemo(options: UseFocusableDemoProps) {
       <span {...focusableProps} ref={ref} role="button" aria-disabled={options.isDisabled || undefined} className="rounded-base border border-border bg-surface-2 px-4 py-2 text-fg">
         A focusable span
       </span>
-      <Text as="output" tone="muted" className="font-mono text-sm">tabIndex: {String(focusableProps.tabIndex ?? 'none')}</Text>
+      <Text as="output" tone="muted" className="font-mono text-xs">tabIndex: {String(focusableProps.tabIndex ?? 'none')}</Text>
     </div>
   );
 }

@@ -86,11 +86,25 @@ describe('createSearchEngine', () => {
     expect(page2.hits.map((entry) => entry.id)).toEqual(['c']);
     expect(page2.hasMore).toBe(false);
     // An arm with more than the pool: no total is claimed, more is reported, and a deep page still asks for enough.
-    const deep = vi.fn(async () => ({ hits: [hit('a', 9)], hasMore: true }));
+    const deep = vi.fn(async (request: { limit?: number }) => ({ hits: Array.from({ length: request.limit! }, (_, i) => hit(`d${i}`, 9)), hasMore: true }));
     const capped = await createSearchEngine({ fulltext: deep, semantic }).search({ query: 'q', mode: 'hybrid', limit: 20, offset: 480 });
     expect(capped.hasMore).toBe(true);
     expect(capped.total).toBeUndefined();
     expect(deep).toHaveBeenCalledWith(expect.objectContaining({ limit: 1000 }), undefined);
+  });
+  it('an arm whose total is above its hits is truncated, with or without hasMore', async () => {
+    const fulltext = async () => ({ hits: [hit('a', 9)], total: 1000 });
+    const semantic = arm([hit('b', 0.9, { scoreKind: 'cosine' })]);
+    const out = await createSearchEngine({ fulltext, semantic }).search({ query: 'q', mode: 'hybrid' });
+    expect(out.hasMore).toBe(true);
+    expect(out.total).toBeUndefined();
+    const swapped = await createSearchEngine({ fulltext: arm([hit('b', 1)]), semantic: fulltext }).search({ query: 'q', mode: 'hybrid' });
+    expect(swapped.hasMore).toBe(true);
+    expect(swapped.total).toBeUndefined();
+    // Past what the arms returned there is nothing to serve, so a reader must stop.
+    expect(await createSearchEngine({ fulltext, semantic }).search({ query: 'q', mode: 'hybrid', offset: 100 })).toMatchObject({ hits: [], hasMore: false });
+    const fellBack = async () => ({ hits: [], degraded: { reason: 'error' as const, warning: 'down' } });
+    expect(await createSearchEngine({ fulltext, semantic: fellBack }).search({ query: 'q', mode: 'hybrid' })).toMatchObject({ mode: 'fulltext', total: 1000, hasMore: true });
   });
   it('negative: a semantic arm that already fell back is not fused; its notice is kept', async () => {
     const inner = createSearchEngine({ fulltext: arm([hit('f', 1)]), semantic: async () => { throw new Error('embedder unreachable'); } });

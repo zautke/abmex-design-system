@@ -30,6 +30,8 @@ class GeneratorTest(unittest.TestCase):
             self.assertEqual(passed.returncode, 0, passed.stdout + passed.stderr)
             self.assertIn('208 pairs checked, 0 failing', passed.stdout)
             css = (build.parent / 'phosphor.tokens.css').read_text()
+            # mono size: element selectors, or Tailwind's preflight (code, kbd, samp, pre at 1em) wins and code is 16px
+            self.assertIn('  code, kbd, samp, pre, :where(.font-mono) { font-size: 0.75rem; }', (build.parent / 'phosphor.tailwind.css').read_text())
             # committed outputs are the generator's outputs: a generator edit that moves them shows in review
             for name in ('phosphor.tokens.css', 'phosphor.tailwind.css', 'react-aria.tailwind.css'):
                 self.assertEqual((build.parent / name).read_text(), (SRC / 'phosphor' / name).read_text(), name)

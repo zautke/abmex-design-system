@@ -13,7 +13,7 @@ function UseHoverDemo(props: UseHoverDemoProps) {
       <div {...hoverProps} data-hovered={isHovered || undefined} className="rounded-base border border-border bg-surface-2 px-4 py-2 text-fg data-hovered:bg-primary-soft">
         Hover me
       </div>
-      <Text as="output" tone="muted" className="font-mono text-sm">isHovered: {String(isHovered)}</Text>
+      <Text as="output" tone="muted" className="font-mono text-xs">isHovered: {String(isHovered)}</Text>
     </div>
   );
 }

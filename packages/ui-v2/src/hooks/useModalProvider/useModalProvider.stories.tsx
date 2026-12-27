@@ -30,7 +30,7 @@ function Content({ label }: { label: string }) {
   return (
     <div {...modalProviderProps} className="flex items-center gap-3">
       <Button onPress={() => setOpen(true)}>{label}</Button>
-      <Text as="output" tone="muted" className="font-mono text-sm">aria-hidden: {String(modalProviderProps['aria-hidden'] ?? false)}</Text>
+      <Text as="output" tone="muted" className="font-mono text-xs">aria-hidden: {String(modalProviderProps['aria-hidden'] ?? false)}</Text>
       {open && <OverlayContainer><LegacyModal onClose={() => setOpen(false)} /></OverlayContainer>}
     </div>
   );

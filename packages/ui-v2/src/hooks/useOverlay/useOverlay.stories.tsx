@@ -23,7 +23,7 @@ function UseOverlayDemo(props: UseOverlayDemoProps) {
   return (
     <div className="flex flex-col items-start gap-2">
       <Button onPress={() => setOpen(true)}>Open panel</Button>
-      <Text as="output" tone="muted" className="font-mono text-sm">{open ? 'open' : 'closed'}</Text>
+      <Text as="output" tone="muted" className="font-mono text-xs">{open ? 'open' : 'closed'}</Text>
       {open && <Panel {...props} onClose={() => setOpen(false)} />}
     </div>
   );

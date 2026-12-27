@@ -21,7 +21,7 @@ function UseFocusDemo({ onFocusChange, ...options }: UseFocusDemoProps) {
   return (
     <div className="flex flex-col items-start gap-2">
       <input {...focusProps} aria-label="Focus target" placeholder="Focus me" className="rounded-field border border-border bg-surface px-3 py-1 text-fg" />
-      <Text as="output" tone="muted" className="font-mono text-sm">{focused ? 'focused' : 'blurred'}, focused {count} times</Text>
+      <Text as="output" tone="muted" className="font-mono text-xs">{focused ? 'focused' : 'blurred'}, focused {count} times</Text>
     </div>
   );
 }

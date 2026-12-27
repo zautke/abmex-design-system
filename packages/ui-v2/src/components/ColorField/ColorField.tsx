@@ -14,7 +14,7 @@ import { Label, type LabelProps } from '../Label/Label';
 import { Text, type TextProps } from '../Text/Text';
 
 /** ColorField's look as a recipe, one function per part (OD-1). */
-export const colorFieldVariants = tv({ slots: { root: 'flex flex-col gap-1', input: 'font-mono', description: 'text-sm' } });
+export const colorFieldVariants = tv({ slots: { root: 'flex flex-col gap-1', input: 'font-mono text-xs', description: 'text-sm' } });
 const styles = colorFieldVariants();
 
 export type ColorFieldOwnProps = StyleContract;
