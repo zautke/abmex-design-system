@@ -330,3 +330,4 @@ Owner rule 2026-12-26: every component a consumer imports gets a written require
   - 580 · docs(changelog): open task docs/component-requirements-audit
   - 581 · docs(requirements): CodeBlock requirement and audit
   - 582 · docs(requirements): Tabs requirement and audit
+  - 583 · docs(requirements): OutputSelector requirement and audit
