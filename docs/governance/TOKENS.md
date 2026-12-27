@@ -57,6 +57,26 @@ Rules for categories:
 - **Reduced motion is handled in the motion tokens.** Under `prefers-reduced-motion`, duration tokens collapse to near zero in one place, so no component needs its own guard for token-driven motion.
 - **Colour contrast is a build gate.** Every role pair that is meant to be used together is audited at generation time and the build fails under 4.5:1 for text and 3:1 for control boundaries. A new role declares its pairs.
 
+### Content size
+
+Owner ruling 2026-12-26, org-wide: "the "New Chat" label font size is the standard content font size from now on--ORG WIDE. any thing bigger serves a prominant or heading purpose" (kb `protocols/design-system/protocol-standard-content-font-size-is-the-new-chat-label-size-org-wide`).
+
+**The content size is `text-sm`** (`--text-sm`: 0.875rem, 14px at a 16px root; line height 1.25rem). It is Tailwind's stock step, which the system uses unchanged.
+
+- Body text, control labels, field text, list rows, tab labels, messages and code use `text-sm`.
+- A larger step is used only for a heading or for something meant to stand out.
+- Weight and family are free: a label may be medium, code is `font-mono`. The size does not change.
+- The ruling does not speak about smaller text. Until the owner rules on it, `text-xs` and `text-2xs` are kept to secondary metadata (a caption, a badge, a count), never body text or a control label.
+
+Where the value comes from: the button in the published `@abmex/ui` 0.7.0-next.11 (`dist/components/conversations/ConversationsDrawer.js`) is a HeroUI `Button` with `size="sm"` and no size class of its own. `.button` in `@heroui/styles` 3.2.2 (`button.css:5`) applies `text-sm font-medium`, `.button--sm` sets no font size, and the shipped `dist/styles.css:126` defines `--text-sm: .875rem`. `@abmex/ai` renders the same label through the ui-v2 `Button`, whose `sm` size is also `text-sm`. The value was read from code, not measured in a browser.
+
+Two places contradict the rule and are open defects:
+
+- `text-body` (0.9375rem) is described as "Default UI and prose text", and `text-label` (0.75rem) as "button text at sm size" (`packages/themes/src/phosphor/build/build.py`, `TYPE_GROUPS`). Do not use either for content. No component of `ui-v2` or `ai` uses them outside the lab stories.
+- `packages/themes/src/phosphor/tokens.json` lists other sizes for the same names (`body` 0.75rem, `label` 0.625rem) than the generator writes to the CSS.
+
+Proposed check, not built: a ratchet rule `content-size` in `scripts/check-governance.mjs` that counts `text-xs`, `text-2xs`, `text-body`, `text-body-sm`, `text-label` and bracketed sizes in component source, with today's counts as the baseline and `abmex-exempt(content-size)` for metadata. A Storybook check completes it: in every story, each button, tab, radio, option and field has a computed font size equal to `--text-sm`, unless the story declares prominence. The components off the content size today are listed in [`docs/requirements/README.md`](../requirements/README.md#content-size).
+
 ### Units
 
 Every length is `rem`, with 16px = 1rem, so computed values are unchanged at the browser's default 16px root and the whole system scales when a user enlarges the root font size (owner ruling 2026-12-07). This covers type sizes and line heights, spacing, radius, border and ring widths, tab geometry, shadow offsets and blurs, and distances in keyframes, in token sources, generators and built CSS, and every literal length in `@abmex/ui`. Native outputs (Swift) keep points: the generator multiplies rem by 16. Fluid sizing with `clamp()` is ruled for later and is not used.

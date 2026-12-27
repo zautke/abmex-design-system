@@ -95,6 +95,7 @@ Release 0.0.22 (patch, merge into `development`): `@abmex/themes`, `@abmex/ui`, 
   - 359 · merge: development 0.0.21 into docs/post-publish-records-0.0.19-0.0.20
   - 360 · chore(release): 0.0.22
   - 404 · chore(release): 0.0.23
+
 ## Task: feat/ui-v2-form-section — FormSection in @abmex/ui-v2; Braisenly form controls mapped to ui-v2 (retargets PR #32)
 
 Owner decision 2026-12-20: the Braisenly form controls land in `@abmex/ui-v2`, not in frozen v1 `@abmex/ui`, so the governance baseline does not grow. ui-v2 already covers eight of the nine donor controls; this task adds the missing one, `FormSection`, and records the donor-to-ui-v2 mapping in `INTAKE.md`.
@@ -385,3 +386,27 @@ Release 0.0.44 (patch, merge into `development`): `@abmex/themes` and `@abmex/ui
   - 621 · fix(ui-v2): CEVSearch keeps focus, hits and paging right in the edge cases of the review (#94)
   - 622 · test(ui-v2): a CEVSearch story for hits that are links (#94)
   - 623 · chore(release): storybook receipt for 0.0.44
+
+## Task: docs/component-requirements-audit — written requirements and audit for the components a records-and-chat consumer needs
+
+Owner rule 2026-12-26: every component a consumer imports gets a written requirement first, then one of three states: fulfilled, to be extended, or to be built. This task adds `docs/requirements/` (one file per component, with an index), and writes the org content-size rule (`text-sm`, the size of the "New Chat" label) into the token rules. Documents only: no package source, no release.
+  - 580 · docs(changelog): open task docs/component-requirements-audit
+  - 581 · docs(requirements): CodeBlock requirement and audit
+  - 582 · docs(requirements): Tabs requirement and audit
+  - 583 · docs(requirements): OutputSelector requirement and audit
+  - 584 · docs(requirements): MessageList requirement and audit
+  - 585 · docs(requirements): RecordList requirement and audit
+  - 586 · docs(requirements): RecordBlock requirement and audit
+  - 587 · docs(requirements): SplitLayout requirement and audit
+  - 588 · docs(requirements): ChatBubble requirement and audit
+  - 589 · docs(requirements): MarkdownRenderer requirement and audit
+  - 590 · docs(requirements): Button requirement and audit
+  - 591 · docs(requirements): Select requirement and audit
+  - 592 · docs(requirements): PromptComposer requirement and audit
+  - 593 · docs(requirements): InlineAlert requirement and audit
+  - 594 · docs(requirements): Icon requirement and audit
+  - 595 · docs(requirements): Tabs names the mask utility that moves with it
+  - 596 · docs(requirements): index, content-size list and leak check
+  - 597 · docs(changelog): restore the line for commit 593
+  - 643 · Merge origin/development into docs/component-requirements-audit
+  - 644 · docs(requirements): index CEVSearch
