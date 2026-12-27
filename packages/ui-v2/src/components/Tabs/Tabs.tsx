@@ -59,7 +59,7 @@ export const tabsVariants = tv({
           // The scroll margin is the fade's length, so a tab scrolled into view is not under it. The focus ring is
           // drawn inside the tab, always: outside, the strip would clip it.
           'relative min-w-28 max-w-60 shrink-0 scroll-mx-8 rounded-t-tab-flare text-fg-sage -outline-offset-2',
-          'not-selected:hover:bg-paper/50 not-selected:hover:text-fg selected:tab-folder selected:z-layer-sticky selected:text-fg-strong',
+          'not-selected:hover:bg-paper/50 not-selected:hover:text-fg selected:tab-folder selected:z-layer-sticky selected:text-fg-strong forced-colors:selected:text-[HighlightText]',
           // Hairline between two inactive tabs.
           'not-selected:before:absolute not-selected:before:inset-y-2.5 not-selected:before:start-0 not-selected:before:border-s',
           'not-selected:before:border-folder-edge first:not-selected:before:hidden [[data-selected]+&]:before:hidden',

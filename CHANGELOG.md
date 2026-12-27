@@ -386,3 +386,4 @@ Release 0.0.43 (patch, merge into `development`): `@abmex/themes` and `@abmex/ui
   - 623 · Merge origin/development into feat/ui-v2-tabs-folder
   - 624 · docs(verification): Tailwind coverage report
   - 625 · fix(ui-v2): folder Tabs draw the focus ring inside the tab
+  - 626 · fix(ui-v2): the selected folder tab uses the system's highlight text in high contrast

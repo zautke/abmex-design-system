@@ -1,6 +1,6 @@
 {
   "name": "@abmex/themes",
-  "version": "0.0.43+625",
+  "version": "0.0.43+626",
   "description": "Framework-neutral ABMEX themes, tokens and motion",
   "type": "module",
   "license": "MIT",

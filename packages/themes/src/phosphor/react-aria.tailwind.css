@@ -97,11 +97,10 @@
     right: calc(-1 * var(--tab-flare));
     background: radial-gradient(circle at 100% 0, transparent calc(var(--tab-flare) - 0.03125rem), var(--paper) var(--tab-flare));
   }
-  /* High contrast drops backgrounds and shadows: use the system's selection pair. */
+  /* High contrast drops backgrounds and shadows: use the system's selection pair (the text is the component's: forced-colors:text-[HighlightText]). */
   @media (forced-colors: active) {
     forced-color-adjust: none;
     background-color: Highlight;
-    color: HighlightText;
     outline-color: HighlightText;
     &::before, &::after { display: none; }
   }
